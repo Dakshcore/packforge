@@ -1,0 +1,173 @@
+{
+  "provider": [
+    {
+      "name": "nothing set: mock",
+      "env": {},
+      "result": {"provider":"mock-procedural-v1"}
+    },
+    {
+      "name": "mock",
+      "env": {"AI_PROVIDER":"mock"},
+      "result": {"provider":"mock-procedural-v1"}
+    },
+    {
+      "name": "mock ignores keys",
+      "env": {"AI_PROVIDER":"mock","OPENAI_API_KEY":"k"},
+      "result": {"provider":"mock-procedural-v1"}
+    },
+    {
+      "name": "remote with an OpenAI key",
+      "env": {"AI_PROVIDER":"remote","OPENAI_API_KEY":"k"},
+      "result": {"provider":"openai:gpt-4o-mini"}
+    },
+    {
+      "name": "remote with an OpenAI key and model",
+      "env": {"AI_PROVIDER":"remote","OPENAI_API_KEY":"k","OPENAI_MODEL":"gpt-x","OPENAI_BASE_URL":"https://llm.example/v1"},
+      "result": {"provider":"openai:gpt-x"}
+    },
+    {
+      "name": "remote with a Replicate token and model",
+      "env": {"AI_PROVIDER":"remote","REPLICATE_API_TOKEN":"t","REPLICATE_MODEL":"a/b"},
+      "result": {"provider":"replicate:a/b"}
+    },
+    {
+      "name": "remote with both",
+      "env": {"AI_PROVIDER":"remote","REPLICATE_API_TOKEN":"t","OPENAI_API_KEY":"k"},
+      "result": {"provider":"replicate:black-forest-labs/flux-schnell+openai:gpt-4o-mini"}
+    },
+    {
+      "name": "remote without keys",
+      "env": {"AI_PROVIDER":"remote"},
+      "error": {"kind":"config","message":"AI_PROVIDER=remote needs REPLICATE_API_TOKEN or OPENAI_API_KEY"}
+    },
+    {
+      "name": "unknown provider",
+      "env": {"AI_PROVIDER":"flux"},
+      "error": {"kind":"config","message":"AI_PROVIDER must be mock or remote, got flux"}
+    }
+  ],
+  "directions": [
+    {
+      "name": "directions.test.ts request",
+      "env": {},
+      "request": "{\"productName\":\"Ashwagandha Gummies\",\"category\":\"supplement\",\"brandPalette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"toneWords\":[\"calm\",\"earthy\"],\"minimalism\":50,\"count\":8,\"baseSeed\":42}",
+      "result": {"provider":"mock-procedural-v1","directions":[{"id":"dir-42-0","name":"Quiet Mark","rationale":"typographic-led, minimal whitespace-forward","minimalism":0,"seed":42,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-42-1","name":"Bold Bloom","rationale":"geometric-led, minimal whitespace-forward","minimalism":14,"seed":1013904265,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-42-2","name":"Field Notes","rationale":"organic-led, minimal whitespace-forward","minimalism":29,"seed":2027808488,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"organic"},{"id":"dir-42-3","name":"Sunbeam","rationale":"stripe-led, balanced ornament","minimalism":43,"seed":3041712711,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"stripe"},{"id":"dir-42-4","name":"Mono Studio","rationale":"frame-led, balanced ornament","minimalism":57,"seed":4055616934,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"frame"},{"id":"dir-42-5","name":"Heritage Press","rationale":"typographic-led, maximalist full-bleed","minimalism":71,"seed":5069521157,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-42-6","name":"Neon Grove","rationale":"geometric-led, maximalist full-bleed","minimalism":86,"seed":6083425380,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-42-7","name":"Paper Sky","rationale":"organic-led, maximalist full-bleed","minimalism":100,"seed":7097329603,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"organic"}]}
+    },
+    {
+      "name": "defaults from the API schema",
+      "env": {},
+      "request": "{\"productName\":\"Chai\",\"category\":\"beverage\",\"brandPalette\":[],\"toneWords\":[],\"minimalism\":0,\"count\":6,\"baseSeed\":1}",
+      "result": {"provider":"mock-procedural-v1","directions":[{"id":"dir-1-0","name":"Quiet Mark","rationale":"typographic-led, minimal whitespace-forward","minimalism":0,"seed":1,"palette":["#eee7d8","#2a2a26","#c96f4a"],"motif":"typographic"},{"id":"dir-1-1","name":"Bold Bloom","rationale":"geometric-led, minimal whitespace-forward","minimalism":20,"seed":1013904224,"palette":["#dcd5c6","#2a2a26","#c96f4a"],"motif":"geometric"},{"id":"dir-1-2","name":"Field Notes","rationale":"organic-led, balanced ornament","minimalism":40,"seed":2027808447,"palette":["#eee7d8","#2a2a26","#c96f4a"],"motif":"organic"},{"id":"dir-1-3","name":"Sunbeam","rationale":"stripe-led, balanced ornament","minimalism":60,"seed":3041712670,"palette":["#dcd5c6","#2a2a26","#c96f4a"],"motif":"stripe"},{"id":"dir-1-4","name":"Mono Studio","rationale":"frame-led, maximalist full-bleed","minimalism":80,"seed":4055616893,"palette":["#eee7d8","#2a2a26","#c96f4a"],"motif":"frame"},{"id":"dir-1-5","name":"Heritage Press","rationale":"typographic-led, maximalist full-bleed","minimalism":100,"seed":5069521116,"palette":["#dcd5c6","#2a2a26","#c96f4a"],"motif":"typographic"}]}
+    },
+    {
+      "name": "ten directions",
+      "env": {},
+      "request": "{\"productName\":\"Ashwagandha Gummies\",\"category\":\"supplement\",\"brandPalette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"toneWords\":[\"calm\",\"earthy\"],\"minimalism\":100,\"count\":10,\"baseSeed\":42}",
+      "result": {"provider":"mock-procedural-v1","directions":[{"id":"dir-42-0","name":"Quiet Mark","rationale":"typographic-led, minimal whitespace-forward","minimalism":0,"seed":42,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-42-1","name":"Bold Bloom","rationale":"geometric-led, minimal whitespace-forward","minimalism":11,"seed":1013904265,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-42-2","name":"Field Notes","rationale":"organic-led, minimal whitespace-forward","minimalism":22,"seed":2027808488,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"organic"},{"id":"dir-42-3","name":"Sunbeam","rationale":"stripe-led, minimal whitespace-forward","minimalism":33,"seed":3041712711,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"stripe"},{"id":"dir-42-4","name":"Mono Studio","rationale":"frame-led, balanced ornament","minimalism":44,"seed":4055616934,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"frame"},{"id":"dir-42-5","name":"Heritage Press","rationale":"typographic-led, balanced ornament","minimalism":56,"seed":5069521157,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-42-6","name":"Neon Grove","rationale":"geometric-led, maximalist full-bleed","minimalism":67,"seed":6083425380,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-42-7","name":"Paper Sky","rationale":"organic-led, maximalist full-bleed","minimalism":78,"seed":7097329603,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"organic"},{"id":"dir-42-8","name":"Quiet Mark","rationale":"stripe-led, maximalist full-bleed","minimalism":89,"seed":8111233826,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"stripe"},{"id":"dir-42-9","name":"Bold Bloom","rationale":"frame-led, maximalist full-bleed","minimalism":100,"seed":9125138049,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"frame"}]}
+    },
+    {
+      "name": "count above 10 is clamped by the mock",
+      "env": {},
+      "request": "{\"productName\":\"Ashwagandha Gummies\",\"category\":\"supplement\",\"brandPalette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"toneWords\":[\"calm\",\"earthy\"],\"minimalism\":50,\"count\":12,\"baseSeed\":42}",
+      "result": {"provider":"mock-procedural-v1","directions":[{"id":"dir-42-0","name":"Quiet Mark","rationale":"typographic-led, minimal whitespace-forward","minimalism":0,"seed":42,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-42-1","name":"Bold Bloom","rationale":"geometric-led, minimal whitespace-forward","minimalism":11,"seed":1013904265,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-42-2","name":"Field Notes","rationale":"organic-led, minimal whitespace-forward","minimalism":22,"seed":2027808488,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"organic"},{"id":"dir-42-3","name":"Sunbeam","rationale":"stripe-led, minimal whitespace-forward","minimalism":33,"seed":3041712711,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"stripe"},{"id":"dir-42-4","name":"Mono Studio","rationale":"frame-led, balanced ornament","minimalism":44,"seed":4055616934,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"frame"},{"id":"dir-42-5","name":"Heritage Press","rationale":"typographic-led, balanced ornament","minimalism":56,"seed":5069521157,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-42-6","name":"Neon Grove","rationale":"geometric-led, maximalist full-bleed","minimalism":67,"seed":6083425380,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-42-7","name":"Paper Sky","rationale":"organic-led, maximalist full-bleed","minimalism":78,"seed":7097329603,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"organic"},{"id":"dir-42-8","name":"Quiet Mark","rationale":"stripe-led, maximalist full-bleed","minimalism":89,"seed":8111233826,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"stripe"},{"id":"dir-42-9","name":"Bold Bloom","rationale":"frame-led, maximalist full-bleed","minimalism":100,"seed":9125138049,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"frame"}]}
+    },
+    {
+      "name": "negative seed",
+      "env": {},
+      "request": "{\"productName\":\"Ashwagandha Gummies\",\"category\":\"supplement\",\"brandPalette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"toneWords\":[\"calm\",\"earthy\"],\"minimalism\":50,\"count\":8,\"baseSeed\":-5}",
+      "result": {"provider":"mock-procedural-v1","directions":[{"id":"dir--5-0","name":"Quiet Mark","rationale":"typographic-led, minimal whitespace-forward","minimalism":0,"seed":-5,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir--5-1","name":"Bold Bloom","rationale":"geometric-led, minimal whitespace-forward","minimalism":14,"seed":1013904218,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir--5-2","name":"Field Notes","rationale":"organic-led, minimal whitespace-forward","minimalism":29,"seed":2027808441,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"organic"},{"id":"dir--5-3","name":"Sunbeam","rationale":"stripe-led, balanced ornament","minimalism":43,"seed":3041712664,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"stripe"},{"id":"dir--5-4","name":"Mono Studio","rationale":"frame-led, balanced ornament","minimalism":57,"seed":4055616887,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"frame"},{"id":"dir--5-5","name":"Heritage Press","rationale":"typographic-led, maximalist full-bleed","minimalism":71,"seed":5069521110,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir--5-6","name":"Neon Grove","rationale":"geometric-led, maximalist full-bleed","minimalism":86,"seed":6083425333,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir--5-7","name":"Paper Sky","rationale":"organic-led, maximalist full-bleed","minimalism":100,"seed":7097329556,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"organic"}]}
+    },
+    {
+      "name": "seed near 2^53 loses precision",
+      "env": {},
+      "request": "{\"productName\":\"Ashwagandha Gummies\",\"category\":\"supplement\",\"brandPalette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"toneWords\":[\"calm\",\"earthy\"],\"minimalism\":50,\"count\":8,\"baseSeed\":9007199254740991}",
+      "result": {"provider":"mock-procedural-v1","directions":[{"id":"dir-9007199254740991-0","name":"Quiet Mark","rationale":"typographic-led, minimal whitespace-forward","minimalism":0,"seed":9007199254740991,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-9007199254740991-1","name":"Bold Bloom","rationale":"geometric-led, minimal whitespace-forward","minimalism":14,"seed":9007200268645214,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-9007199254740991-2","name":"Field Notes","rationale":"organic-led, minimal whitespace-forward","minimalism":29,"seed":9007201282549436,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"organic"},{"id":"dir-9007199254740991-3","name":"Sunbeam","rationale":"stripe-led, balanced ornament","minimalism":43,"seed":9007202296453660,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"stripe"},{"id":"dir-9007199254740991-4","name":"Mono Studio","rationale":"frame-led, balanced ornament","minimalism":57,"seed":9007203310357884,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"frame"},{"id":"dir-9007199254740991-5","name":"Heritage Press","rationale":"typographic-led, maximalist full-bleed","minimalism":71,"seed":9007204324262106,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-9007199254740991-6","name":"Neon Grove","rationale":"geometric-led, maximalist full-bleed","minimalism":86,"seed":9007205338166328,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-9007199254740991-7","name":"Paper Sky","rationale":"organic-led, maximalist full-bleed","minimalism":100,"seed":9007206352070552,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"organic"}]}
+    },
+    {
+      "name": "remote with only an OpenAI key uses the mock grammar",
+      "env": {"AI_PROVIDER":"remote","OPENAI_API_KEY":"test-key-never-sent"},
+      "request": "{\"productName\":\"Ashwagandha Gummies\",\"category\":\"supplement\",\"brandPalette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"toneWords\":[\"calm\",\"earthy\"],\"minimalism\":50,\"count\":8,\"baseSeed\":42}",
+      "result": {"provider":"openai:gpt-4o-mini","directions":[{"id":"dir-42-0","name":"Quiet Mark","rationale":"typographic-led, minimal whitespace-forward","minimalism":0,"seed":42,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-42-1","name":"Bold Bloom","rationale":"geometric-led, minimal whitespace-forward","minimalism":14,"seed":1013904265,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-42-2","name":"Field Notes","rationale":"organic-led, minimal whitespace-forward","minimalism":29,"seed":2027808488,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"organic"},{"id":"dir-42-3","name":"Sunbeam","rationale":"stripe-led, balanced ornament","minimalism":43,"seed":3041712711,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"stripe"},{"id":"dir-42-4","name":"Mono Studio","rationale":"frame-led, balanced ornament","minimalism":57,"seed":4055616934,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"frame"},{"id":"dir-42-5","name":"Heritage Press","rationale":"typographic-led, maximalist full-bleed","minimalism":71,"seed":5069521157,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"typographic"},{"id":"dir-42-6","name":"Neon Grove","rationale":"geometric-led, maximalist full-bleed","minimalism":86,"seed":6083425380,"palette":["#f2ead9","#23301c","#c96f4a"],"motif":"geometric"},{"id":"dir-42-7","name":"Paper Sky","rationale":"organic-led, maximalist full-bleed","minimalism":100,"seed":7097329603,"palette":["#e0d8c7","#23301c","#c96f4a"],"motif":"organic"}]}
+    },
+    {
+      "name": "a count that is not a number gives no directions",
+      "env": {},
+      "request": "{\"productName\":\"Ashwagandha Gummies\",\"category\":\"supplement\",\"brandPalette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"toneWords\":[\"calm\",\"earthy\"],\"minimalism\":50,\"count\":\"x\",\"baseSeed\":42}",
+      "error": {"kind":"provider","message":"provider returned fewer than 6 directions","provider":"mock-procedural-v1"}
+    },
+    {
+      "name": "misconfigured provider",
+      "env": {"AI_PROVIDER":"flux"},
+      "request": "{\"productName\":\"Ashwagandha Gummies\",\"category\":\"supplement\",\"brandPalette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"toneWords\":[\"calm\",\"earthy\"],\"minimalism\":50,\"count\":8,\"baseSeed\":42}",
+      "error": {"kind":"config","message":"AI_PROVIDER must be mock or remote, got flux"}
+    }
+  ],
+  "artwork": [
+    {
+      "name": "directions.test.ts request",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":0,\"seed\":42,\"palette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"motif\":\"typographic\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "result": {"provider":"mock-procedural-v1","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 150\"><rect width=\"90\" height=\"150\" fill=\"#f2ead9\"/><circle cx=\"83.5\" cy=\"109.5\" r=\"8.4\" fill=\"#e78d68\"/></svg>"}
+    },
+    {
+      "name": "typographic, minimal",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":0,\"seed\":42,\"palette\":[\"#ffffff\",\"#000000\",\"#ff0000\"],\"motif\":\"typographic\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "result": {"provider":"mock-procedural-v1","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 150\"><rect width=\"90\" height=\"150\" fill=\"#ffffff\"/><circle cx=\"83.5\" cy=\"109.5\" r=\"8.4\" fill=\"#ff1e1e\"/></svg>"}
+    },
+    {
+      "name": "geometric",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":40,\"seed\":42,\"palette\":[\"#112233\",\"#ffffff\"],\"motif\":\"geometric\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "result": {"provider":"mock-procedural-v1","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 150\"><rect width=\"90\" height=\"150\" fill=\"#112233\"/><circle cx=\"83.5\" cy=\"109.5\" r=\"16.7\" fill=\"#ffffff\"/><circle cx=\"82.8\" cy=\"126.0\" r=\"9.9\" fill=\"#ffffff\"/><circle cx=\"68.2\" cy=\"67.9\" r=\"18.5\" fill=\"#ffffff\"/></svg>"}
+    },
+    {
+      "name": "organic",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":60,\"seed\":42,\"palette\":[\"#eeeeee\"],\"motif\":\"organic\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "result": {"provider":"mock-procedural-v1","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 150\"><rect width=\"90\" height=\"150\" fill=\"#eeeeee\"/><ellipse cx=\"83.5\" cy=\"109.5\" rx=\"16.7\" ry=\"10.0\" transform=\"rotate(28 83.5 109.5)\" fill=\"#70706c\" opacity=\"0.85\"/><ellipse cx=\"59.8\" cy=\"113.7\" rx=\"11.9\" ry=\"7.2\" transform=\"rotate(62 59.8 113.7)\" fill=\"#70706c\" opacity=\"0.85\"/><ellipse cx=\"69.6\" cy=\"107.1\" rx=\"13.8\" ry=\"8.3\" transform=\"rotate(6 69.6 107.1)\" fill=\"#2a2a26\" opacity=\"0.85\"/><ellipse cx=\"7.8\" cy=\"71.5\" rx=\"18.4\" ry=\"11.1\" transform=\"rotate(53 7.8 71.5)\" fill=\"#52524e\" opacity=\"0.85\"/><ellipse cx=\"43.7\" cy=\"67.6\" rx=\"18.2\" ry=\"10.9\" transform=\"rotate(3 43.7 67.6)\" fill=\"#70706c\" opacity=\"0.85\"/></svg>"}
+    },
+    {
+      "name": "stripe",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":80,\"seed\":42,\"palette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"motif\":\"stripe\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "result": {"provider":"mock-procedural-v1","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 150\"><rect width=\"90\" height=\"150\" fill=\"#f2ead9\"/><rect x=\"82.8\" y=\"0\" width=\"8.4\" height=\"150\" fill=\"#e78d68\"/><rect x=\"40.7\" y=\"0\" width=\"7.5\" height=\"150\" fill=\"#e78d68\"/><rect x=\"69.6\" y=\"0\" width=\"5.5\" height=\"150\" fill=\"#e78d68\"/><rect x=\"81.2\" y=\"0\" width=\"3.8\" height=\"150\" fill=\"#23301c\"/><rect x=\"55.9\" y=\"0\" width=\"6.1\" height=\"150\" fill=\"#e78d68\"/><rect x=\"40.5\" y=\"0\" width=\"6.9\" height=\"150\" fill=\"#c96f4a\"/></svg>"}
+    },
+    {
+      "name": "frame, maximal",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":100,\"seed\":42,\"palette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"motif\":\"frame\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "result": {"provider":"mock-procedural-v1","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 150\"><rect width=\"90\" height=\"150\" fill=\"#f2ead9\"/><rect x=\"7.2\" y=\"7.2\" width=\"75.6\" height=\"135.6\" fill=\"none\" stroke=\"#e78d68\" stroke-width=\"1.9\"/><rect x=\"7.2\" y=\"7.2\" width=\"75.6\" height=\"135.6\" fill=\"none\" stroke=\"#e78d68\" stroke-width=\"1.5\"/><rect x=\"7.2\" y=\"7.2\" width=\"75.6\" height=\"135.6\" fill=\"none\" stroke=\"#e78d68\" stroke-width=\"1.8\"/><rect x=\"7.2\" y=\"7.2\" width=\"75.6\" height=\"135.6\" fill=\"none\" stroke=\"#23301c\" stroke-width=\"1.9\"/><rect x=\"7.2\" y=\"7.2\" width=\"75.6\" height=\"135.6\" fill=\"none\" stroke=\"#e78d68\" stroke-width=\"1.6\"/><rect x=\"7.2\" y=\"7.2\" width=\"75.6\" height=\"135.6\" fill=\"none\" stroke=\"#c96f4a\" stroke-width=\"1.5\"/><rect x=\"7.2\" y=\"7.2\" width=\"75.6\" height=\"135.6\" fill=\"none\" stroke=\"#23301c\" stroke-width=\"1.0\"/><rect x=\"7.2\" y=\"7.2\" width=\"75.6\" height=\"135.6\" fill=\"none\" stroke=\"#e78d68\" stroke-width=\"1.3\"/></svg>"}
+    },
+    {
+      "name": "panel id length counts UTF-16 units",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":0,\"seed\":42,\"palette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"motif\":\"typographic\"},\"panelId\":\"前面😀\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "result": {"provider":"mock-procedural-v1","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 150\"><rect width=\"90\" height=\"150\" fill=\"#f2ead9\"/><circle cx=\"81.7\" cy=\"64.4\" r=\"3.5\" fill=\"#23301c\"/></svg>"}
+    },
+    {
+      "name": "decimal sizes",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":0,\"seed\":42,\"palette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"motif\":\"typographic\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90.5,\"heightMm\":150.25,\"productName\":\"X\"}",
+      "result": {"provider":"mock-procedural-v1","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90.5 150.25\"><rect width=\"90.5\" height=\"150.25\" fill=\"#f2ead9\"/><circle cx=\"84.0\" cy=\"109.7\" r=\"8.4\" fill=\"#e78d68\"/></svg>"}
+    },
+    {
+      "name": "remote with only an OpenAI key uses mock artwork",
+      "env": {"AI_PROVIDER":"remote","OPENAI_API_KEY":"test-key-never-sent"},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":0,\"seed\":42,\"palette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"motif\":\"typographic\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "result": {"provider":"openai:gpt-4o-mini","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 150\"><rect width=\"90\" height=\"150\" fill=\"#f2ead9\"/><circle cx=\"83.5\" cy=\"109.5\" r=\"8.4\" fill=\"#e78d68\"/></svg>"}
+    },
+    {
+      "name": "direction without a palette fails in the provider",
+      "env": {},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":0,\"seed\":42,\"motif\":\"typographic\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "error": {"kind":"provider","message":"Cannot read properties of undefined (reading '0')","provider":"mock-procedural-v1"}
+    },
+    {
+      "name": "misconfigured provider",
+      "env": {"AI_PROVIDER":"remote"},
+      "request": "{\"direction\":{\"id\":\"dir-42-0\",\"name\":\"Quiet Mark\",\"rationale\":\"typographic-led, minimal whitespace-forward\",\"minimalism\":0,\"seed\":42,\"palette\":[\"#f2ead9\",\"#23301c\",\"#c96f4a\"],\"motif\":\"typographic\"},\"panelId\":\"front\",\"role\":\"body\",\"widthMm\":90,\"heightMm\":150,\"productName\":\"X\"}",
+      "error": {"kind":"config","message":"AI_PROVIDER=remote needs REPLICATE_API_TOKEN or OPENAI_API_KEY"}
+    }
+  ]
+}

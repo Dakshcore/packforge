@@ -1066,3 +1066,218 @@ panels.
 - **Engine parameters.** `CostInput.params` keeps ints as ints (`{"L": 90}`), so
   the engine receives ints where the Protocol says float. The fake engine keys
   its answers on `js_stringify(params)`, which prints both alike.
+
+## Prompt 5: engine bridge
+
+The engine (`packages/dielines`, `preflight`) and the AI code (`packages/ai`)
+stay in TypeScript for now. The API reaches them through one interface,
+`app.engine.EngineClient` (`app/engine/protocol.py`). Its only implementation
+today, `HttpEngineClient` (`app/engine/bridge.py`), sends each call to
+`services/engine-bridge/server.mts`, a small Node server on 127.0.0.1 that runs
+the real TS functions. When the engine is ported, a Python `EngineClient`
+replaces the bridge and the routes stay as they are. The bridge's README lists
+its endpoints and how to run it.
+
+### What maps how
+
+Every import apps/api/src makes from the engine packages, and the method that
+replaces it (`@packforge/layout` is not imported by the API, so it has none):
+
+| TypeScript (where the API uses it) | EngineClient method | Bridge endpoint |
+|---|---|---|
+| `Object.values(REGISTRY).map(...)` (GET /templates) | `templates()` | `/dielines/templates` |
+| `instantiate(code, params)` (dielines/instantiate, preview-svg, createDesign, saveVersion, compliance, runExport) | `instantiate()` → `DielineInstance(graph, issues, graph_hash)` | `/dielines/instantiate` |
+| `graphHash(inst.graph)` (dielines/instantiate) | the `graph_hash` field of `instantiate()` | (same call) |
+| `Math.abs(polygonArea(p.polygon))` per panel (compliance) | `panel_areas_mm2()` → `{panelId: area}` | `/dielines/panel-areas` |
+| `printedAreaMm2(graph)` (inside packages/cost's `estimateCost`) | `printed_area_mm2()` (for the cost port) | `/cost/printed-area-mm2` |
+| `sheetBounds(graph)` (inside preflight; asked for by the prompt) | `sheet_bounds()` | `/dielines/sheet-bounds` |
+| `toSvg` / `toDxf` / `toCf2` / `toProofPdf` (preview-svg, runExport) | `to_svg()` / `to_dxf()` / `to_cf2()` / `to_proof_pdf()` → bytes | `/dielines/to-*` |
+| `runPreflight(doc)` (designs/:id/preflight) | `run_preflight()` | `/preflight/run-preflight` |
+| `providerFromEnv(process.env)` (main.ts boot, ai/directions pre-check) | `ai_provider_name()` | `/ai/provider-name` |
+| `generateDirectionSet(provider, req)` (runDirections) | `generate_direction_set()` → `GeneratedDirections(provider, directions)` | `/ai/generate-direction-set` |
+| `provider.generatePanelArtwork(req)` (runRender) | `generate_panel_artwork()` → `GeneratedArtwork(provider, svg)` | `/ai/generate-panel-artwork` |
+| types `AiProvider`, `ArtworkRequest`, `DirectionRequest`, `PanelGraph`, ... | TypedDicts in `app/engine/types.py` | |
+
+### How TypeScript ideas map to the Python code
+
+- **In-process calls become HTTP calls.** The methods are `async`, and there is
+  a new way to fail that the TS API never had: the bridge may be down, slow or
+  broken. That is `EngineUnavailable`, never a `DomainError`, so it ends up as a
+  500 (reported to Sentry), not a 422.
+- **`throw new Error(msg)` in the engine → `DomainError(msg)`** with the same
+  message, raised by the client. As before (prompt 3), the route decides what it
+  means, exactly where the TS route does: inside `invalid()` → 422, inside
+  `transition()` → 409, not wrapped → 500 (an unhandled `DomainError` already
+  becomes the generic 500).
+- **Everything thrown inside an engine function counts**, not only `Error`s
+  the engine throws on purpose: the TS helpers catch anything (`e instanceof
+  Error ? e.message : String(e)`). So a `TypeError` keeps V8's wording, e.g.
+  `doc.panels is not iterable`. A Python port of the engine will word these
+  differently; the frontend only shows the text.
+- **AI errors have their own exceptions**, because the TS API answers them
+  differently: `AiProviderError(provider, message)` for a failed generation
+  (TS: 502 "artwork provider <provider> failed: <message>" or "direction
+  provider ..."), `AiProviderMisconfigured` for unusable settings (TS: 500).
+- **Graph-taking functions take `template_code, params` instead.** The TS code
+  always calls them on `instantiate(code, params).graph`, so the bridge
+  instantiates itself and graphs never travel back to it. Two benefits: one
+  request instead of two, and graphs containing Infinity (see the oddities) are
+  never mangled into `null` and sent back. The fixed `printed_area_mm2`
+  signature the cost port uses has the same shape.
+- **Errors of the exporters themselves are not `DomainError`s.** In the TS API
+  `toSvg` etc. run outside `invalid()`, so the bridge reports only the internal
+  `instantiate` as `domain`; an exporter failure is `internal`
+  (`EngineUnavailable`, 500), as in TS. The same applies to `graphHash`.
+- **Data stays plain dicts.** Graphs, issues, reports and directions are the
+  engine's JSON, read with `json.loads` (which keeps key order) and typed with
+  TypedDicts for the reader. No Pydantic models: they would reorder keys and
+  write `90` as `90.0` (prompt 3, "The version hash"). The graph hash depends on
+  that order, and a test shows `canonical_hash(graph) == graph_hash` for every
+  fixture graph, so the engine port can compute it with `app.domain.shared`.
+- **Infinity and NaN.** JSON cannot hold them; `JSON.stringify` writes `null`.
+  Graphs and reports go through as JavaScript would send them, so a route
+  returning them answers exactly what Express answered. The numeric results
+  Python computes with (areas, sheet bounds) arrive as the strings "Infinity",
+  "-Infinity" or "NaN" and become Python floats, instead of `None`.
+- **PDF bytes travel as base64** in JSON and come out of `to_proof_pdf` as
+  `bytes`. A test compares them byte for byte with `Buffer.from(toProofPdf(...))`.
+- **`providerFromEnv(process.env)`.** The TS API rebuilds the provider from the
+  environment on every call. Here the API's Settings (read once at startup,
+  prompt 1 note 11) are sent as the `env` object with every AI call
+  (`ai_env_from_settings`). The bridge never reads AI variables from its own
+  environment (a test starts it with `AI_PROVIDER=flux` set and it ignores it),
+  so the keys live only with the API and its startup check
+  (`Settings.ai_provider_problem`) can never disagree with the bridge.
+- **One client per app.** `create_app` puts an `HttpEngineClient` on
+  `app.state.engine_client` (`app.state.engine` is the database), routes get it
+  with `Depends(get_engine_client)`, and the lifespan closes it. Its HTTP
+  connection pool is created on first use, inside the running event loop.
+- **Timeouts are new**: 30 s for engine calls, 300 s for AI calls (Replicate can
+  take 60 s + 120 s of polling + a download), 5 s to connect. A refused
+  connection is retried once (nothing was sent, so this is safe for paid AI
+  calls too). These are choices, not TS behaviour.
+
+### Setting
+
+`ENGINE_BRIDGE_URL` (default `http://127.0.0.1:4100`), Python only, like
+`JSON_BODY_LIMIT_BYTES`; listed in `PYTHON_ONLY` in `tests/test_config.py`. The
+bridge's own variables are `ENGINE_BRIDGE_PORT` (default 4100) and
+`ENGINE_BRIDGE_MAX_BODY_BYTES` (default 64 MiB).
+
+### Oddities found in the engine (kept as-is)
+
+1. **`REGISTRY` is a plain object, so inherited names are "templates".**
+   `templateCode` `constructor`, `__proto__`, `toString`, `hasOwnProperty`, ...
+   finds an `Object.prototype` member, and `instantiate` then fails with the
+   TypeError `def.required is not iterable` (422 with that text) instead of
+   `Unknown dieline template: constructor`. Same family as prompt 3 oddity 6.
+2. **Huge but finite params.** zod's `.finite()` lets `1e306` through, and no
+   template has an upper bound. STE with `L = 1e306` gives Infinity coordinates,
+   NaN areas and only POLYGON_WINDING issues: `/dielines/preview-svg` answers an
+   SVG with `Infinity` and `NaN` in its paths, `/dielines/instantiate` a graph
+   with `null` coordinates, and `/cost/estimate` would compute NaN prices (JSON
+   `null` from Express; FastAPI cannot write NaN, so the cost route must handle
+   it, see prompt 3 "Numbers"). With `L = W = 1e308` the rounded tuck depth
+   itself overflows and `instantiate` throws the misleading
+   `STE graph is missing param tuckDepth`.
+3. **`toProofPdf` keeps only the low byte of each character of the title**
+   (`charCodeAt(i) & 0xff`): `é` survives as Latin-1, `中` becomes `-`, an emoji
+   becomes `=` and a NUL byte. `(`, `)` and `\` are removed. Export titles are
+   `packforge-<id>-<hash>`, plain ASCII, so it does not show today.
+4. **CF2's sheet size comes from the template's declared `graph.sheet`**, while
+   SVG and PDF use `sheetBounds` (the cut lines). They agree for all ten
+   templates at the tested sizes, but nothing checks it.
+5. **CF2's order name is written unescaped into a comma-separated record**; a
+   comma in it would break the line. Exports pass `packforge-<id>-<hash>`.
+6. **The mock AI provider trusts its input**: it clamps `count` to 6..10 itself,
+   a non-numeric `count` gives no directions ("provider returned fewer than 6
+   directions", 502), and a direction without `palette` throws a TypeError
+   (502 "artwork provider mock-procedural-v1 failed: Cannot read properties of
+   undefined (reading '0')"). The API's zod schemas make both unreachable;
+   the Python routes must validate as strictly.
+7. **Direction seeds lose precision**: `baseSeed + i * 1013904223` passes 2^53
+   for large `baseSeed` (zod allows any integer). Harmless; the numbers come
+   back exactly as JavaScript printed them.
+8. **Mock artwork depends on the panel id's UTF-16 length** (`panelId.length`
+   in the seed), so `前面😀` counts as 4. Computed in TS, so it carries over.
+
+### For prompt 7 (design routes and exports)
+
+- Wrap engine calls exactly where the TS code uses `invalid()`: catch
+  `DomainError` and raise `HttpError(422, str(error))`. Leave everything else
+  alone (`EngineUnavailable` and unwrapped `DomainError`s become the 500).
+- `POST /dielines/instantiate` returns
+  `{"graph": inst.graph, "issues": inst.issues, "graphHash": inst.graph_hash}`.
+- `POST /dielines/preview-svg`: `instantiate()` (inside the 422 helper) for the
+  issues, then `to_svg()` outside it. Two calls; the bridge instantiates twice,
+  which costs microseconds.
+- `POST /projects/:id/designs` and `POST /designs/:id/versions`: the substrate
+  check (`checkMaterials`) runs before `instantiate`, inside the same helper, so
+  "unknown substrate: X" wins over a template error. The panel ids come from
+  `inst.graph["panels"]`.
+- `POST /designs/:id/compliance`: `panel_areas_mm2()` inside the 422 helper,
+  then `areas.get(panel_id, 0)` for TS's `area.get(pa.panelId) ?? 0`.
+- `POST /designs/:id/preflight`: `run_preflight(doc)` inside the 422 helper;
+  `generatedAt` comes from the bridge's clock (same machine).
+- `GET /templates` is `templates()`: a request to the bridge each time (about a
+  millisecond on loopback). Not cached, so a redeployed bridge is never stale.
+
+### For prompt 10 (jobs, prepress)
+
+- `runExport` calls `instantiate` *outside* `invalid()`, and `Jobs.process`
+  only turns HttpExceptions into results. So a `DomainError` from `to_*()`
+  during an export is an unexpected job failure (500), not a 422.
+- AI: `AiProviderError` → `PlainHttpError(502, f"artwork provider {e.provider}
+  failed: {e.message}")` (`direction provider ...` for directions); in TS this
+  is an HttpException, so it is a stored job result, not a crash.
+  `AiProviderMisconfigured` is a plain crash (500).
+- The render's credit `refId` is `"artwork:" + panelId + ":" + seed`: print the
+  seed with `js_number_to_string`.
+- TS builds the provider before reporting "generating 10%". To keep that order,
+  call `ai_provider_name()` before the progress report (otherwise a
+  misconfigured provider fails just after it; it cannot happen anyway because
+  the API refuses to start misconfigured).
+- The job timeout must be longer than the client's 300 s AI timeout.
+- PDF_X4: `to_proof_pdf()` gives the bytes to send to services/prepress.
+- Every process that runs jobs (the API inline, arq workers) needs a bridge on
+  its own machine.
+
+### For prompt 12 (deploy)
+
+- The bridge binds to 127.0.0.1, so it must run on the same host or container
+  as every process that uses it (API and workers). It needs Node 22.18+,
+  `services/engine-bridge/` and `packages/{shared,dielines,preflight,cost,ai}`;
+  no `npm install`. Start it with
+  `node --experimental-strip-types services/engine-bridge/server.mts`.
+- `backend/Dockerfile` builds from `backend/` only, so `packages/` is not in its
+  build context: build from the repository root, add Node to the image and run
+  both processes (a small entrypoint or process supervisor; the bridge stops
+  cleanly on SIGTERM), or run the bridge as a sidecar sharing the network
+  namespace.
+- Keep `ENGINE_BRIDGE_PORT` (bridge) and `ENGINE_BRIDGE_URL` (API) in step if
+  the port changes. Set AI keys on the API only.
+- The API's `/health` does not check the bridge (the TS API had none). Use the
+  bridge's `GET /health` in the start script before starting the API, or
+  accept that requests during its startup answer 500.
+- CI: the `backend` job does not set up Node, so `test_engine_bridge.py` and
+  `test_engine_fixtures.py` are skipped there unless the runner's Node is
+  22.18+. Add `actions/setup-node` (node-version 22) to that job to run them.
+
+### Unsure
+
+- **Only tested on Node 26.13.** The minimum, 22.18, is from Node's release
+  notes (type stripping on by default in 22.18, `module.registerHooks` since
+  22.15); no Node 22 was available here to try it.
+- **`--experimental-strip-types`** is still accepted by Node 26 without a
+  warning, as the prompt asked; a later Node may drop the flag. `node
+  services/engine-bridge/server.mts` (no flag) works on 22.18+ too.
+- **The bridge file is `.mts`.** A `package.json` with `"type": "module"` in
+  services/engine-bridge would make it a pnpm workspace project
+  (`pnpm-workspace.yaml` includes `services/*`) and CI's
+  `pnpm install --frozen-lockfile` would probably fail. Not verified (no pnpm
+  here); `.mts` avoids the question.
+- **AI keys travel in each AI request body** over loopback. They are never
+  logged, but anyone who can read loopback traffic on the host can see them.
+- **`printed_area_mm2` uses packages/cost's own `printedAreaMm2`** in the
+  bridge, so the definition the cost port relies on is the real one; the bridge
+  therefore also needs `packages/cost` at runtime until that function moves.

@@ -58,6 +58,12 @@ class Settings(BaseSettings):
     openai_base_url: str | None = None
     openai_model: str | None = None
 
+    # --- engine bridge (prompt 5) ---
+    # New in the Python API (no TS equivalent): where services/engine-bridge
+    # listens. The bridge runs the TypeScript engine until it is ported, and
+    # binds to 127.0.0.1 only, so it must run on the same machine/container.
+    engine_bridge_url: str = "http://127.0.0.1:4100"
+
     # --- payments (prompt 9) ---
     stripe_secret_key: str | None = None
     stripe_webhook_secret: str | None = None

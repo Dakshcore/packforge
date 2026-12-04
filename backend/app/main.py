@@ -16,6 +16,7 @@ from sqlalchemy import text
 from app.config import Settings, get_settings
 from app.db.engine import create_engine
 from app.db.session import create_sessionmaker
+from app.engine import HttpEngineClient
 from app.errors import JsonResponse, install_error_handlers
 from app.middleware import ExpressCompatMiddleware
 from app.routers import catalog
@@ -42,6 +43,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     )
     yield
     await app.state.engine.dispose()
+    await app.state.engine_client.aclose()
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -68,6 +70,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.engine = create_engine(settings.database_url)
     app.state.sessionmaker = create_sessionmaker(app.state.engine)
+    # The packaging engine (dielines, preflight, AI), reached through
+    # services/engine-bridge for now. Opens no connection until first used.
+    app.state.engine_client = HttpEngineClient.from_settings(settings)
 
     install_error_handlers(app)
     app.add_middleware(ExpressCompatMiddleware, json_limit_bytes=settings.json_body_limit_bytes)

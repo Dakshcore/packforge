@@ -14,8 +14,9 @@ import httpx
 import pytest
 
 from app.config import Settings, get_settings
+from app.db.migrate import PRISMA_MIRRORED
 from app.main import create_app
-from tests.dbtools import run_script, with_schema
+from tests.dbtools import prisma_sql, run_script, with_schema
 from tests.helpers import client_for, make_settings
 
 
@@ -54,6 +55,15 @@ async def new_schema(database_url: str) -> AsyncIterator[Callable[[], Awaitable[
     yield make
     for name in made:
         await run_script(database_url, f'DROP SCHEMA "{name}" CASCADE')
+
+
+@pytest.fixture
+async def tables_url(new_schema: Callable[[], Awaitable[str]]) -> str:
+    """URL of a fresh schema holding every table, built from Prisma's migration SQL (as in production)."""
+    url = await new_schema()
+    for name in PRISMA_MIRRORED:
+        await run_script(url, prisma_sql(name))
+    return url
 
 
 @pytest.fixture

@@ -1359,3 +1359,202 @@ recorded areas, and every one matches TS.
    fixture-freshness tests skip there until it does.
 5. CONTRACT.md wrongly listed "escrow not funded" for the milestones route
    (4b oddity 11). That is corrected.
+
+## Prompt 6: authentication, roles, the credit ledger, audit events
+
+### Where each part of common.ts went
+
+| common.ts | Python |
+|---|---|
+| `AuthGuard`, `authenticate`, `clerkIdentity`, `devIdentity`, `ensureUser`, `roleFromClerk` | `app/auth/identity.py` |
+| `verifyToken` from `@clerk/backend` (a library, not our code) | `app/auth/clerk.py` |
+| `RequestCtx`, `requireEditor`, `requireAdmin` | `app/auth/context.py` |
+| `invalid`, `transition`, `must` | `app/errors.py` |
+| `appendLedger`, `spend`, `grant`, `balance` | `app/ledger.py` |
+| `audit`, `json()` | `app/audit.py` |
+| `SELECT pg_advisory_xact_lock(hashtext(...))` | `app/db/locks.py` |
+
+`UNDEFINED` and `js_string` (JavaScript's `String(v)`) moved from
+`app/domain/collab/_js.py` to `app/domain/shared/js.py`, because auth needs
+them too.
+
+### How TypeScript ideas map to the Python code
+
+- **The global guard becomes a parameter.** NestJS runs `AuthGuard` on every
+  route unless it is marked `@Public()`. FastAPI has no such default: a route
+  is authenticated only if it declares `ctx: CurrentCtx`. **Forgetting it
+  makes the route public.** Prompt 7 should add a test that walks
+  `app.routes` and fails if any route other than the public ones (`/health`,
+  the webhooks, the catalog) lacks the dependency.
+- **Order of checks.** The dependency runs before the body is validated, so
+  "no credentials and a bad body" answers 401, as in NestJS. Role checks
+  (`require_editor`, `require_admin`) go inside the route function, after
+  validation, so "Viewer with a bad body" answers 400, then 403 once the body
+  is fixed. Tested in `tests/test_auth.py`.
+- **`invalid(() => fn())` becomes `invalid(lambda: fn())`.** It is
+  deliberately not a `with` block: a `with` block would also cover database
+  calls written inside it, turning a database failure into a 422.
+- **A Prisma transaction (`tx`) becomes a session inside a transaction:**
+  `async with sessions() as session, session.begin():`. Advisory locks last
+  until that block ends.
+- **`undefined` vs `null` for audit data.** `audit(..., data)` without `data`
+  stores SQL NULL. `data=None` stores the JSON value `null`, as Prisma does for
+  `json(null)`. Both read back as Python None.
+- **Request headers.** Node merges repeated headers before the TS code sees
+  them; `node_headers()` does the same. A repeated `x-user-id` becomes
+  `"a, b"` and fails the id check. A second `Authorization` header is ignored:
+  the first one wins.
+
+### Checking Clerk tokens
+
+The TS API hands tokens to `verifyToken` from `@clerk/backend` 3.35.1. Python
+has no Clerk SDK that matches it, and a general JWT library (PyJWT's
+`jwt.decode`) accepts and refuses different tokens. So `app/auth/clerk.py`
+repeats Clerk's steps, using PyJWT only to load keys and check signatures.
+
+**How it is tested.** `tools/dump_clerk_fixtures.mjs` runs the real library
+with a pinned clock and a fake Clerk server. It records Clerk's verdict on 66
+tokens and on 19 steps of key fetching and caching, in
+`tests/fixtures/clerk_tokens.json`. `tests/test_clerk_fixtures.py` replays
+them through the Python code. Every verdict matches, including Clerk's reason
+for refusing. When the library is installed (see README), a further test
+re-runs the script and checks that Clerk still decides the same way.
+
+**What Clerk does that a JWT library would not.** All of this is copied:
+
+1. **Base64url is decoded strictly.** Characters outside the alphabet, and
+   leftover bits that are not zero, are refused. Python's `base64` module
+   would skip the one and ignore the other.
+2. **The header must have `cat` set** to the session-token category. The
+   JWT-template category is accepted too. `typ` may be missing, but if
+   present it must be exactly `"JWT"`. Allowed algorithms are RS256, RS384,
+   RS512 and ES256.
+3. **`CLERK_JWT_KEY` is not parsed as a key.** Clerk cuts a fixed prefix and
+   suffix off the PEM text and treats the rest as the RSA modulus.
+   - Only 2048-bit RSA keys with exponent 65537 (Clerk's own) work this way,
+     and only for RS256.
+   - P-256 EC keys have their own path and work for ES256.
+   - A 4096-bit key or a "BEGIN RSA PUBLIC KEY" (PKCS#1) file is accepted at
+     startup, then fails every token. Recorded: Clerk refuses them all too.
+4. **Authorized parties.** When `CLERK_AUTHORIZED_PARTIES` is set, a token
+   *without* `azp` is refused, not only one with a wrong `azp`. Audience and
+   issuer are never checked, because the API passes neither option.
+5. **Times follow JavaScript's `Date`.** Seconds are cut to whole seconds,
+   with 5 seconds of clock skew. An `exp` too large for a Date (`1e400`,
+   anything above about 8.64e12 seconds) becomes NaN, and NaN never counts as
+   expired. Such a token never expires. Only Clerk can sign tokens, so this is
+   an oddity rather than a hole.
+6. **Key lookup by `kid` uses JavaScript object rules.** A missing kid looks up
+   `"undefined"`, a number 5 looks up `"5"`.
+7. **Clerk's keys (JWKS)**, used when there is no `CLERK_JWT_KEY`:
+   - They are cached for 5 minutes per secret key, for the whole process.
+   - Concurrent requests share one fetch. A request that gives up (the
+     client disconnects) does not cancel it for the others.
+   - A failed fetch is retried 5 times, waiting 125 ms, 250 ms, 500 ms and
+     1 s, each stretched by random jitter. Every error is retried, even
+     "invalid secret key".
+8. **Oddity: an unknown `kid` refetches every time.** Clerk keeps no record of
+   kids it failed to find. A forged token needs only a valid shape, a `cat`
+   header and a made-up kid; it needs no valid signature. Each such request
+   makes the API call Clerk's JWKS endpoint (up to 5 times when Clerk is
+   failing). Someone could use that to spend our Clerk API quota. Ported
+   as-is. It cannot happen when only `CLERK_JWT_KEY` is set. With both keys
+   set, a forged token that names RS384, RS512 or ES256 still triggers the
+   fetch.
+
+**Deliberate differences:**
+
+1. **Fetch timeout.** Each key fetch times out after 10 s. Clerk's fetch has no
+   timeout, so a hung connection would hold every sign-in that waits on it.
+2. **User-Agent.** The key fetch sends `packforge-api (python)`; Clerk sends
+   `@clerk/backend@3.35.1`.
+3. **Internal error messages differ.** Every refusal still answers the same 401
+   `"invalid or expired session token"`. The Clerk-style reason codes are kept
+   for logs and tests.
+
+### The rest of authentication
+
+1. **Prisma's transaction time limit is not copied.** Prisma aborts an
+   interactive transaction after 5 s, and waits at most 2 s for a pool
+   connection. Under heavy lock contention, the TS API answers 500 after
+   5 s; Python keeps waiting. Neither limit is part of the contract.
+2. **Oddity: one user, two new orgs at the same moment** (dev headers, or Clerk
+   with two tabs in different orgs on the very first request). The two
+   requests take different `org:<id>` locks. Both try to create the user, and
+   one fails on the unique key with a 500. TS does the same.
+3. **Oddity: one Clerk user active in two orgs.** A user with one org active in
+   one tab and another org in a second tab makes every request write: Clerk
+   mode copies the token's org onto the stored user, so the stored org flips
+   back and forth. It works, at the cost of a locked write per request. TS
+   does the same.
+4. **The context's `role` is plain text**, not checked against
+   Owner/Editor/Viewer. It is the stored role, and the TS code passes through
+   whatever the column holds.
+5. **Settings are read at startup** (see prompt 1, difference 11). This
+   includes `AUTH_MODE`, the Clerk keys and `ADMIN_USER_IDS`. The TS API
+   rereads them on every request, and its e2e test relies on that by
+   switching `AUTH_MODE` mid-run. The Python tests build a new app per mode
+   instead.
+6. **Clerk's warning** about falling back from `CLERK_JWT_KEY` to the JWKS is
+   logged once per process, as Clerk does.
+
+### Ledger and helpers
+
+1. **`invalid` and `transition` catch every exception**, as the TS code does,
+   except an `ApiError`, which already has its status. A Python `TypeError`
+   or `KeyError` inside domain code therefore becomes a 422 or 409, with
+   Python's message where Node would have given its own. A real bug in a
+   domain port shows up as a 4xx, not as a 500 in Sentry. Copying TS here
+   costs that visibility.
+2. **`spend` also catches every exception** and answers 402 in shape B. In
+   practice the only one is "insufficient credits: have X, need Y for
+   <action>".
+3. **`refId`:** a ref id of `""` is stored as `""`. It is left out of the
+   returned entry, as a missing one is.
+4. **`balance()` takes no lock.** The pre-check before paid work can pass and
+   the real spend still fail; CONTRACT.md section 4 describes that.
+5. **Lock keys share one 32-bit space.** `hashtext` maps `<orgId>`,
+   `org:<orgId>` and every other key onto 32-bit numbers. Two unrelated keys
+   can collide, so a request sometimes waits for an unrelated one. In the
+   worst case Postgres sees a deadlock and aborts one transaction with a 500.
+   TS shares this; it is rare enough to leave.
+
+### Tests added
+
+- `test_clerk_fixtures.py`: the recorded Clerk verdicts, as described above.
+- `test_clerk.py`:
+  - shared and cancelled key fetches;
+  - refetching for unknown kids;
+  - one cache per secret key;
+  - base64url edge cases;
+  - EC and RSA `CLERK_JWT_KEY`.
+- `test_auth.py`:
+  - role mapping: 32 cases, checked against Node with a copy of `roleFromClerk`;
+  - repeated headers;
+  - dev-header validation;
+  - unconfigured modes and dev headers in production;
+  - over HTTP: first sight of an org (30 credits), sticky dev-header roles,
+    403 on a different org, the 401 → 400 → 403 order, platform admins;
+  - 12 concurrent first requests creating one org and one grant;
+  - the e2e test's Clerk block, ported, plus v1/v2 claim variants and the
+    refusals after a valid token.
+- `test_ledger.py`:
+  - `invalid` / `transition` / `must`;
+  - spend, grant and balance; ref ids; rollback;
+  - **20 concurrent export spends on 30 credits.** Exactly 6 succeed, 14 get
+    402, and the chain of balances stays consistent down to 0. The same run
+    with the lock switched off overdraws, which proves the test catches it.
+  - one org's lock does not block another;
+  - audit rows (SQL NULL vs JSON null, the JSON round trip).
+
+### For later prompts
+
+- **Every route except the public ones needs `ctx: CurrentCtx`.** See the
+  first mapping note above.
+- **The job progress socket** (`jobs.socket.ts`) authenticates with the same
+  function: `authenticate(app.state.sessionmaker,
+  node_headers(scope["headers"]), app.state.settings,
+  app.state.token_verifier)`.
+- **`GET /billing/me` returns the `RequestCtx` as is.**
+- **Paid work:** call `ledger.spend` in the same session and transaction as
+  the work, so a failure refunds by rolling back.

@@ -10,18 +10,18 @@ import pytest
 
 from app.domain.collab._js import (
     OBJECT_PROTOTYPE_NAMES,
-    UNDEFINED,
     InheritedValue,
     js_get,
     js_strict_equals,
-    js_string,
 )
 from app.domain.shared.js import (
     JS_WHITESPACE,
+    UNDEFINED,
     js_json_number,
     js_math_max,
     js_math_min,
     js_number_to_string,
+    js_string,
     js_trim,
     js_truthy,
 )

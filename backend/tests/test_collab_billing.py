@@ -19,9 +19,9 @@ from app.domain.collab import (
     grant_credits,
     spend_credits,
 )
-from app.domain.collab._js import UNDEFINED, InheritedValue, js_string
+from app.domain.collab._js import InheritedValue
 from app.domain.shared import DomainError
-from app.domain.shared.js import js_number_to_string, js_stringify
+from app.domain.shared.js import UNDEFINED, js_number_to_string, js_string, js_stringify
 from tests.helpers import load_fixture
 
 FIXTURE = load_fixture("collab_billing.json")

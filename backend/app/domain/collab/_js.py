@@ -1,15 +1,10 @@
 """JavaScript behaviour only the collab port needs (the shared helpers are in app/domain/shared/js.py).
 
     JavaScript              Python here              why not the obvious Python
-    undefined               UNDEFINED / missing key  Python has one None; JavaScript has null AND undefined
     PLANS[code]             js_get(PLANS, code)      JS objects also "have" constructor, toString, ...
-    String(v), "x " + v     js_string(v)             str(None) is "None"; JavaScript says "null"/"undefined"
     a === b, a !== b        js_strict_equals(a, b)   True == 1 in Python; {} === {} is false in JS
 
-How undefined is represented: a key that JavaScript would hold as `undefined`
-is simply left out of the dict, exactly as JSON.stringify leaves it out. Where
-a function has to tell "missing" apart from null while reading a value, it
-reads with `d.get(key, UNDEFINED)`.
+UNDEFINED and js_string (String(v)) live in app/domain/shared/js.py.
 
 OBJECT_PROTOTYPE_NAMES has the same keys as shared.js's OBJECT_PROTOTYPE_KEYS, plus
 the `.name` each inherited value has (tests/test_collab_js.py checks they agree).
@@ -18,28 +13,7 @@ the `.name` each inherited value has (tests/test_collab_js.py checks they agree)
 from collections.abc import Mapping
 from typing import Any, Final
 
-from app.domain.shared.js import js_number_to_string
-
-
-class _Undefined:
-    """JavaScript's `undefined`, for the few places that must tell it apart from null (None)."""
-
-    _instance: "_Undefined | None" = None
-
-    def __new__(cls) -> "_Undefined":
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-        return cls._instance
-
-    def __repr__(self) -> str:
-        return "UNDEFINED"
-
-    def __bool__(self) -> bool:
-        return False
-
-
-UNDEFINED: Final = _Undefined()
-
+from app.domain.shared.js import UNDEFINED
 
 # --- object lookups ---
 
@@ -94,35 +68,6 @@ def js_get[V](table: Mapping[str, V], key: str) -> V | InheritedValue | None:
     if key in OBJECT_PROTOTYPE_NAMES:
         return InheritedValue(key)
     return None
-
-
-# --- strings ---
-
-
-def js_string(value: Any) -> str:
-    """String(value): what `"text " + value` prints, for JSON-like values and UNDEFINED.
-
-    null -> "null", undefined -> "undefined", true -> "true", 45.0 -> "45",
-    [1, [2, null]] -> "1,2,", {...} -> "[object Object]".
-    """
-    if value is UNDEFINED:
-        return "undefined"
-    if value is None:
-        return "null"
-    if value is True:
-        return "true"
-    if value is False:
-        return "false"
-    if isinstance(value, str):
-        return value
-    if isinstance(value, int | float):
-        return js_number_to_string(value)
-    if isinstance(value, list | tuple):
-        # Array.prototype.join writes null and undefined items as empty strings.
-        return ",".join("" if item is None or item is UNDEFINED else js_string(item) for item in value)
-    if isinstance(value, dict):
-        return "[object Object]"
-    raise TypeError(f"no JavaScript string for {type(value).__name__}")
 
 
 # --- comparisons ---

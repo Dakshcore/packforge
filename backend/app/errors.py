@@ -19,6 +19,8 @@ produces: 422 {"detail": [...]} for bad input, {"detail": "Not Found"} for
 unknown URLs, 405 for a wrong method, and plain-text 500s.
 """
 
+import inspect
+from collections.abc import Callable
 from typing import Any
 
 import sentry_sdk
@@ -86,6 +88,60 @@ class BodyHttpError(ApiError):
 
 
 INTERNAL_ERROR_BODY = {"statusCode": 500, "message": "Internal server error"}
+
+
+# --- turning domain failures into HTTP errors (invalid / transition / must in common.ts) ---
+#
+# The domain code (app/domain) raises DomainError where the TS packages
+# `throw new Error(...)`. It does not know whether a failure is the caller's
+# bad input or an illegal state change; the route decides, by wrapping the call:
+#
+#     plan = invalid(lambda: build_plan(body))           # failure -> 422
+#     order = transition(lambda: advance(order, "ship"))  # failure -> 409
+#     design = must(await session.get(Design, id), "design")  # None -> 404
+#
+# Like the TS code they catch every exception except one that already has an
+# HTTP status (ApiError), not only DomainError: a TypeError inside domain code
+# also becomes a 422 there. The message is str(exception) (JavaScript's
+# `e.message`), so for Python's own exceptions it reads differently from what
+# Node would have said (PORTING_NOTES.md, prompt 6).
+#
+# They take a function rather than being a `with` block on purpose: as in the
+# TS code, only the domain call is covered. A database error in the same route
+# must stay a 500, not turn into a 422.
+
+
+def _domain_call[T](status: int, fn: Callable[[], T]) -> T:
+    try:
+        result = fn()
+    except ApiError:
+        raise
+    except Exception as exc:
+        raise HttpError(status, str(exc)) from exc
+    if inspect.isawaitable(result):
+        # An async function's errors would only appear when awaited, outside
+        # the try above. The TS helpers have the same limit; refuse loudly.
+        if inspect.iscoroutine(result):
+            result.close()
+        raise TypeError("invalid()/transition() take a plain function, not an async one")
+    return result
+
+
+def invalid[T](fn: Callable[[], T]) -> T:
+    """Run domain code; any failure is the caller's bad input: 422 (shape A) with the error's message."""
+    return _domain_call(422, fn)
+
+
+def transition[T](fn: Callable[[], T]) -> T:
+    """Run domain code; any failure is an illegal state change: 409 (shape A) with the error's message."""
+    return _domain_call(409, fn)
+
+
+def must[T](value: T | None, what: str) -> T:
+    """`value`, or 404 "<what> not found" (shape A) when it is None (a row that does not exist)."""
+    if value is None:
+        raise HttpError(404, what + " not found")
+    return value
 
 
 def report_server_error(exc: BaseException) -> None:

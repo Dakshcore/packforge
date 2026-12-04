@@ -64,13 +64,25 @@ Tests that need Node 22.18+ skip without it: the engine bridge tests (they
 start `services/engine-bridge` themselves) and the checks that the recorded
 fixtures in `tests/fixtures/` are still what the TS code produces.
 
+The Clerk fixture check also needs the `@clerk/backend` package: it is found
+after `pnpm install` in the repo, or point `CLERK_NODE_MODULES` at a folder
+where it is installed (the version in `pnpm-lock.yaml`):
+
+```sh
+mkdir /tmp/clerk && (cd /tmp/clerk && npm install --ignore-scripts @clerk/backend@3.35.1)
+CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
+```
+
 ## Layout
 
 | Path | What lives there |
 |---|---|
 | `app/main.py` | `create_app()`: builds the app, startup checks |
 | `app/config.py` | settings from environment variables |
-| `app/errors.py` | the three TS error shapes and the handlers that produce them |
+| `app/errors.py` | the three TS error shapes and the handlers that produce them; `invalid` / `transition` / `must` |
+| `app/auth/` | authentication (`CurrentCtx`, Clerk tokens, dev headers), first sight of an org, role checks |
+| `app/ledger.py` | the credit ledger in the database: `spend`, `grant`, `balance` |
+| `app/audit.py` | audit events |
 | `app/middleware.py` | Express-compatible request body parsing |
 | `app/schema.py` | `ApiModel` (camelCase JSON) and `Timestamp` (JS date format) |
 | `app/routers/` | one module per TS controller |
@@ -80,12 +92,12 @@ fixtures in `tests/fixtures/` are still what the TS code produces.
 | `app/domain/marketplace/` | factory verification, matching, RFQ / quote / sample / order / escrow state machines |
 | `app/domain/rules/` | compliance rule packs (Legal Metrology, FSSAI, EPR, GS1) and the approval gate |
 | `app/domain/cost/` | substrates, the cost model, sustainability score, material swap |
-| `app/db/` | connection pool, sessions, the 18 table models, ids |
+| `app/db/` | connection pool, sessions, the 18 table models, ids, advisory locks |
 | `app/db/migrations/` | Alembic: one revision per Prisma migration, running Prisma's own SQL (`prisma_sql/`) |
 | `app/jobs/` | background jobs (prompt 10) |
-| `app/services/` | Clerk, Stripe, Razorpay, S3, prepress clients |
+| `app/services/` | Stripe, Razorpay, S3, prepress clients |
 | `app/engine/` | `EngineClient`: dielines, exports, preflight and AI, for now through the TS engine bridge |
 | `tests/` | pytest suite |
 | `tests/fixtures/` | expected results recorded from the TS code |
-| `tools/` | scripts that record those fixtures (`node tools/dump_<package>_fixtures.mjs`) |
+| `tools/` | scripts that record those fixtures (`node tools/dump_<package>_fixtures.mjs`; `dump_clerk_fixtures.mjs` records `@clerk/backend`) |
 | `../services/engine-bridge/` | temporary Node server that runs the TS engine (dielines, preflight, AI) for `app/engine` |

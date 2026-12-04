@@ -10,10 +10,10 @@ Design documents are plain dicts (see app/domain/shared/design.py for why).
 from collections.abc import Mapping
 from typing import Any, NotRequired, TypedDict
 
-from app.domain.collab._js import UNDEFINED, js_strict_equals, js_string
+from app.domain.collab._js import js_strict_equals
 from app.domain.shared.design import Document, bump_version
 from app.domain.shared.errors import DomainError
-from app.domain.shared.js import js_keys
+from app.domain.shared.js import UNDEFINED, js_keys, js_string
 
 
 class ReorderRequest(TypedDict):

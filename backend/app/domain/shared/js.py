@@ -24,12 +24,20 @@ messages, so the ported code uses the helpers here instead:
     obj[key] on an object literal  OBJECT_PROTOTYPE_KEYS     JavaScript objects also "have" constructor,
                                                              toString, ... (inherited names)
     if (v)                         js_truthy(v)              {} and [] are false in Python, true in JavaScript
+    undefined                      UNDEFINED / missing key   Python has one None; JavaScript has null AND
+                                                             undefined
+    String(v), "x " + v            js_string(v)              str(None) is "None"; JavaScript says "null"
 
 The values these work on are what Python's `json.loads` produces: dict, list,
 str, int, float, bool and None.
 
+How undefined is represented: a key that JavaScript would hold as `undefined`
+is simply left out of the dict, exactly as JSON.stringify leaves it out. Where
+a function has to tell "missing" apart from null while reading a value, it
+reads with `d.get(key, UNDEFINED)`.
+
 Helpers that only one package needs stay in that package's `_js.py`
-(collab: undefined and inherited-name lookups; marketplace: Math.sin and
+(collab: inherited-name lookups and ===; marketplace: Math.sin and
 friends, and sorting with a comparator).
 """
 
@@ -38,7 +46,7 @@ import math
 import re
 import sys
 from array import array
-from typing import Any
+from typing import Any, Final
 
 # The largest integer a JavaScript number holds exactly (Number.MAX_SAFE_INTEGER).
 MAX_SAFE_INTEGER = 2**53 - 1
@@ -342,6 +350,55 @@ def js_clone(value: Any) -> Any:
     45, -0.0 becomes 0, NaN becomes None, and integer-like keys move first.
     """
     return json.loads(js_stringify(value))
+
+
+# --- undefined and String(v) ---
+
+
+class _Undefined:
+    """JavaScript's `undefined`, for the few places that must tell it apart from null (None)."""
+
+    _instance: "_Undefined | None" = None
+
+    def __new__(cls) -> "_Undefined":
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+    def __repr__(self) -> str:
+        return "UNDEFINED"
+
+    def __bool__(self) -> bool:
+        return False
+
+
+UNDEFINED: Final = _Undefined()
+
+
+def js_string(value: Any) -> str:
+    """String(value): what `"text " + value` prints, for JSON-like values and UNDEFINED.
+
+    null -> "null", undefined -> "undefined", true -> "true", 45.0 -> "45",
+    [1, [2, null]] -> "1,2,", {...} -> "[object Object]".
+    """
+    if value is UNDEFINED:
+        return "undefined"
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, str):
+        return value
+    if isinstance(value, int | float):
+        return js_number_to_string(value)
+    if isinstance(value, list | tuple):
+        # Array.prototype.join writes null and undefined items as empty strings.
+        return ",".join("" if item is None or item is UNDEFINED else js_string(item) for item in value)
+    if isinstance(value, dict):
+        return "[object Object]"
+    raise TypeError(f"no JavaScript string for {type(value).__name__}")
 
 
 def js_truthy(value: Any) -> bool:

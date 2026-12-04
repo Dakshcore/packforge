@@ -17,9 +17,17 @@ What status that becomes depends on the caller (see PORTING_NOTES.md, prompt 4a)
 import math
 from typing import Literal, NotRequired, TypedDict
 
-from app.domain.collab._js import UNDEFINED, InheritedValue, js_get, js_string
+from app.domain.collab._js import InheritedValue, js_get
 from app.domain.shared.errors import DomainError
-from app.domain.shared.js import js_double, js_json_number, js_math_round, js_number_to_string, js_truthy
+from app.domain.shared.js import (
+    UNDEFINED,
+    js_double,
+    js_json_number,
+    js_math_round,
+    js_number_to_string,
+    js_string,
+    js_truthy,
+)
 
 LedgerReason = Literal["generation", "render", "export", "subscription_grant", "purchase", "commission"]
 SpendReason = Literal["generation", "render", "export"]

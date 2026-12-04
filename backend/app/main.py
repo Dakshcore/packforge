@@ -13,6 +13,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import text
 
+from app.auth import make_token_verifier
 from app.config import Settings, get_settings
 from app.db.engine import create_engine
 from app.db.session import create_sessionmaker
@@ -73,6 +74,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # The packaging engine (dielines, preflight, AI), reached through
     # services/engine-bridge for now. Opens no connection until first used.
     app.state.engine_client = HttpEngineClient.from_settings(settings)
+    # Checks Clerk session tokens (AUTH_MODE=clerk). Opens no connection until
+    # it has to fetch Clerk's public keys.
+    app.state.token_verifier = make_token_verifier(settings)
 
     install_error_handlers(app)
     app.add_middleware(ExpressCompatMiddleware, json_limit_bytes=settings.json_body_limit_bytes)

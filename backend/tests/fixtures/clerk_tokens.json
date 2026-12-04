@@ -1,0 +1,1500 @@
+{
+  "clerkBackendVersion": "3.35.1",
+  "nowMs": 1796463000250,
+  "configs": {
+    "rsa": {
+      "jwtKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6i4D0ecyB/bgiKbHEDTd\nvJqc/VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplX\ns7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5X\nbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp\n0yW6NxvJyD/nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP+ah5svDp4x7FYOR9y+\nQZxCwNO/+p6iM8k0T/8u6Fxn/gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR+kQO\nWQIDAQAB\n-----END PUBLIC KEY-----\n",
+      "authorizedParties": [
+        "http://localhost:3000"
+      ]
+    },
+    "rsaNoParties": {
+      "jwtKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6i4D0ecyB/bgiKbHEDTd\nvJqc/VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplX\ns7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5X\nbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp\n0yW6NxvJyD/nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP+ah5svDp4x7FYOR9y+\nQZxCwNO/+p6iM8k0T/8u6Fxn/gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR+kQO\nWQIDAQAB\n-----END PUBLIC KEY-----\n"
+    },
+    "rsaEscapedNewlines": {
+      "jwtKey": "-----BEGIN PUBLIC KEY-----\\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6i4D0ecyB/bgiKbHEDTd\\nvJqc/VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplX\\ns7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5X\\nbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp\\n0yW6NxvJyD/nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP+ah5svDp4x7FYOR9y+\\nQZxCwNO/+p6iM8k0T/8u6Fxn/gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR+kQO\\nWQIDAQAB\\n-----END PUBLIC KEY-----\\n",
+      "authorizedParties": [
+        "http://localhost:3000"
+      ]
+    },
+    "rsaPkcs1": {
+      "jwtKey": "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEA6i4D0ecyB/bgiKbHEDTdvJqc/VnBfE4rtpMOz7CYwlRBlRZp8MH1\nvRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypj\nti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqH\nvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD/nEqBwIcjNwiQ5dVr5JKYe\nlDPsloLX0bp4SP+ah5svDp4x7FYOR9y+QZxCwNO/+p6iM8k0T/8u6Fxn/gsqfugk\ndXBWcX6cJd8MP7pPdEOmWYLK4LtR+kQOWQIDAQAB\n-----END RSA PUBLIC KEY-----\n",
+      "authorizedParties": [
+        "http://localhost:3000"
+      ]
+    },
+    "rsa4096": {
+      "jwtKey": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAqqto3T0uLfosZBvnhH+1\n1Wn1mSpB92Gm3xyCcxXe9xuT5Re63gV2PRLM4/DUECA8Bt984PJEVZQYRh9Ur7JA\nZbSjY9c1j1mBVnkVPi4cBYEi4GLMcnCoNLj3WXNDU7pcWzbIwmcDqHa1mp6//KiX\nYsg6aKDjlbbGs/uRroNJpgxnqOJ1sTfuvisvq9m3tPr6O3RxfoxFYtoRaGvUOsmP\nv8gggYNU7zBtTb8wnfte+pvY0DUGVKL+Bd4Sisf04sm96rO1URz6VTKyle1cJqMT\nk250GAPD/h1za53fxb98rZk9eUbWQo60oQh+9zql4AAHeaMazEx3B8AlHFz2EYDx\n9b33zEJS0lp/9csyDgwUzno3Bn01W1Q5WpvPjoSCQYrx9xdlQcQYrFNSwjDerLZX\nSf0HUMPOB4jamZEz+ZW8fOSlIZx0RteGQzEP5pwrQCbA1qOBpIDbQT/4TfJ9q8Nt\nNyeSfHIXbUaIZKdisbwTJ4dmcgfxRbKi00+wCf9PvQVmByx5oROZQ5+cf3rX1Gii\nCB5C1P3R+I8Jw/mrw4SFuq5BwSoGSNjAeXlXhQXS/MdZq5L7aeCYgWAGXySAms8v\nFmTrwQDkxp3YheIPajBbQ6/H07x+tDo0k4Pb8M7lxAU7Oo7v7UY0N7HuZ5WnbMXD\n3mQxOkjWQmgmFmpV9fX8hIkCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+      "authorizedParties": [
+        "http://localhost:3000"
+      ]
+    },
+    "es256": {
+      "jwtKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgeuWza2OCqVlSEE7eURupx1H93DH\ngfSFevkTSrgD07TSR+T1mO/G+/yx8bWaIFewBC/UqMcDlb6Qb8kLoui9WA==\n-----END PUBLIC KEY-----\n",
+      "authorizedParties": [
+        "http://localhost:3000"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "valid v2 token with an org",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6MiwibyI6eyJpZCI6Im9yZ19hY21lIiwicm9sIjoiYWRtaW4iLCJzbGciOiJhY21lIn19.OclplAD0sSUHXgMaK_mFBSoTmPUoIG2vAit_dGdOSw5hpZ5hkeiJwqU1vqlKicYYwj7SEtUIJXD_xEGG0Z9ovdU-KCrYRN2dd02fZtx7-ocOv1K7dUu_SGYryuyjdwV5iEGfxa2PUthAzDffc2qizblX09bUlwtYHgxgikzwGDdi69JUP11Mdgwy3XdFEFFWSOuk5_I_zGZ5nDQ4QgWCJ8i7bmPVFyky0pWx7XbMMt8Pp8yKAPG0Z59wtVbb1A_X6OvSsoQR0JDcqK6hEZQpFy8mnjmt9xXMO5txCts71fOL_AM6QhS4EwD4TphTeVbvfxOFHck45OgVsg6ii-oVIQ",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2,\"o\":{\"id\":\"org_acme\",\"rol\":\"admin\",\"slg\":\"acme\"}}"
+    },
+    {
+      "name": "valid v1 token",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6MSwib3JnX2lkIjoib3JnX2FjbWUiLCJvcmdfcm9sZSI6Im9yZzptZW1iZXIifQ.St5zmjjej6Ro99xZB-ZjnPYQxpuGAMcN43ynriXyKdhXueKx-8p7M8JyMbAPJ7XWM0J8ymObv3cOFYxP08nU_Wfve9TcYYeGbMw2hDBNMoDChbbHehY1On-wRSvgScOgzHEYMitktlIfixsrof7zJnWxvnoCNtDH4gan_8CTx3MUCfGICNSyW_qsrvlAHcSv3ns-nYUFnh8QabyQ9BCZc26fbIMq0SnxIpRlVdbnkH89j3uT56966zSzRYvCPCDSrkvZNoK7EIhJvsBOjaDRZKixwNszofnKIWedfOogD8tKcZwY5kRZ1Okrj1BVsT3ydheOJXwXtP0GQhgaRO645w",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":1,\"org_id\":\"org_acme\",\"org_role\":\"org:member\"}"
+    },
+    {
+      "name": "signed by another key",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.FPV36iVoM7Cx2a77mO4UZZsCX6eKso1KeUgxUXm1B5Fh0OLMIjePMq18sEtzNsMi_vKN2R3jBf08wAH1ijaL9hb3iWMSKELfGVpb_hWwViQhibEb8ok7tr9qlNa83LUM-tqR6AeVzIpfPLRyLa8Q6L7muKrozMe2LsQVdryH6Qc5DE8R4XWF0uYmWnvIbdAf7xkzffYqhgSdEicja8FZsE7sI4ePStwxaGeX6NKbfzY4PSPM6Ji6Kx254Moy6v5EeFCzOdbpeGxXBjuSQapskEBCeGh8gYzbEcYckr2vAxVZN2NAicohRq6f-fHnzZZo4YqOQrdXgsvWQwQWPKF_mw",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "signature tampered",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.AHg4D8D7xAgbRqbrD65Pyi_ET_GqQ5VaTWCdKuLgQceJ7InPOwvvE2iU7pYBmGmUHCbL25I-WvUS5IZafrFJoyGbPMQ0eOyB83Y5MLlxJRhaAEmLm57hJEfc8KKgbZB2fukpyNqxmCyb0Plg2eusi3rW1hT_YXpEfZO_qV8Iz4y8rXppMYcwp8YBbAlPKFkGWEhIw-aG03FnHnCfIPJJhSc7acLnCtLLz-JhgaeovoHdBGYDoKyqHx1wh455nDkdduExOV5NLtrbLlEXxYinDD5iMcTLFtnDpQbg1f1Wj8zbTnfyBXMPAWmohwDnxxETD6xX3_htaoUXYz8DdZClNg",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "signature with non-zero leftover bits",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.RHg4D8D7xAgbRqbrD65Pyi_ET_GqQ5VaTWCdKuLgQceJ7InPOwvvE2iU7pYBmGmUHCbL25I-WvUS5IZafrFJoyGbPMQ0eOyB83Y5MLlxJRhaAEmLm57hJEfc8KKgbZB2fukpyNqxmCyb0Plg2eusi3rW1hT_YXpEfZO_qV8Iz4y8rXppMYcwp8YBbAlPKFkGWEhIw-aG03FnHnCfIPJJhSc7acLnCtLLz-JhgaeovoHdBGYDoKyqHx1wh455nDkdduExOV5NLtrbLlEXxYinDD5iMcTLFtnDpQbg1f1Wj8zbTnfyBXMPAWmohwDnxxETD6xX3_htaoUXYz8DdZClNgB",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "signature with one extra character",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.RHg4D8D7xAgbRqbrD65Pyi_ET_GqQ5VaTWCdKuLgQceJ7InPOwvvE2iU7pYBmGmUHCbL25I-WvUS5IZafrFJoyGbPMQ0eOyB83Y5MLlxJRhaAEmLm57hJEfc8KKgbZB2fukpyNqxmCyb0Plg2eusi3rW1hT_YXpEfZO_qV8Iz4y8rXppMYcwp8YBbAlPKFkGWEhIw-aG03FnHnCfIPJJhSc7acLnCtLLz-JhgaeovoHdBGYDoKyqHx1wh455nDkdduExOV5NLtrbLlEXxYinDD5iMcTLFtnDpQbg1f1Wj8zbTnfyBXMPAWmohwDnxxETD6xX3_htaoUXYz8DdZClNgA",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "RS384 with the local RSA key",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzM4NCIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.f_tVZ4BxK43pysb-_rZ6pPaBJOtIlCEanlRoihxDrm7yGuhcAGOkRKk9pD4Lf2mRjMaz3KTG_sMAakLyhtgV8cJ0ohGWJIVqHwOaFMKHkybmBD646hwPiAboJP03w9yQ9--vHCm-laQxpj7by8NaB26zUuGACloBoIiBIxUnPhDEQHxd65uWhcHb9LBRaNinw92fFNMdcVZhkWlNwLEx9Dn9B0dXTiFX4H8qyAP8lg1xyA1gFk4QV4mWoCtyGNlDVpO9-ci7XcjwY5EX1f2SRhSJs8Vxo1n1d_u_uaj9AIwrb0bQBSbxVW7j4MHjSPTcHQmwrK_DlUuAn-u_JAFZZg",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "RS512 with the local RSA key",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.BaQFomDZifFtv1BA7J4DvF40YtjYmc6cunzWY-G-TKsHT1kU5E-LP6sDAgdMY2WZSI1CdXL80tFOVD9SVh2TViYEqAWqTBOsRdwHuvmISRUUifZmhWM5gjp8BgkQgG36LliYP-O8wmI3v2Yv6r3q6ho2RWh9k-dv0zpPYixFj3ZhjpLQClKnYe4R3yCmzTnsr07EPpbvPUtn6VE6O745ahU69awDGLIdg2RrxiazKaWTg-cBqUWhk3v-h8w5GQ1Lo88w89HBYvbkDgm6TcDEe2kHXMSmSKp1qK8PizQw3LPkPQXG0rJ2cJ1Q9Z8XsTWMtPKyRPjsSeLakDpqH-3C_g",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "alg none",
+      "config": "rsa",
+      "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIiwia2lkIjoiaW5zX2EiLCJjYXQiOiJjbF9CN2Q0UEQxMTFBQUEifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.",
+      "ok": false,
+      "reason": "token-invalid-algorithm"
+    },
+    {
+      "name": "alg HS256",
+      "config": "rsa",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.jqW7uw842tiL-SnkYbZxeqkVbwx7Nhu7OPW8Bxan_LYZ4OlWkzuLSW-1xcN5Nps3Tq0gTNjdNusXFwh7asmpy_DLuWytxtZlmfjAOiZhWv6knd8m-sq9g0ASM2dXgndiFT_kt-jY6e95bT63ZqrfZ805iSes5UIJUy9lO9TzdDtaYU_tbrbogEQTSqxZws4FJaWppcGPzhuntB7u4eIFF74wNxWnQc67vRKkzX8OogQ4jxclXpkkBUgiUlEcubEw3VzNYneanHdgP0Rfu6JJPfXlmXaqUvmxrUfvxELQboXkOWT3wOk4a5jIijU4q_jlJkGhWHmg9HsgTNT32wN8Uw",
+      "ok": false,
+      "reason": "token-invalid-algorithm"
+    },
+    {
+      "name": "alg missing",
+      "config": "rsa",
+      "token": "eyJ0eXAiOiJKV1QiLCJraWQiOiJpbnNfYSIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.R2_0tAz1WjMwBmvdPPsUavPu6YW1dpjEmTqqYB4a7eIdq7hYFw4ff3UMuZ-CtFt8dca1stfNW0dm_Z_oWXhapAeLTZGvcEr3R3GJYBHexqQrtPQi_noSX0NUopo5w9mFrjcD5kwZ8eQB59DuFBD4pC-MgnM57J9OVhDvZvLg9fmy2xfse-Chmp0T04apxqD59rNyFgPH8C0dAbdlpc8pX3NCjrokhzMjNzgl76N0Elip3x88mxj2jc2PYGIWnrkTJCpOBRumk5x_gRjd12iYCXs5J6YJ206zOqsjjDPsHgmmzyehLNCtAsFvYsanCBOGJI4_M2N3XVkjsKedaBNoMA",
+      "ok": false,
+      "reason": "token-invalid-algorithm"
+    },
+    {
+      "name": "ES256 with a P-256 key",
+      "config": "es256",
+      "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.eyKcX2cz6ro2_l-K8S0sM2rm30JCody8cSg5ym_mQ-hC7Gd5MYmpcLioblTvfiXtoeb-SBSqujROZ2-cpdWd1A",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "RS256 against a P-256 key",
+      "config": "es256",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.RHg4D8D7xAgbRqbrD65Pyi_ET_GqQ5VaTWCdKuLgQceJ7InPOwvvE2iU7pYBmGmUHCbL25I-WvUS5IZafrFJoyGbPMQ0eOyB83Y5MLlxJRhaAEmLm57hJEfc8KKgbZB2fukpyNqxmCyb0Plg2eusi3rW1hT_YXpEfZO_qV8Iz4y8rXppMYcwp8YBbAlPKFkGWEhIw-aG03FnHnCfIPJJhSc7acLnCtLLz-JhgaeovoHdBGYDoKyqHx1wh455nDkdduExOV5NLtrbLlEXxYinDD5iMcTLFtnDpQbg1f1Wj8zbTnfyBXMPAWmohwDnxxETD6xX3_htaoUXYz8DdZClNg",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "ES256 against an RSA key",
+      "config": "rsa",
+      "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.fYgPa4vUmt_BvzPCRv_h1laOKF4KI6EahJ3gA77Gn_NXw7KhB1ocMZHv2qAAtJyL-ts7yDwIg00cN9MnVlHhFQ",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "jwtKey with escaped newlines",
+      "config": "rsaEscapedNewlines",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.RHg4D8D7xAgbRqbrD65Pyi_ET_GqQ5VaTWCdKuLgQceJ7InPOwvvE2iU7pYBmGmUHCbL25I-WvUS5IZafrFJoyGbPMQ0eOyB83Y5MLlxJRhaAEmLm57hJEfc8KKgbZB2fukpyNqxmCyb0Plg2eusi3rW1hT_YXpEfZO_qV8Iz4y8rXppMYcwp8YBbAlPKFkGWEhIw-aG03FnHnCfIPJJhSc7acLnCtLLz-JhgaeovoHdBGYDoKyqHx1wh455nDkdduExOV5NLtrbLlEXxYinDD5iMcTLFtnDpQbg1f1Wj8zbTnfyBXMPAWmohwDnxxETD6xX3_htaoUXYz8DdZClNg",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "jwtKey in PKCS#1 form",
+      "config": "rsaPkcs1",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.RHg4D8D7xAgbRqbrD65Pyi_ET_GqQ5VaTWCdKuLgQceJ7InPOwvvE2iU7pYBmGmUHCbL25I-WvUS5IZafrFJoyGbPMQ0eOyB83Y5MLlxJRhaAEmLm57hJEfc8KKgbZB2fukpyNqxmCyb0Plg2eusi3rW1hT_YXpEfZO_qV8Iz4y8rXppMYcwp8YBbAlPKFkGWEhIw-aG03FnHnCfIPJJhSc7acLnCtLLz-JhgaeovoHdBGYDoKyqHx1wh455nDkdduExOV5NLtrbLlEXxYinDD5iMcTLFtnDpQbg1f1Wj8zbTnfyBXMPAWmohwDnxxETD6xX3_htaoUXYz8DdZClNg",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "4096-bit RSA jwtKey",
+      "config": "rsa4096",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.JP2VOsTVjhkivDs-Cqsz_Bhiu6DzkTbqxumhoPcgsbNtZGz4PQS0xm7niA3iqF4K90adzNZ2G-x5ZGMf59YR2uVkgJVHoQ7YkKmp3zhvJJEbTmHDFBWDXv-8dxfXQpmVzjzoZFESfwmJOjoPgir3yZtCd9xcyt2Mqi7KNeURWSPCE84_bC7y8p88a-QpuTjmDuDaVXZTtNZoYEkfs6XzkTH1rc2M3Y--T59JoriT859CawsUGX89-zql_zmu20LtmUuz38cnZ4WJxfc4UHFcYEslve6sbjykDPvUsLAL7__kJDYpeSaeTsjjk2s03utOSpFeYipYk4nCdJSXYY7joamSilBbG4UGBhq2yMN8UU9SBozjfAYtvTcK1z4ZeddA8CR-X13rfJeyLwExeHDe6ko0l9ywRzPHQXmMrF9-ff2levao7bEA7i86Dl8ZP-U4sEakSh5KC230eBVTq3Yd5c1PWU2XZjznrn-pIKu7GBiPVZVqLz1Wht34-GyJb9GzU_JX_7P7-z2DA8J0TwhwIYAD8vIANgtDV7gHA9YFoAq8h1t07QqYi6-8Xz8Z9v-yLQkiCK59kh7qftyCjzrz_9o9vCil6riPUtkIxoMtPFj3tXU8-eveWUY0FquRhq6w2Fv7IOsIkyq801ANNJU9-6vOf2g7fkmPXjOyaWCCg3Y",
+      "ok": false,
+      "reason": "token-invalid-signature"
+    },
+    {
+      "name": "kid is ignored with a local key",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNvbWV0aGluZ19lbHNlIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.FS66-cn-BaWKcbXfb6C3lEQGQ7GO4IreiP7I9YgcxNGyfLEv1HYJcckpTd1kbTbznyPNxQqJHfESkG6IQKXhSrSVP4I52eUrNCd0qiiP4mR6UogSwCw4gGjY1XJY2ZsllNLrqQoC2XjnJHchmqgdJl-23LyoaauMcDVchePk9QAj9k4hLL5QKCVGj_rGwonODDcxXREZwmvnEDYA7Rnt6zBQRdBi1zDcwTMvePIAzbKeqivb54sBQ-hMMu_xUUJT2BA3cGxpAf2eFzPku9Y4e_xSKGQDCa1b0uvjDMn9LpBfg5CcaX7rWbOfYKKlGrreKKISuA7MZec7W6sUiYg9Ig",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "kid missing with a local key",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.cnpG2iJf4HChSptm-5pw_xNnDQUD2CjiGSE3HOOMPXHed2fZMx7Kzg7aSDzTIN7M-rZQ8mE7SxbfMzTd05uzkfLUYgnzLJtkLCQOXcen9TIA-vmFhlR61AymPr2PP_pBUXY3uDOWuoqUImFcamR-5aCXUv8cfZNT4mx4zsche5_4qR5jZk6YvWBgn_8-1uWwcv9_xXmBEE25o_F1XRYe6k7ppWwVR91Ui_MOSrrqSRCoDlp0gwAH-MCzOflfuEsjnWKOfeDcunoTjtbc015boR-O_13aqt2bKjtO3V6VJ6BYpjtg6B_Rt6Skh-Qn9mYRd2y754-w1AkT7u-z6jfLyg",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "typ missing",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.3XAmFLDKRivCPM0VRTy2STT7g2cUGj8VWKq_YsqlgqTdLJVJgCGpDioVqL5Js60WAY7Iozcs_zH3qa9hnDC1UinJKMgjrhuOPL5fF_2TEYdyeSTMmQeJ7iLXdTsTHR6oIAduKtX3OPTIH-fFRulRz3gypn_mTnKsB5s9plhjg1_bViNnybhmZe49Gq5u8dTXRznxcEhRVg-JfDFTwst-KrzAfXCZXM4km5oazAOtB4p2O8CBMwJJv7evzdMSHhBfS1JKGzjCi1WhAaArVDf25ACdUP_cl-U_QNGAdRP_E_OQBQ1_sYseyhhPHxYRft9Yppnvlcpu8D0RIiTK_whrOw",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "typ lower case",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6Imp3dCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.sfuCPDg4-zbEJzzpBQtrrJQWdmx4r3zxwjrFKIWpIvHwENkb9iTUewnh5Zavy-YGmsWrgb3zDpJqbe3CatC9KSp7rV9ahIflyPHVow3MWsvqd5QvvJapr7UQXWAmDUpsoT0duklKPwkktwf8IS2fA54snL3k5rN6x6iOZASscg9q9Pc8VXtvzDyCZzmKCzLvxlTqGUgVh6cSCVX4msylsciut7GXvU8FRHPzTnd9PHrnoMlcMD5lVdAidB4E2W4qMcWTTHh81v3ZoeRH_51v34YS48EunguaM1OkwaMFA6HbWwicxQ5yXRT5bIEhKAmT4Zi88Q6H87T3Fa-f1q5iLw",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "typ null",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6bnVsbCwia2lkIjoiaW5zX2EiLCJjYXQiOiJjbF9CN2Q0UEQxMTFBQUEifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.FAyD8YcG82NXSJC2A6O07vJ-QYHSBHvTKPUqDMP4LRR73whq9nTNVqvfVzMgOIzfLJsgKycZB1KXHDFzB0IMyC-7wrnSrb2ee72iQqZNsTVHt9EmXemf-diQdYVaM16L51UfHurQk-4oB0GylrKwD3ZqQ3EPbYPkkX0r3lHCgbSkrXLRIm86I7icOWh5I8qNP_hDa07Vk90PftuWHyOi7fiIb4gQXe6uj835B2UD51xsysZlNI3237XALs2hdMcs3oLmFeenoRujmpL96KxFAjPaXbNGc7Ts2rHvuWDy6FRkffgcEWcaEZHWLTR_2jxPDwij5RfC2BJ_Gs2IIB87Pg",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "cat missing",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.fWxWJU0PNcjJI8DYxA2PE57YNOMkVgldMzOLmD2-3k8qzPPhna04rBajo_HgC2Bozcphy40PunrItGiHpEgKZYJ8keZQogbo5DaxA9RBbkiVx48TIpJnS97Zyb-4DyIQeZzlNMD7PAviZpQ2pgPhZpIBFJlm1-LsXlDGxcFviba9qeIOnRm91ND4d_Qj2MZnJiKDAJGp46QnfCLO9RSpj2gLSemNkw1jlzBIo_g9qZADmouRlhCJ_-rUVcOW8e6nKOnL_kSV9uNM27Tp1WvUCLCwUqcqO5aKmN07cyh6mil3jQRd4AcaY7C_b1kwZRfHUMUaXbb6S_zoW7zbpQg9Ng",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "cat JWT template",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMjIyQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.q4Utqg19Spq1Y1tlGpSy4ljv33a6jCcC3lxfPFtRle42DPjWqrKxoC_j4A87OVdRZ_kKNDJRkJUvaLpTIKWkn2soMW1ZBq9koWg0uhfVNUPJiWsV3xc6Fc1bb7KaoZJ8o7Qtxvvx48qpg-k9EXbwgKnI7a0EKsj_Grt3eLMdx2TkMOVXg3Hp0dtW0UrV-xR503O-2SRCR9HVErJ2ZfM8xjRBLcztLDHx1ZJUYZVnqvUjzgrzhrZvLqVCFp5blqYb5hRm_DH-kTkYWHoAxUjU3o8RBtXNjc0zjhDTxDxygjViT1AWne8dfcywyYP5tM8T70j-cB9nV5UqKeGHXb6rhA",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "cat M2M token",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMzMzQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.UwILUIqtzYDS4oaKdT_k3iXzqCrnZeaOycnrdVsHBMYeSufmYLheuV2oEXnaurKLNEDAtgGXWAPsGqrjwbUyCF-oi-L4MlydkcuJhScEp4txk0I_uES7ghCbfXIV3SIn70Cph32I6_EcowNBh4ppGiEdV5ZMjG59l-Zbt1tUB0ZSAOTV-j1mfRL03G7FlhA1YzUCliIJ-0DQdHXoJok5qPltWOV1omzgzx24NcYobN-TDKBTmml79xNwQDdG9COCNUfaHZIqFPiH5MhmIxULUMuLQZjOQ9Z-LCnqHHG03P3HQyL3aCZZo_HbzacYd4JEHLH5gKTttv2Ul9jjA6dHMQ",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "header is an array",
+      "config": "rsa",
+      "token": "WzFd.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.uIgzK2s0WPXfa_mrB2JuSJ9fc_hR7LwnhFIltnWyd7nd_pTNnb4jercCQmI1UmB0DEssXiUuYvOzUu6RsmI_pAgaBzTU5zeLnM9Y-K6jjU5eJoR8NUQZQV6RTjSDFhIxkS-4dLCd7bx0uzlNKgnCsPopI_5rTv82dmlBrNeqYEd6XTGbWvW7NYvg5aK3wR8sJtV-eoZWnp9lufUV3VYHu2NZyYdXxu1xAIF85_EdAIMfo88lAEIsZJQB6M5I1lTXmN0y1e2PkAFR4JkY3FE52A_vUB-3zsXahx6ueGA0I27SLk6FYJlxPr3qseDVjjmvxfDBfsruKZna-8-yyJZKtQ",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "two parts",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "four parts",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.RHg4D8D7xAgbRqbrD65Pyi_ET_GqQ5VaTWCdKuLgQceJ7InPOwvvE2iU7pYBmGmUHCbL25I-WvUS5IZafrFJoyGbPMQ0eOyB83Y5MLlxJRhaAEmLm57hJEfc8KKgbZB2fukpyNqxmCyb0Plg2eusi3rW1hT_YXpEfZO_qV8Iz4y8rXppMYcwp8YBbAlPKFkGWEhIw-aG03FnHnCfIPJJhSc7acLnCtLLz-JhgaeovoHdBGYDoKyqHx1wh455nDkdduExOV5NLtrbLlEXxYinDD5iMcTLFtnDpQbg1f1Wj8zbTnfyBXMPAWmohwDnxxETD6xX3_htaoUXYz8DdZClNg.x",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "empty token",
+      "config": "rsa",
+      "token": "",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "bad base64 character in payload",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn*.RHg4D8D7xAgbRqbrD65Pyi_ET_GqQ5VaTWCdKuLgQceJ7InPOwvvE2iU7pYBmGmUHCbL25I-WvUS5IZafrFJoyGbPMQ0eOyB83Y5MLlxJRhaAEmLm57hJEfc8KKgbZB2fukpyNqxmCyb0Plg2eusi3rW1hT_YXpEfZO_qV8Iz4y8rXppMYcwp8YBbAlPKFkGWEhIw-aG03FnHnCfIPJJhSc7acLnCtLLz-JhgaeovoHdBGYDoKyqHx1wh455nDkdduExOV5NLtrbLlEXxYinDD5iMcTLFtnDpQbg1f1Wj8zbTnfyBXMPAWmohwDnxxETD6xX3_htaoUXYz8DdZClNg",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "padding after the payload, signed with it",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0==.kJi-PZhgLEALI5im1WYTX0aQwTkwUJ-eDd0AuFzNUzjPOxuyxW_GPT4u1l_Hc8JOr6_V49VIUvGj95q5Bsdi2jOe6rsWNu5Q-qPoMNBl2Q0vIwnAyUCVmyYavoqpMLX_ISzjemfV3xXvS9Bopt5VM2yzBFB8l7ulSg8a3IE3l3wxUBhIJB5sYun0g0ODXY574zCGzVZRi-5WfBw4CKIGl4MXDW3CSBbDLlW9fCXWmUmUb5dDF3AlQlC88pBs0vDNLhRIWYKq81I96zEyQ_Aam6MlmYtfHxwxbpcbL6qjp-gNGJR3Gf9S5noo7uU_JZDNdpKQr28Q8tNLuNxux3r9PQ",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "payload starts with a byte order mark",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.77u_eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.EJOxXB8HIjQ4UKTxNwEyX-cBN8ALo4r4P2hLtzAgoZP4QOTaBwVk5f1kMid1R0_oSRXHsvvAy6Myeif9KfwdwniwV4R9p01Qo-tzgyeIxfYVHS9vMFzaNn0DE9mZEB8il9p4Pi49k71hG0gYJxvFwvVNaAHxn86HkKnZpPywphUa594cEWoR1bR6Ia0C53Qjz14O9iyEz_LxszGvL0b2ycSc9wEiQmCxtaUeCQyBOgcHDdhBce9C1gjxHMUhH61tK2umvgRcXjuslPCfCqmzbeApRnQycup781_Ayq_zRN5YRPJ-z_KjJDHueNEo9owiXtDAHnqiyQiqTYGSKd2TRQ",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "invalid UTF-8 in a claim",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Miwib3JnX3NsdWciOiJBQ_9FIn0.v_9oGssMgle4HbEggSA8ZaL3mEunDY6rScMMlbq-1-iWrzglMzVGqKnFN3DnbiVsGqRcv7PnXkqfhy9VxSo_jEBvC_xZFBvTNogVlPFGaiRa1L2224JnJXvx7KKDGqkiDHDI6Y51EAKiBwovm60-gUoKaqSdy3f_Xdgvl4fUtY9ZkUvsfTadIE_mQwj63qwBzmx3ROIM6DZPlBi6atcOjHf1rJm9cQbc6vvUeRhSeoCkzVbHAy_zJnDrK9NweQ-xvaFRrpkDphKWfukpLoQkVH7Fz4_5DXkG8O7-hulv2dveSCdUX0ATpYF8QjYGYuT2ff2YcE2c9dJOmaYZFTsWWg",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2,\"org_slug\":\"AC�E\"}"
+    },
+    {
+      "name": "payload is an array",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.WzFd.TyJfbCrRLLtTwsaORuZKjCTPhkv5Sp-f1nlH4ALzECbgKHTgFFu5p7T81m4WGHWxO_cC-f_5CeAQUfyRdrHN6jzRz8IaxuYSSQJT4o_YC4fUXG8-iaTOCGEGB8ieaSdscvyy02UcQ9OK6aYhETb0VW-3hpYowEk4v3oQRYLhNP4D9sLpX0ioG5HiXA4Lw0EulPUPrW8d5_03upyObNU9ugNjktni7L4-26A8INh4LsflZW9TtBhUUstb6BLEBm81TnCvXwqSzBWLS3LrhiIhbcetuZLjF-BOoej7NEvFf_AVegGWoRWK-hVEY2A61of7cZlCgc5rBHdIKorHcgqoGg",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "payload uses NaN",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOk5hTiwiaWF0IjoxNzk2NDYyOTk1LCJpc3MiOiJodHRwczovL3Rlc3QuY2xlcmsuYWNjb3VudHMuZGV2IiwibmJmIjoxNzk2NDYyOTk1LCJzaWQiOiJzZXNzXzEiLCJzdWIiOiJ1c2VyX2EiLCJ2IjoyfQ.qeUPCyWJ9cfnCltCo7xiRftiBL8fQcfNyH1WLdPcdm55WYFv57_wgGR80Yy5DnRUJKtxTZ7_qrX4MJaloT_IrH6mZi7JvfdI3hxMZKqFD7rG8OqcZ4JrC2C91IrhQeTCJtxOPWQ1kjCWYmvAkikc5Sx9Talp8UhztbmKEPDgd6rnWM57kz5MKYsa16-ECHo0z-8I5OtZEWb0KCOK5xbMsSq9VbFAiIvWGZpwmkUPc-KTbhmvSGbyerP_2jiEg4Tm_9LEtItyCTDdpZqAV1YeoJvGlfsHZuqW0q8SHqvVDtMGfjhlR_nyC0Lmn_NYw-dtbQ7Gig45m8N_V4n0Lx9vhg",
+      "ok": false,
+      "reason": "token-invalid"
+    },
+    {
+      "name": "duplicate sub claim",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwic3ViIjoidXNlcl9iIiwidiI6Mn0.CsYWSbqrgn2XcsxtK3PlLUaFJw9MBfmY67qIpp4IWY1jAyWo6veqbVmsC2LbvlZ0s7cb9LNqTtpQEZ72eh_FoU4-SQEOfpnmmP7_eQFTqSUVYako0TLEPXEqfnhtS5kXaomv6MNyVedRif0UcPNhXM2CCjC32DpNWsC6n-61rBj_lpIIP6A5RZP_KMjccgxkDktA-AETOjnHGN6Iy2Y3OX6qFpL3GoASyyVWRRRlCE6pTlq3m9kIGy0RczXEWQs2TeIqtaRAbpcc31ey_tWtn0g0pWsqKffX4hQbUZYFnZ8AtJwpYsuvhoi32q9VuDV4sJVqHJtLX1zvTo1oXXsZwA",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_b\",\"v\":2}"
+    },
+    {
+      "name": "integer-like claim names",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyIyIjoidHdvIiwiMTAiOiJ0ZW4iLCJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6MiwibyI6eyIxIjoib25lIiwiaWQiOiJvcmdfeCJ9fQ.XLEKqETpidvRKGuq88UQIqqmwZNbLHMxpgjBIC7mhOBrj5VOKW66NGCNBO-CairSiBhisyGgkmmnSahK0n4pwjeI9DMg7NsSVQfELaa4B262lQzuHKqVi7xvm1nSlOlPw_qohWGQ3FmpD5lQ_wtq5OHO5fp_sTnJ9qn5qh5of97RdovHfDRrAaNZn0woqWJkDGaTHJjqikBpHTT40I5iQEE9zuQH18i20nH-5F6d0yfa9jtFBnA9-j-oLyGqjZmgba5NcVpQ6LF1KHGkT7Gbm_wfdulE4AC2ptjUAoSP9L01VFLea3jvfUkenPgid0geJ58LAvrE7P8uQl5iPD6Xsw",
+      "ok": true,
+      "payload": "{\"2\":\"two\",\"10\":\"ten\",\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2,\"o\":{\"1\":\"one\",\"id\":\"org_x\"}}"
+    },
+    {
+      "name": "expired 10 minutes ago",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjI0MDAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.eQ0Ro-b09cZCmvrtUpsIx-O5EiZGXqrt42uBLIi2dPOUK12x3i9nbs5x_50_unwio4hPkV2YBhofftbnRmnsGVyzn84yELmFK9YnBL_TDhKf60n5cY-73NoiwBzSS9pYWd1j3YCY9_6O0xlsdphIbvy7GHLNkLayZogwxVv8kJgIO9HTGtrrK8b-F38AVpqBU87UJ0JOYpPOgkAMbK3CCnCRMvaoTKYNMiMB6HmsRQkpzFwFZlb-SYP9L9GvOUDapU-GAT6Tq2oBPjxhQxHMEAgYnOE4ubBOsnHklibem0UglC8VS0Hc4HHP8V5PUYa-Lq0cppjlFJ7QOx5D0CnxoQ",
+      "ok": false,
+      "reason": "token-expired"
+    },
+    {
+      "name": "expired exactly at the skew",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjI5OTUsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.TyorSb75nDleDtugIbdhrJfUqB7GdujwTy12F2cjfx8i-Omp5K1afRPNoif0yGyLzHTkhn43sC8VgLjXHH20yU0jPoIAwqdLmXgVI807qhijYipg0KBL0rJaiQ5m5-azYMC2rGyLMGGQ9MnCMcu1hByp91Zkk7giBXqGfJoO5ohSU0_ApAY-9eF2BDmHSsIhobfs55xjKV9CFZ1zt9piQenlMiJyQl11HVoSz-x0FEUb7bgZMKGhzaQv7vt6q9_8Dnjk6jbnCvrJ7Im5rnSHSmuotWO0aAZyyhLhT5Sv9JaikLQEpbB19pml4wZmhvLtPFZKb-2LqUJOU1K9qwlCfA",
+      "ok": false,
+      "reason": "token-expired"
+    },
+    {
+      "name": "expires just inside the skew",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjI5OTYsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.fZ1rXauZzAGnsweMPm2oEx_Q7nYAefBjJmCo0iHf8nwORDU3rxtpFKTcm1-E-fQTuIZ_g5F1qlko2TD_ObmXOizhfeSadUdyb2Bl3OGpsE67pUDvYx0RxnqcK3j_uiY4MBvm3rBSIwxsrALR8_9IYRBZjEbhouvgMA4P-zIPsZdCXRHZWw918yaKf00fyQX_CyTVAzIk5LPbExSA8lBoVJojlJcJOIK8SckuVG_NyL97PKhSoHDPgAw0tu-dtlyurkBDuneGRPYOBi-o-tVeOgP_9dlT5R318uC6xo3bIGo3juA59lCSuAnIUdKwId3W4GyGnCnYX6tBxAALT5GeMA",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796462996,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "fractional exp is cut to whole seconds",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjI5OTUuNSwiaWF0IjoxNzk2NDYyOTk1LCJpc3MiOiJodHRwczovL3Rlc3QuY2xlcmsuYWNjb3VudHMuZGV2IiwibmJmIjoxNzk2NDYyOTk1LCJzaWQiOiJzZXNzXzEiLCJzdWIiOiJ1c2VyX2EiLCJ2IjoyfQ.QWf685soKnx0ZrM5mJCj6uNcsPVCwyMsifceyN-_z7AoZCMFZU3AQ2Za6wR-cxB08JXa6KhMmuX37OdDipDl-92MlDpzcAlGG4NFcEB_2-SYAaBbh3zTUMikG12ma4v06qUf4Z9y2kBzgZ27ba_RYxVclUP4lYRQTIUcU5pXDMrl_8sROIkwsy9DNtpImL44Xeez6pKd9p_5h6jce4JbvqwtjmxIaJCcG-QI4-I8h_ubdVE_Wb5lj9vq5cjWnXmj5KNshLQwk5Ucnlj3oS8ql6qv20VZKv-xsHpKdJ4Q6ApGZ0koR618QuMGaDn3ZEoeCwhIfrR5kjISFMsbyENfEw",
+      "ok": false,
+      "reason": "token-expired"
+    },
+    {
+      "name": "exp missing",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJpYXQiOjE3OTY0NjI5OTUsImlzcyI6Imh0dHBzOi8vdGVzdC5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3OTY0NjI5OTUsInNpZCI6InNlc3NfMSIsInN1YiI6InVzZXJfYSIsInYiOjJ9.jZXLqbYbvX6uk18yDkHiQn2POB8H28GrtbTZ1ptHO_qFgt0bE-fuBCL1jnbldyAUbTed061XwBtHiehNF86e7zTk9t28ou2JFGBn36vPqwTmKEFaQ1DHSe53vLvuN_CpHjLisMKGzx54gqkfrC4o75avRnGIKzMNaXQ27LMn4z0bifM8q_c_Yve_ZK6AJyDAPM21jlCpnzU_8BqJGXSFMc6iqKlpamx9jK0f5iAY_LBnzeztRsfwKdPvECpFuDfy6LRk4xjxTWbTOm8tHbi6uYqWBx7T2Wz5WNhs3UjqWZZ7A3IMZtAxWiQyl4imJRcVxM8zBBo9NwTSPoSbejVqOA",
+      "ok": false,
+      "reason": "token-verification-failed"
+    },
+    {
+      "name": "exp null",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOm51bGwsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.nbFlvaRZdcV8crRk0IXY9v-P0qog0nbkHhKHXlw_V-WE5v4rrfjkbrBTVblmgglayOUyf7oF_HQO2u1BpgoxVtWWPOdwwLdRJSbxsqC6QiinPl7L2Fzkolzs9VXLL0u39zqTT59HqSpKGfblh9NRV9cDB4pCbn0d-3M-8cVqFbb36ugVkDGCxp3brDxcEOW34-sSDuR0YbMpY5dp4HBQVmRtWCzTZiKCwTwxRoVWs6PoU-Yz3OvXNmihY6aY8p2Oo36iTSAFvHOBGeDvVbXrkC66PN6zSk5iGeHtC9LcjmhjwxK3QGQn3xQtRSPkhByX9h73P0Y9V2cqmLcr5AIgyQ",
+      "ok": false,
+      "reason": "token-verification-failed"
+    },
+    {
+      "name": "exp as a string",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOiIxNzk2NDYzMDYwIiwiaWF0IjoxNzk2NDYyOTk1LCJpc3MiOiJodHRwczovL3Rlc3QuY2xlcmsuYWNjb3VudHMuZGV2IiwibmJmIjoxNzk2NDYyOTk1LCJzaWQiOiJzZXNzXzEiLCJzdWIiOiJ1c2VyX2EiLCJ2IjoyfQ.eFQEvxsaeWK6HBXdkkw7I4UO6V1gZ71S187nQzH59k6jDIh-ezPtA8BLdPbB0TV0zdibjiBRXeD3hrvwIuL-CrW5nlPovKmw26aZUoSwUWpece_x8Ck8A-KTn9iGntboOfjal5lKDTeO5ZqB8GATt4nD7TSpPXV5XFP2TcqzLV3JW_ft5zZt3IbXyQmsj3DuESXgLD_04SkM0gxQ-smUbe2L9GnfC8bbisWw-Z6VWFbQcvaUinqEL5Qd6YCq8heg2bLm2PAJb4GS6ueQsw5Gh1cGvYcHc6DzSbJOzUQ8mSJij2Kmr7VFpqucMRvyf6rUKh9bD3-sV4phQkjSVkouFg",
+      "ok": false,
+      "reason": "token-verification-failed"
+    },
+    {
+      "name": "exp true",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOnRydWUsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.gfW7JwZGhCWw3V2KOTz08lt9ZZFTtfD4i2WDBzbJ2_Gmgvblsa5CZfuGDSSN0wPJjTtpXK4wItQ7P1jf8hhHCwtlaUwXB0U9MIHNQHUB1u3fGqDcFftLe-Th0cCoYI9wASEGFx_5qvyX1CC_6YsYRJtWqNGxUCZv5q6Rk2jZ-PSh6vR2tGBvGz6zl-0RwFJ4PKXU8zuYjGF84vAVCsIht65aFM-VHiS6WN0W1sTohYZYjIAzXUv1jXWI9n4uzUOs9-8D0EOJdqbuUXzspvXOSgCZo_lYB-mNERizpx9IP-oZnQSfmFoB7VVM9gq1JX0lxBfxLke6V_qw_O-uRiI14Q",
+      "ok": false,
+      "reason": "token-verification-failed"
+    },
+    {
+      "name": "exp 1e400 (Infinity)",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjFlNDAwLCJpYXQiOjE3OTY0NjI5OTUsImlzcyI6Imh0dHBzOi8vdGVzdC5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3OTY0NjI5OTUsInNpZCI6InNlc3NfMSIsInN1YiI6InVzZXJfYSIsInYiOjJ9.XIEb7ctjTKIpe94qyRJyZIuq_vJL8VIQeK14oQFMbWczhrIrZp5PaMlbp724MbE1fobx7vFJ_sa3aB7a2VvIh7iGbF3DvUtnU5-hTJSntjQBjxupdxzt9MTSTIsbo0-fL6tFQVnLc43b4Ie75wOMgj8WnvWeVUhQoTc-c1RTInGhxKlDLfgt6bhdYfsaZMa46Yc41Rd4IO_HAa1JEzTcrxXh1Ex6yx9hDYDQPFGLPeS2_jwJkozLaLe2y5uHw0lwtUGyTyqguBM8HfEb3Tnl8WqxSqKQbwR5D5A93wvk0OYUF2mZqS8-a9cQWen4Qe-l62lQEu73-fA_4YICahruvA",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":null,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "exp far in the past beyond the Date range",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOi0xMDAwMDAwMDAwMDAwMDAwMDAwMDAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.bqfMsjCghk9BmNX9-y5OAFWJDTL3Go83UxzUDjg9cj9NW5SAmQNXDZYcoAT3faNuciKA0YhKjzbCRJX1Cn1WmBQauYlLrWHwIIC6ySpwLndCHS17w8QyFZm3r5goJ0FxVduy3UnEtGCz1nYyntF2irxsAwYEpVC2YuTrOu8CEpizqx1dBPgW_0TFXiM5Peo5eKCHzHs-SiIwyyLIAQsFSE0khQd3XyZ41Pli0lczhRcmbqMmi3YTJ-KSeJIwriX49I_ipjjYprFzoD9k5GHwm0O-ItafRI0RNUK6BM-b6jh3pOYO8VTSu9vJyN-AzEAWvZRtLQlpy-6ANGuM6cn_JQ",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":-100000000000000000000,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "exp above 2^53",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjkwMDcxOTkyNTQ3NDA5OTMsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.ULVXs6tJ1VKj50p1_7gnuVPl341cCmPZjub9lp7vfQ3y21BXJZ-WNFn13F0XztrLO8GMa_OqwcDDJ7mXDPq3GfYS2RraVc1SSsy5DP4MWamhqkliBN7Uzi1c-zfZpn3H_OcknhPBPJhFAW20cir9it7QiEG0lip1J4ttjPN41FLcbpNm0uc82XodS4euGSoqH_XYXIW4ei1VV85e9eNqzQmxcNiHaMgFF-18Gq9CEzpBmIGTMC8aibUAhs86Tpx7l2rDG0iTq4SZIdJfsi0L5jVyzm6v6XG2Qi5jqena4p34aalBXDbhojF8gAprNxI0n7ztoYlIlKldwng8F3nPHw",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":9007199254740992,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "nbf at the skew",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzAwNSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.n5JkMHls05cXnmqeb_4hBDQwKZH5YDUTcCZhI_6Mrsam3rkx9tqw4gctxId6mmiwsXE34Qcnnjbg1kzP9TD41XB64s5-EnUoYoAL_zXJUenkx3HpvEDGLDwThxw_eJqa2ksoB7DDTooOk_tMV5qiNAahpavJ_R7Bv1NcPCkG-c2M1ENqNd0a3r3yqzaQL2uSj05oj3XslBG0bWTXjsmwi_t6Axywy43APLcHsCSg5yBh95G43jy3J9GzTOfQtB2eK1vkao8gtrOCvtht4gf13KhR-o_jYoZuKMwgpSxkUnlWznyeje5QeLHOXtTRcJA2P2kSp9_ZjrnVhLP2Dwnjcg",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463005,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "nbf past the skew",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzAwNiwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.ofVZ2fDVt7JBMQdV0x4isd3KMX6gUutvrbllfPiGnQT1zcF5Mxf0nrDULLWWjLsAKb4nYkpihluO4DKBOsRDO7nGFqfRo9Cpnti8iqFw1M-HH6FIto8IUDvA0t7TTpR5qdnc8zEFlWcJ1ssCQhZNOknrO-i2oMVWZDTloVWV-jMccLEBjLvs7oFqirMiYX8eqQevWnNiFn70DxJYC5o5bsgR7j8rwYHlZ83U5P7V3lbM9nYWMK_vWzd0GqMH_rKhm_3BsAJtalymUubrdq95KZpv2z7JD7lVQfvlHQ_tUP1y9Ogwv9v454r3ww7FUfTyDJJK4pVWG7orng_plCjayg",
+      "ok": false,
+      "reason": "token-not-active-yet"
+    },
+    {
+      "name": "nbf missing",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsInNpZCI6InNlc3NfMSIsInN1YiI6InVzZXJfYSIsInYiOjJ9.Cla71YwR05pta5o9bjJAAeq_rHj0lLhwecnl2Ub8BjpI7Lqp5FyqSOIq_97P4ubYgaXLIv5HB8Lg-UNm0rPrlGh6Rpv32UgO1tZ-4KA6FDRu5Z-tiYF3unet2C7fdoOhwSs-oryo2bzKiM2Riw1JcWB9x1zNZTCzdapRx02xhuK0Jiny_PcZBOpTCFm8nZOw-a3qXAedYxfp3I2Io2BITSpvOurlatByfTXnCbTcK4u5na9Ub4DaECyAsaHQOc1IpraqCyLMXG5K_Vg2VVCIgGszKfcMO8QteyQLq8WyO0BE4CCu2BdJZoZTu6N_Ezu7AJyU5oSfUMb2Vmzth5JOaw",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "nbf null",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6bnVsbCwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.QyTtnVPzUC7vYfGlXX_7cM1-cxggLb2Hsyakp9_lbn3Jn2Ulpbe7aACUNEW6WkDaugMo1hRdpceXeEPnw2RLuxQdiaoMsDinnJH66z3L3Bu23t6ryLySaeXF_z4r9WR6ymN0u6HzvPrVsTtKqonDYu5L_9HcO2-_3KBiQjB9tAdKeO0ojZYexCMwnBzqXudp_c9KEkQf_ezXp1Qj-76weipvVbBgIvVsoTXYccQrMutyZtgCj7x8fyMTQxXgk2g2-xuN35wE9IIX9asp5pT5K3GEV63LhlbrPnZrjKwmzRrbLfWE3Ru74fOJWFaIdG5zZm6iEXd24oLFzSv5b25qng",
+      "ok": false,
+      "reason": "token-verification-failed"
+    },
+    {
+      "name": "iat at the skew",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2MzAwNSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.QEk2WXCXlfFKNqHEiqnM7kNcVxGzhX_rc1LFmDeNrH6zqbgyIlLkJW1Nef1uc7-cS2eXxgRYmM8kWK--RrztBTqHYuSs-sxi64-LDAsXzR2qvRuiWntB4k95MGtV8-JOyC9J0UG0MCi4dBqGtLzD95Z1mGEBFtAW4EcT-_grIIb6ZBW2Gafni4KlQlQxwS5JZOI2yBlr8M-kRNUzzPnoTvxV3NnKYluoLPYe_S2SxJ6cxbxaRF88O0Z-MTqLsD_YwJAofByx1D9tVUTWuPwHihylSBjQYfJ025KJeYmQBtt4vrKQAndvn33459BoEk9yYRSjMHHNRv1byyBkmSajEg",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796463005,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "iat past the skew",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2MzAwNiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.hhwzDkSp1RzC3msYsujBFTeYaV-ChLN2uGdr3Zgrus4F9to1hjf0rBiDmZpYTc7FD_xaluS4YRvlv4JKj4lAYeQxs1ZV-AFEcrv7YPnOogTJnqsPtti_5npROhktwh9OWI0lMQC5EkHSX31BZisZVfygNlxNFcGs_EGPE0fp-S88ajrRs0qKeOTNVpYbp5aD5k_VBCW4rPrWPCJzfNK_p8tmVqJdM3euC3CRidmxQeWVk3ovvfp4TedEvlaWpQ3RKCwqdXS4HUkOQzLrjcZfJ3y69oW1ASuJvo6s-Rul9Hb7okZeUL6Pi1VIhW300Sx7kZ0nzOx8KeSJ_0yU-fUVSw",
+      "ok": false,
+      "reason": "token-iat-in-the-future"
+    },
+    {
+      "name": "iat as a string",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6IjEiLCJpc3MiOiJodHRwczovL3Rlc3QuY2xlcmsuYWNjb3VudHMuZGV2IiwibmJmIjoxNzk2NDYyOTk1LCJzaWQiOiJzZXNzXzEiLCJzdWIiOiJ1c2VyX2EiLCJ2IjoyfQ.mVwNwphhi_FHyyFLpdlea-27DZKdX-55OqBsRtv02fxlOSMtiPnh1VPOnMYfqDXgx793MCkvbvWpvnel9qo63VptYIBhazEHEed7vWMOa1R6jRH8o6YvrUTojChO-0ydvZNABZjO1m72ywD0VX_bakzFcoyOXBwKNc9oFK8RE1oS9riXfC999XI8FsfYDGTn-tdXOPj_dw3xp_UREiMyuFZT-UhLzXvGxMLOaI4uxPYrwE5BcVFvKptx0n4ouPPyUh2Dzj43GP8ZqfuOexhsx1IDqkt39knty9Ms9PaUJk8i4bkp-Jdwe7XyeQTjSWQgH3Anfxv0Q_FZTDm6q9pDEA",
+      "ok": false,
+      "reason": "token-verification-failed"
+    },
+    {
+      "name": "sub missing",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwidiI6Mn0.NJMm3v2qRYTt3ZGEeH6wXs6R2d9-4SQpHJdE7xuI0vYjDBwpG8PduJOQQCRg_PZTogofNyrCSWVZR9oLMT5NF6Gt1qTyLc-WMXQ_e4ZhFxDK_iW96F0UM33EnEN2kBz3Pv0WpO7LISqH8U1QS5Z5rplRQGBFkOJ-1BM4Bmme8-gzPGE9fxhfWnG1N3nGt3dTG-Wb9lDjvXTXhWpzkQDTW1gEU7UdIEmVgJ6zJnBz6f2GbSj_bLPn4bIEuhvBQNJk5YL9pnGucfq0FiQR1swMewdikcNrRcM4HDAZBPnebsOiObIzEwCvHFefYVNAdH4cJqWbTMrNgqDCwV9lyymFiw",
+      "ok": false,
+      "reason": "token-verification-failed"
+    },
+    {
+      "name": "sub is a number",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoxMjMsInYiOjJ9.CDMkNAWOAYqj2pDjc0wU-j7md0QmbynA4RFRAUKtYt3fP69OyxEXD901zLgYmryIcfDI5vUk1SVfv8YJ7zm-DTN8_pCeDi2l3FpP4LumQREI-ZfFkyrQN0s-Qe1PNMlS_0iYJsz-_avEfAw-2sXw9aN8YhF61lhJapth6ptD7-WvydRBtp4sGPNJRV1m7H3aILRS7fXzyPaBag0_Tovp8n-rt73dVeMflOvqituFA4podSMCIVGkfxjVYXALbMdJ88IkjIMnPjO0RcEddtxQ77Kzhvn14_Es2WxSVQupg785egseFwTaLvDMpC0pUgWfAkvj5AjHx76WlCsjPWYDUA",
+      "ok": false,
+      "reason": "token-verification-failed"
+    },
+    {
+      "name": "sub empty",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoiIiwidiI6Mn0.KmftpVIDKGyPCJXjpqDgsFD3zU7Q7vZXkZQhN74awn8EngIS-KqmY-if_z4KJqSCxJ82KgEfQ1elhpHVWutIbgumdXJwrFm88nrg819_I4TmS7NqHSY785NfLlOfT54ncEJnFuEtEH3J0R2u6ShtctEnD7dXtfCmszJ6Ul0Xzcak7vetF0DPZ55Cj5ZSNsfHgnv5ePAabdCQh5nn5qngCVHFG9bwpi36IMhE86cTeLFpLPQ9ABiA_Do1FVM4Dhd_IDUtgraEe8iZFm0Mh2ahR1nOIUKs5nOfriQQ7M7UqegJ9_4LpIL7B479fKKWzmKZEzFMl-kNtlnPd5wnDXjx9g",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"\",\"v\":2}"
+    },
+    {
+      "name": "azp not allowed",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwczovL2V2aWwuZXhhbXBsZSIsImV4cCI6MTc5NjQ2MzA2MCwiaWF0IjoxNzk2NDYyOTk1LCJpc3MiOiJodHRwczovL3Rlc3QuY2xlcmsuYWNjb3VudHMuZGV2IiwibmJmIjoxNzk2NDYyOTk1LCJzaWQiOiJzZXNzXzEiLCJzdWIiOiJ1c2VyX2EiLCJ2IjoyfQ.qkCOFzjLTwBAvNbax8orau8MAu1-G5TowCTaMDIjPyj6ZHnuwNYkQdVeGAeDBApqcXEiKPEiZfEO9htwrdPDp-1GsggFUmkXBasj2goVQE4sa_osn5ccGWZ0ZeugfjeGdHFWm-3QAKZ78AoDdsZvm89H5GtnWCcZfz7UvYmidiQVT8qre1y_pzEKwKbBUXc9sKAsmYIKT19XFSVetwGftA7vtuC5oER1LpPDNDYk-kxUR_z5_08f4-VtiLnvfRKLKFLC8A9PPQITkOjxtskG47niOwB14Ge28fw2GI4c-QUQ00rmFMLreOjLi5qelPbKxL72PCf6NfZD820iLwfrBA",
+      "ok": false,
+      "reason": "token-invalid-authorized-parties"
+    },
+    {
+      "name": "azp missing",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.EBmI064PTk6vvZVg6-zMotljZkkSIa1UIrUvkkNck-7KZHAoLgs-C0lJpEX-Wl6pHYK1GYEh-T9CwXncd2W-aEwKVpAnm_ZBinWcntt3ifn4v1By53l_0WrceOH0Zm36gvS1274cN8CLzuCkFr17e-VweyJ882xvM63tPa-F579CqN9eSTzVsXQLbmcBA0kMTY3xXVBdXk9vdD7gMGFo76D4L2TtEVHvw_Bw3VeiVbduYEptCKgp2vng9KwURJmEtVclI87jPhB87DZhpVMVuXvpoMDe4SJcUeTY1CaXN99CSJBGQ_egVMLNaQKnDlWai2-yXLwgUbz3AU8EomfKMQ",
+      "ok": false,
+      "reason": "token-invalid-authorized-parties"
+    },
+    {
+      "name": "azp empty",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiIiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.kfjBJ85EUHi8ffBXzmaRQfwgZI-j4U23MSxF0e2qakXnKl-lvNR6oPlD7pKnOcJUduyoEhtirZp_vLiYWobD5YL8sFk_N6rSYqLzA7b71iIPLr87327dyM8aX65c_mwhjycpjREuYKp1qllWyHGnyCZaPJ8YCcote7hx60M51kEY_2QUc4a8tyuPFBOiZkQTC0XYzgYLqdOOYZAillEYFWulOE4OTT-hTRk2IA3cGF-Y5cnpNVQec3l4AAhp216LSYmiwuyTkZbM4c7t52pnuoTjBxrDU06yqg5lWDCw6UmcUsMgP8m_g76cK1Ut-djyyfbRByhc2RxPS6ZFv0I0dQ",
+      "ok": false,
+      "reason": "token-invalid-authorized-parties"
+    },
+    {
+      "name": "azp missing, no parties configured",
+      "config": "rsaNoParties",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.EBmI064PTk6vvZVg6-zMotljZkkSIa1UIrUvkkNck-7KZHAoLgs-C0lJpEX-Wl6pHYK1GYEh-T9CwXncd2W-aEwKVpAnm_ZBinWcntt3ifn4v1By53l_0WrceOH0Zm36gvS1274cN8CLzuCkFr17e-VweyJ882xvM63tPa-F579CqN9eSTzVsXQLbmcBA0kMTY3xXVBdXk9vdD7gMGFo76D4L2TtEVHvw_Bw3VeiVbduYEptCKgp2vng9KwURJmEtVclI87jPhB87DZhpVMVuXvpoMDe4SJcUeTY1CaXN99CSJBGQ_egVMLNaQKnDlWai2-yXLwgUbz3AU8EomfKMQ",
+      "ok": true,
+      "payload": "{\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "azp anything, no parties configured",
+      "config": "rsaNoParties",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwczovL2V2aWwuZXhhbXBsZSIsImV4cCI6MTc5NjQ2MzA2MCwiaWF0IjoxNzk2NDYyOTk1LCJpc3MiOiJodHRwczovL3Rlc3QuY2xlcmsuYWNjb3VudHMuZGV2IiwibmJmIjoxNzk2NDYyOTk1LCJzaWQiOiJzZXNzXzEiLCJzdWIiOiJ1c2VyX2EiLCJ2IjoyfQ.qkCOFzjLTwBAvNbax8orau8MAu1-G5TowCTaMDIjPyj6ZHnuwNYkQdVeGAeDBApqcXEiKPEiZfEO9htwrdPDp-1GsggFUmkXBasj2goVQE4sa_osn5ccGWZ0ZeugfjeGdHFWm-3QAKZ78AoDdsZvm89H5GtnWCcZfz7UvYmidiQVT8qre1y_pzEKwKbBUXc9sKAsmYIKT19XFSVetwGftA7vtuC5oER1LpPDNDYk-kxUR_z5_08f4-VtiLnvfRKLKFLC8A9PPQITkOjxtskG47niOwB14Ge28fw2GI4c-QUQ00rmFMLreOjLi5qelPbKxL72PCf6NfZD820iLwfrBA",
+      "ok": true,
+      "payload": "{\"azp\":\"https://evil.example\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "audience is not checked",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6MiwiYXVkIjoic29tZW9uZS1lbHNlIn0.EpU3_ZNj7IU_PZy-z0T2R9b0ulngsCRvWvyyJ2w5D0a9MIu3vM39JXujEND7fCZGy7jwoDDS_OAnkIpDRQ_24tNJd_F2t3erK5Rrm0DmVVAVeIxvZMPo-ar1PzyB6U5Fzf4SqyRng-ZwIhtW5pLzcNHM3ZMTrADK0znIVFkO7ob0QcU4HzgpZVDorKJ0RrU0gW79SJCJeP1kiUA8nX3Gje4HSHLtco7Ch72ZA6I6qef1jPZIi4c02uy2NLI7FawSz316cet_FTWX2piGNHuxoFuS0_sVfDSK-CdHoPndvFUxh5wQkWmSEpadwCq7PfmjQNNs7TEYdxzvfJsFdI9Mog",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2,\"aud\":\"someone-else\"}"
+    },
+    {
+      "name": "issuer is not checked",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly9ldmlsLmV4YW1wbGUiLCJuYmYiOjE3OTY0NjI5OTUsInNpZCI6InNlc3NfMSIsInN1YiI6InVzZXJfYSIsInYiOjJ9.QDm6uXVt6kCZgTWGo_tIdeQnzfLjSFyPpFG4na9ucS36MIhQBlDyvr34cyMd6Hgc6-T4eYXJiUjvy-IFt8UpMdSftVDsgz5l1vo9fRNKQrMjBxXnHWRVM0Kxxwdkjo1lOFV1lfGXmdVoeOmYJnHE70HZE2dBgBvWbQQmiz_7hZ26eggNxfFVARIousy0onP9lQOjltcm3WvQFMcp-3ubG4K5RLYW_GYH0qTjfK_DJsHw5-z6L97rrYvC51zjAhIPQiw2nVlFY0ILA4oa_u1WEz1tJ-kywgvHX-aITe66y0q1rKpc4vDCI9od7ZjsRroZwt4Gpv9C41GrvCaqTAw_WA",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://evil.example\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}"
+    },
+    {
+      "name": "pending session",
+      "config": "rsa",
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NjMwNjAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Miwic3RzIjoicGVuZGluZyJ9.QqriGH1Pscn5QzYHX5HWSRFaZa6jOJ1SfYUPbjPLv1J2070S_fHHYZ0__jQ_Jw9yAxR1nVxXs9XBYDQddwJlfDEJQ8FGc6YcGrUlmPrpfvstQzOjNigbU4OQqavrPvbii8Pn1-waOuS9FCr54oJU8zB9Cixucmwg-ulxAjQL6E4LB81QHt-0DuXVaC2ePJTiDaExgQGyrWO9hoqNToqLCBEBsuizwcsUnC76MzD__YT7qoquyTAqI-Ao_MpqYuh1MyxmjU5TveSdqpm2-05nTwh14JO8ntbS55G4IkgvxMCpNUO9hme8eGauZqr28GQVjPJ3220UyDvngQwsh54oUw",
+      "ok": true,
+      "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796463060,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2,\"sts\":\"pending\"}"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "cache",
+      "config": {
+        "secretKey": "fake_secret_cache",
+        "authorizedParties": [
+          "http://localhost:3000"
+        ]
+      },
+      "jwks": {
+        "keys": [
+          {
+            "kty": "RSA",
+            "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+            "e": "AQAB",
+            "kid": "ins_a",
+            "alg": "RS256",
+            "use": "sig"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "name": "first token loads the keys",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_a",
+                  "alg": "RS256",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2Mjk5NSwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5NSwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.kA-cbW29aWSCzsEI8-Pp9y1xob7DnT0DVDMEBzi7UAYYYGDdu246lhmtx8bxPRsO2MDm1XTftguE_rvZnHyNWxzRJx4hYWJTr8hpLHe1o72-uATjCWdl7tKtbqe0PXck5pMJc4xbP3zOX5cL1WI5nGkaZcQmM3nctoFZrDsn53b9Wzv87uGNoRDbFYIEcKnl7zXNpVO9Uhs_LVopTn-ntIsl4QqFf-lVcJQshcej7CtRqpVONxRNL5OJ1U6UkB1ImGV0_z3XlpY56UKg9ExbAp4iuNuIhR37dbTbw7lJ9OLXQN3JwWlG9YoFAj3mZChH04_ZyhlQ-vXiCl1EbkiQvQ",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796462995,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462995,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_cache",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "same kid a second later: cached",
+          "advanceMs": 1000,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_a",
+                  "alg": "RS256",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2Mjk5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.HFr9iOCTV7BkCkYpuX1lmYCmexH_P4ylecZ2ELiGQirE8pk8Bo2JidqYdM9jx0B6oo81sibBSyDgSojsGisJoS3YbQ74R3tv1BNJuXRdiuoosd-OO091OVWJ1xiVMSx0jufMzQ_M0lAIGVQPI3VYMrrxZgF6BQeNeM_2Ab4o_gSyzv5OFHEnzPLT90ywWsJROev8mOq_jOSQLJ_8AZIy33hrNN1VzaIaEzv7okoiJXEK18VMfBltwC0436T7dIkM6bNG9okt9JFxhkx6CfuOLcqjhOYvNZk7MmzNQmWtvNk0P4AXR8igfPsM7JZ8TrLv3R_C8nXU66XfcrMLje_Rpg",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796462996,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796462996,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": []
+        },
+        {
+          "name": "unknown kid fetches again and fails",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_a",
+                  "alg": "RS256",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc191bmtub3duIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2Mjk5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.Iyxe8sakE4f8ldLiBGkJfQEpZ_FyWjglkbP24UAiFR5ZICIuJxlvC2Vhur1y1kl7lR2SU7H-VEzVxEgRAVXnFirGMSg2BdCPck49aH_bJmOIqf1HanxPkifUC4hYv3gl1knMqt5hxHTfeQiCMZJB4JivfIBts5IgeojhZvf6gUbB6o8-6EMl3AslmrWW8IcjyQODpZDa0lpXtHwl2j6hATIN26NSl-5YiOWfxFSZCWqbnPW5FlzhOcrXm4zULrd2KRyH_J6oBxPDj862eS49ndqtZdHI9PsqEUSRV-_x0sCtfjZ0NdQzm1uoRty5vwGiLr7BxDYd2d5_JkfZQL72kw",
+          "ok": false,
+          "reason": "jwk-kid-mismatch",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_cache",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "no kid fetches again and fails",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_a",
+                  "alg": "RS256",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2Mjk5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2Mjk5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.T46u_Z5pYBiK_CWAnPuYj5JC7FZrXOZAwuVlB7pDdsYg_3ViX4OmXBx8F3JKQwFqyY0puBOv9Ax2G_mHJPqDqlae4VG5gI2DKsFAxMXanD0r9waiX8uCUHoqPzW3yqyRjrjwpqK6Qp9pE4bAThJYKSmEh2ATlb0UhQahAuLgskHD-fNjrhVNKWlvVRMVGMB1keqqKuaWlx0glPqsuQbsEJxmIL8ka3_fYnXqHa3nMi1JC7YE2AcfyXHJk6_k20r1U9ICdmKNmIzpOyTY0E1h5mWebQ38IVixkUp4uY6rthmcYSSmyB9oVMv-S3NSDRLCj71s6U79wMit6rBAEW11sQ",
+          "ok": false,
+          "reason": "jwk-kid-mismatch",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_cache",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "just under 5 minutes later: cached",
+          "advanceMs": 299999,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_a",
+                  "alg": "RS256",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.HC7ODE96btJ-3qB4LYCQTuDJSolbMFRsplO_jBiRF0zaRioTx0HW5KV2SHwv3hZTCbmuv70h-PPLM3iC5cgyDTub620Q_b93fd7PE0jMi8N_0aWChKITCRWsEveoed8MiNYkIMioo05FPbrr-yTck9jNT6aiIWccmGnEK7XRRsGuTlDjzghO9xyBmO9ggpxgXhBbdmzGsYSvzORge2YAOOnkX_DhId8kN0IW8cPE3nOJfo6gPlFKHDm0kwWEdUVPNSeQ_6yGIYyRLMpP4zwwif0AHzxLcTZtK9DEHgDGalxfaopQK9JWND7sDCVygmGWS0kvCXVJkkO7UkiLWZPsfw",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796463296,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463296,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": []
+        },
+        {
+          "name": "5 minutes after the last load: fetched again",
+          "advanceMs": 1,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_a",
+                  "alg": "RS256",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.HC7ODE96btJ-3qB4LYCQTuDJSolbMFRsplO_jBiRF0zaRioTx0HW5KV2SHwv3hZTCbmuv70h-PPLM3iC5cgyDTub620Q_b93fd7PE0jMi8N_0aWChKITCRWsEveoed8MiNYkIMioo05FPbrr-yTck9jNT6aiIWccmGnEK7XRRsGuTlDjzghO9xyBmO9ggpxgXhBbdmzGsYSvzORge2YAOOnkX_DhId8kN0IW8cPE3nOJfo6gPlFKHDm0kwWEdUVPNSeQ_6yGIYyRLMpP4zwwif0AHzxLcTZtK9DEHgDGalxfaopQK9JWND7sDCVygmGWS0kvCXVJkkO7UkiLWZPsfw",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796463296,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463296,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_cache",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keys unavailable",
+      "config": {
+        "secretKey": "fake_secret_down"
+      },
+      "jwks": {
+        "keys": [
+          {
+            "kty": "RSA",
+            "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+            "e": "AQAB",
+            "kid": "ins_a",
+            "alg": "RS256",
+            "use": "sig"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "name": "server error, retried, then refused",
+          "advanceMs": 0,
+          "response": {
+            "status": 500,
+            "body": {
+              "errors": [
+                {
+                  "code": "internal"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.HC7ODE96btJ-3qB4LYCQTuDJSolbMFRsplO_jBiRF0zaRioTx0HW5KV2SHwv3hZTCbmuv70h-PPLM3iC5cgyDTub620Q_b93fd7PE0jMi8N_0aWChKITCRWsEveoed8MiNYkIMioo05FPbrr-yTck9jNT6aiIWccmGnEK7XRRsGuTlDjzghO9xyBmO9ggpxgXhBbdmzGsYSvzORge2YAOOnkX_DhId8kN0IW8cPE3nOJfo6gPlFKHDm0kwWEdUVPNSeQ_6yGIYyRLMpP4zwwif0AHzxLcTZtK9DEHgDGalxfaopQK9JWND7sDCVygmGWS0kvCXVJkkO7UkiLWZPsfw",
+          "ok": false,
+          "reason": "jwk-remote-failed-to-load",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            },
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            },
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            },
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            },
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "invalid secret key",
+          "advanceMs": 0,
+          "response": {
+            "status": 401,
+            "body": {
+              "errors": [
+                {
+                  "code": "clerk_key_invalid",
+                  "message": "bad key"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.HC7ODE96btJ-3qB4LYCQTuDJSolbMFRsplO_jBiRF0zaRioTx0HW5KV2SHwv3hZTCbmuv70h-PPLM3iC5cgyDTub620Q_b93fd7PE0jMi8N_0aWChKITCRWsEveoed8MiNYkIMioo05FPbrr-yTck9jNT6aiIWccmGnEK7XRRsGuTlDjzghO9xyBmO9ggpxgXhBbdmzGsYSvzORge2YAOOnkX_DhId8kN0IW8cPE3nOJfo6gPlFKHDm0kwWEdUVPNSeQ_6yGIYyRLMpP4zwwif0AHzxLcTZtK9DEHgDGalxfaopQK9JWND7sDCVygmGWS0kvCXVJkkO7UkiLWZPsfw",
+          "ok": false,
+          "reason": "secret-key-invalid",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            },
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            },
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            },
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            },
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "empty key list",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": []
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.HC7ODE96btJ-3qB4LYCQTuDJSolbMFRsplO_jBiRF0zaRioTx0HW5KV2SHwv3hZTCbmuv70h-PPLM3iC5cgyDTub620Q_b93fd7PE0jMi8N_0aWChKITCRWsEveoed8MiNYkIMioo05FPbrr-yTck9jNT6aiIWccmGnEK7XRRsGuTlDjzghO9xyBmO9ggpxgXhBbdmzGsYSvzORge2YAOOnkX_DhId8kN0IW8cPE3nOJfo6gPlFKHDm0kwWEdUVPNSeQ_6yGIYyRLMpP4zwwif0AHzxLcTZtK9DEHgDGalxfaopQK9JWND7sDCVygmGWS0kvCXVJkkO7UkiLWZPsfw",
+          "ok": false,
+          "reason": "jwk-remote-failed-to-load",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "back up",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_a",
+                  "alg": "RS256",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19hIiwiY2F0IjoiY2xfQjdkNFBEMTExQUFBIn0.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.HC7ODE96btJ-3qB4LYCQTuDJSolbMFRsplO_jBiRF0zaRioTx0HW5KV2SHwv3hZTCbmuv70h-PPLM3iC5cgyDTub620Q_b93fd7PE0jMi8N_0aWChKITCRWsEveoed8MiNYkIMioo05FPbrr-yTck9jNT6aiIWccmGnEK7XRRsGuTlDjzghO9xyBmO9ggpxgXhBbdmzGsYSvzORge2YAOOnkX_DhId8kN0IW8cPE3nOJfo6gPlFKHDm0kwWEdUVPNSeQ_6yGIYyRLMpP4zwwif0AHzxLcTZtK9DEHgDGalxfaopQK9JWND7sDCVygmGWS0kvCXVJkkO7UkiLWZPsfw",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796463296,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463296,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_down",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "key details",
+      "config": {
+        "secretKey": "fake_secret_details"
+      },
+      "jwks": {
+        "keys": [
+          {
+            "kty": "RSA",
+            "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+            "e": "AQAB",
+            "kid": "ins_rs384",
+            "alg": "RS384",
+            "use": "sig"
+          },
+          {
+            "kty": "RSA",
+            "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+            "e": "AQAB",
+            "kid": "ins_enc",
+            "alg": "RS256",
+            "use": "enc"
+          },
+          {
+            "kty": "RSA",
+            "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+            "e": "AQAB",
+            "kid": "ins_noalg",
+            "use": "sig"
+          },
+          {
+            "kty": "RSA",
+            "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+            "e": "AQAB",
+            "kid": "ins_ops",
+            "alg": "RS256",
+            "key_ops": [
+              "encrypt"
+            ]
+          },
+          {
+            "kty": "EC",
+            "x": "geuWza2OCqVlSEE7eURupx1H93DHgfSFevkTSrgD07Q",
+            "y": "0kfk9Zjvxvv8sfG1miBXsAQv1KjHA5W-kG_JC6LovVg",
+            "crv": "P-256",
+            "kid": "ins_ec",
+            "alg": "ES256",
+            "use": "sig"
+          },
+          {
+            "kty": "RSA",
+            "alg": "RS256",
+            "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+            "e": "AQAB"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "name": "RS256 token, key says RS384",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_enc",
+                  "alg": "RS256",
+                  "use": "enc"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_noalg",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_ops",
+                  "alg": "RS256",
+                  "key_ops": [
+                    "encrypt"
+                  ]
+                },
+                {
+                  "kty": "EC",
+                  "x": "geuWza2OCqVlSEE7eURupx1H93DHgfSFevkTSrgD07Q",
+                  "y": "0kfk9Zjvxvv8sfG1miBXsAQv1KjHA5W-kG_JC6LovVg",
+                  "crv": "P-256",
+                  "kid": "ins_ec",
+                  "alg": "ES256",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "alg": "RS256",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19yczM4NCIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.KvEzLG6ptXbZrWAlijgab_K6bJUMhh1z_5EHoE_dVrh3JkqRNYyZz7L1NjEbDZMBIY3z5IlcfMEfvKC7ie__GYbVgd01beoEjT--TM9ZEiTkK9n6Qk8b1l6UgJ6bygu2UIuoSnXu1msyB2Ly9H9zQ_GJZt4sd3tj8Uou3x84Xnkd8ix4ROaomlgiW2fCfoDXUxkcpDjsshIom1vt9hQqXB34FQfQdDMX7g_k7E9mvQJm9HLtBmMQ_ObcdkfMoQpVKodJhfKmLHsM4PxJKs7uEN50pjiDMIi5BdDBUEHw27juaP6DW0Xlsc4AfQaVqdEBIWbimL02MH4y6C27bF-zug",
+          "ok": false,
+          "reason": "token-invalid-signature",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_details",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "RS384 token, key says RS384",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_enc",
+                  "alg": "RS256",
+                  "use": "enc"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_noalg",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_ops",
+                  "alg": "RS256",
+                  "key_ops": [
+                    "encrypt"
+                  ]
+                },
+                {
+                  "kty": "EC",
+                  "x": "geuWza2OCqVlSEE7eURupx1H93DHgfSFevkTSrgD07Q",
+                  "y": "0kfk9Zjvxvv8sfG1miBXsAQv1KjHA5W-kG_JC6LovVg",
+                  "crv": "P-256",
+                  "kid": "ins_ec",
+                  "alg": "ES256",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "alg": "RS256",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzM4NCIsInR5cCI6IkpXVCIsImtpZCI6Imluc19yczM4NCIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.6fQdAWN4g_1ZCa2-dUYdYz_8tUkD0Vu8vY2F1J05ylSpC0neGO4lGm9l-AfsxWTj14tYiLNiyDMEpqZ41MFY9n3LdcXzMzVfIiJ5GqNJCsl8qE9-8qev-NOWaDxm-uVGvFpQhnfW0bUN99Z3Ecfj9pZyM59q2BjWyR-mDy-g7lgVdypRuV6w8hahuiLeRmkvq01if3hV0XeZuNo9wzt7MSSfiKdJeGwiZnGO20xEoOymQv-VvOunFEVel0fcOSL4TlNtrLAEoCnlvp_2crj6dDvZP5ZTmzcMoYVJIeEkVKT-1t3o3I67l2mDhgB6tb_h3tYn_lfPfKXKdcXfzkP6ZA",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796463296,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463296,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": []
+        },
+        {
+          "name": "key for encryption",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_enc",
+                  "alg": "RS256",
+                  "use": "enc"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_noalg",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_ops",
+                  "alg": "RS256",
+                  "key_ops": [
+                    "encrypt"
+                  ]
+                },
+                {
+                  "kty": "EC",
+                  "x": "geuWza2OCqVlSEE7eURupx1H93DHgfSFevkTSrgD07Q",
+                  "y": "0kfk9Zjvxvv8sfG1miBXsAQv1KjHA5W-kG_JC6LovVg",
+                  "crv": "P-256",
+                  "kid": "ins_ec",
+                  "alg": "ES256",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "alg": "RS256",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19lbmMiLCJjYXQiOiJjbF9CN2Q0UEQxMTFBQUEifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.OdOjxQ5OZHfblHRLd-DGYOafPmjoWSeDo46d5Ep4Rw5JznN0pRmKQ_LVYXvJQEIeVcH9qa9P_xlAKhF2CUEflCc9X7aGI5Jhu2n_vSYmvBkOt7jlaym5tMxxVjZyriIT-FiMzgd1bNraqMGIeaBva_z_9Q3vxWV6TWwnP3gYcLYO4Z-hRHerXmIV5ld-1PZEFglwsCT52XSyEwr3PEeIInEtqI2u1R9hGJ_7xa9s9cA8WZ6S0WE4MyBPcd9n_Db_ioDx_Yl6jfw95sgKFN4NpoxBXO9zhs2hdvENNugmwx2j5xVP3Z15v2-cKRUPGFw3SNQI04Cm4O1fvvvM5-0PhQ",
+          "ok": false,
+          "reason": "token-verification-failed",
+          "fetches": []
+        },
+        {
+          "name": "key without alg",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_enc",
+                  "alg": "RS256",
+                  "use": "enc"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_noalg",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_ops",
+                  "alg": "RS256",
+                  "key_ops": [
+                    "encrypt"
+                  ]
+                },
+                {
+                  "kty": "EC",
+                  "x": "geuWza2OCqVlSEE7eURupx1H93DHgfSFevkTSrgD07Q",
+                  "y": "0kfk9Zjvxvv8sfG1miBXsAQv1KjHA5W-kG_JC6LovVg",
+                  "crv": "P-256",
+                  "kid": "ins_ec",
+                  "alg": "ES256",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "alg": "RS256",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19ub2FsZyIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.M_JwVagDAMXsVC7Sjx-Hvxw6YvzLbT1HUlQ2daWNNsLJ8yxWE0wa9jZplH2tiE7uJaXlqz9nNfOU-wLzEgwDNUMHEb4p0G40VRwfcvWTsVnCrue6hZmqQ4QQT2pFJNLoxucJYT64GW42NMqrwSBlqCA7GXQs2X6A1oCHyOBvo9M3ai2wJgNCKJUM4xzAqY9CzVElSzCipZ0Ns9ISShInNlbTOUJhHD2gKvS1sr2_fq3518fTNYmjU-65KJWfFdXgV3SXcg61v-EfTjUzsMrDYIXx7Qx4LuXi7mCK7B793NkkW08F677ZJ4iSL19-DjKhGWqCbuwjoK9wAXU4hjY_EA",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796463296,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463296,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": []
+        },
+        {
+          "name": "key_ops without verify",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_enc",
+                  "alg": "RS256",
+                  "use": "enc"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_noalg",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_ops",
+                  "alg": "RS256",
+                  "key_ops": [
+                    "encrypt"
+                  ]
+                },
+                {
+                  "kty": "EC",
+                  "x": "geuWza2OCqVlSEE7eURupx1H93DHgfSFevkTSrgD07Q",
+                  "y": "0kfk9Zjvxvv8sfG1miBXsAQv1KjHA5W-kG_JC6LovVg",
+                  "crv": "P-256",
+                  "kid": "ins_ec",
+                  "alg": "ES256",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "alg": "RS256",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19vcHMiLCJjYXQiOiJjbF9CN2Q0UEQxMTFBQUEifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.FYkNeyz9BezqL1w8xI_nd8Vcsz_7x2zseR3lcZ06VfroLRTsR8HUH_jmV57OcaE1RQDNxyVpoNLP8tpSxnoJ3oi9DIzmdt4Z5yfDYefvAh51PTM5rEnKr5c66tuCUTip-wg4xZGNEx_G56iL8J735yJp1kJAg-V7WtvUG9TP7vQxkdmbb45ih1nKe17iQ9uo9oVYd6jZVR80B0qI64GyrfPvlM1pVhDrn2n9DfNhsbDIHxwiAMw_YVhznSXh2B7LNsSclFimlTvs1ZNU9_0JAH6U1AhtdbMEZJM8w1JBTpN7x7EMTEu1kM-0o8s6Lv1zW6Hea9wfrzwAI0TnpkXIMQ",
+          "ok": false,
+          "reason": "token-verification-failed",
+          "fetches": []
+        },
+        {
+          "name": "EC key",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_enc",
+                  "alg": "RS256",
+                  "use": "enc"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_noalg",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_ops",
+                  "alg": "RS256",
+                  "key_ops": [
+                    "encrypt"
+                  ]
+                },
+                {
+                  "kty": "EC",
+                  "x": "geuWza2OCqVlSEE7eURupx1H93DHgfSFevkTSrgD07Q",
+                  "y": "0kfk9Zjvxvv8sfG1miBXsAQv1KjHA5W-kG_JC6LovVg",
+                  "crv": "P-256",
+                  "kid": "ins_ec",
+                  "alg": "ES256",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "alg": "RS256",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19lYyIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.nEPixaYkGAAGoGzlfgp3DOCrplkvJWySyGodoSc-W3skf3lk8NNXYW0U1JER2teZREZjchgCP33WBchYMnCNdw",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796463296,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463296,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": []
+        },
+        {
+          "name": "RS256 token for the EC key",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_enc",
+                  "alg": "RS256",
+                  "use": "enc"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_noalg",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_ops",
+                  "alg": "RS256",
+                  "key_ops": [
+                    "encrypt"
+                  ]
+                },
+                {
+                  "kty": "EC",
+                  "x": "geuWza2OCqVlSEE7eURupx1H93DHgfSFevkTSrgD07Q",
+                  "y": "0kfk9Zjvxvv8sfG1miBXsAQv1KjHA5W-kG_JC6LovVg",
+                  "crv": "P-256",
+                  "kid": "ins_ec",
+                  "alg": "ES256",
+                  "use": "sig"
+                },
+                {
+                  "kty": "RSA",
+                  "alg": "RS256",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19lYyIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.SKsNzqeQp63knEiHJMjYH2Czhk5lrHp8bav6ClyH42qz6Knt9bqr2RFg72EkxDAjpM94ydbx8DeMueSkb5df18bgxee0_-BQ7tTQ5GFMJLxqxMCsAqTcHmSCfEej_14dwUal4Aab49b1qkAog4vB35NzIXH-Y33TMaff-xyUjhERTb7NwMBj-DadmXjbnkZI6BhsAwrZHTI9COwHWPSOCBSRjzYMIZXQuZWhpuL-lfrnYHZvd41Zc8zijcr-ABa1lnqRp6jamhC59u51XrhVojU35LlGZ9mBjHTQ7Zlgu1Q_2v35rHu5Yz97GWsMXzw3bogC1wHVqPdnVdvqtkFDgQ",
+          "ok": false,
+          "reason": "token-invalid-signature",
+          "fetches": []
+        }
+      ]
+    },
+    {
+      "name": "local and remote keys",
+      "config": {
+        "secretKey": "fake_secret_both",
+        "jwtKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6i4D0ecyB/bgiKbHEDTd\nvJqc/VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplX\ns7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5X\nbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp\n0yW6NxvJyD/nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP+ah5svDp4x7FYOR9y+\nQZxCwNO/+p6iM8k0T/8u6Fxn/gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR+kQO\nWQIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "jwks": {
+        "keys": [
+          {
+            "kty": "RSA",
+            "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+            "e": "AQAB",
+            "kid": "ins_rs384",
+            "alg": "RS384",
+            "use": "sig"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "name": "RS256 uses the local key, no fetch",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imluc19yczM4NCIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.KvEzLG6ptXbZrWAlijgab_K6bJUMhh1z_5EHoE_dVrh3JkqRNYyZz7L1NjEbDZMBIY3z5IlcfMEfvKC7ie__GYbVgd01beoEjT--TM9ZEiTkK9n6Qk8b1l6UgJ6bygu2UIuoSnXu1msyB2Ly9H9zQ_GJZt4sd3tj8Uou3x84Xnkd8ix4ROaomlgiW2fCfoDXUxkcpDjsshIom1vt9hQqXB34FQfQdDMX7g_k7E9mvQJm9HLtBmMQ_ObcdkfMoQpVKodJhfKmLHsM4PxJKs7uEN50pjiDMIi5BdDBUEHw27juaP6DW0Xlsc4AfQaVqdEBIWbimL02MH4y6C27bF-zug",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796463296,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463296,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": []
+        },
+        {
+          "name": "RS384 falls back to the JWKS",
+          "advanceMs": 0,
+          "response": {
+            "status": 200,
+            "body": {
+              "keys": [
+                {
+                  "kty": "RSA",
+                  "n": "6i4D0ecyB_bgiKbHEDTdvJqc_VnBfE4rtpMOz7CYwlRBlRZp8MH1vRuQw4sw64f8wAEcokDiZhQod32ZxplXs7l0OoZw23LlusjYGh6O9YYT8lz14ypjti3Z7wyq0RG2IpFU0T7mv8YGXljnsk5XbhA7rY25gG8re56HTW7VOe7IbhQRHWqHvRnn9kdYx8yfeKeynRlGnyE4W0tcQJsp0yW6NxvJyD_nEqBwIcjNwiQ5dVr5JKYelDPsloLX0bp4SP-ah5svDp4x7FYOR9y-QZxCwNO_-p6iM8k0T_8u6Fxn_gsqfugkdXBWcX6cJd8MP7pPdEOmWYLK4LtR-kQOWQ",
+                  "e": "AQAB",
+                  "kid": "ins_rs384",
+                  "alg": "RS384",
+                  "use": "sig"
+                }
+              ]
+            }
+          },
+          "token": "eyJhbGciOiJSUzM4NCIsInR5cCI6IkpXVCIsImtpZCI6Imluc19yczM4NCIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSJ9.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJleHAiOjE3OTY0NzAyMDAsImlhdCI6MTc5NjQ2MzI5NiwiaXNzIjoiaHR0cHM6Ly90ZXN0LmNsZXJrLmFjY291bnRzLmRldiIsIm5iZiI6MTc5NjQ2MzI5Niwic2lkIjoic2Vzc18xIiwic3ViIjoidXNlcl9hIiwidiI6Mn0.6fQdAWN4g_1ZCa2-dUYdYz_8tUkD0Vu8vY2F1J05ylSpC0neGO4lGm9l-AfsxWTj14tYiLNiyDMEpqZ41MFY9n3LdcXzMzVfIiJ5GqNJCsl8qE9-8qev-NOWaDxm-uVGvFpQhnfW0bUN99Z3Ecfj9pZyM59q2BjWyR-mDy-g7lgVdypRuV6w8hahuiLeRmkvq01if3hV0XeZuNo9wzt7MSSfiKdJeGwiZnGO20xEoOymQv-VvOunFEVel0fcOSL4TlNtrLAEoCnlvp_2crj6dDvZP5ZTmzcMoYVJIeEkVKT-1t3o3I67l2mDhgB6tb_h3tYn_lfPfKXKdcXfzkP6ZA",
+          "ok": true,
+          "payload": "{\"azp\":\"http://localhost:3000\",\"exp\":1796470200,\"iat\":1796463296,\"iss\":\"https://test.clerk.accounts.dev\",\"nbf\":1796463296,\"sid\":\"sess_1\",\"sub\":\"user_a\",\"v\":2}",
+          "fetches": [
+            {
+              "url": "https://api.clerk.com/v1/jwks",
+              "headers": {
+                "Authorization": "Bearer fake_secret_both",
+                "Clerk-API-Version": "2026-05-12",
+                "Content-Type": "application/json",
+                "User-Agent": "@clerk/backend@3.35.1"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

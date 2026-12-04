@@ -1,10 +1,12 @@
 "use client";
-// Design hub: current version, compliance and preflight status, export, quotes.
+// Design hub: current version, compliance and preflight status, export, quotes,
+// and the review trail: versions with a compare view, comments, approvals (D70).
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { Shell, Err, Badge } from "../../../components/Shell";
 import { ExportModal } from "../../../components/ExportModal";
+import { DesignReview } from "../../../components/DesignReview";
 import { api, errorText, useLoad, type ComplianceRow, type DesignRes, type PreflightRow } from "../../../lib/api";
 
 interface Billing { credits: number; plan: { name: string; watermarkExports: boolean } | null; creditCostPerAction: Record<string, number> }
@@ -15,6 +17,7 @@ export default function DesignPage() {
   const compliance = useLoad(() => api<ComplianceRow[]>("GET", "/designs/" + id + "/compliance"), id);
   const preflights = useLoad(() => api<PreflightRow[]>("GET", "/designs/" + id + "/preflight"), id);
   const billing = useLoad(() => api<Billing>("GET", "/billing"), "billing");
+  const me = useLoad(() => api<{ role: string }>("GET", "/me"), "me");
   const [exporting, setExporting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -83,6 +86,7 @@ export default function DesignPage() {
               <Link className="btn" href={"/designs/" + id + "/rfq"}>Request quotes</Link>
             </div>
           </section>
+          <DesignReview designId={id} doc={doc} role={me.data?.role ?? null} />
           {exporting && (
             <ExportModal designId={id} versionHash={head} complianceApproved={approved} preflight={preState} billing={billing.data}
               onClose={() => setExporting(false)} onExported={billing.reload} />

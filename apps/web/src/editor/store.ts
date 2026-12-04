@@ -23,6 +23,8 @@ export interface EditorStore {
   load(doc: DesignDocument): void;
   /** Writes an artwork layer's SVG back after a Konva edit (one undo step). */
   setArtLayerSvg(panelId: string, layerId: string, svg: string): void;
+  /** Replaces panels' artwork layers with generated SVG (one undo step). */
+  replacePanelArt(arts: ReadonlyArray<{ panelId: string; svg: string }>): void;
 }
 export function createEditorStore(initial: DesignDocument): EditorStore {
   let state: EditorState = { doc: initial, selectedId: null, canUndo: false, canRedo: false, activePanelId: null, showDieline: true };
@@ -71,6 +73,20 @@ export function createEditorStore(initial: DesignDocument): EditorStore {
         const layer = d.panels.find(p => p.panelId === panelId)?.graphics.find(g => g.id === layerId);
         if (layer) layer.svg = svg;
       });
+    },
+    replacePanelArt(arts) {
+      if (arts.length === 0) return;
+      this.commit((d) => {
+        for (const a of arts) {
+          const p = d.panels.find(p => p.panelId === a.panelId);
+          if (!p) continue;
+          const layer = { id: "art-" + a.panelId, kind: "svg" as const, svg: a.svg, source: "ai" as const };
+          const i = p.graphics.findIndex(g => g.id === layer.id);
+          if (i >= 0) p.graphics[i] = layer; else p.graphics.unshift(layer);
+        }
+      });
+      // A selected artwork node may not exist in the new SVG.
+      if (arts.some(a => state.selectedId?.startsWith("art:" + a.panelId + ":"))) set({ selectedId: null });
     },
   };
 }

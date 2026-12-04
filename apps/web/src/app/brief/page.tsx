@@ -41,7 +41,7 @@ export default function BriefWizard() {
         {step > 0 && <button onClick={() => setStep(step - 1)}>Back</button>}
         {step < 2 && <button onClick={() => setStep(step + 1)} disabled={!f.name}>Next</button>}
         {step === 2 && (
-          <button onClick={() => router.push("/brief/directions?name=" + encodeURIComponent(f.name))} disabled={!check.ok}>
+          <button onClick={() => router.push("/brief/directions?" + new URLSearchParams({ name: f.name, category: f.category, minimalism: String(f.minimalism) }).toString())} disabled={!check.ok}>
             Generate directions
           </button>
         )}

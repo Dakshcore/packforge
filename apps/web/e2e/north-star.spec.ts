@@ -1,8 +1,10 @@
 // North-star journey E2E (spec section 8). Route-mocked; PF_E2E_LIVE=1 for full-stack.
 import { test, expect } from "@playwright/test";
-// Directions are generated in the browser by MockProvider, so the brief and gallery tests need no API mocks.
+import { mockDirectionsInline } from "./fixtures";
+// Directions come from POST /ai/directions (D69); these tests answer it inline. ai-generation.spec.ts covers the queued path.
 test("landing loads with brand", async ({ page }) => { await page.goto("/"); await expect(page.locator("body")).toContainText(/packforge/i); });
 test("brief wizard navigates to directions", async ({ page }) => {
+  const bodies = await mockDirectionsInline(page);
   await page.goto("/brief");
   await page.getByLabel(/product name/i).fill("Ashwagandha Gummies");
   await page.getByRole("button", { name: "Next", exact: true }).click(); // Product -> Commercial
@@ -10,8 +12,11 @@ test("brief wizard navigates to directions", async ({ page }) => {
   await page.getByRole("button", { name: /generate directions/i }).click();
   await page.waitForURL(/\/brief\/directions\?name=Ashwagandha/, { timeout: 15000 });
   await expect(page.getByRole("heading", { name: /Ashwagandha Gummies/ })).toBeVisible();
+  await expect(page.locator("[data-testid=direction-card]")).toHaveCount(8);
+  expect(bodies).toEqual([expect.objectContaining({ productName: "Ashwagandha Gummies", category: "food", minimalism: 35, count: 8, async: true })]);
 });
 test("directions gallery renders 8 cards", async ({ page }) => {
+  await mockDirectionsInline(page);
   await page.goto("/brief/directions");
   await expect(page.locator("[data-testid=direction-card]").first()).toBeVisible({ timeout: 15000 });
   await expect(page.locator("[data-testid=direction-card]")).toHaveCount(8);

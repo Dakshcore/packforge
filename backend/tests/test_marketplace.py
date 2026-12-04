@@ -5,6 +5,7 @@ import re
 
 import pytest
 
+from app.domain.collab import commission_inr
 from app.domain.marketplace import (
     MILESTONE_ORDER,
     SEED_FACTORIES,
@@ -13,7 +14,6 @@ from app.domain.marketplace import (
     admin_verify,
     advance_milestone,
     award_quote,
-    commission_inr,
     deliver_sample,
     explain_match,
     fund_escrow,

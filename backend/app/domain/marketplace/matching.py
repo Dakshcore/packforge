@@ -24,16 +24,20 @@ from typing import NotRequired, TypedDict
 from app.domain.marketplace._js import (
     js_asin,
     js_cos,
-    js_divide,
-    js_math_max,
-    js_math_min,
-    js_number,
     js_sin,
     js_sort,
     js_sqrt,
 )
 from app.domain.marketplace.types import Factory, PrintProcess
-from app.domain.shared.js import js_math_round, js_number_to_string, js_truthy
+from app.domain.shared.js import (
+    js_div,
+    js_double,
+    js_math_max,
+    js_math_min,
+    js_math_round,
+    js_number_to_string,
+    js_truthy,
+)
 
 
 class LatLng(TypedDict):
@@ -74,8 +78,8 @@ def haversine_km(a: LatLng, b: LatLng) -> float:
     results depend on the order: ((b.lat - a.lat) * PI) / 180, and so on.
     """
     radius = 6371
-    a_lat, a_lng = js_number(a["lat"]), js_number(a["lng"])
-    b_lat, b_lng = js_number(b["lat"]), js_number(b["lng"])
+    a_lat, a_lng = js_double(a["lat"]), js_double(a["lng"])
+    b_lat, b_lng = js_double(b["lat"]), js_double(b["lng"])
     d_lat = (b_lat - a_lat) * math.pi / 180
     d_lng = (b_lng - a_lng) * math.pi / 180
     # TS writes `Math.sin(x) ** 2`. V8 computes that as exactly sin * sin;
@@ -110,13 +114,13 @@ def match_factories(req: MatchRequest, factories: list[Factory]) -> list[MatchRe
         else:
             dis.append("no " + req["substrate"])
         sheet = f["maxSheetSizeMm"]
-        fits_wide = js_number(sheet["w"]) >= js_number(req["sheetW"])
-        fits_sheet = fits_wide and js_number(sheet["h"]) >= js_number(req["sheetH"])
+        fits_wide = js_double(sheet["w"]) >= js_double(req["sheetW"])
+        fits_sheet = fits_wide and js_double(sheet["h"]) >= js_double(req["sheetH"])
         if fits_sheet:
             reasons.append("sheet " + js_number_to_string(sheet["w"]) + "x" + js_number_to_string(sheet["h"]))
         else:
             dis.append("sheet too small")
-        meets_qty = js_number(req["qty"]) >= js_number(f["minQty"])
+        meets_qty = js_double(req["qty"]) >= js_double(f["minQty"])
         if meets_qty:
             reasons.append("MOQ " + js_number_to_string(f["minQty"]))
         else:
@@ -144,9 +148,9 @@ def match_factories(req: MatchRequest, factories: list[Factory]) -> list[MatchRe
         # would count as present in JavaScript (js_truthy), unlike in Python.
         if near is not None and js_truthy(near):
             d = haversine_km(near, f["location"])
-            geo_fit = js_math_max(0, 1 - js_divide(d, js_number(near["radiusKm"])))
+            geo_fit = js_math_max(0, 1 - js_div(d, js_double(near["radiusKm"])))
             reasons.append(js_number_to_string(d) + "km from your location")
-        rating_fit = js_number(f["rating"]) / 5
+        rating_fit = js_double(f["rating"]) / 5
         score = js_math_round((cap_fit * 0.6 + geo_fit * 0.25 + rating_fit * 0.15) * 1000) / 1000
         out.append(
             {

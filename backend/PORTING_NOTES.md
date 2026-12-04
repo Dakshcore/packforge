@@ -456,7 +456,8 @@ matters, `fnv1a` is the one function to move into a small compiled extension.
 
 `packages/collab` is ported to `app/domain/collab/`, one Python module per TS
 file (`analytics`, `billing`, `color`, `comments`, `reorder`), plus `_js.py`
-for the JavaScript behaviour they need beyond `app/domain/shared/js.py`. Pure
+for the JavaScript behaviour only collab needs (the helpers several packages
+need moved to `app/domain/shared/js.py` at the merge; see "Merging 4a, 4b, 4c and 5"). Pure
 functions: no database, no HTTP. `color` is ported too although no API route
 uses it (only the CLI demo), so the whole package is available.
 
@@ -476,8 +477,8 @@ uses it (only the CLI demo), so the whole package is available.
 | `Object.keys(a.params)` | `js_keys(a_params)` (shared) | Integer-like keys ("2", "10") come first in JavaScript. Matters for documents read back from Postgres. |
 | `arr.find(x => x.id === id)` | `_find(...)` | Same "first match wins" when ids repeat. |
 | `[...new Set(hits)]` | `list(dict.fromkeys(hits))` | Keeps first-seen order, like a Set. |
-| `Math.round(x) / 10` returned as JSON | `js_number(js_math_round(x) / 10)` | Math.round rounds halves up (6.25% → 6.3; Python's round gives 6.2). `js_number` turns a whole float into an int so FastAPI writes `80` like Express, not `80.0`. Used for `pct`, `commission_inr` and the colour values. |
-| `Math.max(a, b)`, `Math.min(a, b)` | `js_max`, `js_min` | Python's `max(0, nan)` is 0; `Math.max(0, NaN)` is NaN. |
+| `Math.round(x) / 10` returned as JSON | `js_json_number(js_math_round(x) / 10)` | Math.round rounds halves up (6.25% → 6.3; Python's round gives 6.2). `js_json_number` turns a whole float into an int so FastAPI writes `80` like Express, not `80.0`. Used for `pct`, `commission_inr` and the colour values. |
+| `Math.max(a, b)`, `Math.min(a, b)` | `js_math_max`, `js_math_min` | Python's `max(0, nan)` is 0; `Math.max(0, NaN)` is NaN. |
 | `{ ...base, mentions, status }` | `{**base, "mentions": ..., "status": "open"}` | Same meaning: a shallow copy; a key already in `base` keeps its position and gets the new value. |
 | `/@[a-zA-Z0-9_-]+/g` with `match` | `re.findall(r"@[a-zA-Z0-9_-]+", ...)` | Identical (ASCII-only class). |
 | `currency.toUpperCase()` | `currency.upper()` | Both use Unicode's full case mapping; the fixture checks "inr", "Inr", "ınr" (dotless i: accepted), "İNR" and fullwidth "ｉｎｒ" (refused). |
@@ -653,7 +654,7 @@ that was not sent). Pass the comment anchor with only the keys the request had
   API reads, but if a route ever wrote one into JSON, JavaScript would leave the
   key out (functions are skipped) where Python writes `{"name": ...}`. No route
   does today.
-- **Very small numbers in responses**: `js_number` makes FastAPI's output match
+- **Very small numbers in responses**: `js_json_number` makes FastAPI's output match
   Express for whole numbers and ordinary decimals, but below 0.0001 Python
   writes `1e-05` where JavaScript writes `0.00001` (same value). No collab value
   that reaches a response gets that small.
@@ -663,12 +664,14 @@ that was not sent). Pass the comment anchor with only the keys the request had
 `packages/marketplace` is ported to `app/domain/marketplace/`, one Python module
 per TS file (`types`, `verification`, `matching`, `workflow`, `seed`), plus:
 
-- `commission.py`: `commissionInr`, which in TS lives in
-  `packages/collab/src/billing.ts`. The marketplace award route is its only
-  caller. If the collab port brings over billing.ts too, keep one copy.
-- `_js.py`: JavaScript behaviour not yet in `shared/js.py` (math functions that
-  return NaN instead of raising, `Math.max/min`, division by zero, `trim()`,
-  comparator sorting). Candidates to move into `shared/js.py`.
+- `_js.py`: JavaScript behaviour only the marketplace needs (math functions that
+  return NaN instead of raising, comparator sorting). `Math.max/min`, division
+  by zero and `trim()` moved to `shared/js.py` at the merge.
+
+`commissionInr` lives in `packages/collab/src/billing.ts` in TS. This port first
+had its own copy in `commission.py`; at the merge it was folded into
+`app.domain.collab.commission_inr`, which the marketplace routes import (see
+"Merging 4a, 4b, 4c and 5").
 
 `packages/marketplace/package.json` lists `@packforge/shared` and
 `@packforge/dielines` as dependencies, but the source imports neither: it only
@@ -686,8 +689,8 @@ imports its own files. Nothing from dielines was needed.
 | `Math.sin`, `Math.cos`, `Math.asin`, `Math.sqrt` | `js_sin`, `js_cos`, `js_asin`, `js_sqrt` | `math.sin(inf)`, `math.asin(1.5)`, `math.sqrt(-1)` raise ValueError; JavaScript returns NaN |
 | `Math.sin(x) ** 2` | `sin_x * sin_x` | V8 computes exactly `x * x`; Python's `**` calls C's `pow()`, which is not guaranteed to |
 | `Math.max(0, x)`, `Math.min(1, x)` | `js_math_max`, `js_math_min` | `max(0, nan)` is 0 in Python; `Math.max(0, NaN)` is NaN |
-| `d / near.radiusKm` | `js_divide(d, radius)` | dividing by 0 raises in Python; gives Infinity or NaN in JavaScript |
-| numbers in comparisons and arithmetic | `js_number(x)` first | a Python int above 2^53 is exact; JavaScript has already rounded it (`9007199254740993` is `9007199254740992`) |
+| `d / near.radiusKm` | `js_div(d, radius)` | dividing by 0 raises in Python; gives Infinity or NaN in JavaScript |
+| numbers in comparisons and arithmetic | `js_double(x)` first | a Python int above 2^53 is exact; JavaScript has already rounded it (`9007199254740993` is `9007199254740992`) |
 | `"MOQ " + f.minQty`, `"(score " + m.score + ")"` | `js_number_to_string(...)` | a database float 720.0 must print "720" |
 | `Math.round(x)` | `js_math_round(x)` (shared) | halves go up |
 | `address.trim()` | `js_trim(address)` | `str.strip()` removes U+001C..U+001F and U+0085 and keeps U+FEFF; JavaScript does the opposite |
@@ -859,9 +862,9 @@ Python 3.12 with glibc 2.44 on x86-64.
 
 `packages/rules` is ported to `app/domain/rules/` and `packages/cost` to
 `app/domain/cost/`, one Python module per TS file (`legal-metrology.ts` →
-`legal_metrology.py`, `india-food.ts` → `india_food.py`). Each package also has
-a small `_js.py` with the JavaScript behaviour it needs that `shared/js.py` does
-not have yet.
+`legal_metrology.py`, `india-food.ts` → `india_food.py`). Their JavaScript helpers
+(`js_trim`, `js_div`, `js_double`, `js_math_min/max`, `OBJECT_PROTOTYPE_KEYS`)
+started in a `_js.py` per package and moved to `shared/js.py` at the merge.
 
 ### How TypeScript ideas map to the Python code
 
@@ -880,7 +883,7 @@ not have yet.
 | `Math.max(0, Math.min(100, x))` | `js_math_max(0, js_math_min(100, x))` | Python's `min(100, nan)` is 100; JavaScript's is NaN |
 | `Math.round(x * 100) / 100` | `js_math_round(x * 100) / 100` | halves round up: 0.005 → 0.01, where Python's `round` gives 0.0 |
 | `"Font " + t.fontSizeMm + "mm"` | `js_number_to_string(...)` | 1.0 must print as `1` |
-| `s.trim()` | `js_trim(s)` (rules `_js.py`) | Python's `strip()` also removes characters 0x1C-0x1F and 0x85, and keeps the byte order mark 0xFEFF; JavaScript does the opposite |
+| `s.trim()` | `js_trim(s)` (`shared/js.py`) | Python's `strip()` also removes characters 0x1C-0x1F and 0x85, and keeps the byte order mark 0xFEFF; JavaScript does the opposite |
 | `/\d/`, `/\d{14}/` | `re.search(r"[0-9]")`, `r"[0-9]{14}"` | Python's `\d` also matches Devanagari, Arabic-Indic and fullwidth digits |
 | `/^MRP/i.test(...)` | `re.match(r"[Mm][Rr][Pp]", ...)` | JavaScript's `/i` without the `u` flag pairs exactly these letters; spelling them out avoids Python's different case folding |
 | `/metalli[sz]ed\|(^\|[^a-z])met[_-]\|.../.test(s)` (EPR) | the same patterns with `re.search` | ASCII-only patterns without flags or `$`, none is a `/g` regex (so `.test()` keeps no state): they accept exactly the same strings |
@@ -1281,3 +1284,78 @@ bridge's own variables are `ENGINE_BRIDGE_PORT` (default 4100) and
 - **`printed_area_mm2` uses packages/cost's own `printedAreaMm2`** in the
   bridge, so the definition the cost port relies on is the real one; the bridge
   therefore also needs `packages/cost` at runtime until that function moves.
+
+## Merging 4a, 4b, 4c and 5
+
+The four prompts were ported in parallel from the same commit and then merged
+in order. Each section above describes its package as it was ported; this
+section lists what changed when they were put together.
+
+### JavaScript helpers moved to `app/domain/shared/js.py`
+
+Three packages had written the same helpers in their own `_js.py`. Before
+moving them, the copies were checked against each other: the same 25
+whitespace characters for `trim()`, the same 12 inherited object names, and
+identical `Math.max`, `Math.min` and division answers for every pair of 0, -0,
+±1, ±Infinity, NaN and 2.5.
+
+| Before the merge | Now in `shared/js.py` |
+|---|---|
+| `js_trim`, `JS_WHITESPACE` in collab, marketplace and rules `_js.py` | `js_trim`, `JS_WHITESPACE` |
+| `js_max` / `js_min` (collab), `js_math_max` / `js_math_min` (marketplace, cost) | `js_math_max`, `js_math_min` |
+| `js_divide` (marketplace), `js_div` (cost) | `js_div` |
+| `js_number` (marketplace), `js_double` (cost): an input as JavaScript holds it | `js_double` |
+| `js_number` (collab): a result as JSON writes it (80.0 → 80) | `js_json_number` |
+| `OBJECT_PROTOTYPE_KEYS` (cost), `_OBJECT_PROTOTYPE_KEYS` (schema validator) | `OBJECT_PROTOTYPE_KEYS` |
+
+The two `js_number`s did opposite jobs under one name. Collab's turned a float
+*result* into an int so FastAPI writes `80` like Express. Marketplace's turned
+an *input* into the float JavaScript would hold, so 2**53 + 1 becomes
+9007199254740992.0. They are now `js_json_number` and `js_double`.
+
+`rules/_js.py` and `cost/_js.py` are gone. Collab's `_js.py` keeps what only
+collab uses (undefined, inherited-name lookups, `String(v)`, `===`).
+Marketplace's keeps `Math.sin` and the other trig functions, and comparator
+sorting.
+
+### One `commission_inr`
+
+Collab and marketplace both ported `commissionInr`, because TS keeps it in
+collab's billing.ts while only the marketplace calls it. There is now one
+copy, `app.domain.collab.commission_inr`, where TS has it. It combines the two
+versions:
+
+- **from marketplace:** price, quantity and percent become JavaScript numbers
+  before multiplying (`js_double`);
+- **from collab:** a whole result comes back as an int (3625, not 3625.0).
+
+The 22 cases recorded from TS for marketplace and collab's own cases both run
+against it.
+
+### The cost model and the engine
+
+4c's `CostEngine` Protocol and 5's `EngineClient` were written apart against
+one agreed method. `tests/test_cost.py` checks that their `printed_area_mm2`
+signatures are identical. `tests/test_engine_bridge.py` runs the 117 recorded
+cost estimates that use the engine through the real bridge instead of the
+recorded areas, and every one matches TS.
+
+### Still open after the merge
+
+1. **NaN, Infinity and -0 in responses.** Collab, marketplace, cost and the
+   engine can all produce them from inputs that zod accepts. Express writes
+   NaN and Infinity as `null`; FastAPI's default JSON encoder refuses them, and
+   writes -0.0 as `-0.0`. Prompt 7 should write responses the way
+   `JSON.stringify` does (`js_stringify`), which also settles prompt 3's
+   45.0-vs-45 question.
+2. **Inherited names as codes.** `"constructor"`, `"toString"` and the like
+   are accepted as plan, pack, substrate and finish codes, as in TS. Each
+   section above has the details. Decide whether to keep this before
+   prompts 7 to 9.
+3. **Printed area exists twice:** `cost.printed_area_mm2(graph)` in Python
+   and the bridge's `/cost/printed-area-mm2`. The cost model uses the bridge;
+   the Python function will be the starting point when the engine is ported.
+4. **CI:** the `backend` job installs no Node. The bridge tests and the
+   fixture-freshness tests skip there until it does.
+5. CONTRACT.md wrongly listed "escrow not funded" for the milestones route
+   (4b oddity 11). That is corrected.

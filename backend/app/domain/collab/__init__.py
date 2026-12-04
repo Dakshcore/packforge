@@ -9,7 +9,7 @@ status code (PORTING_NOTES.md, prompt 4a, lists which one each route uses).
 
 Values are plain dicts with the TS (camelCase) field names and key order, since
 most of them become JSON responses as they are. JavaScript behaviour the port
-depends on is in `_js.py`; its InheritedValue is exported because checkout_item
+depends on is in `_js.py` and `app/domain/shared/js.py`; its InheritedValue is exported because checkout_item
 can return one (PORTING_NOTES.md, prompt 4a, oddity 1).
 """
 

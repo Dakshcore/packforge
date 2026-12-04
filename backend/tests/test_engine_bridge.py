@@ -30,10 +30,14 @@ from urllib.parse import urlsplit
 import httpx
 import pytest
 
+from app.domain.cost import CostInput, estimate_cost
 from app.domain.shared import DomainError, canonical_hash, create_design_document
 from app.engine import AiProviderError, AiProviderMisconfigured, EngineUnavailable, HttpEngineClient
 from tests.dbtools import REPO_ROOT
 from tests.helpers import load_fixture
+from tests.test_cost import MODEL as COST_MODEL
+from tests.test_cost import encode as encode_cost
+from tests.test_cost import expected as expected_cost
 from tests.test_shared_fixtures import node_runs_typescript
 
 SERVER = REPO_ROOT / "services" / "engine-bridge" / "server.mts"
@@ -731,3 +735,21 @@ async def test_provider_from_env(bridge: Bridge) -> None:
     assert (await copy_only.generate_panel_artwork(art)).svg == (await mock.generate_panel_artwork(art)).svg
     await copy_only.aclose()
     await mock.aclose()
+
+
+# --- the cost model through the real engine (prompts 4c and 5 together) ---
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in COST_MODEL["estimate"] if case["engineCalled"]], ids=lambda case: case["name"]
+)
+async def test_cost_estimates_through_the_bridge_match_typescript(
+    engine: HttpEngineClient, case: dict[str, Any]
+) -> None:
+    """tests/test_cost.py checks the cost maths with recorded areas; this asks the running engine instead."""
+    cost_input = CostInput.model_validate(json.loads(case["input"]))
+    try:
+        result = {"result": encode_cost(await estimate_cost(cost_input, engine))}
+    except DomainError as error:
+        result = {"throws": str(error)}
+    assert result == expected_cost(case)

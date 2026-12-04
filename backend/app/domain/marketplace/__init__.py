@@ -1,13 +1,13 @@
 """Port of packages/marketplace: factory verification, matching, and the RFQ -> quote ->
 sample -> production order state machines. Mirrors packages/marketplace/src/index.ts,
 which re-exports every module, so `from app.domain.marketplace import match_factories`
-works. `commission_inr` comes from packages/collab/src/billing.ts (see commission.py).
+works. The award commission is not here: as in TS it lives with billing, in
+app.domain.collab (`commission_inr`), and the marketplace routes import it from there.
 
 Objects are plain dicts with the TS camelCase keys (types.py explains why).
 Refused actions raise app.domain.shared.DomainError with the TS message.
 """
 
-from app.domain.marketplace.commission import commission_inr
 from app.domain.marketplace.matching import (
     LatLng,
     MatchRequest,
@@ -80,7 +80,6 @@ __all__ = [
     "admin_verify",
     "advance_milestone",
     "award_quote",
-    "commission_inr",
     "deliver_sample",
     "explain_match",
     "fund_escrow",

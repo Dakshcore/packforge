@@ -1,4 +1,4 @@
-"""The JavaScript-behaviour helpers in app/domain/marketplace/_js.py."""
+"""The JavaScript-behaviour helpers the marketplace code uses (marketplace/_js.py and shared/js.py)."""
 
 import math
 
@@ -7,15 +7,11 @@ import pytest
 from app.domain.marketplace._js import (
     js_asin,
     js_cos,
-    js_divide,
-    js_math_max,
-    js_math_min,
-    js_number,
     js_sin,
     js_sort,
     js_sqrt,
-    js_trim,
 )
+from app.domain.shared.js import js_div, js_double, js_math_max, js_math_min, js_trim
 
 
 def is_negative_zero(x: float) -> bool:
@@ -35,14 +31,14 @@ def test_math_functions_return_nan_instead_of_raising() -> None:
 
 
 def test_divide_by_zero() -> None:
-    assert js_divide(1, 0) == math.inf
-    assert js_divide(-1, 0) == -math.inf
-    assert js_divide(1, -0.0) == -math.inf
-    assert js_divide(-1, -0.0) == math.inf
-    assert math.isnan(js_divide(0, 0))
-    assert math.isnan(js_divide(math.nan, 0))
-    assert js_divide(math.inf, 0) == math.inf
-    assert js_divide(1, 4) == 0.25
+    assert js_div(1, 0) == math.inf
+    assert js_div(-1, 0) == -math.inf
+    assert js_div(1, -0.0) == -math.inf
+    assert js_div(-1, -0.0) == math.inf
+    assert math.isnan(js_div(0, 0))
+    assert math.isnan(js_div(math.nan, 0))
+    assert js_div(math.inf, 0) == math.inf
+    assert js_div(1, 4) == 0.25
 
 
 def test_max_and_min_propagate_nan_and_order_signed_zeros() -> None:
@@ -60,11 +56,11 @@ def test_max_and_min_propagate_nan_and_order_signed_zeros() -> None:
 
 
 def test_number_rounds_big_integers_like_javascript() -> None:
-    assert js_number(9007199254740993) == 9007199254740992.0
-    assert js_number(28) == 28.0
-    assert js_number(10**400) == math.inf
+    assert js_double(9007199254740993) == 9007199254740992.0
+    assert js_double(28) == 28.0
+    assert js_double(10**400) == math.inf
     with pytest.raises(TypeError):
-        js_number(True)
+        js_double(True)
 
 
 @pytest.mark.parametrize(

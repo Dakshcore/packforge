@@ -29,9 +29,15 @@ from app.domain.cost import (
     substrates_json,
     sustainability_score,
 )
-from app.domain.cost._js import OBJECT_PROTOTYPE_KEYS, js_div, js_math_max, js_math_min
 from app.domain.shared import DomainError
-from app.domain.shared.js import js_number_to_string, js_stringify
+from app.domain.shared.js import (
+    OBJECT_PROTOTYPE_KEYS,
+    js_div,
+    js_math_max,
+    js_math_min,
+    js_number_to_string,
+    js_stringify,
+)
 from tests.helpers import load_fixture
 
 MATERIALS = load_fixture("cost_materials.json")
@@ -254,3 +260,12 @@ def test_sustainability_matches_typescript(case: dict[str, Any]) -> None:
 def test_material_swap_matches_typescript(case: dict[str, Any]) -> None:
     base = SwapBaseline.model_validate(json.loads(case["base"]))
     assert outcome(lambda: material_swap(base, case["candidate"])) == expected(case)
+
+
+def test_the_engine_client_provides_what_the_cost_model_needs() -> None:
+    """CostEngine (here) and app.engine's EngineClient were written in parallel; keep them in step."""
+    import inspect
+
+    from app.engine import EngineClient
+
+    assert inspect.signature(CostEngine.printed_area_mm2) == inspect.signature(EngineClient.printed_area_mm2)

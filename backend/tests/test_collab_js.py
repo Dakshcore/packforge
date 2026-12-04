@@ -1,4 +1,4 @@
-"""The JavaScript helpers of the collab port (app/domain/collab/_js.py), checked against Node's output.
+"""The JavaScript helpers the collab port uses (collab/_js.py and shared/js.py), checked against Node.
 
 Fixtures come from tools/dump_collab_fixtures.mjs.
 """
@@ -9,19 +9,22 @@ import math
 import pytest
 
 from app.domain.collab._js import (
-    JS_WHITESPACE,
     OBJECT_PROTOTYPE_NAMES,
     UNDEFINED,
     InheritedValue,
     js_get,
-    js_max,
-    js_min,
-    js_number,
     js_strict_equals,
     js_string,
-    js_trim,
 )
-from app.domain.shared.js import js_number_to_string, js_truthy
+from app.domain.shared.js import (
+    JS_WHITESPACE,
+    js_json_number,
+    js_math_max,
+    js_math_min,
+    js_number_to_string,
+    js_trim,
+    js_truthy,
+)
 from tests.helpers import load_fixture
 
 FIXTURE = load_fixture("collab_js.json")
@@ -92,19 +95,19 @@ def test_strict_equals_with_undefined_and_identity() -> None:
 @pytest.mark.parametrize("case", FIXTURE["minMax"], ids=lambda case: f"{case['a']},{case['b']}")
 def test_max_and_min_match_node(case: dict) -> None:
     a, b = number(case["a"]), number(case["b"])
-    assert exact(js_max(a, b)) == case["max"]
-    assert exact(js_min(a, b)) == case["min"]
+    assert exact(js_math_max(a, b)) == case["max"]
+    assert exact(js_math_min(a, b)) == case["min"]
 
 
 @pytest.mark.parametrize("case", FIXTURE["responseNumbers"], ids=lambda case: case["spelling"])
 def test_js_number_makes_json_dumps_write_what_json_stringify_writes(case: dict) -> None:
     """What FastAPI would write for the value (json.dumps), against Express (JSON.stringify).
 
-    Exception, which js_number cannot fix: below 0.0001 Python writes e-notation
+    Exception, which js_json_number cannot fix: below 0.0001 Python writes e-notation
     with a two-digit exponent ("1e-05", "1e-07") where JavaScript writes
     "0.00001" and "1e-7". Same number, different text.
     """
-    value = js_number(float(case["spelling"]))
+    value = js_json_number(float(case["spelling"]))
     if 0 < abs(value) < 1e-4:
         assert json.loads(json.dumps(value)) == json.loads(case["json"])
     else:
@@ -112,10 +115,10 @@ def test_js_number_makes_json_dumps_write_what_json_stringify_writes(case: dict)
 
 
 def test_js_number_leaves_ints_and_non_finite_alone() -> None:
-    assert js_number(5) == 5 and type(js_number(5)) is int
-    assert math.isnan(js_number(math.nan))
-    assert js_number(math.inf) == math.inf
-    assert type(js_number(6.3)) is float
+    assert js_json_number(5) == 5 and type(js_json_number(5)) is int
+    assert math.isnan(js_json_number(math.nan))
+    assert js_json_number(math.inf) == math.inf
+    assert type(js_json_number(6.3)) is float
 
 
 def test_js_get_finds_own_entries_then_inherited_names() -> None:
@@ -130,3 +133,9 @@ def test_js_get_finds_own_entries_then_inherited_names() -> None:
     assert isinstance(proto, InheritedValue) and proto == {}
     # Truthy in JavaScript, even the empty one: never test it with Python's `not`.
     assert js_truthy(proto)
+
+
+def test_inherited_names_match_the_shared_list() -> None:
+    from app.domain.shared.js import OBJECT_PROTOTYPE_KEYS
+
+    assert set(OBJECT_PROTOTYPE_NAMES) == OBJECT_PROTOTYPE_KEYS

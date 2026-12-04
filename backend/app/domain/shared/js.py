@@ -11,13 +11,29 @@ messages, so the ported code uses the helpers here instead:
     String(n), "x" + n             js_number_to_string(n)    str(45.0) == "45.0", str(1e16) == "1e+16"
     JSON.parse(JSON.stringify(v))  js_clone(v)               copy.deepcopy keeps -0.0, big ints, 45.0 floats
     s.length                       js_length(s)              len("😀") == 1, but JavaScript says 2
+    s.trim()                       js_trim(s)                str.strip() removes a different set of characters
     Math.round(x)                  js_math_round(x)          round(2.5) == 2 in Python, Math.round(2.5) == 3
+    Math.max(a, b)                 js_math_max(a, b)         max(0, nan) is 0 in Python; JavaScript gives NaN
+    Math.min(a, b)                 js_math_min(a, b)         the same for min
+    a / b                          js_div(a, b)              1 / 0 raises ZeroDivisionError in Python;
+                                                             JavaScript gives Infinity
+    arithmetic on a number         js_double(x)              Python ints are exact at any size; JavaScript
+                                                             rounds every number to a 64-bit float
+    a number in a response         js_json_number(x)         FastAPI writes 80.0 as "80.0";
+                                                             Express writes "80"
+    obj[key] on an object literal  OBJECT_PROTOTYPE_KEYS     JavaScript objects also "have" constructor,
+                                                             toString, ... (inherited names)
     if (v)                         js_truthy(v)              {} and [] are false in Python, true in JavaScript
 
 The values these work on are what Python's `json.loads` produces: dict, list,
 str, int, float, bool and None.
+
+Helpers that only one package needs stay in that package's `_js.py`
+(collab: undefined and inherited-name lookups; marketplace: Math.sin and
+friends, and sorting with a comparator).
 """
 
+import json
 import math
 import re
 import sys
@@ -111,6 +127,68 @@ def js_math_round(x: float) -> float:
     return float(result)
 
 
+def js_double(value: int | float) -> float:
+    """The value as a JavaScript number: always a float, huge ints rounded (or infinite) like JavaScript.
+
+    Python multiplies ints exactly; JavaScript rounds after every step once a
+    result passes 2**53. Converting the inputs first makes every step of the
+    arithmetic round exactly as JavaScript's does.
+    """
+    return float(to_js_number(value))
+
+
+def js_div(a: float, b: float) -> float:
+    """a / b with JavaScript's answers for division by zero: 1/0 is Infinity, -1/0 -Infinity, 0/0 NaN."""
+    if b != 0 or math.isnan(b):
+        return a / b
+    if a == 0 or math.isnan(a):
+        return math.nan
+    # x / ±0 is ±Infinity; the sign is the product of the two signs (-0 counts as negative).
+    return math.copysign(math.inf, a) * math.copysign(1.0, b)
+
+
+def js_math_max(*values: float) -> float:
+    """Math.max: NaN if any argument is NaN; +0 counts as larger than -0.
+
+    Python's max() answers depend on argument order when a NaN is involved.
+    """
+    result = -math.inf
+    for value in values:
+        if math.isnan(value):
+            return math.nan
+        if value > result or (value == 0 and result == 0 and math.copysign(1.0, value) > 0):
+            result = value
+    return result
+
+
+def js_math_min(*values: float) -> float:
+    """Math.min: NaN if any argument is NaN; -0 counts as smaller than +0."""
+    result = math.inf
+    for value in values:
+        if math.isnan(value):
+            return math.nan
+        if value < result or (value == 0 and result == 0 and math.copysign(1.0, value) < 0):
+            result = value
+    return result
+
+
+def js_json_number(value: int | float) -> int | float:
+    """The number as JSON.parse(JSON.stringify(x)) gives it back: whole-looking floats become ints.
+
+    JavaScript has one number type, so `Math.round(x) / 10` is just 80 and
+    Express writes `80`. In Python it is the float 80.0, which FastAPI writes
+    as `80.0`. Results that end up in responses go through this so both APIs
+    write the same text, whatever the size: 1e20 becomes the int
+    100000000000000000000 (JavaScript prints all its digits), 1e21 stays a
+    float (JavaScript prints "1e+21", and so does Python). -0.0 becomes 0, as
+    JSON.stringify writes -0 as 0. NaN and Infinity are left alone: JSON has
+    no spelling for them (PORTING_NOTES.md, prompt 3, "Numbers").
+    """
+    if isinstance(value, float) and math.isfinite(value):
+        return json.loads(js_number_to_string(value))
+    return value
+
+
 # --- strings ---
 
 
@@ -125,6 +203,27 @@ def utf16_units(text: str) -> array:
 def js_length(text: str) -> int:
     """JavaScript's string.length: counts UTF-16 units, so an emoji counts as 2."""
     return len(text.encode("utf-16-le", "surrogatepass")) // 2
+
+
+# What String.prototype.trim() removes: the ECMAScript WhiteSpace and
+# LineTerminator characters. Python's str.strip() differs: it also removes
+# U+001C..U+001F and U+0085 (NEL), and it keeps U+FEFF (the byte order mark).
+# Checked against Node for every UTF-16 unit by the collab_js.json and
+# rules_legal_metrology.json fixtures.
+_JS_WHITESPACE_CODE_POINTS = (
+    0x09, 0x0A, 0x0B, 0x0C, 0x0D,  # tab, line feed, vertical tab, form feed, carriage return
+    0x20, 0xA0, 0x1680,  # space, no-break space, Ogham space mark
+    *range(0x2000, 0x200B),  # en quad ... hair space
+    0x2028, 0x2029,  # line separator, paragraph separator
+    0x202F, 0x205F, 0x3000,  # narrow no-break, medium mathematical, ideographic space
+    0xFEFF,  # byte order mark (zero width no-break space)
+)  # fmt: skip
+JS_WHITESPACE = "".join(map(chr, _JS_WHITESPACE_CODE_POINTS))
+
+
+def js_trim(text: str) -> str:
+    """String.prototype.trim()."""
+    return text.strip(JS_WHITESPACE)
 
 
 # JSON.stringify escapes these and writes everything else as-is.
@@ -149,6 +248,19 @@ def js_quote(text: str) -> str:
 
 # --- objects ---
 
+
+# Every name a plain JavaScript object inherits from Object.prototype
+# (Object.getOwnPropertyNames(Object.prototype)). `table[name]` finds these on
+# any object literal, so in the TS code `SUBSTRATES["constructor"]` is truthy
+# and `"toString" in obj` is true. Checked against Node by the collab_js.json
+# and cost_materials.json fixtures.
+OBJECT_PROTOTYPE_KEYS = frozenset(
+    {
+        "constructor", "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toLocaleString",
+        "toString", "valueOf", "__proto__", "__defineGetter__", "__defineSetter__", "__lookupGetter__",
+        "__lookupSetter__",
+    }
+)  # fmt: skip
 
 _ARRAY_INDEX = re.compile(r"0|[1-9][0-9]{0,9}")
 
@@ -229,8 +341,6 @@ def js_clone(value: Any) -> Any:
     Besides copying, it normalises values the way JavaScript would: 45.0 becomes
     45, -0.0 becomes 0, NaN becomes None, and integer-like keys move first.
     """
-    import json
-
     return json.loads(js_stringify(value))
 
 

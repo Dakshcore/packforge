@@ -20,10 +20,9 @@ response with app.domain.shared.js.js_stringify.
 import math
 from typing import Any, Protocol, TypedDict
 
-from app.domain.cost._js import OBJECT_PROTOTYPE_KEYS, js_div, js_double
 from app.domain.cost.materials import lookup_substrate
 from app.domain.shared import DomainError, JsNumber
-from app.domain.shared.js import js_math_round
+from app.domain.shared.js import OBJECT_PROTOTYPE_KEYS, js_div, js_double, js_math_round
 from app.schema import ApiModel
 
 

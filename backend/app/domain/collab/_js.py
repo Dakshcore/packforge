@@ -1,24 +1,20 @@
-"""JavaScript behaviour the collab port needs, beyond what app.domain.shared.js already has.
+"""JavaScript behaviour only the collab port needs (the shared helpers are in app/domain/shared/js.py).
 
     JavaScript              Python here              why not the obvious Python
     undefined               UNDEFINED / missing key  Python has one None; JavaScript has null AND undefined
     PLANS[code]             js_get(PLANS, code)      JS objects also "have" constructor, toString, ...
     String(v), "x " + v     js_string(v)             str(None) is "None"; JavaScript says "null"/"undefined"
-    s.trim()                js_trim(s)               str.strip() removes a slightly different set
     a === b, a !== b        js_strict_equals(a, b)   True == 1 in Python; {} === {} is false in JS
-    Math.max/Math.min(a, b) js_max(a, b), js_min     max(0, nan) is 0 in Python; Math.max(0, NaN) is NaN
-    a number in a response  js_number(x)             FastAPI writes 80.0 as "80.0"; Express writes "80"
 
 How undefined is represented: a key that JavaScript would hold as `undefined`
 is simply left out of the dict, exactly as JSON.stringify leaves it out. Where
 a function has to tell "missing" apart from null while reading a value, it
 reads with `d.get(key, UNDEFINED)`.
 
-These could move to app.domain.shared.js (see PORTING_NOTES.md, prompt 4a).
+OBJECT_PROTOTYPE_NAMES has the same keys as shared.js's OBJECT_PROTOTYPE_KEYS, plus
+the `.name` each inherited value has (tests/test_collab_js.py checks they agree).
 """
 
-import json
-import math
 from collections.abc import Mapping
 from typing import Any, Final
 
@@ -129,20 +125,6 @@ def js_string(value: Any) -> str:
     raise TypeError(f"no JavaScript string for {type(value).__name__}")
 
 
-# What String.prototype.trim removes: the WhiteSpace and LineTerminator
-# characters of the ECMAScript spec (every Unicode "Zs" space, plus tab, line
-# feed, vertical tab, form feed, carriage return, U+2028, U+2029 and the byte
-# order mark U+FEFF). Python's str.strip() differs: it also removes U+001C to
-# U+001F and U+0085, and it keeps U+FEFF. Checked against Node for every
-# character from U+0000 to U+FFFF by the collab_js.json fixture.
-JS_WHITESPACE: Final = "\t\n\v\f\r \xa0                　﻿"
-
-
-def js_trim(text: str) -> str:
-    """String.prototype.trim()."""
-    return text.strip(JS_WHITESPACE)
-
-
 # --- comparisons ---
 
 
@@ -165,41 +147,3 @@ def js_strict_equals(a: Any, b: Any) -> bool:
     if _is_number(a) and _is_number(b):
         return a == b
     return type(a) is type(b) and a == b
-
-
-def js_max(a: float, b: float) -> float:
-    """Math.max(a, b): NaN wins, and +0 counts as larger than -0. Python's max(0, nan) is 0."""
-    if math.isnan(a) or math.isnan(b):
-        return math.nan
-    if a == b == 0:
-        return b if math.copysign(1.0, a) < 0 else a
-    return a if a > b else b
-
-
-def js_min(a: float, b: float) -> float:
-    """Math.min(a, b): NaN wins, and -0 counts as smaller than +0."""
-    if math.isnan(a) or math.isnan(b):
-        return math.nan
-    if a == b == 0:
-        return a if math.copysign(1.0, a) < 0 else b
-    return a if a < b else b
-
-
-# --- numbers in responses ---
-
-
-def js_number(value: int | float) -> int | float:
-    """The number as JSON.parse(JSON.stringify(x)) gives it back: whole-looking floats become ints.
-
-    JavaScript has one number type, so `Math.round(x) / 10` is just 80 and
-    Express writes `80`. In Python it is the float 80.0, which FastAPI writes
-    as `80.0`. Results that end up in responses go through this so both APIs
-    write the same text, whatever the size: 1e20 becomes the int
-    100000000000000000000 (JavaScript prints all its digits), 1e21 stays a
-    float (JavaScript prints "1e+21", and so does Python). -0.0 becomes 0, as
-    JSON.stringify writes -0 as 0. NaN and Infinity are left alone: JSON has
-    no spelling for them (PORTING_NOTES.md, prompt 3, "Numbers").
-    """
-    if isinstance(value, float) and math.isfinite(value):
-        return json.loads(js_number_to_string(value))
-    return value

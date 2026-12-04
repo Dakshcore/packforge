@@ -11,8 +11,7 @@ the whole package is available.
 
 from typing import NotRequired, TypedDict
 
-from app.domain.collab._js import js_max, js_min, js_number
-from app.domain.shared.js import js_math_round
+from app.domain.shared.js import js_json_number, js_math_max, js_math_min, js_math_round
 
 
 class CalibrationOffset(TypedDict):
@@ -33,15 +32,15 @@ MAX_OFFSET = 0.35
 
 
 def _clamp1(v: float) -> float:
-    # Math.max/Math.min, not Python's max/min: they differ for NaN (see _js.py).
-    return js_max(-MAX_OFFSET, js_min(MAX_OFFSET, v))
+    # Math.max/Math.min, not Python's max/min: they differ for NaN (see shared/js.py).
+    return js_math_max(-MAX_OFFSET, js_math_min(MAX_OFFSET, v))
 
 
 def apply_feedback(current: CalibrationOffset, fb: ColorFeedback) -> CalibrationOffset:
     """The new offsets: an exponential moving average (newest observation 30%, history 70%), clamped."""
 
     def blend(hist: float, obs: float) -> int | float:
-        return js_number(_clamp1(hist * 0.7 + obs * 0.3))
+        return js_json_number(_clamp1(hist * 0.7 + obs * 0.3))
 
     return {
         "brightness": blend(current["brightness"], fb["observedBrightnessDelta"]),
@@ -59,6 +58,6 @@ def corrected_render(rgb: list[float], cal: CalibrationOffset) -> list[int | flo
 
     def adj(c: float) -> int | float:
         shifted = c + cal["brightness"] * 255 * (lum / 255) + (c - lum) * cal["saturation"]
-        return js_number(js_max(0, js_min(255, js_math_round(shifted))))
+        return js_json_number(js_math_max(0, js_math_min(255, js_math_round(shifted))))
 
     return [adj(rgb[0]), adj(rgb[1]), adj(rgb[2])]

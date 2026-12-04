@@ -19,7 +19,6 @@ What the functions do not check (callers must, as the TS API does):
 
 from typing import TypedDict
 
-from app.domain.marketplace._js import js_trim
 from app.domain.marketplace.types import (
     MILESTONE_ORDER,
     ProductionOrder,
@@ -29,6 +28,7 @@ from app.domain.marketplace.types import (
     SampleOrder,
 )
 from app.domain.shared.errors import DomainError
+from app.domain.shared.js import js_trim
 
 
 class Award(TypedDict):

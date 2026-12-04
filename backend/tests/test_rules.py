@@ -25,9 +25,8 @@ from app.domain.rules import (
     evaluate_legal_metrology,
     lm_min_letter_height_mm,
 )
-from app.domain.rules._js import JS_WHITESPACE, js_trim
 from app.domain.shared import DomainError
-from app.domain.shared.js import js_number_to_string, js_stringify
+from app.domain.shared.js import JS_WHITESPACE, js_number_to_string, js_stringify, js_trim
 from tests.helpers import load_fixture
 
 LEGAL_METROLOGY = load_fixture("rules_legal_metrology.json")

@@ -1048,8 +1048,10 @@ belong to the caller's org (else 403 shape A
      - factory route: owns factory
      - 409 transition:
        - fund: `"escrow already <status>"`
-       - milestones: `"escrow not funded"`, `"unknown milestone"`,
-         `"milestone already completed"`, `"milestones must follow order; next is <milestone>"`
+       - milestones: `"unknown milestone"`, `"milestone already completed"`,
+         `"milestones must follow order; next is <milestone>"`. Escrow is not
+         checked, so milestones can be completed on an unfunded order
+         (PORTING_NOTES.md, prompt 4b, oddity 11).
        - release: `"escrow not funded"`, `"release only after dispatch"`
 - **Effects:** update `escrowStatus` and `milestonesCompleted`; audit
   `order.escrow.fund` / `order.milestone` / `order.escrow.release` on

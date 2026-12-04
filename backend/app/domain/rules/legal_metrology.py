@@ -8,9 +8,8 @@ net-quantity check.
 
 import re
 
-from app.domain.rules._js import js_trim
 from app.domain.rules.core import ComplianceInput, ComplianceText, Declaration, Finding, RulePackResult
-from app.domain.shared.js import js_number_to_string, to_js_number
+from app.domain.shared.js import js_number_to_string, js_trim, to_js_number
 
 
 def lm_min_letter_height_mm(area_mm2: float) -> float:

@@ -14,9 +14,9 @@ passes and one without "x" does not.
 import re
 from typing import Literal, NotRequired, TypedDict
 
-from app.domain.collab._js import js_get, js_trim
+from app.domain.collab._js import js_get
 from app.domain.shared.errors import DomainError
-from app.domain.shared.js import js_truthy
+from app.domain.shared.js import js_trim, js_truthy
 
 AnchorKind = Literal["panel2d", "point3d"]
 
@@ -69,7 +69,7 @@ def post_comment(base: NewComment) -> Comment:
 
     Keys come out in the order of `base`, then mentions and status (`{...base, mentions, status}`).
     """
-    # JavaScript's trim(), not str.strip(): they disagree on a few characters (see _js.py).
+    # JavaScript's trim(), not str.strip(): they disagree on a few characters (see shared/js.py).
     if not js_trim(base["body"]):
         raise DomainError("comment body required")
     anchor = base["anchor"]

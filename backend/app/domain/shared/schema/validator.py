@@ -16,7 +16,7 @@ their order must match the TS output exactly. JavaScript details kept:
 import math
 from typing import Any, Literal, TypedDict
 
-from app.domain.shared.js import js_keys, js_length, js_number_to_string
+from app.domain.shared.js import OBJECT_PROTOTYPE_KEYS, js_keys, js_length, js_number_to_string
 
 
 class ValidationIssue(TypedDict):
@@ -39,19 +39,9 @@ class JsonSchemaNode(TypedDict, total=False):
     items: "JsonSchemaNode"
 
 
-# Properties every plain JavaScript object inherits from Object.prototype.
-_OBJECT_PROTOTYPE_KEYS = frozenset(
-    {
-        "constructor", "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable", "toLocaleString",
-        "toString", "valueOf", "__proto__", "__defineGetter__", "__defineSetter__", "__lookupGetter__",
-        "__lookupSetter__",
-    }
-)  # fmt: skip
-
-
 def _js_in(key: str, obj: dict[str, Any]) -> bool:
     """JavaScript's `key in obj` for a plain object."""
-    return key in obj or key in _OBJECT_PROTOTYPE_KEYS
+    return key in obj or key in OBJECT_PROTOTYPE_KEYS
 
 
 def _is_number(value: Any) -> bool:

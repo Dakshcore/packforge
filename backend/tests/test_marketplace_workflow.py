@@ -11,6 +11,7 @@ from typing import Any
 
 import pytest
 
+from app.domain.collab import commission_inr
 from app.domain.marketplace import (
     GSTIN_RE,
     MILESTONE_ORDER,
@@ -19,7 +20,6 @@ from app.domain.marketplace import (
     admin_verify,
     advance_milestone,
     award_quote,
-    commission_inr,
     deliver_sample,
     fund_escrow,
     invite_factories,

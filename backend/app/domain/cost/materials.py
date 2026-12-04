@@ -19,8 +19,8 @@ from typing import Literal
 
 from pydantic import ConfigDict
 
-from app.domain.cost._js import OBJECT_PROTOTYPE_KEYS
 from app.domain.shared import JsNumber
+from app.domain.shared.js import OBJECT_PROTOTYPE_KEYS
 from app.schema import ApiModel
 
 SubstrateFamily = Literal["paper", "board", "film", "foil-laminate"]

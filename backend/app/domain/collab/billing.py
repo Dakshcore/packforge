@@ -17,9 +17,9 @@ What status that becomes depends on the caller (see PORTING_NOTES.md, prompt 4a)
 import math
 from typing import Literal, NotRequired, TypedDict
 
-from app.domain.collab._js import UNDEFINED, InheritedValue, js_get, js_number, js_string
+from app.domain.collab._js import UNDEFINED, InheritedValue, js_get, js_string
 from app.domain.shared.errors import DomainError
-from app.domain.shared.js import js_math_round, js_number_to_string, js_truthy
+from app.domain.shared.js import js_double, js_json_number, js_math_round, js_number_to_string, js_truthy
 
 LedgerReason = Literal["generation", "render", "export", "subscription_grant", "purchase", "commission"]
 SpendReason = Literal["generation", "render", "export"]
@@ -125,12 +125,18 @@ def grant_credits(
 def commission_inr(unit_price_inr: float, qty: int, pct: float = 5) -> int | float:
     """Marketplace commission: `pct`% of the awarded order value, in rupees rounded to the paisa.
 
-    Invoiced to the factory. Same operations in the same order as the TS code
-    (price × qty × pct, then Math.round, then / 100), so the float matches.
+    Invoiced to the factory; the marketplace award route is the only caller.
+    Same operations in the same order as the TS code (price × qty × pct, then
+    Math.round, then / 100), so the float matches. The inputs become
+    JavaScript numbers first: Python multiplies big ints exactly, JavaScript
+    rounds the product once it passes 2**53. Rounding is Math.round (halves go
+    up), so exactly 2.5 paise is 3 paise. A NaN pct passes the guardrail and
+    gives NaN, as in TS.
     """
     if pct < 0 or pct > 20:
         raise DomainError("commission pct outside 0-20 guardrail")
-    return js_number(js_math_round(unit_price_inr * qty * pct) / 100)
+    product = js_double(unit_price_inr) * js_double(qty) * js_double(pct)
+    return js_json_number(js_math_round(product) / 100)
 
 
 # ---------- payments (B10, D67) ----------

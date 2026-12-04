@@ -5,8 +5,7 @@
 
 from typing import TypedDict
 
-from app.domain.collab._js import js_number
-from app.domain.shared.js import js_math_round
+from app.domain.shared.js import js_json_number, js_math_round
 
 
 class FunnelCounts(TypedDict):
@@ -32,7 +31,7 @@ def _pct(a: float, b: float) -> int | float:
     """
     if b == 0:
         return 0
-    return js_number(js_math_round((a / b) * 1000) / 10)
+    return js_json_number(js_math_round((a / b) * 1000) / 10)
 
 
 def conversion_rates(f: FunnelCounts) -> list[StageRate]:

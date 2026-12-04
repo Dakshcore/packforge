@@ -31,6 +31,18 @@ uv run --env-file ../.env python -m app              # http://localhost:4000, do
 any table), and on one it set up itself. Plain Alembic commands work too, e.g.
 `uv run --env-file ../.env alembic check` (are the models and database the same?).
 
+The engine (dielines, exports, preflight, AI) is still the TypeScript code. The
+API reaches it through a small Node server on the same machine, at
+`ENGINE_BRIDGE_URL` (default `http://127.0.0.1:4100`). Start it from the repo
+root with Node 22.18+, no `npm install` needed:
+
+```sh
+node --experimental-strip-types services/engine-bridge/server.mts
+```
+
+No route uses it yet (prompt 7 adds them); `services/engine-bridge/README.md`
+lists its endpoints.
+
 ## Test and lint
 
 ```sh
@@ -48,6 +60,10 @@ each work in their own throwaway schema inside that database and drop it after.
 
 CI runs both commands against Postgres 16 (`.github/workflows/ci.yml`, job `backend`).
 
+Tests that need Node 22.18+ skip without it: the engine bridge tests (they
+start `services/engine-bridge` themselves) and the checks that the recorded
+fixtures in `tests/fixtures/` are still what the TS code produces.
+
 ## Layout
 
 | Path | What lives there |
@@ -60,11 +76,16 @@ CI runs both commands against Postgres 16 (`.github/workflows/ci.yml`, job `back
 | `app/routers/` | one module per TS controller |
 | `app/domain/` | business rules ported from `packages/*` (no database, no HTTP) |
 | `app/domain/shared/` | design documents, the version hash, barcode maths, brief schema; `js.py` copies JavaScript behaviour |
+| `app/domain/collab/` | plans, credit packs and the ledger, payments, comments, approvals, diff and reorder, analytics, marketplace commission |
+| `app/domain/marketplace/` | factory verification, matching, RFQ / quote / sample / order / escrow state machines |
+| `app/domain/rules/` | compliance rule packs (Legal Metrology, FSSAI, EPR, GS1) and the approval gate |
+| `app/domain/cost/` | substrates, the cost model, sustainability score, material swap |
 | `app/db/` | connection pool, sessions, the 18 table models, ids |
 | `app/db/migrations/` | Alembic: one revision per Prisma migration, running Prisma's own SQL (`prisma_sql/`) |
 | `app/jobs/` | background jobs (prompt 10) |
 | `app/services/` | Clerk, Stripe, Razorpay, S3, prepress clients |
-| `app/engine/` | interface to the dieline/rendering engine (prompt 5) |
+| `app/engine/` | `EngineClient`: dielines, exports, preflight and AI, for now through the TS engine bridge |
 | `tests/` | pytest suite |
 | `tests/fixtures/` | expected results recorded from the TS code |
-| `tools/` | scripts that record those fixtures (`node tools/dump_shared_fixtures.mjs`) |
+| `tools/` | scripts that record those fixtures (`node tools/dump_<package>_fixtures.mjs`) |
+| `../services/engine-bridge/` | temporary Node server that runs the TS engine (dielines, preflight, AI) for `app/engine` |

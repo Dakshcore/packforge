@@ -25,8 +25,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.locks import advisory_xact_lock
 from app.db.models import LedgerEntry as LedgerRow
-from app.domain.collab import LedgerEntry, grant_credits, spend_credits
-from app.domain.shared.js import js_truthy
+from app.domain.collab import COST_PER_ACTION, LedgerEntry, grant_credits, spend_credits
+from app.domain.shared.js import js_number_to_string, js_truthy
 from app.errors import PlainHttpError, invalid
 
 SpendReason = Literal["generation", "render", "export"]
@@ -104,3 +104,22 @@ async def balance(session: AsyncSession, org_id: str) -> int:
     """The org's credits now: the newest row's balanceAfter, or 0 with no rows. Takes no lock."""
     last = await _latest(session, org_id)
     return last.balance_after if last else 0
+
+
+async def can_pay(session: AsyncSession, org_id: str, action: SpendReason) -> None:
+    """Refuse paid work up front when the org cannot pay: 402 (shape B), before anything runs.
+
+    canPay in apps/api/src/jobs.controller.ts. It takes no lock, so it can pass
+    and the real spend (which re-checks under the lock) can still refuse.
+    """
+    have, need = await balance(session, org_id), COST_PER_ACTION[action]
+    if have < need:
+        raise PlainHttpError(
+            402,
+            "insufficient credits: have "
+            + js_number_to_string(have)
+            + ", need "
+            + js_number_to_string(need)
+            + " for "
+            + action,
+        )

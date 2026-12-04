@@ -1558,3 +1558,32 @@ re-runs the script and checks that Clerk still decides the same way.
 - **`GET /billing/me` returns the `RequestCtx` as is.**
 - **Paid work:** call `ledger.spend` in the same session and transaction as
   the work, so a failure refunds by rolling back.
+
+## Groundwork for prompts 7, 8 and 9
+
+Prompts 7, 8 and 9 run in parallel, so the pieces they all need were written
+first, on the branch they start from:
+
+- **Responses are written like `JSON.stringify`.** `JsonResponse.render` now
+  uses `js_stringify`. 80.0 comes out as `80`, NaN and Infinity as `null`,
+  -0 as `0`, and integer-like keys come first. Every route and error body
+  goes through it, because the app sets it as the default response class.
+  (FastAPI's faster Pydantic-only path applies only to its own default
+  class.) This settles open item 1 of "Merging 4a, 4b, 4c and 5" in favour of
+  parity. Dates must already be strings: use `Timestamp`, `iso_ms()` or
+  `Model.to_row()`. Speed: about 11 ms for a 174 KB response, against about
+  1.4 ms with `json.dumps`. Worth optimising if large design documents turn
+  out to be slow.
+- `ledger.can_pay()`: the 402 pre-check before paid work (`canPay` in
+  `jobs.controller.ts`).
+- `app/design_store.py`: `load_design` / `load_doc`, which the designs,
+  production and marketplace controllers all use.
+- `app/work/`: one module per kind of paid work (directions: prompt 7;
+  exports: prompt 8; renders: prompt 10).
+- **Tests:**
+  - fixtures `api` (dev headers, `admin1` as platform admin, fresh database)
+    and `api_factory(**settings)` for changed settings;
+  - `engine_api`, with one engine bridge shared by the whole run;
+  - `who()` in `tests/helpers.py`;
+  - `tests/test_route_auth.py`, which fails if any route other than the
+    `@Public()` ones lacks authentication.

@@ -29,12 +29,33 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.domain.shared.js import js_stringify
+
 
 class JsonResponse(JSONResponse):
-    """JSON response with the same Content-Type header Express sends."""
+    """Every JSON response, written exactly as Express writes it (`res.json` = JSON.stringify).
+
+    Starlette's own JSONResponse uses Python's json.dumps, which differs where
+    clients can see it:
+      - 80.0 becomes "80.0" (JavaScript: "80"), 1e16 becomes "1e+16" ("10000000000000000");
+      - NaN and Infinity make the request fail with a 500 (JavaScript writes null);
+      - -0.0 becomes "-0.0" (JavaScript: "0");
+      - keys that look like array indexes ("10", "2") keep insertion order
+        (JavaScript lists them first, in numeric order).
+    js_stringify (app/domain/shared/js.py) reproduces JSON.stringify for the
+    plain values FastAPI hands over: dict, list, str, int, float, bool, None.
+
+    Dates must already be strings in JavaScript's format: use the Timestamp
+    type in response models, `iso_ms()`, or `Model.to_row()` for database rows.
+    A route without a response model that returns a raw datetime gets
+    FastAPI's isoformat ("2026-12-05T09:30:00.123000"), which is wrong.
+    """
 
     # Starlette only adds "; charset=utf-8" to text/* types.
     media_type = "application/json; charset=utf-8"
+
+    def render(self, content: Any) -> bytes:
+        return js_stringify(content).encode("utf-8")
 
 
 # The `error` text NestJS's built-in exceptions put in shape A. These are the

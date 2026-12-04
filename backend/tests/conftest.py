@@ -9,6 +9,8 @@ a database.
 import os
 import secrets
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
+from typing import Any
 
 import httpx
 import pytest
@@ -16,8 +18,10 @@ import pytest
 from app.config import Settings, get_settings
 from app.db.migrate import PRISMA_MIRRORED
 from app.main import create_app
-from tests.dbtools import prisma_sql, run_script, with_schema
-from tests.helpers import client_for, make_settings
+from tests.bridge import start_bridge
+from tests.dbtools import REPO_ROOT, prisma_sql, run_script, with_schema
+from tests.helpers import UNREACHABLE_ENGINE_URL, client_for, make_settings
+from tests.test_shared_fixtures import node_runs_typescript
 
 
 @pytest.fixture(autouse=True)
@@ -78,3 +82,64 @@ async def db_client(database_url: str) -> AsyncIterator[httpx.AsyncClient]:
     """Client for an app connected to the test database."""
     async with client_for(create_app(make_settings(database_url=database_url))) as c:
         yield c
+
+
+# --- the whole API, as apps/api/test/e2e.test.mjs runs it ---
+
+
+@pytest.fixture(scope="session")
+def engine_bridge_url() -> Iterator[str]:
+    """One engine bridge (services/engine-bridge) for the whole test run. Skips without Node 22.18+."""
+    if not (REPO_ROOT / "packages" / "dielines").exists():
+        pytest.skip("needs the full repository (packages/dielines)")
+    if not node_runs_typescript():
+        pytest.skip("needs Node 22.18+ to run the engine bridge")
+    bridge = start_bridge()
+    yield bridge.url
+    bridge.stop()
+
+
+ApiFactory = Callable[..., AbstractAsyncContextManager[httpx.AsyncClient]]
+
+
+@pytest.fixture
+def api_factory(tables_url: str) -> ApiFactory:
+    """Make clients for the full app on this test's fresh database.
+
+    Set up like the TS e2e test: AUTH_MODE=dev-headers, ADMIN_USER_IDS=admin1,
+    and no payment, queue, S3 or prepress settings. Keyword arguments change
+    settings, the way the TS test changes process.env:
+
+        async with api_factory(stripe_secret_key="sk_test_x") as api: ...
+
+    Engine calls fail (an unreachable bridge) unless you pass
+    `engine_bridge_url=engine_bridge_url` (the fixture), or use `engine_api`.
+    """
+
+    @asynccontextmanager
+    async def make(**overrides: Any) -> AsyncIterator[httpx.AsyncClient]:
+        values: dict[str, Any] = {
+            "database_url": tables_url,
+            "auth_mode": "dev-headers",
+            "admin_user_ids": "admin1",
+            "engine_bridge_url": UNREACHABLE_ENGINE_URL,
+        }
+        values.update(overrides)
+        async with client_for(create_app(make_settings(**values))) as client:
+            yield client
+
+    return make
+
+
+@pytest.fixture
+async def api(api_factory: ApiFactory) -> AsyncIterator[httpx.AsyncClient]:
+    """The full app with dev-header auth on a fresh database; no engine. Send `who(...)` as headers."""
+    async with api_factory() as client:
+        yield client
+
+
+@pytest.fixture
+async def engine_api(api_factory: ApiFactory, engine_bridge_url: str) -> AsyncIterator[httpx.AsyncClient]:
+    """Like `api`, with the engine bridge running (dielines, preflight, exports, AI mock)."""
+    async with api_factory(engine_bridge_url=engine_bridge_url) as client:
+        yield client

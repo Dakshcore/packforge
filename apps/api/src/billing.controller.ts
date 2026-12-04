@@ -1,8 +1,9 @@
 // Credits ledger, funnel analytics and the audit log for the caller's org.
-// No payment gateway is connected: credits are granted by a platform admin only.
+// Payments arrive through payments.controller.ts (Stripe, Razorpay webhooks);
+// a platform admin can still grant credits by hand.
 import { Body, Controller, Get, HttpCode, Param, Post } from "@nestjs/common";
 import { z } from "zod";
-import { COST_PER_ACTION, PLANS, conversionRates } from "@packforge/collab";
+import { COST_PER_ACTION, CREDIT_PACKS, PLANS, conversionRates } from "@packforge/collab";
 import { Ctx, Db, Z, audit, balance, grant, must, requireAdmin, type RequestCtx } from "./common.ts";
 
 const grantReq = z.object({ amount: z.number().int().positive().max(1_000_000), reason: z.enum(["subscription_grant", "purchase"]).default("purchase") });
@@ -18,7 +19,10 @@ export class BillingController {
   @Get("billing")
   async summary(@Ctx() ctx: RequestCtx): Promise<unknown> {
     const org = must(await this.db.org.findUnique({ where: { id: ctx.orgId } }), "org");
-    return { orgId: org.id, planCode: org.planCode, plan: PLANS[org.planCode] ?? null, credits: await balance(this.db, ctx.orgId), creditCostPerAction: COST_PER_ACTION };
+    return {
+      orgId: org.id, planCode: org.planCode, plan: PLANS[org.planCode] ?? null, subscriptionProvider: org.subscriptionProvider,
+      credits: await balance(this.db, ctx.orgId), creditCostPerAction: COST_PER_ACTION, creditPacks: Object.values(CREDIT_PACKS),
+    };
   }
 
   @Get("billing/ledger")

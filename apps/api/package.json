@@ -8,9 +8,12 @@
     "start": "node dist/main.js",
     "dev": "pnpm build && node dist/main.js",
     "db:migrate": "prisma migrate deploy",
-    "test": "pnpm build && node --test test/e2e.test.mjs"
+    "test": "pnpm build && node --test test/e2e.test.mjs",
+    "worker": "node dist/worker.js"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
     "@clerk/backend": "^3.35.1",
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
@@ -25,13 +28,18 @@
     "@packforge/rules": "workspace:*",
     "@packforge/shared": "workspace:*",
     "@prisma/client": "^6.0.0",
+    "@sentry/node": "^11.23.0",
+    "bullmq": "^6.7.12",
+    "ioredis": "^5.11.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
+    "ws": "^8.23.1",
     "zod": "^3.25.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
+    "@types/ws": "^8.18.2",
     "prisma": "^6.0.0",
     "typescript": "^5.9.0"
   }

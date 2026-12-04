@@ -77,8 +77,8 @@ export function spend(tx: Tx, orgId: string, reason: "generation" | "render" | "
     try { return spendCredits(h, orgId, reason, refId, "new"); } catch (e) { throw new HttpException(msg(e), 402); }
   });
 }
-export function grant(tx: Tx, orgId: string, reason: "subscription_grant" | "purchase", amount: number): Promise<LedgerEntry> {
-  return appendLedger(tx, orgId, h => invalid(() => grantCredits(h, orgId, reason, amount, "new")));
+export function grant(tx: Tx, orgId: string, reason: "subscription_grant" | "purchase", amount: number, refId?: string): Promise<LedgerEntry> {
+  return appendLedger(tx, orgId, h => invalid(() => grantCredits(h, orgId, reason, amount, "new", refId)));
 }
 export async function balance(db: Tx, orgId: string): Promise<number> {
   const last = await db.ledgerEntry.findFirst({ where: { orgId }, orderBy: { seq: "desc" } });
@@ -146,6 +146,42 @@ function devIdentity(req: Req): Identity {
   return { userId, orgId, role, orgName: orgId };
 }
 
+// Resolves the caller from request headers. Used by the HTTP guard and by the
+// job progress socket (jobs.socket.ts), so both accept exactly the same identities.
+export type AuthHeaders = Record<string, string | string[] | undefined>;
+export async function authenticate(db: Db, headers: AuthHeaders): Promise<RequestCtx> {
+  const req: Req = { headers };
+  const mode = process.env.AUTH_MODE;
+  let id: Identity;
+  if (mode === "clerk") id = await clerkIdentity(req);
+  else if (mode === "dev-headers" && process.env.NODE_ENV !== "production") id = devIdentity(req);
+  else throw new UnauthorizedException("authentication is not configured (set AUTH_MODE=clerk; AUTH_MODE=dev-headers works outside production only)");
+  // Clerk is the source of truth for membership and role, so its value is synced on every
+  // request. Dev headers keep the first role they were seen with and cannot move orgs.
+  const user = await ensureUser(db, id, mode === "clerk");
+  if (user.orgId !== id.orgId) throw new ForbiddenException("user does not belong to this org");
+  return { userId: id.userId, orgId: id.orgId, role: user.role as Role, isAdmin: envList("ADMIN_USER_IDS").includes(id.userId) };
+}
+
+// First sight of an org creates it on the FREE plan and grants its credits.
+async function ensureUser(db: Db, id: Identity, sync: boolean): Promise<{ orgId: string; role: string }> {
+  const { userId, orgId, role } = id;
+  const existing = await db.user.findUnique({ where: { id: userId } });
+  if (existing && (!sync || (existing.orgId === orgId && existing.role === role))) return existing;
+  return db.$transaction(async tx => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"org:" + orgId}))`;
+    const again = await tx.user.findUnique({ where: { id: userId } });
+    if (again && !sync) return again;
+    const org = await tx.org.findUnique({ where: { id: orgId } });
+    if (!org) {
+      await tx.org.create({ data: { id: orgId, name: id.orgName } });
+      await grant(tx, orgId, "subscription_grant", PLANS.FREE!.monthlyCredits);
+    }
+    if (again) return tx.user.update({ where: { id: userId }, data: { orgId, role } });
+    return tx.user.create({ data: { id: userId, orgId, role } });
+  });
+}
+
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(private readonly db: Db, private readonly reflector: Reflector) {}
@@ -153,35 +189,7 @@ export class AuthGuard implements CanActivate {
   async canActivate(ec: ExecutionContext): Promise<boolean> {
     if (this.reflector.getAllAndOverride<boolean>("public", [ec.getHandler(), ec.getClass()])) return true;
     const req = ec.switchToHttp().getRequest<Req>();
-    const mode = process.env.AUTH_MODE;
-    let id: Identity;
-    if (mode === "clerk") id = await clerkIdentity(req);
-    else if (mode === "dev-headers" && process.env.NODE_ENV !== "production") id = devIdentity(req);
-    else throw new UnauthorizedException("authentication is not configured (set AUTH_MODE=clerk; AUTH_MODE=dev-headers works outside production only)");
-    // Clerk is the source of truth for membership and role, so its value is synced on every
-    // request. Dev headers keep the first role they were seen with and cannot move orgs.
-    const user = await this.ensure(id, mode === "clerk");
-    if (user.orgId !== id.orgId) throw new ForbiddenException("user does not belong to this org");
-    req.ctx = { userId: id.userId, orgId: id.orgId, role: user.role as Role, isAdmin: envList("ADMIN_USER_IDS").includes(id.userId) };
+    req.ctx = await authenticate(this.db, req.headers);
     return true;
-  }
-
-  // First sight of an org creates it on the FREE plan and grants its credits.
-  private async ensure(id: Identity, sync: boolean): Promise<{ orgId: string; role: string }> {
-    const { userId, orgId, role } = id;
-    const existing = await this.db.user.findUnique({ where: { id: userId } });
-    if (existing && (!sync || (existing.orgId === orgId && existing.role === role))) return existing;
-    return this.db.$transaction(async tx => {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"org:" + orgId}))`;
-      const again = await tx.user.findUnique({ where: { id: userId } });
-      if (again && !sync) return again;
-      const org = await tx.org.findUnique({ where: { id: orgId } });
-      if (!org) {
-        await tx.org.create({ data: { id: orgId, name: id.orgName } });
-        await grant(tx, orgId, "subscription_grant", PLANS.FREE!.monthlyCredits);
-      }
-      if (again) return tx.user.update({ where: { id: userId }, data: { orgId, role } });
-      return tx.user.create({ data: { id: userId, orgId, role } });
-    });
   }
 }

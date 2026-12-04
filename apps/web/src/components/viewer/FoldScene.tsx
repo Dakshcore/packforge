@@ -1,8 +1,9 @@
 "use client";
 
 // FoldScene: builds one mesh per dieline panel and applies the SAME fold
-// solver used by tests and GLB export (Law #4). UVs map the sheet 1:1 so an
-// artwork texture projected onto the sheet lands exactly on the panels.
+// solver used by tests and GLB export (Law #4). UVs map the sheet 1:1 so the
+// flat-sheet artwork texture (composeSheetSvg + useSvgTexture) lands exactly
+// on the panels.
 
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -23,12 +24,11 @@ function triFan(poly: Vec2[]): number[] {
   return out;
 }
 
-export function usePanelMeshes(graph: PanelGraph, textureUrl?: string) {
+export function usePanelMeshes(graph: PanelGraph) {
   return useMemo(() => {
     const b = sheetBounds(graph);
     const group = new THREE.Group();
-    const meshes: THREE.Mesh[] = [];
-    const texture = textureUrl ? new THREE.TextureLoader().load(textureUrl) : null;
+    const meshes: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[] = [];
     for (const panel of graph.panels) {
       const pos = triFan(panel.polygon);
       const uvs: number[] = [];
@@ -40,24 +40,35 @@ export function usePanelMeshes(graph: PanelGraph, textureUrl?: string) {
       geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
       geo.computeVertexNormals();
       const mat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(ROLE_COLORS[panel.role] ?? "#ddd5c2"),
-        map: texture, side: THREE.DoubleSide, roughness: 0.85, metalness: 0.05,
+        color: new THREE.Color(roleColor(panel.role)),
+        side: THREE.DoubleSide, roughness: 0.85, metalness: 0.05,
       });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.matrixAutoUpdate = false;
       mesh.userData.panelId = panel.id;
+      mesh.userData.role = panel.role;
       meshes.push(mesh);
       group.add(mesh);
     }
     return { group, meshes };
-  }, [graph, textureUrl]);
+  }, [graph]);
 }
 
-export function FoldedPanels({ graph, fold, exploded, textureUrl, onPanelClick }: {
-  graph: PanelGraph; fold: number; exploded: boolean; textureUrl?: string;
+function roleColor(role: string): string { return ROLE_COLORS[role] ?? "#ddd5c2"; }
+
+export function FoldedPanels({ graph, fold, exploded, texture, onPanelClick }: {
+  graph: PanelGraph; fold: number; exploded: boolean; texture?: THREE.Texture | null;
   onPanelClick?: (panelId: string, point: [number, number, number]) => void;
 }) {
-  const { group, meshes } = usePanelMeshes(graph, textureUrl);
+  const { group, meshes } = usePanelMeshes(graph);
+  // Artwork texture replaces the role colours; without one the board shows.
+  useEffect(() => {
+    for (const mesh of meshes) {
+      mesh.material.map = texture ?? null;
+      mesh.material.color.set(texture ? "#ffffff" : roleColor(mesh.userData.role as string));
+      mesh.material.needsUpdate = true;
+    }
+  }, [meshes, texture]);
   const ref = useRef<THREE.Group>(null);
   useEffect(() => {
     const el = ref.current;

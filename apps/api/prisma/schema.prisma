@@ -14,6 +14,9 @@ model Org {
   id        String   @id
   name      String
   planCode  String   @default("FREE")
+  // The gateway subscription that pays for planCode (D66). Null on FREE.
+  subscriptionProvider String?
+  subscriptionRef      String?
   createdAt DateTime @default(now())
   users     User[]
   projects  Project[]
@@ -107,6 +110,8 @@ model Export {
   kind              String
   watermarked       Boolean
   contentHash       String
+  // S3 object key of the artifact; null when S3 is not configured.
+  storageKey        String?
   createdById       String
   createdAt         DateTime @default(now())
 
@@ -259,4 +264,21 @@ model AuditEvent {
   createdAt  DateTime @default(now())
 
   @@index([orgId, seq])
+}
+
+// Verified payment webhooks (D66). The first unique key drops replays of the same
+// event; the second stops one payment from being applied twice under a new event id.
+model WebhookEvent {
+  seq        Int      @id @default(autoincrement())
+  provider   String   // stripe | razorpay
+  eventId    String
+  type       String
+  orgId      String?
+  paymentRef String?
+  outcome    String   // applied | ignored | rejected
+  detail     Json?
+  receivedAt DateTime @default(now())
+
+  @@unique([provider, eventId])
+  @@unique([provider, paymentRef])
 }

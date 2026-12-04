@@ -1,9 +1,11 @@
 "use client";
 // Export modal: shows the two gates for this exact version, lets the user pick
-// a file kind, and downloads what the API returns. PDF/X-4 is listed but
-// disabled because the prepress converter does not exist yet.
+// a file kind, and downloads what the API returns. When the API runs exports
+// on its job queue, the dialog shows the job's progress (D68). PDF/X-4 needs the
+// prepress service; the API refuses it (501) when that is not configured.
 import { useEffect, useRef, useState } from "react";
-import { api, errorText } from "../lib/api";
+import { errorText } from "../lib/api";
+import { runJob, stageText, type JobProgress } from "../lib/jobs";
 import { Badge, Err } from "./Shell";
 
 interface Billing { credits: number; plan: { name: string; watermarkExports: boolean } | null; creditCostPerAction: Record<string, number> }
@@ -14,6 +16,7 @@ const KINDS = [
   { kind: "DXF", label: "DXF", note: "CAD file for die-making" },
   { kind: "CF2", label: "CF2", note: "Die-cutting table format" },
   { kind: "PROOF_PDF", label: "Proof PDF", note: "Structure proof, not press-ready" },
+  { kind: "PDF_X4", label: "PDF/X-4", note: "Press-ready, through the prepress service" },
 ] as const;
 
 function download(r: ExportRes): void {
@@ -29,6 +32,7 @@ export function ExportModal(p: { designId: string; versionHash: string; complian
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [done, setDone] = useState<ExportRes | null>(null);
+  const [progress, setProgress] = useState<JobProgress | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(p.onClose);
   onCloseRef.current = p.onClose;
@@ -45,11 +49,11 @@ export function ExportModal(p: { designId: string; versionHash: string; complian
   const canPay = credits >= cost;
 
   async function go() {
-    setBusy(true); setErr(null); setDone(null);
+    setBusy(true); setErr(null); setDone(null); setProgress(null);
     try {
-      const r = await api<ExportRes>("POST", "/designs/" + p.designId + "/exports", { kind, designVersionHash: p.versionHash });
+      const r = await runJob<ExportRes>("/designs/" + p.designId + "/exports", { kind, designVersionHash: p.versionHash }, setProgress);
       download(r); setDone(r); p.onExported();
-    } catch (e) { setErr(errorText(e)); } finally { setBusy(false); }
+    } catch (e) { setErr(errorText(e)); } finally { setBusy(false); setProgress(null); }
   }
 
   return (
@@ -68,9 +72,6 @@ export function ExportModal(p: { designId: string; versionHash: string; complian
               {k.label}<small>{k.note}</small>
             </button>
           ))}
-          <button type="button" className="kind" disabled style={{ gridColumn: "1 / -1" }}>
-            PDF/X-4 (press-ready)<small>Not available yet. The prepress converter is not deployed, and PackForge does not produce a PDF that only claims to be PDF/X.</small>
-          </button>
         </div>
         <p className="note">
           Cost: {cost} credits. Balance: {credits}.
@@ -79,6 +80,7 @@ export function ExportModal(p: { designId: string; versionHash: string; complian
         <Err>{err}</Err>
         {!unlocked && <p className="note">Export is locked until both checks above are done.</p>}
         {unlocked && !canPay && <p className="note">Not enough credits for an export.</p>}
+        {busy && progress && <p className="note" role="status">{stageText(progress)}</p>}
         {done && <p className="note" role="status">Downloaded {done.filename}{done.watermarked ? " (watermarked)" : ""}. {done.creditsRemaining} credits left.</p>}
         <div className="row" style={{ justifyContent: "flex-end", marginTop: 12 }}>
           <button className="btn" ref={closeRef} onClick={p.onClose}>Close</button>

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyFeedback, correctedRender, MAX_OFFSET, reorderFromSnapshot, diffDocuments, extractMentions, postComment, resolveComment, recordApproval, latestDecision, PLANS, balanceOf, spendCredits, grantCredits, commissionInr, conversionRates } from "../src/index.ts";
+import { applyFeedback, correctedRender, MAX_OFFSET, reorderFromSnapshot, diffDocuments, extractMentions, postComment, resolveComment, recordApproval, latestDecision, PLANS, balanceOf, spendCredits, grantCredits, commissionInr, conversionRates, applyPayment, checkoutItem } from "../src/index.ts";
 import { createDesignDocument, bumpVersion, type DesignDocument } from "@packforge/shared";
 
 test("color feedback: EMA blends and clamps", () => {
@@ -70,4 +70,26 @@ test("funnel rates sane", () => {
   const rates = conversionRates({ projects: 100, designs: 80, exports: 40, rfqs: 20, quotes: 12, orders: 6 });
   assert.equal(rates[0]!.pct, 80);
   assert.equal(rates[rates.length - 1]!.pct, 50);
+});
+test("payments: packs and plans map to ledger grants and plan changes", () => {
+  const free = { planCode: "FREE", subscriptionRef: null };
+  const pack = applyPayment(free, { kind: "credit_pack", orgId: "o", packCode: "CREDITS_100", amountPaise: 49900, currency: "inr", paymentRef: "pi_1" });
+  assert.deepEqual(pack, { planCode: "FREE", subscriptionRef: null, grant: { reason: "purchase", amount: 100, refId: "pi_1" } });
+  assert.throws(() => applyPayment(free, { kind: "credit_pack", orgId: "o", packCode: "CREDITS_100", amountPaise: 100, currency: "INR", paymentRef: "pi_2" }), /price is 49900/);
+  assert.throws(() => applyPayment(free, { kind: "credit_pack", orgId: "o", packCode: "CREDITS_100", amountPaise: 49900, currency: "USD", paymentRef: "pi_3" }), /INR/);
+  assert.throws(() => applyPayment(free, { kind: "credit_pack", orgId: "o", packCode: "NOPE", amountPaise: 1, currency: "INR", paymentRef: "pi_4" }), /unknown credit pack/);
+
+  const pro = applyPayment(free, { kind: "plan_paid", orgId: "o", planCode: "PRO", subscriptionRef: "sub_1", paymentRef: "in_1" });
+  assert.deepEqual(pro, { planCode: "PRO", subscriptionRef: "sub_1", grant: { reason: "subscription_grant", amount: PLANS.PRO!.monthlyCredits, refId: "in_1" } });
+  assert.throws(() => applyPayment(free, { kind: "plan_paid", orgId: "o", planCode: "FREE", subscriptionRef: "s", paymentRef: "p" }), /not a paid plan/);
+
+  const onPro = { planCode: "PRO", subscriptionRef: "sub_2" };
+  const stale = applyPayment(onPro, { kind: "plan_ended", orgId: "o", subscriptionRef: "sub_1" });
+  assert.equal(stale.planCode, "PRO");
+  assert.match(stale.ignored ?? "", /not the org's active subscription/);
+  assert.deepEqual(applyPayment(onPro, { kind: "plan_ended", orgId: "o", subscriptionRef: "sub_2" }), { planCode: "FREE", subscriptionRef: null });
+
+  assert.throws(() => checkoutItem(), /exactly one/);
+  assert.throws(() => checkoutItem("CREDITS_100", "PRO"), /exactly one/);
+  assert.equal(grantCredits([], "o", "purchase", 5, "e1", "pi_9")[0]!.refId, "pi_9");
 });

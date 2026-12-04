@@ -1,12 +1,15 @@
 // Stateless endpoints: template catalogue, dieline instantiation, costing,
 // sustainability and AI direction sets.
-import { Body, Controller, Get, HttpCode, Post } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, Post, Res } from "@nestjs/common";
+import type { Response } from "express";
 import { z } from "zod";
 import { REGISTRY, graphHash, instantiate, toSvg } from "@packforge/dielines";
 import { SUBSTRATES, estimateCost, materialSwap, sustainabilityScore } from "@packforge/cost";
-import { generateDirectionSet, providerFromEnv, type AiProvider } from "@packforge/ai";
+import { providerFromEnv, type AiProvider } from "@packforge/ai";
 import { PLANS, COST_PER_ACTION } from "@packforge/collab";
-import { Ctx, Db, Public, Z, audit, invalid, requireEditor, spend, type RequestCtx } from "./common.ts";
+import { Ctx, Db, Public, Z, invalid, requireEditor, type RequestCtx } from "./common.ts";
+import { Jobs } from "./jobs.ts";
+import { canPay, respond } from "./jobs.controller.ts";
 
 const params = z.record(z.number().finite());
 const dieline = z.object({ templateCode: z.string().min(1), params });
@@ -23,6 +26,7 @@ const directions = z.object({
   brandPalette: z.array(z.string()).default([]), toneWords: z.array(z.string()).default([]),
   minimalism: z.number().min(0).max(100), count: z.number().int().min(6).max(10).default(6),
   baseSeed: z.number().int().default(1),
+  async: z.boolean().default(false),
 });
 
 // AI_PROVIDER=mock (default, deterministic) or remote (Replicate artwork and/or
@@ -33,7 +37,7 @@ function aiProvider(): AiProvider {
 
 @Controller()
 export class CatalogController {
-  constructor(private readonly db: Db) {}
+  constructor(private readonly db: Db, private readonly jobs: Jobs) {}
 
   @Public() @Get("health")
   async health(): Promise<{ status: string; db: string }> {
@@ -83,17 +87,14 @@ export class CatalogController {
     });
   }
 
-  // Costs "generation" credits; refused with 402 when the org cannot pay.
+  // Costs "generation" credits; refused with 402 when the org cannot pay. Runs on
+  // the job queue when REDIS_URL is set (async: true answers 202 + job id, D68).
   @Post("ai/directions") @HttpCode(200)
-  async directions(@Ctx() ctx: RequestCtx, @Body(new Z(directions)) b: z.infer<typeof directions>): Promise<unknown> {
+  async directions(@Ctx() ctx: RequestCtx, @Body(new Z(directions)) b: z.infer<typeof directions>, @Res({ passthrough: true }) res: Response): Promise<unknown> {
     requireEditor(ctx);
-    const provider = aiProvider();
-    const set = await generateDirectionSet(provider, b);
-    const entry = await this.db.$transaction(async tx => {
-      const e = await spend(tx, ctx.orgId, "generation", "directions:" + b.baseSeed);
-      await audit(tx, ctx, "ai.directions", "Org", ctx.orgId, { provider: provider.name, count: set.length });
-      return e;
-    });
-    return { provider: provider.name, directions: set, creditsRemaining: entry.balanceAfter };
+    aiProvider(); // a misconfigured provider fails before anything is queued
+    await canPay(this.db, ctx.orgId, "generation");
+    const { async, ...request } = b;
+    return respond(res, await this.jobs.run("directions", { ctx, request }, !async));
   }
 }

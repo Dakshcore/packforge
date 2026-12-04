@@ -7,6 +7,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import http from "node:http";
+import net from "node:net";
+import { createHmac } from "node:crypto";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const base = process.env.TEST_DATABASE_URL ?? "postgresql://packforge:packforge@localhost:5432/packforge";
@@ -15,6 +17,8 @@ process.env.AUTH_MODE = "dev-headers";
 process.env.ADMIN_USER_IDS = "admin1";
 delete process.env.REGISTRY_LOOKUP;
 delete process.env.NODE_ENV;
+// B10 integrations start off; the tests below switch them on one at a time.
+for (const k of Object.keys(process.env)) if (/^(STRIPE_|RAZORPAY_|S3_|SENTRY_|QUEUE_)/.test(k) || k === "REDIS_URL") delete process.env[k];
 
 let app, url;
 
@@ -436,5 +440,454 @@ test("AUTH_MODE=clerk verifies session tokens and maps org and role", async () =
     process.env.AUTH_MODE = "dev-headers";
     delete process.env.CLERK_JWT_KEY;
     delete process.env.CLERK_AUTHORIZED_PARTIES;
+  }
+});
+
+// ---------- B10: payment webhooks, job queue, S3 storage, Sentry ----------
+async function rawPost(route, headers, raw) {
+  const res = await fetch(url + route, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: raw });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  return { status: res.status, data };
+}
+const hmac = (secret, s) => createHmac("sha256", secret).update(s).digest("hex");
+const STRIPE_SECRET = "whsec_test_e2e", RAZORPAY_SECRET = "rzp_test_whsecret";
+function stripeSigned(event, { t = Math.floor(Date.now() / 1000), secret = STRIPE_SECRET } = {}) {
+  const raw = JSON.stringify(event);
+  return [raw, { "stripe-signature": "t=" + t + ",v1=" + hmac(secret, t + "." + raw) }];
+}
+function razorpaySigned(event, eventId, secret = RAZORPAY_SECRET) {
+  const raw = JSON.stringify(event);
+  return [raw, { "x-razorpay-signature": hmac(secret, raw), "x-razorpay-event-id": eventId }];
+}
+// Collects what the API sends to Sentry, so reporting is checked without a Sentry account.
+async function sentryStub() {
+  const bodies = [];
+  const server = http.createServer((req, res) => {
+    const chunks = [];
+    req.on("data", c => chunks.push(c));
+    req.on("end", () => { bodies.push(Buffer.concat(chunks).toString("utf8")); res.writeHead(200).end("{}"); });
+  });
+  await new Promise(r => server.listen(0, "127.0.0.1", r));
+  return { bodies, dsn: "http://publickey@127.0.0.1:" + server.address().port + "/1", close: () => new Promise(r => server.close(r)) };
+}
+
+test("Stripe webhooks: signature checked, replays idempotent, credits and plan updated", async () => {
+  const h = who("u-pay", "org-pay");
+  assert.equal((await get("/billing", h)).data.credits, 30);
+  const pack = (id, extra = {}) => ({
+    id, type: "checkout.session.completed",
+    data: { object: { id: "cs_" + id, mode: "payment", payment_status: "paid", amount_total: 49900, currency: "inr", payment_intent: "pi_" + id, client_reference_id: "org-pay", metadata: { orgId: "org-pay", packCode: "CREDITS_100" }, ...extra } },
+  });
+
+  // Not configured: refused with 503 and reported to Sentry as a server-side problem.
+  const sentry = await sentryStub();
+  process.env.SENTRY_DSN = sentry.dsn;
+  const Sentry = await import("@sentry/node");
+  const { initSentry } = await import("../dist/sentry.js");
+  try {
+    assert.equal(initSentry("api-test"), true);
+    const off = await rawPost("/webhooks/stripe", {}, JSON.stringify(pack("evt_off")));
+    assert.equal(off.status, 503);
+    assert.match(off.data.message, /STRIPE_WEBHOOK_SECRET/);
+    assert.equal((await get("/projects")).status, 401);
+    await Sentry.flush(5000);
+    assert.ok(sentry.bodies.some(b => b.includes("STRIPE_WEBHOOK_SECRET")), "the 503 reached Sentry");
+    assert.ok(!sentry.bodies.some(b => b.includes("x-user-id and x-org-id")), "4xx responses are not reported");
+  } finally {
+    await Sentry.close(2000);
+    delete process.env.SENTRY_DSN;
+    await sentry.close();
+  }
+
+  process.env.STRIPE_WEBHOOK_SECRET = STRIPE_SECRET;
+  try {
+    // Unsigned, wrongly signed, tampered and stale payloads are all refused with 400.
+    const unsigned = await rawPost("/webhooks/stripe", {}, JSON.stringify(pack("evt_1")));
+    assert.equal(unsigned.status, 400);
+    assert.match(unsigned.data.message, /malformed Stripe-Signature/);
+    const [raw1, sig1] = stripeSigned(pack("evt_1"));
+    assert.equal((await rawPost("/webhooks/stripe", stripeSigned(pack("evt_1"), { secret: "whsec_wrong" })[1], raw1)).status, 400);
+    assert.equal((await rawPost("/webhooks/stripe", sig1, raw1.replace("49900", "99900"))).status, 400);
+    const stale = stripeSigned(pack("evt_1"), { t: Math.floor(Date.now() / 1000) - 600 });
+    const staleRes = await rawPost("/webhooks/stripe", stale[1], stale[0]);
+    assert.equal(staleRes.status, 400);
+    assert.match(staleRes.data.message, /tolerance/);
+    assert.equal((await get("/billing", h)).data.credits, 30, "nothing applied from refused payloads");
+
+    // Signed: applied once. The same event again is a duplicate and changes nothing.
+    const ok = await rawPost("/webhooks/stripe", sig1, raw1);
+    assert.equal(ok.status, 200, JSON.stringify(ok.data));
+    assert.equal(ok.data.outcome, "applied");
+    assert.equal(ok.data.credits, 130);
+    const again = await rawPost("/webhooks/stripe", stripeSigned(pack("evt_1"))[1], raw1);
+    assert.equal(again.status, 200);
+    assert.equal(again.data.duplicate, true);
+    // Two deliveries racing each other still apply once.
+    const [rawR, sigR] = stripeSigned(pack("evt_race"));
+    const race = await Promise.all([rawPost("/webhooks/stripe", sigR, rawR), rawPost("/webhooks/stripe", sigR, rawR)]);
+    assert.deepEqual(race.map(r => r.status), [200, 200]);
+    assert.equal(race.filter(r => r.data.outcome === "applied").length, 1, JSON.stringify(race.map(r => r.data)));
+    assert.equal((await get("/billing", h)).data.credits, 230);
+    const ledger = (await get("/billing/ledger", h)).data;
+    assert.deepEqual(ledger.filter(e => e.reason === "purchase").map(e => e.refId), ["pi_evt_1", "pi_evt_race"]);
+
+    // Signed but wrong: the amount does not match the pack price. Recorded, no credits.
+    const [rawBad, sigBad] = stripeSigned(pack("evt_bad", { amount_total: 100 }));
+    const bad = await rawPost("/webhooks/stripe", sigBad, rawBad);
+    assert.equal(bad.status, 200);
+    assert.equal(bad.data.outcome, "rejected");
+    assert.match(bad.data.reason, /price is 49900/);
+    const ghost = stripeSigned(pack("evt_ghost", { metadata: { orgId: "org-nobody", packCode: "CREDITS_100" } }));
+    assert.equal((await rawPost("/webhooks/stripe", ghost[1], ghost[0])).data.outcome, "rejected");
+
+    // Subscriptions: invoice.paid sets the plan and grants its monthly credits.
+    const invoice = (id, sub, planCode) => ({ id, type: "invoice.paid", data: { object: { id: "in_" + id, parent: { subscription_details: { subscription: sub, metadata: { orgId: "org-pay", planCode } } } } } });
+    const [rawInv, sigInv] = stripeSigned(invoice("evt_inv1", "sub_1", "PRO"));
+    const inv = await rawPost("/webhooks/stripe", sigInv, rawInv);
+    assert.equal(inv.data.outcome, "applied", JSON.stringify(inv.data));
+    let bill = (await get("/billing", h)).data;
+    assert.equal(bill.planCode, "PRO");
+    assert.equal(bill.subscriptionProvider, "stripe");
+    assert.equal(bill.credits, 730);
+    // Deleting some other subscription does not downgrade; deleting the active one does.
+    const del = (id, sub) => stripeSigned({ id, type: "customer.subscription.deleted", data: { object: { id: sub, metadata: { orgId: "org-pay" } } } });
+    const [rawOld, sigOld] = del("evt_del_old", "sub_old");
+    assert.equal((await rawPost("/webhooks/stripe", sigOld, rawOld)).data.outcome, "ignored");
+    assert.equal((await get("/billing", h)).data.planCode, "PRO");
+    const [rawDel, sigDel] = del("evt_del", "sub_1");
+    assert.equal((await rawPost("/webhooks/stripe", sigDel, rawDel)).data.outcome, "applied");
+    bill = (await get("/billing", h)).data;
+    assert.equal(bill.planCode, "FREE");
+    assert.equal(bill.credits, 730, "credits already paid for are kept");
+
+    const [rawOther, sigOther] = stripeSigned({ id: "evt_other", type: "charge.refunded", data: { object: {} } });
+    assert.equal((await rawPost("/webhooks/stripe", sigOther, rawOther)).data.outcome, "ignored");
+    const audit = (await get("/audit", h)).data;
+    assert.ok(audit.some(a => a.action === "billing.plan_paid" && a.actorId === "webhook:stripe"));
+  } finally {
+    delete process.env.STRIPE_WEBHOOK_SECRET;
+  }
+});
+
+test("Razorpay webhooks: signature checked, replays idempotent even under a new event id", async () => {
+  const h = who("u-rzp", "org-rzp");
+  assert.equal((await get("/billing", h)).data.credits, 30);
+  const orderPaid = { event: "order.paid", payload: {
+    payment: { entity: { id: "pay_1", amount: 199900, currency: "INR" } },
+    order: { entity: { id: "order_1", amount_paid: 199900, currency: "INR", notes: { orgId: "org-rzp", packCode: "CREDITS_500" } } },
+  } };
+  const [raw, sig] = razorpaySigned(orderPaid, "evt_r1");
+  assert.equal((await rawPost("/webhooks/razorpay", sig, raw)).status, 503);
+  process.env.RAZORPAY_WEBHOOK_SECRET = RAZORPAY_SECRET;
+  try {
+    const unsigned = await rawPost("/webhooks/razorpay", { "x-razorpay-event-id": "evt_r1" }, raw);
+    assert.equal(unsigned.status, 400);
+    assert.match(unsigned.data.message, /missing X-Razorpay-Signature/);
+    assert.equal((await rawPost("/webhooks/razorpay", razorpaySigned(orderPaid, "evt_r1", "wrong")[1], raw)).status, 400);
+    assert.equal((await rawPost("/webhooks/razorpay", sig, raw.replace("CREDITS_500", "CREDITS_100"))).status, 400);
+    assert.equal((await rawPost("/webhooks/razorpay", { "x-razorpay-signature": sig["x-razorpay-signature"] }, raw)).status, 400, "event id required");
+
+    const ok = await rawPost("/webhooks/razorpay", sig, raw);
+    assert.equal(ok.status, 200, JSON.stringify(ok.data));
+    assert.equal(ok.data.outcome, "applied");
+    assert.equal(ok.data.credits, 530);
+    assert.equal((await rawPost("/webhooks/razorpay", sig, raw)).data.duplicate, true);
+    // The event id header is not covered by the signature, so a replayed body under a new
+    // id must still not pay twice: the payment id is unique too.
+    const replay = await rawPost("/webhooks/razorpay", { ...sig, "x-razorpay-event-id": "evt_r1_forged" }, raw);
+    assert.equal(replay.status, 200);
+    assert.equal(replay.data.duplicate, true);
+    assert.equal((await get("/billing", h)).data.credits, 530);
+
+    const charged = { event: "subscription.charged", payload: {
+      subscription: { entity: { id: "sub_r1", notes: { orgId: "org-rzp", planCode: "BUSINESS" } } },
+      payment: { entity: { id: "pay_s1", amount: 999900, currency: "INR" } },
+    } };
+    const [rawS, sigS] = razorpaySigned(charged, "evt_r2");
+    assert.equal((await rawPost("/webhooks/razorpay", sigS, rawS)).data.outcome, "applied");
+    const bill = (await get("/billing", h)).data;
+    assert.equal(bill.planCode, "BUSINESS");
+    assert.equal(bill.subscriptionProvider, "razorpay");
+    assert.equal(bill.credits, 2530);
+    const [rawC, sigC] = razorpaySigned({ event: "subscription.cancelled", payload: { subscription: { entity: { id: "sub_r1", notes: { orgId: "org-rzp" } } } } }, "evt_r3");
+    assert.equal((await rawPost("/webhooks/razorpay", sigC, rawC)).data.outcome, "applied");
+    assert.equal((await get("/billing", h)).data.planCode, "FREE");
+  } finally {
+    delete process.env.RAZORPAY_WEBHOOK_SECRET;
+  }
+});
+
+test("checkout: Owner only, validated, 501 without gateway keys", async () => {
+  const h = who("u-co", "org-co");
+  const packs = (await get("/billing", h)).data.creditPacks;
+  assert.deepEqual(packs.map(p => p.code), ["CREDITS_100", "CREDITS_500"]);
+  assert.equal((await post("/billing/checkout", who("u-co-ed", "org-co", "Editor"), { provider: "stripe", packCode: "CREDITS_100" })).status, 403);
+  assert.equal((await post("/billing/checkout", h, { provider: "stripe" })).status, 422);
+  assert.equal((await post("/billing/checkout", h, { provider: "stripe", planCode: "FREE" })).status, 422);
+  assert.equal((await post("/billing/checkout", h, { provider: "paypal", packCode: "CREDITS_100" })).status, 400);
+  const s = await post("/billing/checkout", h, { provider: "stripe", packCode: "CREDITS_100" });
+  assert.equal(s.status, 501);
+  assert.match(s.data.message, /STRIPE_SECRET_KEY/);
+  assert.equal((await post("/billing/checkout", h, { provider: "razorpay", planCode: "PRO" })).status, 501);
+});
+
+// Needs the docker compose redis and s3 services; skipped when they are not running.
+const REDIS = process.env.TEST_REDIS_URL ?? "redis://localhost:6380";
+const S3 = process.env.TEST_S3_ENDPOINT ?? "http://localhost:9090";
+const reachable = u => new Promise(res => {
+  const { hostname, port } = new URL(u);
+  const s = net.connect(Number(port), hostname, () => { s.end(); res(true); });
+  s.on("error", () => res(false));
+  s.setTimeout(1000, () => { s.destroy(); res(false); });
+});
+const queueUp = (await reachable(REDIS)) && (await reachable(S3));
+// Own key prefix per run, so a dev API or worker on the same Redis never takes these jobs.
+const QPREFIX = "pf-test-" + process.pid + "-" + Date.now();
+
+test("job queue (BullMQ) and S3 storage for exports and renders", { skip: queueUp ? false : "redis or s3 not running (docker compose up -d redis s3)" }, async () => {
+  Object.assign(process.env, {
+    REDIS_URL: REDIS, QUEUE_PREFIX: QPREFIX, S3_BUCKET: "packforge-exports", S3_ENDPOINT: S3, S3_FORCE_PATH_STYLE: "true",
+    S3_REGION: "us-east-1", S3_ACCESS_KEY_ID: "test", S3_SECRET_ACCESS_KEY: "test",
+  });
+  const { createApp } = await import("../dist/app.js");
+  const queued = await createApp();
+  await queued.listen(0);
+  const qurl = "http://127.0.0.1:" + queued.getHttpServer().address().port;
+  const q = async (method, route, headers, body) => {
+    const res = await fetch(qurl + route, { method, headers: { ...headers, ...(body ? { "content-type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+    return { status: res.status, data: await res.json() };
+  };
+  const poll = async (jobId, h) => {
+    for (let i = 0; i < 100; i++) {
+      const s = await q("GET", "/jobs/" + jobId, h);
+      if (s.data.state === "completed" || s.data.state === "failed") return s;
+      await new Promise(r => setTimeout(r, 100));
+    }
+    throw new Error("job " + jobId + " did not finish");
+  };
+  try {
+    const h = who("u-q", "org-q");
+    const d = await makeDesign(h);
+    const rep = await post("/designs/" + d.designId + "/compliance", h, COMPLIANCE);
+    assert.equal((await post("/compliance/" + rep.data.id + "/approve", h)).status, 200);
+    assert.equal((await post("/designs/" + d.designId + "/preflight", h)).status, 201);
+
+    // Waiting export: same response as inline, plus the stored copy.
+    const svg = await q("POST", "/designs/" + d.designId + "/exports", h, { kind: "SVG" });
+    assert.equal(svg.status, 201, JSON.stringify(svg.data));
+    assert.ok(svg.data.content.includes("PackForge Free plan"));
+    assert.match(svg.data.storageKey, /^exports\/org-q\/.+\.svg$/);
+    const stored = await fetch(svg.data.downloadUrl);
+    assert.equal(stored.status, 200);
+    assert.equal(await stored.text(), svg.data.content);
+
+    // async: 202 and a job id; the result is fetched from /jobs/:id by the same org only.
+    const pdf = await q("POST", "/designs/" + d.designId + "/exports", h, { kind: "PROOF_PDF", async: true });
+    assert.equal(pdf.status, 202, JSON.stringify(pdf.data));
+    assert.equal((await q("GET", "/jobs/" + pdf.data.jobId, who("u-q2", "org-q2"))).status, 404);
+    const done = await poll(pdf.data.jobId, h);
+    assert.equal(done.data.state, "completed", JSON.stringify(done.data));
+    assert.equal(Buffer.from(done.data.result.content, "base64").subarray(0, 5).toString(), "%PDF-");
+    const link = await q("GET", "/exports/" + done.data.result.id + "/download", h);
+    assert.equal(link.status, 200);
+    assert.equal(Buffer.from(await (await fetch(link.data.url)).arrayBuffer()).subarray(0, 5).toString(), "%PDF-");
+    assert.equal((await q("GET", "/exports/" + done.data.result.id + "/download", who("u-q2", "org-q2"))).status, 404);
+
+    // Artwork render job spends "render" credits (2). Balance: 30 - 5 - 5 = 20 before it.
+    const direction = { id: "d1", name: "Bold", rationale: "r", minimalism: 40, seed: 7, palette: ["#112233", "#ffcc00"], motif: "geometric" };
+    const art = await q("POST", "/ai/artwork", h, { direction, panelId: "front", role: "front", widthMm: 90, heightMm: 150, productName: "Masala", async: true });
+    assert.equal(art.status, 202, JSON.stringify(art.data));
+    const artDone = await poll(art.data.jobId, h);
+    assert.equal(artDone.data.state, "completed", JSON.stringify(artDone.data));
+    assert.ok(artDone.data.result.svg.includes("<svg"));
+    assert.equal(artDone.data.result.creditsRemaining, 18);
+
+    // A job that fails with an HTTP error keeps its status. Not enough credits: refused before queueing.
+    const broke = who("u-q3", "org-q3");
+    for (let i = 0; i < 3; i++) assert.equal((await q("POST", "/ai/directions", broke, { productName: "x", category: "food", minimalism: 50 })).status, 200);
+    const refused = await q("POST", "/ai/artwork", broke, { direction, panelId: "front", role: "front", widthMm: 90, heightMm: 150, productName: "Masala" });
+    assert.equal(refused.status, 402);
+  } finally {
+    await queued.close();
+    for (const k of ["REDIS_URL", "QUEUE_PREFIX", "S3_BUCKET", "S3_ENDPOINT", "S3_FORCE_PATH_STYLE", "S3_REGION", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"]) delete process.env[k];
+  }
+});
+
+test("without REDIS_URL renders run inline and /jobs is not available", async () => {
+  const h = who("u-inline", "org-inline");
+  const direction = { id: "d1", name: "Bold", rationale: "r", minimalism: 40, seed: 7, palette: ["#112233"], motif: "stripe" };
+  const art = await post("/ai/artwork", h, { direction, panelId: "front", role: "front", widthMm: 90, heightMm: 150, productName: "Masala" });
+  assert.equal(art.status, 201, JSON.stringify(art.data));
+  assert.equal(art.data.creditsRemaining, 28);
+  assert.equal((await get("/jobs/123", h)).status, 404);
+  assert.equal((await post("/ai/artwork", who("u-inline-v", "org-inline", "Viewer"), { direction, panelId: "f", role: "f", widthMm: 1, heightMm: 1, productName: "x" })).status, 403);
+});
+
+// ---------- job progress socket (D68) ----------
+// A WebSocket client that keeps every message and can wait for one matching a predicate.
+function openSocket(httpUrl) {
+  const ws = new WebSocket(httpUrl.replace(/^http/, "ws") + "/ws");
+  const msgs = [];
+  const waiters = [];
+  ws.addEventListener("message", ev => {
+    const m = JSON.parse(String(ev.data));
+    msgs.push(m);
+    for (const w of [...waiters]) if (w.pred(m)) { waiters.splice(waiters.indexOf(w), 1); w.res(m); }
+  });
+  const closed = new Promise(r => ws.addEventListener("close", ev => r(ev.code)));
+  const opened = new Promise((res, rej) => { ws.addEventListener("open", res); ws.addEventListener("error", rej); });
+  const next = (pred, ms = 20000) => {
+    const hit = msgs.find(pred);
+    if (hit) return Promise.resolve(hit);
+    return new Promise((res, rej) => {
+      waiters.push({ pred, res });
+      setTimeout(() => rej(new Error("timed out; messages so far: " + JSON.stringify(msgs).slice(0, 2000))), ms).unref();
+    });
+  };
+  return { ws, msgs, opened, closed, next, send: m => ws.send(JSON.stringify(m)) };
+}
+
+test("job socket: auth is required and inline mode has no jobs to follow", async () => {
+  const anon = openSocket(url);
+  await anon.opened;
+  anon.send({ type: "subscribe", channel: "job:1" });
+  assert.match((await anon.next(m => m.type === "error")).message, /authenticate first/);
+  anon.send({ type: "auth", headers: { "x-user-id": "bad id!", "x-org-id": "o" } });
+  assert.equal(await anon.closed, 4401);
+
+  // Node clients can authenticate on the upgrade request itself. A subscribe sent at once
+  // is handled after that auth, because messages are processed in order.
+  const { WebSocket: WsClient } = createRequire(path.join(root, "package.json"))("ws");
+  const viaHeaders = new WsClient(url.replace(/^http/, "ws") + "/ws", { headers: who("u-ws-h", "org-ws-h") });
+  const got = [];
+  viaHeaders.on("message", d => got.push(JSON.parse(String(d))));
+  await new Promise((res, rej) => { viaHeaders.on("open", res); viaHeaders.on("error", rej); });
+  viaHeaders.send(JSON.stringify({ type: "subscribe", channel: "job:7" }));
+  for (let i = 0; i < 100 && got.length < 2; i++) await new Promise(r => setTimeout(r, 20));
+  assert.deepEqual(got.map(m => m.type), ["ready", "error"]);
+  assert.equal(got[0].orgId, "org-ws-h");
+  assert.match(got[1].message, /REDIS_URL/);
+  viaHeaders.close();
+
+  // Other paths are refused with 404 at once, not left open until the server timeout.
+  const t0 = Date.now();
+  const refused = await new Promise(r => {
+    const w = new WsClient(url.replace(/^http/, "ws") + "/not-ws");
+    w.on("unexpected-response", (_req, res) => r(res.statusCode));
+    w.on("error", e => r(e.message));
+    w.on("open", () => r("open"));
+  });
+  assert.equal(refused, 404);
+  assert.ok(Date.now() - t0 < 5000);
+
+  const s = openSocket(url);
+  await s.opened;
+  s.send({ type: "auth", headers: who("u-ws", "org-ws") });
+  assert.equal((await s.next(m => m.type === "ready")).orgId, "org-ws");
+  s.send("not json");
+  s.ws.send("{oops");
+  assert.match((await s.next(m => m.type === "error" && /JSON/.test(m.message))).message, /JSON/);
+  s.send({ type: "subscribe", channel: "design:1" });
+  assert.match((await s.next(m => m.channel === "design:1")).message, /job:<id>/);
+  s.send({ type: "subscribe", channel: "job:1" });
+  assert.match((await s.next(m => m.channel === "job:1")).message, /REDIS_URL/);
+  s.ws.close();
+});
+
+test("job progress over WebSocket, with the work done by a separate worker process", { skip: queueUp ? false : "redis or s3 not running (docker compose up -d redis s3)" }, async () => {
+  const require = createRequire(path.join(root, "package.json"));
+  const { NestFactory } = require("@nestjs/core");
+  Object.assign(process.env, { REDIS_URL: REDIS, QUEUE_PREFIX: QPREFIX + "-ws", QUEUE_WORKER: "off", QUEUE_WAIT_MS: "300" });
+  const { createApp, AppModule } = await import("../dist/app.js");
+  const api = await createApp(); // serves HTTP and the socket, runs no jobs
+  await api.listen(0);
+  const aurl = "http://127.0.0.1:" + api.getHttpServer().address().port;
+  const q = async (route, headers, body) => {
+    const res = await fetch(aurl + route, { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) });
+    return { status: res.status, data: await res.json() };
+  };
+  let worker = null;
+  const sockets = [];
+  try {
+    const h = who("u-ws2", "org-ws2");
+    // Nothing consumes the queue yet: async answers 202, and a waiting request gives up after QUEUE_WAIT_MS.
+    const dirs = await q("/ai/directions", h, { productName: "Chai", category: "food", minimalism: 30, async: true });
+    assert.equal(dirs.status, 202, JSON.stringify(dirs.data));
+    assert.equal(dirs.data.statusUrl, "/jobs/" + dirs.data.jobId);
+    const direction = { id: "d1", name: "Bold", rationale: "r", minimalism: 40, seed: 7, palette: ["#112233"], motif: "organic" };
+    const art = await q("/ai/artwork", h, { direction, panelId: "front", role: "front", widthMm: 90, heightMm: 150, productName: "Chai" });
+    assert.equal(art.status, 202, JSON.stringify(art.data));
+
+    const s = openSocket(aurl);
+    const other = openSocket(aurl);
+    sockets.push(s, other);
+    await Promise.all([s.opened, other.opened]);
+    s.send({ type: "auth", headers: h });
+    other.send({ type: "auth", headers: who("u-ws3", "org-ws3") });
+    await Promise.all([s.next(m => m.type === "ready"), other.next(m => m.type === "ready")]);
+    const chDirs = "job:" + dirs.data.jobId, chArt = "job:" + art.data.jobId;
+    s.send({ type: "subscribe", channel: chDirs });
+    s.send({ type: "subscribe", channel: chArt });
+    other.send({ type: "subscribe", channel: chDirs });
+    assert.equal((await s.next(m => m.type === "snapshot" && m.channel === chDirs)).data.state, "waiting");
+    assert.equal((await s.next(m => m.type === "snapshot" && m.channel === chArt)).data.state, "waiting");
+    // Another org cannot follow the job, and learns nothing about it.
+    assert.equal((await other.next(m => m.channel === chDirs)).message, "job not found");
+
+    // The credit gate checks the balance when a job is queued; the job spends when it runs.
+    // A FREE org (30 credits) can queue 4 direction sets (10 each) while nothing runs: the
+    // fourth fails in the worker with 402, and the socket reports that status.
+    const poor = who("u-ws4", "org-ws4");
+    const poorIds = [];
+    for (let i = 0; i < 4; i++) {
+      const r = await q("/ai/directions", poor, { productName: "x", category: "food", minimalism: 50, baseSeed: i, async: true });
+      assert.equal(r.status, 202, JSON.stringify(r.data));
+      poorIds.push(r.data.jobId);
+    }
+    const p = openSocket(aurl);
+    sockets.push(p);
+    await p.opened;
+    p.send({ type: "auth", headers: poor });
+    await p.next(m => m.type === "ready");
+    for (const id of poorIds) p.send({ type: "subscribe", channel: "job:" + id });
+
+    // Start the worker: progress and the result arrive through Redis on the API's socket.
+    delete process.env.QUEUE_WORKER;
+    worker = await NestFactory.createApplicationContext(AppModule, { logger: ["error"] });
+    const doneDirs = await s.next(m => m.channel === chDirs && (m.type === "completed" || m.type === "failed"));
+    assert.equal(doneDirs.type, "completed", JSON.stringify(doneDirs));
+    assert.equal(doneDirs.data.result.directions.length, 6);
+
+    const doneArt = await s.next(m => m.channel === chArt && (m.type === "completed" || m.type === "failed"));
+    assert.equal(doneArt.type, "completed", JSON.stringify(doneArt));
+    assert.ok(doneArt.data.result.svg.includes("<svg"));
+    // 30 credits, minus 10 for directions and 2 for artwork; the jobs may finish in either order.
+    assert.equal(Math.min(doneDirs.data.result.creditsRemaining, doneArt.data.result.creditsRemaining), 18);
+
+    // Progress came before the terminal message, in order, ending at the "saving" stage.
+    const steps = s.msgs.filter(m => m.type === "progress" && m.channel === chDirs).map(m => m.data);
+    assert.deepEqual(steps.map(p => p.stage), ["generating", "saving"]);
+    assert.ok(steps.every((p, i) => i === 0 || p.percent > steps[i - 1].percent));
+    assert.ok(s.msgs.indexOf(doneDirs) > s.msgs.findLastIndex(m => m.type === "progress" && m.channel === chDirs));
+    assert.equal(other.msgs.filter(m => m.type === "progress" || m.type === "completed").length, 0);
+
+    // Subscribing after the job finished gives the snapshot and the terminal message at once.
+    s.send({ type: "subscribe", channel: chDirs });
+    const late = await s.next(m => m.type === "completed" && m.channel === chDirs && m !== doneDirs);
+    assert.equal(late.data.result.directions.length, 6);
+    assert.equal(late.data.progress.stage, "saving");
+
+    const ends = await Promise.all(poorIds.map(id => p.next(m => m.channel === "job:" + id && (m.type === "completed" || m.type === "failed"))));
+    assert.deepEqual(ends.map(m => m.type).sort(), ["completed", "completed", "completed", "failed"]);
+    const failed = ends.find(m => m.type === "failed");
+    assert.equal(failed.data.error.status, 402, JSON.stringify(failed));
+    assert.match(failed.data.error.message, /insufficient credits/);
+  } finally {
+    for (const s of sockets) s.ws.close();
+    await worker?.close();
+    await api.close();
+    for (const k of ["REDIS_URL", "QUEUE_PREFIX", "QUEUE_WORKER", "QUEUE_WAIT_MS"]) delete process.env[k];
   }
 });

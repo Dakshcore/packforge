@@ -19,5 +19,23 @@ services:
       - "8100:8100"
     volumes:
       - ./services/prepress/icc:/icc:ro
+  # BullMQ queue for render and export jobs. Set REDIS_URL=redis://localhost:6380.
+  # Host port 6380 so it does not clash with another Redis on 6379.
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - packforge-redis:/data
+  # S3-compatible mock for export artifacts (development only). Accepts any credentials.
+  # Set S3_ENDPOINT=http://localhost:9090, S3_BUCKET=packforge-exports, S3_FORCE_PATH_STYLE=true.
+  s3:
+    image: adobe/s3mock:3.12.0
+    environment:
+      initialBuckets: packforge-exports
+    ports:
+      - "9090:9090"
 volumes:
   packforge-pg:
+  packforge-redis:

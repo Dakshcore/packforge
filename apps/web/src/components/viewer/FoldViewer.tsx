@@ -7,6 +7,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Environment, Html } from "@react-three/drei";
 import * as THREE from "three";
 import { FoldedPanels } from "./FoldScene";
+import { useSvgTexture } from "./artworkTexture";
 import type { PanelGraph } from "@packforge/dielines";
 
 export interface CommentPin { panelId: string; point: [number, number, number]; text: string }
@@ -23,9 +24,12 @@ function download(name: string, data: BlobPart, type: string): void {
   URL.revokeObjectURL(a.href);
 }
 
-export function FoldViewer({ graph, readOnly, textureUrl }: {
-  graph: PanelGraph; readOnly?: boolean; textureUrl?: string;
+export function FoldViewer({ graph, readOnly, artworkSvg }: {
+  graph: PanelGraph; readOnly?: boolean;
+  /** Flat-sheet artwork from composeSheetSvg; drawn on the panels as a texture. */
+  artworkSvg?: string;
 }) {
+  const { texture, status: textureStatus } = useSvgTexture(artworkSvg);
   const [fold, setFold] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [exploded, setExploded] = useState(false);
@@ -89,7 +93,7 @@ export function FoldViewer({ graph, readOnly, textureUrl }: {
   }, [readOnly]);
 
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%" }}>
+    <div style={{ position: "relative", width: "100%", height: "100%" }} data-testid="fold-viewer" data-artwork-texture={textureStatus}>
       <Canvas
         shadows
         gl={{ preserveDrawingBuffer: true }}
@@ -101,7 +105,7 @@ export function FoldViewer({ graph, readOnly, textureUrl }: {
         <directionalLight position={[300, 500, 200]} intensity={1.1} castShadow />
         <Environment preset={ENV[env]} />
         <group ref={sceneRef}>
-          <FoldedPanels graph={graph} fold={fold} exploded={exploded} textureUrl={textureUrl} onPanelClick={addPin} />
+          <FoldedPanels graph={graph} fold={fold} exploded={exploded} texture={texture} onPanelClick={addPin} />
           {pins.map((pin, i) => (
             <mesh key={i} position={pin.point}>
               <sphereGeometry args={[4, 12, 12]} />

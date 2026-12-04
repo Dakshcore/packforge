@@ -26,7 +26,7 @@ async function clerkToken(): Promise<string | null> {
   for (let i = 0; i < 100 && !w.Clerk?.loaded; i++) await new Promise(r => setTimeout(r, 50));
   return (await w.Clerk?.session?.getToken()) ?? null;
 }
-async function authHeaders(): Promise<Record<string, string>> {
+export async function authHeaders(): Promise<Record<string, string>> {
   if (!CLERK_ENABLED) {
     const id = getIdentity();
     return { "x-user-id": id.userId, "x-org-id": id.orgId, "x-role": id.role };

@@ -19,6 +19,10 @@ export interface EditorStore {
   commit(mutate: (d: DesignDocument) => void): void;
   undo(): void; redo(): void;
   moveText(id: string, x: number, y: number): void;
+  /** Replaces the document and clears undo/redo (initial load, not an edit). */
+  load(doc: DesignDocument): void;
+  /** Writes an artwork layer's SVG back after a Konva edit (one undo step). */
+  setArtLayerSvg(panelId: string, layerId: string, svg: string): void;
 }
 export function createEditorStore(initial: DesignDocument): EditorStore {
   let state: EditorState = { doc: initial, selectedId: null, canUndo: false, canRedo: false, activePanelId: null, showDieline: true };
@@ -56,6 +60,16 @@ export function createEditorStore(initial: DesignDocument): EditorStore {
           const t = p.texts.find(t => t.id === id);
           if (t) { t.x = x; t.y = y; }
         }
+      });
+    },
+    load(doc) {
+      undoStack.length = 0; redoStack.length = 0;
+      set({ doc, selectedId: null, canUndo: false, canRedo: false });
+    },
+    setArtLayerSvg(panelId, layerId, svg) {
+      this.commit((d) => {
+        const layer = d.panels.find(p => p.panelId === panelId)?.graphics.find(g => g.id === layerId);
+        if (layer) layer.svg = svg;
       });
     },
   };

@@ -1,0 +1,56 @@
+[project]
+name = "packforge-backend"
+version = "0.1.0"
+description = "PackForge API in Python (FastAPI). Replaces apps/api; behaviour is specified in CONTRACT.md."
+requires-python = ">=3.12"
+# Every library the rewrite plan needs is listed now, even ones later prompts
+# will first use (alembic, arq, boto3, pyjwt). Several prompts run in parallel
+# on separate branches; if each added its own dependency, every PR would edit
+# uv.lock and they would conflict with each other.
+dependencies = [
+    "alembic>=1.20.1",
+    "arq>=0.28.0",
+    "asyncpg>=0.32.0",
+    "boto3>=1.44.18",
+    "fastapi>=0.165.1",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pyjwt[crypto]>=2.15.1",
+    "sentry-sdk>=3.0.2",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W: style errors, F: real bugs (unused names, undefined names), I: import
+# order, UP: modern Python syntax, B: common bug patterns, ASYNC: blocking calls
+# inside async code.
+select = ["E", "W", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's Depends()/Query() in default arguments is the documented style.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the tests `import app` without installing the project as a package.
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    # FastAPI 0.165 imports a module that opentelemetry-api 1.46 deprecated.
+    # Harmless here (telemetry is off, see app/main.py); remove once FastAPI updates.
+    "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning",
+]

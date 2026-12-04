@@ -29,9 +29,21 @@ Contents
 `/v1`). The browser calls `/api/<route>`; Next.js strips `/api` and forwards to
 `API_URL` (`apps/web/next.config.mjs`).
 
-**JSON.** Requests and responses are JSON with camelCase field names. A missing
-request body is treated as `{}`. Unknown fields in a request body are silently
-dropped (zod's default), never rejected.
+**JSON.** Requests and responses are JSON with camelCase field names
+(responses are sent as `Content-Type: application/json; charset=utf-8`). A
+missing request body is treated as `{}`. Unknown fields in a request body are
+silently dropped (zod's default), never rejected.
+
+**How request bodies are read** (Express's JSON body parser, which runs before
+routing and before authentication):
+- Only `Content-Type: application/json` bodies are read. A body with any other
+  content type is ignored and the route sees `{}`. Exception: Express also parses
+  `application/x-www-form-urlencoded`; the Python API does not (PORTING_NOTES.md).
+- The JSON must start with `{` or `[` ("strict" mode), and NaN/Infinity are refused.
+- A charset other than `utf-*` → `415` shape B `unsupported charset "LATIN1"`.
+
+**URLs.** One trailing slash is ignored (`/health/` is `/health`). A path that
+exists but not for the request's method is treated as unknown (404, not 405).
 
 **Request size.** No limit is configured, so Express's default JSON body limit of
 about 100 KB applies. A design version whose artwork contains embedded images
@@ -109,14 +121,17 @@ issue's `message` comes from zod; Pydantic's wording will differ, and that is
 acceptable because the frontend only shows the top-level `message`. FastAPI's
 default `422 {"detail": [...]}` must not be used.
 
-**Body that is not valid JSON, or too large.** `400` (or `413` when too large)
-with a `message` string from Express's body parser. The exact body shape was not
-checked against the running API; confirm it in prompt 11. Because these errors
-are not NestJS exceptions, the Sentry filter treats them as 500s and reports them
-(see `PORTING_NOTES.md`).
+**Body that is not valid JSON.** `400` shape A, with the JSON parser's message
+(Node's and Python's wording differ, for example
+`{"message": "Expected property name or '}' in JSON at position 1 ...", "error": "Bad Request", "statusCode": 400}`).
+This happens before routing, so it also applies to unknown URLs. Checked against
+the NestJS 11 source (`mapExternalException` in `@nestjs/core`).
 
-**Unknown route.** `404` shape A, message `"Cannot GET /the/path"` (method and path
-as requested).
+**Body too large.** `413` shape B `{"statusCode": 413, "message": "request entity too large"}`.
+The limit is Express's default, 100 KB.
+
+**Unknown route.** `404` shape A, message `"Cannot GET /the/path?query"`: the
+method, then the URL exactly as sent, query string included.
 
 **Unexpected crash.** `500` `{"statusCode": 500, "message": "Internal server error"}`,
 and the exception is reported to Sentry. Every error with status ≥ 500 is

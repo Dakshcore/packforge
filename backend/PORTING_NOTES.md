@@ -54,9 +54,13 @@ Format: what the TypeScript API does, why it matters, and what to do in Python.
    *Python:* FastAPI has no built-in body limit; choose one deliberately
    (configurable) and tell Daksh. Do not silently copy 100 KB.
 
-9. **Invalid JSON is reported to Sentry as a 500.** The Sentry filter treats any
-   error that is not a NestJS exception as status 500. The client gets a 400, but
-   Sentry logs it as a server error. *Python:* report only real 5xx errors.
+9. **Oversized bodies and bad charsets are reported to Sentry as 500s.**
+   (Corrected in prompt 1: this note first said invalid JSON. Checked against the
+   NestJS 11 source: invalid JSON becomes a normal 400 and is not reported.) The
+   Sentry filter treats any error that is not a NestJS exception as status 500.
+   Express's 413 "request entity too large" and 415 "unsupported charset" are not
+   NestJS exceptions, so Sentry records a server error while the client gets the
+   4xx. *Python:* reports only responses that really are 5xx.
 
 10. **Dev-headers mode fixes a user's role and org the first time they're seen.**
     Later `x-role` headers are ignored; a different `x-org-id` gets 403. Tests that
@@ -94,7 +98,104 @@ Format: what the TypeScript API does, why it matters, and what to do in Python.
 
 ## Things CONTRACT.md could not confirm from the code alone
 
-- The exact response body for invalid JSON and for oversized bodies (Express body
-  parser errors). Check against the running TypeScript API in prompt 11.
+- ~~The exact response body for invalid JSON and for oversized bodies.~~ Settled
+  in prompt 1 from the NestJS 11 and body-parser 2 source: 400 shape A and 413
+  shape B. Prompt 11 should still compare them against the running TS API.
 - The exact zod wording for each validation issue. The frontend doesn't show it,
   so it isn't a parity requirement.
+
+## Prompt 1: skeleton, error handling, request bodies
+
+### How TypeScript ideas map to the Python code
+
+- **NestJS exceptions → three Python classes** (`app/errors.py`).
+  - `HttpError` is shape A. It only accepts the six statuses the TS API ever
+    raises in shape A, so a typo such as `HttpError(402, ...)` fails loudly.
+    402, 501, 502 and 503 are always shape B: use `PlainHttpError`.
+  - `PlainHttpError` is shape B.
+  - `BodyHttpError` is shape C.
+  - Never raise FastAPI's `HTTPException`: its body is `{"detail": ...}`.
+- **The zod validation pipe → Pydantic models + one handler.** Routes declare
+  their body as a normal FastAPI parameter (`body: ProjectIn`) whose model extends
+  `app.schema.ApiModel` (camelCase JSON, unknown fields dropped). The handler in
+  `errors.py` turns FastAPI's 422 into the TS 400 `validation failed` body.
+- **Guard → pipe → handler order.** In NestJS, authentication (a guard) runs
+  before body validation (a pipe). In FastAPI, dependencies run before the body is
+  validated, so declaring authentication as a dependency (prompt 6) gives the
+  same order: 401 before 400. Role checks such as "Viewers have read-only access"
+  must stay inside the route function, after validation, as in the TS code.
+- **Express middleware → `ExpressCompatMiddleware`** (`app/middleware.py`). It
+  reads the JSON body before routing, the way Express does, and keeps the raw
+  bytes in `request.state.raw_body` for webhook signatures (prompt 9).
+- **Dates:** use the `Timestamp` type from `app/schema.py` for every datetime in
+  a response. FastAPI's default output has microseconds and no `Z`. A plain dict
+  containing a `datetime` will come out in the wrong format.
+
+### Differences from the TS API (deliberate, or not worth copying)
+
+1. **Form-encoded bodies.** NestJS also parses `application/x-www-form-urlencoded`
+   bodies (nested `a[b]=c` syntax included). Python ignores them and the route
+   sees `{}`. The web app only sends JSON.
+2. **Compressed request bodies.** Express inflates gzip/deflate/br bodies. Python
+   answers 415 `unsupported content encoding "gzip"`. No client compresses
+   request bodies.
+3. **Case-insensitive URLs.** Express matches `/HEALTH` to `/health`; FastAPI
+   does not (404). One trailing slash is accepted, as in Express.
+4. **HEAD requests.** Express answers HEAD for every GET route; Python answers
+   404 "Cannot HEAD /x". Add it if a load balancer ever health-checks with HEAD.
+5. **Bad percent-encoding in a URL** (`/designs/%FF`). Express answers 400
+   "Failed to decode param". Python decodes it to a replacement character, and
+   the route then reports the item as not found (404).
+6. **JSON parser messages** differ in wording (Python's `json` vs V8's
+   `JSON.parse`). Status and shape match. Python's parser also stops at about
+   10,000 levels of nesting and answers 400 beyond that; a 100 KB body can nest
+   about 51,000 levels.
+7. **Pydantic converts some values that zod rejects:** the string `"5"` becomes
+   5, `"true"` becomes True, 1 becomes True. Zod refuses all three. Prompts 3–4
+   should define JS-like field types (for example strict booleans and numbers
+   that refuse strings) in `app/schema.py` and test them.
+8. **NaN in responses.** JavaScript writes NaN or Infinity as `null` in JSON;
+   Starlette refuses them and the request fails with 500. Domain code that can
+   produce NaN must handle it before responding.
+9. **`/docs` and `/openapi.json`** exist when NODE_ENV is not `production`
+   (FastAPI's interactive docs). The TS API has neither.
+10. **Response headers.** Express also sends `ETag` and `X-Powered-By: Express`
+    headers; Python sends neither. No client reads them.
+11. **Settings are read once at startup**, not on every request as the TS code
+    does with `process.env`. An empty variable counts as unset. A non-numeric
+    value for a numeric setting (`PORT=abc`) stops the API at startup; the TS API
+    would quietly use NaN.
+12. **New setting `JSON_BODY_LIMIT_BYTES`** (default 102400, Express's "100kb").
+    The default copies today's limit on purpose, so nothing changes during the
+    switch. Raising it is a product decision: the editor will need more once it
+    saves designs with embedded AI artwork (prompt 0, note 8). Tell Daksh when it
+    changes.
+13. **Sentry** is not initialised yet (prompt 10 ports `sentry.ts`). The error
+    handlers already call `sentry_sdk.capture_exception` for 5xx; that does
+    nothing until Sentry is initialised.
+
+### Library problems found
+
+- **FastAPI 0.165.1 + opentelemetry-api 1.46.0 crash every request** with
+  `TypeError: get_logger() takes 1 positional argument...`. FastAPI depends on
+  opentelemetry-api with no upper version limit, and 1.46 moved the module FastAPI
+  inspects, so FastAPI wrongly concludes OpenTelemetry is configured.
+  `create_app` turns FastAPI's telemetry off (`telemetry={...: False}`); we use
+  Sentry, not OpenTelemetry. Remove the matching warning filter in
+  `pyproject.toml` once FastAPI is updated.
+- **astral-sh/setup-uv has no `v10` tag**, only exact versions, so CI pins
+  `v10.4.2`.
+
+### For prompt 2 (database)
+
+`app/db/engine.py` translates Prisma-style DATABASE_URL options so `/health` can
+connect:
+- `schema` → `search_path`;
+- `sslmode` → `ssl`;
+- `connect_timeout`;
+- `pgbouncer=true` → asyncpg's and SQLAlchemy's prepared-statement caches turned off;
+- Prisma pool options are dropped.
+
+None of this has been tried against Supabase's pooler. SQLAlchemy's docs say
+transaction-mode pgbouncer may also need unique prepared-statement names
+(`prepared_statement_name_func`). Prompt 2 must test with the real pooler URL.

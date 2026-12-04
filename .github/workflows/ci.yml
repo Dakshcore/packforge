@@ -55,6 +55,31 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm api:test
 
+  backend:
+    name: backend (FastAPI) tests + lint
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env: { POSTGRES_USER: packforge, POSTGRES_PASSWORD: packforge, POSTGRES_DB: packforge_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U packforge" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Set here so the database tests run instead of being skipped.
+      TEST_DATABASE_URL: postgresql://packforge:packforge@localhost:5432/packforge_test
+    defaults:
+      run: { working-directory: backend }
+    steps:
+      - uses: actions/checkout@v4
+      # setup-uv publishes only exact version tags (there is no "v10" tag).
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { enable-cache: true, cache-dependency-glob: backend/uv.lock }
+      # --locked fails if uv.lock is out of date with pyproject.toml.
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest
+
   web-e2e:
     name: web end-to-end (Playwright)
     runs-on: ubuntu-latest

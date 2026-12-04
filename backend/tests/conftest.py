@@ -1,0 +1,49 @@
+"""Shared test setup.
+
+Database tests need a Postgres database named by TEST_DATABASE_URL, e.g.
+    TEST_DATABASE_URL=postgresql://packforge:packforge@localhost:5432/packforge_test
+Without it they are skipped (CI always sets it). Everything else runs without
+a database.
+"""
+
+import os
+from collections.abc import AsyncIterator, Iterator
+
+import httpx
+import pytest
+
+from app.config import Settings, get_settings
+from app.main import create_app
+from tests.helpers import client_for, make_settings
+
+
+@pytest.fixture(autouse=True)
+def clean_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Hide the developer's own settings (AUTH_MODE, SENTRY_DSN, ...) from every test."""
+    for name in Settings.model_fields:
+        monkeypatch.delenv(name.upper(), raising=False)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
+
+
+@pytest.fixture
+def database_url() -> str:
+    url = os.environ.get("TEST_DATABASE_URL")
+    if not url:
+        pytest.skip("set TEST_DATABASE_URL to run the database tests")
+    return url
+
+
+@pytest.fixture
+async def client() -> AsyncIterator[httpx.AsyncClient]:
+    """Client for an app whose database is unreachable."""
+    async with client_for(create_app(make_settings())) as c:
+        yield c
+
+
+@pytest.fixture
+async def db_client(database_url: str) -> AsyncIterator[httpx.AsyncClient]:
+    """Client for an app connected to the test database."""
+    async with client_for(create_app(make_settings(database_url=database_url))) as c:
+        yield c

@@ -10,7 +10,7 @@ export const GSTIN_RE = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z]$/;
 export const UDYAM_RE = /^UDYAM-[A-Z]{2}-[0-9]{2}-[0-9]{7}$/;
 export function validateRegistration(f: Pick<Factory, "gstin" | "udyamReg">): string[] {
   const errs: string[] = [];
-  if (!GSTIN_RE.test(f.gstin)) errs.push("GSTIN format invalid (expected 22 chars: 2-digit state + PAN + entity + Z + checksum)");
+  if (!GSTIN_RE.test(f.gstin)) errs.push("GSTIN format invalid (expected 15 chars: 2-digit state + PAN + entity + Z + checksum)");
   if (!UDYAM_RE.test(f.udyamReg)) errs.push("Udyam format invalid (expected UDYAM-XX-00-0000000)");
   return errs;
 }

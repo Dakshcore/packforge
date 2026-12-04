@@ -1,7 +1,7 @@
 // PackForge environment doctor. Run BEFORE pnpm install. Exit 0 = ready.
 import { spawnSync } from "node:child_process"; import { existsSync, readFileSync } from "node:fs";
 const problems = [], warnings = []; const ok = m => console.log("  OK " + m); const bad = m => { problems.push(m); console.log("  XX " + m); }; const warn = m => { warnings.push(m); console.log("  !! " + m); };
-console.log("PackForge doctor"); const v = process.versions.node.split(".").map(Number); if (v[0] > 22 || (v[0] === 22 && v[1] >= 6)) ok("node " + process.versions.node); else bad("node >= 22.6 required, got " + process.versions.node);
+console.log("PackForge doctor"); const v = process.versions.node.split(".").map(Number); if (v[0] > 22 || (v[0] === 22 && v[1] >= 18)) ok("node " + process.versions.node); else bad("node >= 22.18 required (type stripping without a flag), got " + process.versions.node);
 const pkgs = ["shared","dielines","ai","layout","rules","cost","preflight","marketplace","collab","solid","pattern","flatvec","knowledge","factorydata","verifynet"]; for (const p of pkgs) { const f = "packages/" + p + "/package.json"; if (!existsSync(f)) bad("missing " + f); else ok("pkg " + p); }
 const docker = spawnSync("docker", ["--version"], { shell: true }); if (docker.status === 0) ok("docker present"); else warn("docker missing - compose stack unavailable"); if (!existsSync(".env")) warn(".env missing - copy .env.example (boots fine without keys: mock AI)"); else ok(".env present");
 console.log("RESULT: " + (problems.length === 0 ? "READY TO BOOT" : problems.length + " blocker(s)") + (warnings.length ? ", " + warnings.length + " warning(s)" : "")); process.exit(problems.length === 0 ? 0 : 1);

@@ -1,4 +1,4 @@
-﻿// K4 Flat-Vector kernel: books, signage, labels. Deterministic print math.
+// K4 Flat-Vector kernel: books, signage, labels. Deterministic print math.
 export type Binding = "saddle-stitch" | "perfect" | "hardcover" | "spiral";
 export interface BookSpec { pageCount: number; trimWidthMm: number; trimHeightMm: number; binding: Binding; paperGsmInner: number; paperGsmCover: number; caliperUmPerGsm: number }
 export interface ImpositionSheet { index: number; frontPages: number[]; backPages: number[]; sheetWidthMm: number; sheetHeightMm: number }

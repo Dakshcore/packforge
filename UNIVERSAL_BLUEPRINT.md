@@ -1,4 +1,4 @@
-﻿# PackForge Universal Blueprint
+# PackForge Universal Blueprint
 ## One design-to-factory OS for every manufactured object
 
 ### The generalized law

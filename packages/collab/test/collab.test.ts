@@ -53,7 +53,7 @@ test("approvals: role-gated, append-only, latest wins", () => {
 });
 test("credit ledger: double-entry, overdraft refused, balance derived", () => {
   let led: ReturnType<typeof grantCredits> = [];
-  led = grantCredits(led, "org1", "subscription_grant", PLANS.PRO.monthlyCredits, "e1");
+  led = grantCredits(led, "org1", "subscription_grant", PLANS.PRO!.monthlyCredits, "e1");
   assert.equal(balanceOf(led, "org1"), 500);
   led = spendCredits(led, "org1", "generation", "job1", "e2");
   led = spendCredits(led, "org1", "render", "job2", "e3");

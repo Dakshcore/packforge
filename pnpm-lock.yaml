@@ -6,7 +6,11 @@ settings:
 
 importers:
 
-  .: {}
+  .:
+    devDependencies:
+      typescript:
+        specifier: ^5.6.0
+        version: 5.9.3
 
   apps/api:
     dependencies:
@@ -89,6 +93,9 @@ importers:
       '@packforge/marketplace':
         specifier: workspace:*
         version: link:../../packages/marketplace
+      '@packforge/pattern':
+        specifier: workspace:*
+        version: link:../../packages/pattern
       '@packforge/preflight':
         specifier: workspace:*
         version: link:../../packages/preflight
@@ -98,6 +105,9 @@ importers:
       '@packforge/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@packforge/solid':
+        specifier: workspace:*
+        version: link:../../packages/solid
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -221,11 +231,23 @@ importers:
         specifier: ^5.6.0
         version: 5.9.3
 
-  packages/factorydata: {}
+  packages/factorydata:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
 
-  packages/flatvec: {}
+  packages/flatvec:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
 
-  packages/knowledge: {}
+  packages/knowledge:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
 
   packages/layout:
     dependencies:
@@ -259,7 +281,11 @@ importers:
         specifier: ^5.6.0
         version: 5.9.3
 
-  packages/pattern: {}
+  packages/pattern:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
 
   packages/preflight:
     dependencies:
@@ -299,9 +325,17 @@ importers:
         specifier: ^5.6.0
         version: 5.9.3
 
-  packages/solid: {}
+  packages/solid:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
 
-  packages/verifynet: {}
+  packages/verifynet:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
 
 packages:
 

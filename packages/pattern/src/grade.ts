@@ -1,4 +1,4 @@
-﻿import type { MeasurementSpec, GradeRule } from "./grammar.ts";
+import type { MeasurementSpec, GradeRule } from "./grammar.ts";
 import { draftTeeBlock, type GarmentBlock } from "./blocks.ts";
 // Grading: apply per-size deltas to the base measurements, re-draft the block.
 // Re-drafting (vs offsetting edges) keeps every size internally consistent.

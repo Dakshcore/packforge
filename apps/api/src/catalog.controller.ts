@@ -4,7 +4,7 @@ import { Body, Controller, Get, HttpCode, Post } from "@nestjs/common";
 import { z } from "zod";
 import { REGISTRY, graphHash, instantiate, toSvg } from "@packforge/dielines";
 import { SUBSTRATES, estimateCost, materialSwap, sustainabilityScore } from "@packforge/cost";
-import { MockProvider, generateDirectionSet, type AiProvider } from "@packforge/ai";
+import { generateDirectionSet, providerFromEnv, type AiProvider } from "@packforge/ai";
 import { PLANS, COST_PER_ACTION } from "@packforge/collab";
 import { Ctx, Db, Public, Z, audit, invalid, requireEditor, spend, type RequestCtx } from "./common.ts";
 
@@ -25,11 +25,10 @@ const directions = z.object({
   baseSeed: z.number().int().default(1),
 });
 
-// Only the deterministic mock exists today (D24). Real adapters plug in here.
+// AI_PROVIDER=mock (default, deterministic) or remote (Replicate artwork and/or
+// OpenAI-compatible copy, D24). A misconfigured remote provider fails loudly.
 function aiProvider(): AiProvider {
-  const name = process.env.AI_PROVIDER ?? "mock";
-  if (name !== "mock") throw new Error("AI_PROVIDER " + name + " is not implemented");
-  return new MockProvider();
+  return providerFromEnv(process.env);
 }
 
 @Controller()

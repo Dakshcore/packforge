@@ -1,4 +1,4 @@
-﻿import type { CutPiece } from "./pieces.ts";
+import type { CutPiece } from "./pieces.ts";
 export interface PlacedPiece { pieceId: string; x: number; y: number; rotated: boolean; w: number; h: number }
 export interface NestResult {
   placements: PlacedPiece[];

@@ -18,7 +18,7 @@ export function mMul(a: Mat4, b: Mat4): Mat4 {
   for (let col = 0; col < 4; col++) {
     for (let row = 0; row < 4; row++) {
       let s = 0;
-      for (let k = 0; k < 4; k++) s += a[k * 4 + row] * b[col * 4 + k];
+      for (let k = 0; k < 4; k++) s += a[k * 4 + row]! * b[col * 4 + k]!;
       o[col * 4 + row] = s;
     }
   }
@@ -28,9 +28,9 @@ export function mMul(a: Mat4, b: Mat4): Mat4 {
 export function mApply(m: Mat4, p: Vec3): Vec3 {
   const x = p[0], y = p[1], z = p[2];
   return [
-    m[0] * x + m[4] * y + m[8] * z + m[12],
-    m[1] * x + m[5] * y + m[9] * z + m[13],
-    m[2] * x + m[6] * y + m[10] * z + m[14],
+    m[0]! * x + m[4]! * y + m[8]! * z + m[12]!,
+    m[1]! * x + m[5]! * y + m[9]! * z + m[13]!,
+    m[2]! * x + m[6]! * y + m[10]! * z + m[14]!,
   ];
 }
 // Rotation about arbitrary unit axis through pivot c, by radians (Rodrigues).

@@ -4,20 +4,28 @@
   "private": true,
   "description": "PackForge - AI packaging design-to-factory platform. Structure is deterministic, artwork is generated, truth is a versioned JSON DesignDocument.",
   "packageManager": "pnpm@9.12.0",
-  "engines": { "node": ">=22.6.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
-    "test": "node --test --experimental-strip-types \"packages/shared/test/*.test.ts\" \"packages/dielines/test/*.test.ts\" \"packages/ai/test/*.test.ts\" \"packages/layout/test/*.test.ts\" \"packages/rules/test/*.test.ts\" \"packages/cost/test/*.test.ts\" \"packages/preflight/test/*.test.ts\" \"packages/marketplace/test/*.test.ts\" \"packages/collab/test/*.test.ts\" \"packages/solid/test/*.test.ts\" \"packages/pattern/test/*.test.ts\" \"packages/flatvec/test/*.test.ts\" \"packages/knowledge/test/*.test.ts\" \"packages/factorydata/test/*.test.ts\" \"packages/verifynet/test/*.test.ts\" \"packages/dielines/test/cf2.test.ts\"",
+    "test": "node --test --experimental-strip-types \"packages/shared/test/*.test.ts\" \"packages/dielines/test/*.test.ts\" \"packages/ai/test/*.test.ts\" \"packages/layout/test/*.test.ts\" \"packages/rules/test/*.test.ts\" \"packages/cost/test/*.test.ts\" \"packages/preflight/test/*.test.ts\" \"packages/marketplace/test/*.test.ts\" \"packages/collab/test/*.test.ts\" \"packages/solid/test/*.test.ts\" \"packages/pattern/test/*.test.ts\" \"packages/flatvec/test/*.test.ts\" \"packages/knowledge/test/*.test.ts\" \"packages/factorydata/test/*.test.ts\" \"packages/verifynet/test/*.test.ts\"",
     "demo:phase3": "node --experimental-strip-types apps/cli/src/demo-phase3.ts",
     "demo:phase4": "node --experimental-strip-types apps/cli/src/demo-phase4.ts",
-    "demo:universal": "node --experimental-strip-types apps/cli/src/demo-universal.ts", "demo:wave2": "node --experimental-strip-types apps/cli/src/demo-wave2.ts", "demo:wave1": "node --experimental-strip-types apps/cli/src/demo-wave1.ts", "demo:phase5": "node --experimental-strip-types apps/cli/src/demo-phase5.ts",
+    "demo:universal": "node --experimental-strip-types apps/cli/src/demo-universal.ts",
+    "demo:wave2": "node --experimental-strip-types apps/cli/src/demo-wave2.ts",
+    "demo:wave1": "node --experimental-strip-types apps/cli/src/demo-wave1.ts",
+    "demo:phase5": "node --experimental-strip-types apps/cli/src/demo-phase5.ts",
     "demo:phase1": "node --experimental-strip-types apps/cli/src/demo-phase1.ts",
+    "demo:all": "node scripts/run-demos.mjs",
     "db:up": "docker compose up -d db",
     "api:migrate": "pnpm --filter @packforge/api db:migrate",
+    "typecheck": "node scripts/typecheck.mjs",
+    "api:seed": "node scripts/seed.mjs",
     "api:build": "pnpm --filter @packforge/api build",
     "api:start": "pnpm --filter @packforge/api start",
-    "api:test": "pnpm --filter @packforge/api test",
-    "oracle:build": "powershell -ExecutionPolicy Bypass -File tools/fixture-oracle/build.ps1",
-    "oracle:check": "powershell -ExecutionPolicy Bypass -File tools/fixture-oracle/run.ps1 -Check",
-    "oracle:demo": "powershell -ExecutionPolicy Bypass -File tools/fixture-oracle/run.ps1 -Demo"
+    "api:test": "pnpm --filter @packforge/api test"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
   }
 }

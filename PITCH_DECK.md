@@ -1,4 +1,4 @@
-﻿# PackForge — Seed Deck v1 (Deliverable A)
+# PackForge — Seed Deck v1 (Deliverable A)
 Slide-by-slide copy + 60-word speaker notes. Legend: [V] verified/sourced, [T] target/model, [Y] founder must supply.
 
 ## SLIDE 1 — TITLE

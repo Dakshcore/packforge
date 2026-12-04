@@ -1,4 +1,4 @@
-﻿import { test } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createVessel, VESSEL_TEMPLATES, capacityMl, solveHeightForVolume, draftAngleDeg, matchNeck } from "../src/index.ts";
 import type { VesselParams } from "../src/index.ts";
@@ -39,30 +39,30 @@ test("all four presets instantiate with sane capacity", () => {
 });
 
 test("negative: PP cylinder fails draft angle; glass passes", () => {
-  const ppJar = createVessel({ ...VESSEL_TEMPLATES["CREAM-JAR-50"](), solveVolume: false });
+  const ppJar = createVessel(VESSEL_TEMPLATES["CREAM-JAR-50"]!(), { solveVolume: false });
   assert.ok(ppJar.issues.some(i => i.rule === "DRAFT_ANGLE" && i.severity === "error"), "expected draft error");
-  const glass = createVessel(VESSEL_TEMPLATES["PERFUME-ATOMIZER-50"]());
+  const glass = createVessel(VESSEL_TEMPLATES["PERFUME-ATOMIZER-50"]!());
   assert.ok(!glass.issues.some(i => i.rule === "DRAFT_ANGLE"), "glass should be exempt");
 });
 
 test("negative: thin glass wall errors; odd neck warns", () => {
-  const thin = createVessel({ ...cyl, wallThicknessMm: 0.5, solveVolume: false });
+  const thin = createVessel({ ...cyl, wallThicknessMm: 0.5 }, { solveVolume: false });
   assert.ok(thin.issues.some(i => i.rule === "MIN_WALL" && i.severity === "error"));
-  const odd = createVessel({ ...cyl, neck: { style: "screw", outerDiameterMm: 21.3, heightMm: 15 }, solveVolume: false });
+  const odd = createVessel({ ...cyl, neck: { style: "screw", outerDiameterMm: 21.3, heightMm: 15 } }, { solveVolume: false });
   assert.ok(odd.issues.some(i => i.rule === "NECK_NONSTANDARD"));
 });
 
 test("tip-over warning on extreme aspect; neck matcher finds GPI codes", () => {
   const slim = createVessel({
-    ...cyl, bodyHeightMm: 240, body: { style: "cylindrical", diameterMm: 22 }, solveVolume: false,
-  });
+    ...cyl, bodyHeightMm: 240, body: { style: "cylindrical", diameterMm: 22 },
+  }, { solveVolume: false });
   assert.ok(slim.issues.some(i => i.rule === "TIP_OVER"));
   assert.equal(matchNeck(19.9, 14.3)?.code, "20/410");
   assert.equal(matchNeck(99, 99), null);
 });
 
 test("draft angle math sanity: 45-degree cone", () => {
-  const cone = { ...cyl, body: { style: "tapered", diameterMm: 40, taperRatio: 0 }, solveVolume: false };
+  const cone: VesselParams = { ...cyl, body: { style: "tapered", diameterMm: 40, taperRatio: 0 } };
   const deg = draftAngleDeg(cone);
   assert.ok(deg > 8 && deg < 15, "cone r=0->20 over h=100 is ~11.3deg, got " + deg);
 });

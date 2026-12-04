@@ -1,4 +1,4 @@
-﻿import type { VesselParams } from "./grammar.ts";
+import type { VesselParams } from "./grammar.ts";
 export interface Pt2 { r: number; z: number }
 // Outer body radius at normalized height t (0=base, 1=shoulder start).
 export function bodyRadius(p: VesselParams, t: number): number {

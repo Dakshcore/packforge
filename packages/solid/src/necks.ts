@@ -1,4 +1,4 @@
-﻿// GPI/SP-4xx style neck finishes (subset) - deterministic validation of closure compatibility.
+// GPI/SP-4xx style neck finishes (subset) - deterministic validation of closure compatibility.
 export interface NeckStd { code: string; outerMm: number; heightMm: number }
 export const NECK_FINISH_TABLE: NeckStd[] = [
   { code: "13/415", outerMm: 13.0, heightMm: 11.9 },

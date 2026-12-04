@@ -1,4 +1,4 @@
-﻿import type { VesselParams } from "./grammar.ts";
+import type { VesselParams } from "./grammar.ts";
 import { MATERIAL_PROCESS } from "./grammar.ts";
 import { matchNeck } from "./necks.ts";
 import { bodyRadius, totalHeightMm } from "./profile.ts";

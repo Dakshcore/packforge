@@ -1,4 +1,4 @@
-﻿import type { VesselParams } from "./grammar.ts";
+import type { VesselParams } from "./grammar.ts";
 import { bodyRadius, shoulderRadius, baseWallMm, totalHeightMm } from "./profile.ts";
 // Inner cavity radius at absolute height z (accounts for wall + oval factor).
 function innerRadius(p: VesselParams, z: number): number {

@@ -39,7 +39,7 @@ export function instantiate(code: string, params: Record<string, number>): Dieli
     const v = params[r];
     if (typeof v !== "number" || !isFinite(v) || v <= 0) throw new Error("Param " + r + " must be a positive number");
   }
-  if (code === "LABEL" && !(params.wrapWidth > 0) && !(params.diameter > 0)) {
+  if (code === "LABEL" && !((params.wrapWidth ?? 0) > 0) && !((params.diameter ?? 0) > 0)) {
     throw new Error("LABEL requires wrapWidth or diameter");
   }
   const graph = def.build(params);

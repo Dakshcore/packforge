@@ -5,7 +5,7 @@ import { createDesignDocument, type DesignDocument } from "@packforge/shared";
 
 function docWith(panelTexts: Array<{ x: number; y: number; fontSizeMm: number; digits?: string }>): DesignDocument {
   const doc = createDesignDocument("pf1", "proj", "STE", { L: 90, W: 40, H: 150 }, "SBS", 350);
-  doc.panels = [{ panelId: "front", graphics: panelTexts.filter(t => t.digits).map((t, i) => ({ id: "bc" + i, kind: "barcode" as const, svg: "", source: "engine" as const, digits: t.digits })), texts: panelTexts.map((t, i) => ({ id: "tx" + i, role: "marketing" as const, text: "Hi", x: t.x, y: t.y, fontSizeMm: t.fontSizeMm, fontFamily: "Inter", anchor: "start" as const, color: "#000" })), finishes: [] }];
+  doc.panels = [{ panelId: "front", graphics: panelTexts.filter(t => t.digits).map((t, i) => ({ id: "bc" + i, kind: "barcode" as const, svg: "", source: "engine" as const, digits: t.digits as string })), texts: panelTexts.map((t, i) => ({ id: "tx" + i, role: "marketing" as const, text: "Hi", x: t.x, y: t.y, fontSizeMm: t.fontSizeMm, fontFamily: "Inter", anchor: "start" as const, color: "#000" })), finishes: [] }];
   return doc;
 }
 test("clean doc passes with honest NOT_RUN entries", () => {

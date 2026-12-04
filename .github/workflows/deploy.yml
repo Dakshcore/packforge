@@ -2,6 +2,9 @@ name: Deploy
 on:
   push:
     branches: [main]
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 jobs:
   gate:
     uses: ./.github/workflows/ci.yml
@@ -23,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Deploy API to Railway
-        run: npx -y railway deploy --service packforge-api
+        # The Railway CLI is published as @railway/cli; "up" uploads the repo
+        # and builds it with the root railway.toml (apps/api/Dockerfile).
+        run: npx -y @railway/cli@latest up --ci --service packforge-api
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}

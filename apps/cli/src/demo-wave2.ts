@@ -1,4 +1,4 @@
-﻿// Wave 2 demo: K3 Pattern-Nesting kernel. Core tee -> graded 4 sizes -> nested marker -> tech pack.
+// Wave 2 demo: K3 Pattern-Nesting kernel. Core tee -> graded 4 sizes -> nested marker -> tech pack.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createPattern } from "@packforge/pattern";
 import { performance } from "node:perf_hooks";

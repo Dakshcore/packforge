@@ -1,0 +1,11 @@
+# API service on Railway. The Dockerfile builds from the repository root, so the
+# Railway service root directory must stay at the repository root.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "apps/api/Dockerfile"
+
+[deploy]
+preDeployCommand = "pnpm --filter @packforge/api db:migrate"
+healthcheckPath = "/health"
+healthcheckTimeout = 60
+restartPolicyType = "ON_FAILURE"

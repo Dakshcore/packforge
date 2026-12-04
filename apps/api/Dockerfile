@@ -1,11 +1,12 @@
-FROM node:22.6-alpine AS base
-RUN corepack enable
+# Build from the repository root: docker build -f apps/api/Dockerfile .
+# Node 22.18+ strips TypeScript types without a flag; the API loads the
+# workspace packages from their .ts sources at runtime.
+FROM node:22-alpine
+RUN apk add --no-cache openssl && npm install -g pnpm@9.12.0
 WORKDIR /app
-COPY pnpm-workspace.yaml package.json pnpm-lock.yaml* ./
-COPY packages ./packages
-COPY apps/api ./apps/api
-RUN pnpm install --frozen-lockfile || pnpm install
-RUN cd apps/api && npx prisma generate --schema prisma/schema.prisma
-RUN pnpm -r --filter @packforge/api build
+COPY . .
+RUN pnpm install --frozen-lockfile --filter "@packforge/api..."
+RUN pnpm --filter @packforge/api build
+ENV NODE_ENV=production
 EXPOSE 4000
 CMD ["node", "apps/api/dist/main.js"]

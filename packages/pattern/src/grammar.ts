@@ -1,4 +1,4 @@
-﻿// PackForge Universal - K3 Pattern-Nesting kernel (Wave 2: garments).
+// PackForge Universal - K3 Pattern-Nesting kernel (Wave 2: garments).
 // Law #1 generalized: blocks are deterministic drafting math; AI styles, never structures.
 export type GarmentFamily = "tee" | "kurta" | "hoodie" | "tank" | "kids-tee";
 export type FabricKind = "single-jersey" | "rib" | "fleece" | "woven-cotton" | "denim";

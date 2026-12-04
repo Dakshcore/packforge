@@ -10,5 +10,14 @@ services:
       - "5432:5432"
     volumes:
       - packforge-pg:/var/lib/postgresql/data
+  # PDF/X-4 converter (services/prepress). Start with: docker compose --profile prepress up -d
+  # and set PREPRESS_URL=http://localhost:8100. Drop licensed ECI profiles into services/prepress/icc.
+  prepress:
+    profiles: ["prepress"]
+    build: ./services/prepress
+    ports:
+      - "8100:8100"
+    volumes:
+      - ./services/prepress/icc:/icc:ro
 volumes:
   packforge-pg:

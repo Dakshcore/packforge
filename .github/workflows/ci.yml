@@ -2,25 +2,13 @@ name: ci
 on:
   push: { branches: [main] }
   pull_request: {}
+  workflow_call: {}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  core:
-    name: core (shared + dielines, zero-dep)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: node --test --experimental-strip-types "packages/shared/test/*.test.ts" "packages/dielines/test/*.test.ts"
-      - run: node --experimental-strip-types apps/cli/src/demo-phase1.ts
-  oracle:
-    name: fixture oracle (independent C# implementation)
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: powershell -ExecutionPolicy Bypass -File tools/fixture-oracle/build.ps1
-      - run: powershell -ExecutionPolicy Bypass -File tools/fixture-oracle/run.ps1 -Check
-  web-api-build:
-    name: web + api typecheck (requires install)
+  unit:
+    name: unit tests + demos
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +16,72 @@ jobs:
         with: { version: 9.12.0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm demo:all
+
+  typecheck-build:
+    name: typecheck (all projects) + web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.12.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @packforge/api exec prisma generate
-      - run: pnpm -r --filter "./apps/**" exec tsc --noEmit
+      - run: pnpm typecheck
+      - run: pnpm --filter @packforge/web build
+
+  api-e2e:
+    name: api end-to-end (Postgres)
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env: { POSTGRES_USER: packforge, POSTGRES_PASSWORD: packforge, POSTGRES_DB: packforge }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U packforge" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://packforge:packforge@localhost:5432/packforge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.12.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm api:test
+
+  web-e2e:
+    name: web end-to-end (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.12.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @packforge/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @packforge/web exec playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: apps/web/test-results, retention-days: 7 }
+
+  prepress:
+    name: prepress service (Ghostscript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t packforge-prepress:ci services/prepress
+      - run: docker run --rm -v "$PWD/services/prepress/tests:/srv/tests" packforge-prepress:ci sh -c "pip install -q pytest httpx && python -m pytest -q tests"
+
+  api-image:
+    name: api Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f apps/api/Dockerfile -t packforge-api:ci .

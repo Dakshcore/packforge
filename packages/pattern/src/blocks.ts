@@ -1,4 +1,4 @@
-﻿import type { MeasurementSpec, EaseSpec, GarmentFamily } from "./grammar.ts";
+import type { MeasurementSpec, EaseSpec, GarmentFamily } from "./grammar.ts";
 export interface BlockPoint { x: number; y: number }
 export interface BlockPiece { id: string; name: string; qtyPerGarment: number; outline: BlockPoint[]; notchPoints: BlockPoint[] }
 export interface BlockInput { family: GarmentFamily; measurements: MeasurementSpec; ease: EaseSpec }

@@ -1,4 +1,4 @@
-﻿import { test } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createPattern, draftTeeBlock, gradedBlocks, DEFAULT_GRADES, DEFAULT_SEAM, toCutPiece, nest } from "../src/index.ts";
 import type { MeasurementSpec, FabricSpec } from "../src/index.ts";

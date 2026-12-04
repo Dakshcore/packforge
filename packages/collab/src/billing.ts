@@ -22,7 +22,7 @@ export const PLANS: Record<string, Plan> = {
   BUSINESS: { code: "BUSINESS", name: "Business", monthlyInr: 9999, monthlyCredits: 2000, maxProjects: 100000, seats: 10, whiteLabel: true, watermarkExports: false },
 };
 
-export const COST_PER_ACTION: Record<string, number> = { generation: 10, render: 2, export: 5 };
+export const COST_PER_ACTION: Record<"generation" | "render" | "export", number> = { generation: 10, render: 2, export: 5 };
 export function balanceOf(entries: LedgerEntry[], orgId: string): number {
   const mine = entries.filter(e => e.orgId === orgId);
   if (mine.length === 0) return 0;

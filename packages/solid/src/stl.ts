@@ -1,4 +1,4 @@
-﻿import type { VesselParams } from "./grammar.ts";
+import type { VesselParams } from "./grammar.ts";
 import { crossSection, type Pt2 } from "./profile.ts";
 const f3 = (v: number): string => v.toFixed(3);
 const P = (pt: Pt2, ang: number): [number, number, number] => [pt.r * Math.cos(ang), pt.r * Math.sin(ang), pt.z];

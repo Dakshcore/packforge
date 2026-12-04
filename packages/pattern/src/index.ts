@@ -1,4 +1,4 @@
-﻿import type { MeasurementSpec, EaseSpec, FabricSpec, GradeRule, SeamAllowanceMm, GarmentFamily } from "./grammar.ts";
+import type { MeasurementSpec, EaseSpec, FabricSpec, GradeRule, SeamAllowanceMm, GarmentFamily } from "./grammar.ts";
 import { DEFAULT_SEAM, DEFAULT_GRADES } from "./grammar.ts";
 import { draftTeeBlock } from "./blocks.ts";
 import { gradedBlocks } from "./grade.ts";

@@ -1,4 +1,4 @@
-﻿import type { SeamAllowanceMm } from "./grammar.ts";
+import type { SeamAllowanceMm } from "./grammar.ts";
 import type { BlockPiece, BlockPoint } from "./blocks.ts";
 export interface CutPiece {
   id: string; name: string; sizeLabel: string; qtyPerGarment: number;

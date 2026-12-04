@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import http from "node:http";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const base = process.env.TEST_DATABASE_URL ?? "postgresql://packforge:packforge@localhost:5432/packforge";
@@ -144,7 +145,7 @@ test("design versions are append-only and guarded against stale parents", async 
   assert.equal((await get("/designs/" + d.designId, who("u-x", "org-x"))).status, 404);
 });
 
-test("export gate: compliance approval + preflight, and PDF/X-4 is refused", async () => {
+test("export gate: compliance approval + preflight, and PDF/X-4 via the prepress service", async () => {
   const h = who("u-e", "org-e");
   const d = await makeDesign(h);
   const ex = kind => post("/designs/" + d.designId + "/exports", h, { kind });
@@ -193,6 +194,42 @@ test("export gate: compliance approval + preflight, and PDF/X-4 is refused", asy
   assert.equal((await ex("CF2")).status, 201);
   assert.equal((await get("/billing", h)).data.credits, 10);
   assert.equal((await ex("PDF_X4")).status, 501);
+
+  // PDF/X-4 goes through the prepress service; failures there are surfaced and cost nothing.
+  let mode = "ok", received = null;
+  const prepress = http.createServer((req, res) => {
+    const chunks = [];
+    req.on("data", c => chunks.push(c));
+    req.on("end", () => {
+      received = { url: req.url, body: Buffer.concat(chunks).toString("latin1") };
+      if (mode === "down") { res.writeHead(503); res.end("ICC profile missing"); return; }
+      const headers = { "content-type": "application/pdf", "x-output-intent": "FOGRA39", "x-press-standard": "true" };
+      if (mode === "ok") headers["x-pdfx-version"] = "PDF/X-4";
+      res.writeHead(200, headers);
+      res.end("%PDF-1.6 converted");
+    });
+  });
+  await new Promise(r => prepress.listen(0, "127.0.0.1", r));
+  process.env.PREPRESS_URL = "http://127.0.0.1:" + prepress.address().port + "/";
+  try {
+    const x4 = await ex("PDF_X4");
+    assert.equal(x4.status, 201, JSON.stringify(x4.data));
+    assert.equal(Buffer.from(x4.data.content, "base64").toString(), "%PDF-1.6 converted");
+    assert.deepEqual(x4.data.pdfx, { outputIntent: "FOGRA39", pressStandard: true });
+    assert.match(x4.data.filename, /-pdfx4\.pdf$/);
+    assert.match(received.url, /^\/pdfx\?profile=generic-fogra39&title=/);
+    assert.ok(received.body.includes("%PDF-"), "the proof PDF is uploaded");
+    mode = "down";
+    const down = await ex("PDF_X4");
+    assert.equal(down.status, 503);
+    assert.match(down.data.message, /ICC profile missing/);
+    mode = "unmarked";
+    assert.equal((await ex("PDF_X4")).status, 502);
+    assert.equal((await get("/billing", h)).data.credits, 5);
+  } finally {
+    delete process.env.PREPRESS_URL;
+    prepress.close();
+  }
 
   // A new version is locked again until it gets its own approval.
   const v3 = await post("/designs/" + d.designId + "/versions", h, { parentVersionHash: d.v2, panels: PANELS, params: { L: 95, W: 40, H: 150 } });

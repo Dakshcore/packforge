@@ -1,4 +1,4 @@
-﻿// Wave 1 acceptance demo: K2 Solid-Parametric kernel.
+// Wave 1 acceptance demo: K2 Solid-Parametric kernel.
 // Perfume bottle -> solved to 50ml -> moldability -> STL artifact.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { VESSEL_TEMPLATES, createVessel } from "@packforge/solid";

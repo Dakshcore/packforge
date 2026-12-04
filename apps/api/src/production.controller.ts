@@ -8,6 +8,7 @@ import { PLANS } from "@packforge/collab";
 import { canonicalHash } from "@packforge/shared";
 import { Ctx, Db, Z, audit, invalid, json, must, requireEditor, spend, transition, type RequestCtx } from "./common.ts";
 import { loadDesign, loadDoc } from "./designs.controller.ts";
+import { convertToPdfX4, prepressUrl } from "./prepress.ts";
 
 const evaluate = z.object({
   designVersionHash: z.string().optional(),
@@ -91,12 +92,13 @@ export class ProductionController {
   }
 
   // Export gate: approved compliance + passing preflight for this exact version.
-  // PDF_X4 is refused outright until the prepress converter exists (B7, Law #5).
+  // PDF_X4 goes through services/prepress and is refused (501) when PREPRESS_URL
+  // is not set: no metadata-only PDF/X is ever produced (B7, Law #5).
   @Post("designs/:id/exports")
   async export(@Ctx() ctx: RequestCtx, @Param("id") id: string, @Body(new Z(exportReq)) b: z.infer<typeof exportReq>): Promise<unknown> {
     requireEditor(ctx);
-    if (b.kind === "PDF_X4") {
-      throw new HttpException("PDF/X-4 export is unavailable: the prepress converter (Ghostscript + pikepdf + veraPDF) is not deployed. No metadata-only PDF/X is ever produced.", 501);
+    if (b.kind === "PDF_X4" && !prepressUrl()) {
+      throw new HttpException("PDF/X-4 export is unavailable: the prepress service is not configured (PREPRESS_URL). No metadata-only PDF/X is ever produced.", 501);
     }
     const d = await loadDesign(this.db, ctx, id);
     const hash = b.designVersionHash ?? d.headVersionHash;
@@ -113,6 +115,7 @@ export class ProductionController {
     const base = "packforge-" + id + "-" + hash;
     let out: { filename: string; mimeType: string; encoding: "utf8" | "base64"; content: string };
     let watermarked = false;
+    let pdfx: { outputIntent: string; pressStandard: boolean } | undefined;
     if (b.kind === "SVG") {
       let svg = toSvg(graph);
       if (watermarkRequired && svg.includes("</svg>")) {
@@ -124,6 +127,10 @@ export class ProductionController {
       out = { filename: base + ".dxf", mimeType: "application/dxf", encoding: "utf8", content: toDxf(graph) };
     } else if (b.kind === "CF2") {
       out = { filename: base + ".cf2", mimeType: "application/octet-stream", encoding: "utf8", content: toCf2(graph, base) };
+    } else if (b.kind === "PDF_X4") {
+      const r = await convertToPdfX4(toProofPdf(graph, base), base);
+      pdfx = { outputIntent: r.outputIntent, pressStandard: r.pressStandard };
+      out = { filename: base + "-pdfx4.pdf", mimeType: "application/pdf", encoding: "base64", content: Buffer.from(r.bytes).toString("base64") };
     } else {
       out = { filename: base + "-proof.pdf", mimeType: "application/pdf", encoding: "base64", content: Buffer.from(toProofPdf(graph, base)).toString("base64") };
     }
@@ -133,7 +140,7 @@ export class ProductionController {
       });
       const entry = await spend(tx, ctx.orgId, "export", row.id);
       await audit(tx, ctx, "design.export", "Design", id, { kind: b.kind, versionHash: hash, exportId: row.id });
-      return { id: row.id, kind: b.kind, designVersionHash: hash, ...out, watermarkRequired, watermarked, creditsRemaining: entry.balanceAfter };
+      return { id: row.id, kind: b.kind, designVersionHash: hash, ...out, ...(pdfx ? { pdfx } : {}), watermarkRequired, watermarked, creditsRemaining: entry.balanceAfter };
     });
   }
 }

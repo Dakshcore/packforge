@@ -75,33 +75,39 @@ export function validateGraph(g: PanelGraph): ValidationIssue[] {
   if (!isFinite(sb.minX) || sb.maxX - sb.minX <= 0) {
     issues.push({ rule: "SHEET_EMPTY", severity: "error", message: "Empty cut geometry" });
   }
-  const P = g.params;
+  // Every builder stamps its full parameter set on the graph. A missing value
+  // would turn a check into NaN > x (always false) and hide the issue, so fail.
+  const P = (k: string): number => {
+    const v = g.params[k];
+    if (typeof v !== "number" || !isFinite(v)) throw new Error(g.templateCode + " graph is missing param " + k);
+    return v;
+  };
   const carton = g.templateCode === "STE" || g.templateCode === "RTE" || g.templateCode === "AUTO_BOTTOM";
   if (carton) {
-    if (P.tuckDepth + P.boardThickness > P.W) issues.push({ rule: "TUCK_CLEARANCE", severity: "error", message: "Tuck flap does not fit inside W" });
-    if (P.dustFlapDepth > P.tuckDepth - 1) issues.push({ rule: "DUST_CLEARANCE", severity: "warning", message: "Dust flaps may bind against tuck flap" });
-    if (P.glueTabWidth < 15) issues.push({ rule: "MIN_GLUE_TAB", severity: "error", message: "Glue tab below 15 mm minimum" });
-    if (P.H > 3 * P.L) issues.push({ rule: "ASPECT", severity: "warning", message: "Very tall carton: check grain and filling-line stability" });
+    if (P("tuckDepth") + P("boardThickness") > P("W")) issues.push({ rule: "TUCK_CLEARANCE", severity: "error", message: "Tuck flap does not fit inside W" });
+    if (P("dustFlapDepth") > P("tuckDepth") - 1) issues.push({ rule: "DUST_CLEARANCE", severity: "warning", message: "Dust flaps may bind against tuck flap" });
+    if (P("glueTabWidth") < 15) issues.push({ rule: "MIN_GLUE_TAB", severity: "error", message: "Glue tab below 15 mm minimum" });
+    if (P("H") > 3 * P("L")) issues.push({ rule: "ASPECT", severity: "warning", message: "Very tall carton: check grain and filling-line stability" });
   }
   if (g.templateCode === "MAILER") {
-    if (P.lidDepth < P.W) issues.push({ rule: "LID_COVERAGE", severity: "error", message: "Lid does not cover base depth" });
-    if (P.tuckDepth > 0.8 * P.H) issues.push({ rule: "TUCK_DEPTH", severity: "warning", message: "Tuck flap deeper than 0.8H may bow open" });
+    if (P("lidDepth") < P("W")) issues.push({ rule: "LID_COVERAGE", severity: "error", message: "Lid does not cover base depth" });
+    if (P("tuckDepth") > 0.8 * P("H")) issues.push({ rule: "TUCK_DEPTH", severity: "warning", message: "Tuck flap deeper than 0.8H may bow open" });
   }
   if (g.templateCode === "RSC") {
-    if (P.flapDepth * 2 > Math.max(P.L, P.W) + 0.01) issues.push({ rule: "FLAP_OVERLAP", severity: "warning", message: "Outer flaps overlap beyond centre" });
-    if (P.W > P.L) issues.push({ rule: "ASPECT", severity: "warning", message: "W > L: swap dimensions so outer flaps meet at centre" });
-    if (P.jointWidth < 15) issues.push({ rule: "MIN_JOINT", severity: "error", message: "Manufacturer joint below 15 mm" });
+    if (P("flapDepth") * 2 > Math.max(P("L"), P("W")) + 0.01) issues.push({ rule: "FLAP_OVERLAP", severity: "warning", message: "Outer flaps overlap beyond centre" });
+    if (P("W") > P("L")) issues.push({ rule: "ASPECT", severity: "warning", message: "W > L: swap dimensions so outer flaps meet at centre" });
+    if (P("jointWidth") < 15) issues.push({ rule: "MIN_JOINT", severity: "error", message: "Manufacturer joint below 15 mm" });
   }
-  if (g.templateCode === "TRAY" && P.H > Math.min(P.L, P.W)) {
+  if (g.templateCode === "TRAY" && P("H") > Math.min(P("L"), P("W"))) {
     issues.push({ rule: "WALL_BOW", severity: "warning", message: "Walls taller than the smallest footprint side may bow" });
   }
-  if (g.templateCode === "TWO_PIECE" && P.lidWallHeight < 0.35 * P.H) {
+  if (g.templateCode === "TWO_PIECE" && P("lidWallHeight") < 0.35 * P("H")) {
     issues.push({ rule: "LID_SLIP", severity: "warning", message: "Lid wall below 35 percent of base wall: lid may slip off" });
   }
-  if ((g.templateCode === "SLEEVE" || g.templateCode === "LABEL") && P.overlap < 15) {
+  if ((g.templateCode === "SLEEVE" || g.templateCode === "LABEL") && P("overlap") < 15) {
     issues.push({ rule: "MIN_LAP", severity: "error", message: "Glue lap below 15 mm minimum" });
   }
-  if (g.templateCode === "POUCH" && (P.sealBand < 8 || P.sealBand > 15)) {
+  if (g.templateCode === "POUCH" && (P("sealBand") < 8 || P("sealBand") > 15)) {
     issues.push({ rule: "SEAL_BAND", severity: "warning", message: "Seal band outside the typical 8-15 mm range" });
   }
   return issues;

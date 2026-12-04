@@ -1,4 +1,4 @@
-﻿// PackForge Universal - K2 Solid-Parametric kernel (Wave 1: primary containers).
+// PackForge Universal - K2 Solid-Parametric kernel (Wave 1: primary containers).
 // Law #1 generalized: geometry is deterministic parametrics; AI styles, never structures.
 export type NeckStyle = "screw" | "snap" | "crimp" | "dropper" | "pump" | "cork";
 export type ShoulderStyle = "straight" | "rounded" | "ogive" | "step";

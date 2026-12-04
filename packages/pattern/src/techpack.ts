@@ -1,4 +1,4 @@
-﻿import type { FabricSpec, MeasurementSpec, GradeRule, SeamAllowanceMm } from "./grammar.ts";
+import type { FabricSpec, MeasurementSpec, GradeRule, SeamAllowanceMm } from "./grammar.ts";
 import type { NestResult } from "./nesting.ts";
 export interface BomLine { component: string; spec: string; consumption: string }
 export interface MeasurementRow { point: string; values: Record<string, number> }

@@ -657,3 +657,200 @@ that was not sent). Pass the comment anchor with only the keys the request had
   Express for whole numbers and ordinary decimals, but below 0.0001 Python
   writes `1e-05` where JavaScript writes `0.00001` (same value). No collab value
   that reaches a response gets that small.
+
+## Prompt 4b: marketplace
+
+`packages/marketplace` is ported to `app/domain/marketplace/`, one Python module
+per TS file (`types`, `verification`, `matching`, `workflow`, `seed`), plus:
+
+- `commission.py`: `commissionInr`, which in TS lives in
+  `packages/collab/src/billing.ts`. The marketplace award route is its only
+  caller. If the collab port brings over billing.ts too, keep one copy.
+- `_js.py`: JavaScript behaviour not yet in `shared/js.py` (math functions that
+  return NaN instead of raising, `Math.max/min`, division by zero, `trim()`,
+  comparator sorting). Candidates to move into `shared/js.py`.
+
+`packages/marketplace/package.json` lists `@packforge/shared` and
+`@packforge/dielines` as dependencies, but the source imports neither: it only
+imports its own files. Nothing from dielines was needed.
+
+### How TypeScript ideas map to the Python code
+
+| TypeScript | Python | Why it is not the obvious Python |
+|---|---|---|
+| `interface Factory {...}`, `Rfq`, `Quote`, ... | `class Factory(TypedDict)` with the camelCase keys | A TS interface vanishes at runtime; so does a TypedDict. Values stay plain dicts: key order is kept (the award route returns `{...rfq, id}` as JSON), nothing is validated or converted, copies are shallow. A Pydantic model would reorder keys and check types the TS code never checks. |
+| `{...rfq, status: "awarded"}` | `{**rfq, "status": "awarded"}` | Same rule in both: a key that exists keeps its place, a new key goes last. |
+| `Omit<Quote, "status">` | `QuoteDraft` (`Quote` extends it) | |
+| `[...new Set([...a, ...b])]` | `list(dict.fromkeys([*a, *b]))` | removes repeats, keeps first-seen order |
+| `/^...$/.test(s)` | `GSTIN_RE.fullmatch(s)` | Python's `$` also matches before a final `\n`; the patterns are stored without `^...$` |
+| `Math.sin`, `Math.cos`, `Math.asin`, `Math.sqrt` | `js_sin`, `js_cos`, `js_asin`, `js_sqrt` | `math.sin(inf)`, `math.asin(1.5)`, `math.sqrt(-1)` raise ValueError; JavaScript returns NaN |
+| `Math.sin(x) ** 2` | `sin_x * sin_x` | V8 computes exactly `x * x`; Python's `**` calls C's `pow()`, which is not guaranteed to |
+| `Math.max(0, x)`, `Math.min(1, x)` | `js_math_max`, `js_math_min` | `max(0, nan)` is 0 in Python; `Math.max(0, NaN)` is NaN |
+| `d / near.radiusKm` | `js_divide(d, radius)` | dividing by 0 raises in Python; gives Infinity or NaN in JavaScript |
+| numbers in comparisons and arithmetic | `js_number(x)` first | a Python int above 2^53 is exact; JavaScript has already rounded it (`9007199254740993` is `9007199254740992`) |
+| `"MOQ " + f.minQty`, `"(score " + m.score + ")"` | `js_number_to_string(...)` | a database float 720.0 must print "720" |
+| `Math.round(x)` | `js_math_round(x)` (shared) | halves go up |
+| `address.trim()` | `js_trim(address)` | `str.strip()` removes U+001C..U+001F and U+0085 and keeps U+FEFF; JavaScript does the opposite |
+| `out.sort((a, b) => b.score - a.score)` | `js_sort(out, lambda a, b: b["score"] - a["score"])` | `sorted()` wants a key; `functools.cmp_to_key` adapts the comparator. NaN results: see below. |
+| `if (req.near)` | `near is not None and js_truthy(near)` | an empty object `{}` is true in JavaScript |
+| `MILESTONE_ORDER[n]` past the end | `"undefined"` spelled out | JavaScript prints `undefined`; Python would raise IndexError |
+| `throw new Error(msg)` | `raise DomainError(msg)` | exactly the TS message |
+
+### Math.sin/cos and sorting: what was measured
+
+Measured with Node 26.13 (V8 14.6), the only Node on this machine, against
+Python 3.12 with glibc 2.44 on x86-64.
+
+- **The math functions differ in the last bit.** Over 200,000 random inputs,
+  `Math.sin` differed from Python's `math.sin` for 3.0% of inputs in -2..2,
+  `Math.cos` for 2.8%, `Math.asin` for 6.0% of inputs in -1..1 (none below
+  0.001), `Math.sqrt` never. V8 uses its own implementations; Python uses the
+  C library, and glibc picks an FMA-based version on CPUs that support it, so
+  Python's last bits can also depend on the server's CPU.
+- **Distances: the last bits differ, the kilometres don't.** Over 600,000 random
+  pairs, the unrounded haversine differed in 5.4% of cases, mostly by 1-2 units
+  in the last place, at most 49 (long distances, where asin is steep): below
+  1e-10 km. After `Math.round`, no distance differed. The closest any
+  unrounded distance came to a half kilometre was 9.4e-7 km, about 10,000 times
+  more than the differences. A visible difference (one km in a reason text,
+  and from there geoFit, the score and maybe the order) needs a distance
+  within about 1e-10 km of x.5 km: roughly 1 in 10 billion factory/request
+  pairs. Not hidden or worked around: matching V8 bit for bit would mean
+  porting its math library. Production runs Node 22, which was not measured.
+- **Sorting with NaN scores is not fully portable.** A NaN score makes the
+  comparator return NaN; both languages treat that as "equal" (the spec says
+  NaN counts as 0; Python only asks `compare(a, b) < 0`). But NaN is then equal
+  to everything while other scores are ordered, so the result depends on which
+  pairs the algorithm compares:
+  - Node 22 (V8 12.4, the TS API's image `node:22-alpine`): classic TimSort.
+    Its source (`array-sort.tq`) makes the same comparisons as CPython 3.12
+    for fewer than 64 entries (one run, then binary insertion). For more, the
+    merge order differs (CPython 3.12 uses "powersort"). Not measured.
+  - Node 26 (V8 14.6): up to 7 entries are sorted by plain binary insertion
+    without looking for a run, and longer lists by PowerSort. Against CPython
+    3.12, 30 random lists per size with 5-50% NaN: 3 of 30 differed at 5
+    entries, none at 10 to 1,000, 1 of 30 at 3,000.
+  - CPython 3.13 changed how runs are found (gh-116554), which can also change
+    NaN orders; the Dockerfile pins 3.12.
+  - Through the API, NaN scores need `near` coordinates of ±Infinity (`1e400`
+    in the JSON; then every score is NaN, every pair is "equal" and the input
+    order is kept, the same everywhere) or a `near` point exactly antipodal to
+    a factory where rounding pushes the haversine's `s` above 1. Only the
+    second mixes NaN and numbers, and it needs crafted coordinates. The TS API
+    itself will sort such inputs differently once Node is upgraded past 22.
+  - The fixtures record mixed NaN/number lists only with 8 to 63 entries, where
+    Node 22, Node 26 and CPython 3.12 agree, so the freshness test should pass
+    on any of them.
+
+### Oddities kept as-is
+
+1. **Ineligible factories are returned and can outrank eligible ones.** Results
+   are sorted by score only. The web page (`designs/[id]/rfq`) filters on
+   `eligible`, so it copes.
+2. **Every real factory has rating 0.** The column defaults to 0 and nothing in
+   the API sets it, so 15% of the score is always 0 and the best score is 0.85.
+3. **`near` is not range-checked.** The API's schema allows any number for
+   `near.lat`/`lng`. Out-of-range latitudes still give a number (the formula
+   works for any angle); ±Infinity gives a NaN distance, the reason
+   `"NaNkm from your location"` and a NaN score, which Express writes as `null`.
+   Python's JSON encoder refuses NaN (prompt 1, note 8): prompt 8 must handle it.
+4. **Without `near`, every factory gets geoFit 0.5.** With `near`, a factory
+   farther than half the radius gets less than 0.5, so asking for proximity can
+   lower its score below "no location given". The distance is rounded to whole
+   km before geoFit is computed.
+5. **Duplicate finishes in the request count twice**: `["foil", "foil"]` gives
+   the reason `"in-house foil+foil"` and a finish share of 2/2.
+6. **Separators differ**: `"missing certs: FSC,BRC"` (comma, no space), finishes
+   joined with `+`, and the explanation joins reasons with `", "`.
+7. **`Math.min(1, capHits / 7)` never caps anything**: capHits is at most 7.
+8. **The matching comment says the API uses PostGIS**; it scans every verified
+   factory in memory (D34).
+9. **`adminVerify` ignores its `adminId` argument**, and the GSTIN check
+   validates the checksum character's format, not its value.
+10. **`awardQuote` checks neither the RFQ's status nor `quote.rfqId`.** The
+    award route checks the status itself, inside its `transition(...)`, with a
+    message that is not in the package: `"rfq already <status>"` (409). Prompt 8
+    must keep that check in the route.
+11. **Milestones don't need funded escrow.** `advanceMilestone` never looks at
+    `escrowStatus`, so a factory can complete every milestone before the buyer
+    funds; the buyer can then fund and release at once. CONTRACT.md (route 59)
+    lists `"escrow not funded"` among the milestones route's errors; only the
+    release route raises it. CONTRACT.md should be corrected.
+12. **`releaseEscrow` checks the sixth entry** (`milestonesCompleted[5]`), not
+    the last one.
+13. **Only the unit price is checked on a quote** (`unitPriceInr <= 0` refuses).
+    NaN would pass (JSON can't carry it); `1e400` (Infinity) passes zod and the
+    domain, and then the award's commission is Infinity too (`null` in the TS
+    response). What Prisma stores for Infinity was not checked.
+14. **No more invitations once quoting has started**: `inviteFactories` allows
+    only "draft" and "invited". Re-inviting an invited factory is allowed and
+    does not duplicate it.
+15. **Placeholder ids**: `awardQuote` names the order `"po-<quote id>"` and
+    `requestSample` the sample `"smp-<quote id>"`; the API ignores both and
+    stores database ids.
+16. **The sample address is checked with JavaScript's trim() and stored
+    untrimmed.** `"﻿"` alone is refused, `"\u001c"` alone is accepted
+    (Python's `strip()` would do the opposite; `js_trim` matches JavaScript).
+17. **Commission** is `Math.round(unitPrice × qty × pct) / 100`: halves of a
+    paisa round up, tooling and sample costs are not included, and a NaN `pct`
+    passes the 0-20 guardrail. The API always uses 5%.
+18. **`"milestones must follow order; next is undefined"`** happens only with a
+    corrupted list of more than six milestones; the API can't produce one.
+
+### Fixtures from the TypeScript code
+
+- `tools/dump_marketplace_fixtures.mjs` runs `packages/marketplace` (and
+  `commissionInr` from `packages/collab`) through `packforge_modules.mjs`, and
+  writes:
+  - `tests/fixtures/marketplace_matching.json`: a pool of 200 random factories
+    (mostly in India, some anywhere, some on the poles or the date line);
+    1,514 haversine pairs; 157 match cases with 2,729 results in total: the TS
+    tests' requests, random requests against 0 to 200 factories, tie-heavy
+    lists without `near`, number spellings (`720.0`), edge `near` values
+    (Infinity, 2^53+1, latitude 100, radius 0, antipodes) and NaN scores.
+  - `tests/fixtures/marketplace_verification.json`: 140 GSTIN × Udyam
+    combinations, `adminVerify`, the seed factories and the constants.
+  - `tests/fixtures/marketplace_workflow.json`: 660 calls covering every state
+    of every machine (plus a "bogus" state) against every transition, both RFQ
+    key orders, and 22 commission cases.
+- Compared exactly: distances and scores as `String(x)`, result order (as input
+  positions), every reason and disqualification, whole response bodies as
+  JSON text for short lists, every state-machine result as JSON text (key
+  order included) and every error message.
+- Inputs are JSON text. The script writes `1e400`, `9007199254740993` and
+  `-0.0` into the text where needed, since `JSON.stringify` can't.
+- `tests/test_marketplace_matching.py` also re-runs 60 cases with the database's
+  float spellings (720.0 for 720), which must not change anything.
+- Re-run after any change to `packages/marketplace`:
+  `node backend/tools/dump_marketplace_fixtures.mjs`.
+  `tests/test_marketplace_fixtures.py` re-runs it and fails if the committed
+  files are stale (skipped below Node 22.18).
+
+### Unsure
+
+- Production runs the TS API on Node 22; every measurement above used Node 26.
+  Whether Node 22's `Math.sin`/`cos` differ from Python in the same way, and
+  how Node 22 orders long lists with NaN scores, was not measured.
+- Whether `commission_inr` should live here or in the collab port.
+- The domain types are TypedDicts, not the Pydantic models prompt 3 used for
+  shared types (reasons in the table above). Routes still define Pydantic
+  request models; these types only describe the dicts passed around.
+
+### For prompt 8 (marketplace routes)
+
+- **409 (`transition`)**: any `DomainError` from `admin_verify`,
+  `invite_factories`, `submit_quote`, `award_quote`, `fund_escrow`,
+  `advance_milestone`, `release_escrow`, `request_sample`, `ship_sample`,
+  `deliver_sample`, plus the route's own `"rfq already <status>"`.
+  `validate_registration` returns a list; the onboarding route turns a
+  non-empty list into 422 `{"message": "registration format invalid", "issues": [...]}`.
+- **Pass dicts built in the TS key order** (`toFactory`, `toRfq`, `toQuote`,
+  `toOrder`, `toSample` in `marketplace.controller.ts`): `toRfq` puts
+  `targetUnitPriceInr` last and leaves it out when null; `toSample` puts
+  `trackingCode` last and leaves it out when empty; `toFactory` leaves out an
+  empty `description`. The award response is
+  `{"rfq": {**award["rfq"], "id": rfq_row.id}, "order": {**to_order(saved), "commissionInr": c}}`.
+- **POST /match** returns `[{**m, "explanation": explain_match(m)} for m in match_factories(...)]`,
+  keys `factory, score, eligible, reasons, disqualifications, explanation`.
+  Scores can be NaN and commissions Infinity; render them as `null` like
+  Express does.

@@ -28,9 +28,29 @@ def test_prisma_schema_becomes_search_path() -> None:
 
 
 def test_pgbouncer_turns_off_prepared_statement_caches() -> None:
-    url, args = asyncpg_url("postgresql://u@h:6543/db?pgbouncer=true&connection_limit=1")
+    url, args = asyncpg_url("postgresql://u@h:5432/db?pgbouncer=true&connection_limit=1")
+    assert url == "postgresql+asyncpg://u@h:5432/db?prepared_statement_cache_size=0"
+    assert args["statement_cache_size"] == 0
+    # Every prepared statement gets its own name, so two statements handed to
+    # the same pooled connection can never clash.
+    name = args["prepared_statement_name_func"]
+    assert name() != name()
+    assert name().startswith("__asyncpg_")
+
+
+def test_supabase_pooler_port_is_treated_as_pgbouncer() -> None:
+    """Port 6543 is Supabase's transaction pooler, even without Prisma's pgbouncer=true."""
+    url, args = asyncpg_url("postgresql://u@h:6543/db")
     assert url == "postgresql+asyncpg://u@h:6543/db?prepared_statement_cache_size=0"
     assert args["statement_cache_size"] == 0
+    assert "prepared_statement_name_func" in args
+
+
+def test_direct_connection_keeps_statement_caches() -> None:
+    url, args = asyncpg_url("postgresql://u@h:5432/db?pgbouncer=false")
+    assert url == "postgresql+asyncpg://u@h:5432/db"
+    assert "statement_cache_size" not in args
+    assert "prepared_statement_name_func" not in args
 
 
 def test_sslmode_and_connect_timeout() -> None:

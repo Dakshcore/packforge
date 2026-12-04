@@ -14,6 +14,7 @@ WORKDIR /app
 # Dependencies first, so code-only changes reuse this cached layer.
 COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --frozen --no-dev --no-install-project
+COPY alembic.ini ./
 COPY app ./app
 
 ENV PATH="/app/.venv/bin:$PATH"
@@ -21,5 +22,6 @@ ENV PATH="/app/.venv/bin:$PATH"
 # factory-registry stub. The name stays NODE_ENV so both APIs read one variable.
 ENV NODE_ENV=production
 EXPOSE 4000
-# Reads PORT (default 4000) like the TS API.
+# Reads PORT (default 4000) like the TS API. Run `python -m app.db.migrate`
+# before starting it (prompt 12 wires that into the deploy).
 CMD ["python", "-m", "app"]

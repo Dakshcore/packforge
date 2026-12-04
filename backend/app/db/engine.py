@@ -6,12 +6,18 @@ database library), for example
 SQLAlchemy with the asyncpg driver needs a different scheme and does not
 understand Prisma's extra options, so `asyncpg_url` translates them.
 
-Prompt 2 adds the table models and Alembic, and must check the pooler settings
-against a real Supabase pooler.
+Supabase's transaction pooler (port 6543, or any URL with Prisma's
+`pgbouncer=true`) hands each transaction to whichever database connection is
+free. Prepared statements live on one database connection, so they break under
+it. For those URLs, statement caching is turned off and every prepared
+statement gets a unique name (the setup SQLAlchemy's documentation gives for
+pgbouncer). Avoid `?schema=` on a pooler URL: it becomes a `search_path`
+startup setting, which PgBouncer refuses unless configured to ignore it.
 """
 
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from uuid import uuid4
 
 from fastapi import Request
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
@@ -23,6 +29,13 @@ DEFAULT_CONNECT_TIMEOUT_SECONDS = 5.0
 # Prisma connection-pool options. SQLAlchemy has its own pool, so these are dropped.
 _PRISMA_POOL_OPTIONS = {"connection_limit", "pool_timeout", "socket_timeout"}
 
+# Supabase's transaction-mode pooler listens on this port.
+SUPABASE_TRANSACTION_POOLER_PORT = 6543
+
+
+def unique_statement_name() -> str:
+    return f"__asyncpg_{uuid4()}__"
+
 
 def asyncpg_url(database_url: str) -> tuple[str, dict[str, Any]]:
     """Translate a Prisma-style DATABASE_URL into (SQLAlchemy URL, asyncpg connect arguments)."""
@@ -33,6 +46,7 @@ def asyncpg_url(database_url: str) -> tuple[str, dict[str, Any]]:
     connect_args: dict[str, Any] = {"timeout": DEFAULT_CONNECT_TIMEOUT_SECONDS}
     server_settings: dict[str, str] = {}
     kept: list[tuple[str, str]] = []
+    behind_pooler = parts.port == SUPABASE_TRANSACTION_POOLER_PORT
     for key, value in parse_qsl(parts.query, keep_blank_values=True):
         if key == "schema":
             # Prisma's ?schema=x means "use tables in schema x".
@@ -44,27 +58,26 @@ def asyncpg_url(database_url: str) -> tuple[str, dict[str, Any]]:
             # asyncpg takes the same mode names (require, verify-full, ...) as `ssl`.
             connect_args["ssl"] = value
         elif key == "pgbouncer":
-            if value == "true":
-                # A transaction-mode pooler (Supabase's port 6543) breaks
-                # prepared-statement caches; Prisma's pgbouncer=true turns
-                # them off, so do the same for asyncpg and SQLAlchemy.
-                connect_args["statement_cache_size"] = 0
-                kept.append(("prepared_statement_cache_size", "0"))
+            behind_pooler = behind_pooler or value == "true"
         elif key in _PRISMA_POOL_OPTIONS:
             continue
         else:
             kept.append((key, value))
     if server_settings:
         connect_args["server_settings"] = server_settings
+    if behind_pooler:
+        connect_args["statement_cache_size"] = 0  # asyncpg's own cache
+        connect_args["prepared_statement_name_func"] = unique_statement_name
+        kept.append(("prepared_statement_cache_size", "0"))  # SQLAlchemy's cache
 
     url = urlunsplit(("postgresql+asyncpg", parts.netloc, parts.path, urlencode(kept), parts.fragment))
     return url, connect_args
 
 
-def create_engine(database_url: str) -> AsyncEngine:
+def create_engine(database_url: str, **engine_options: Any) -> AsyncEngine:
     """Create the pool. No connection is opened until the first query."""
     url, connect_args = asyncpg_url(database_url)
-    return create_async_engine(url, connect_args=connect_args)
+    return create_async_engine(url, connect_args=connect_args, **engine_options)
 
 
 def get_engine(request: Request) -> AsyncEngine:

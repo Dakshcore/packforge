@@ -1,1 +1,2 @@
-"""Database access: the connection pool now; table models and Alembic migrations in prompt 2."""
+"""Database access: connection pool (engine.py), sessions (session.py), table models
+(models.py) and migrations (migrate.py, migrations/)."""

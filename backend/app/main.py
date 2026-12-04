@@ -15,6 +15,7 @@ from sqlalchemy import text
 
 from app.config import Settings, get_settings
 from app.db.engine import create_engine
+from app.db.session import create_sessionmaker
 from app.errors import JsonResponse, install_error_handlers
 from app.middleware import ExpressCompatMiddleware
 from app.routers import catalog
@@ -66,6 +67,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.engine = create_engine(settings.database_url)
+    app.state.sessionmaker = create_sessionmaker(app.state.engine)
 
     install_error_handlers(app)
     app.add_middleware(ExpressCompatMiddleware, json_limit_bytes=settings.json_body_limit_bytes)

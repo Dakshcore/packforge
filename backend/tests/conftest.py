@@ -7,13 +7,15 @@ a database.
 """
 
 import os
-from collections.abc import AsyncIterator, Iterator
+import secrets
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 
 import httpx
 import pytest
 
 from app.config import Settings, get_settings
 from app.main import create_app
+from tests.dbtools import run_script, with_schema
 from tests.helpers import client_for, make_settings
 
 
@@ -33,6 +35,25 @@ def database_url() -> str:
     if not url:
         pytest.skip("set TEST_DATABASE_URL to run the database tests")
     return url
+
+
+@pytest.fixture
+async def new_schema(database_url: str) -> AsyncIterator[Callable[[], Awaitable[str]]]:
+    """Call `await new_schema()` for a URL pointing at a fresh, empty schema.
+
+    Every schema made this way is dropped (with its tables) after the test.
+    """
+    made: list[str] = []
+
+    async def make() -> str:
+        name = "test_" + secrets.token_hex(6)
+        await run_script(database_url, f'CREATE SCHEMA "{name}"')
+        made.append(name)
+        return with_schema(database_url, name)
+
+    yield make
+    for name in made:
+        await run_script(database_url, f'DROP SCHEMA "{name}" CASCADE')
 
 
 @pytest.fixture

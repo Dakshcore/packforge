@@ -199,3 +199,140 @@ connect:
 None of this has been tried against Supabase's pooler. SQLAlchemy's docs say
 transaction-mode pgbouncer may also need unique prepared-statement names
 (`prepared_statement_name_func`). Prompt 2 must test with the real pooler URL.
+*(Prompt 2 added the unique names; the real pooler is still untested. See
+"Supabase's pooler" below.)*
+
+## Prompt 2: database models and migrations
+
+### How Prisma ideas map to the Python code
+
+| Prisma (apps/api/prisma/schema.prisma) | Python (app/db/) |
+|---|---|
+| `model Org { ... }` | `class Org(Base)` in `models.py`, table name `"Org"` |
+| field `planCode` | attribute `plan_code`, column `"planCode"`: `mapped_column("planCode", ...)` |
+| `@default(cuid())` | `default=cuid` (`ids.py`). Prisma generates ids in the app, not the database, so Python must too. Same format (`c` + 24 base-36 characters), own code: no new dependency. Nothing reads meaning out of ids. |
+| `@default(now())` | `default=utc_now_ms` (Python, UTC, cut to milliseconds). The database default `CURRENT_TIMESTAMP` stays on the table for parity but is never relied on (see below). |
+| `@updatedAt` | `default=utc_now_ms, onupdate=utc_now_ms`. Like Prisma, set by the app on every update; the column has no database default. |
+| `@unique`, `@@unique([a, b])` | `Index("Table_a_b_key", ..., unique=True)`. Prisma creates unique *indexes*, not unique constraints, and the names must match. |
+| `@@index([a])` | `Index("Table_a_idx", ...)` |
+| relation fields (`org Org @relation(...)`) | `relationship(..., lazy="raise")`. Prisma's `include: {...}` becomes `options(selectinload(...))`. Touching an unloaded relation raises instead of quietly running a query, which async code cannot do. |
+| `Json` / `Json?` | `JSONB`. Python `None` is stored as SQL NULL (`none_as_null=True`). To store the JSON value `null`, write `sqlalchemy.JSON.NULL`. |
+| `String[]` | `ARRAY(Text)`, default `[]`. |
+| `Float` / `Int` / `Boolean` / `DateTime` | `float` / `int` / `bool` / naive `datetime` in UTC |
+| a returned Prisma row | `row.to_row()`: Prisma's field names and order, dates as `"…Z"` strings |
+| `prisma.$transaction(async tx => ...)` | `async with session.begin(): ...` (`session.py` gives each request a session) |
+| `prisma migrate deploy` | `python -m app.db.migrate` (`migrate.py`) |
+
+### How the migrations work, and who owns the schema
+
+- **One Alembic revision per Prisma migration.** The revision id is the Prisma
+  migration's folder name, and it runs a byte-for-byte copy of Prisma's own
+  `migration.sql` (`app/db/migrations/prisma_sql/`). A database Alembic builds is
+  therefore identical to one Prisma builds; a test compares them in Postgres's
+  own catalog.
+- **Why not one "baseline" revision?** The prompt asked for a baseline. Mirroring
+  each Prisma migration does the same job and also handles a database that is one
+  Prisma migration behind: it is stamped at the last Prisma migration it has, and
+  Alembic applies the rest.
+- **Stamping.** `python -m app.db.migrate` reads Prisma's history table
+  (`_prisma_migrations`). If Prisma already applied migrations, it records the
+  same point in Alembic's table (`alembic_version`) without touching any table,
+  then applies anything newer. It refuses, rather than guessing, when a Prisma
+  migration failed half-way, when Prisma applied a migration with no Alembic
+  copy, or when tables exist with no history at all.
+- **Prisma stays the schema owner until the switch-over (prompt 12 decides when
+  that ends).** While both APIs share the database, a schema change is made as
+  before: a Prisma migration in `apps/api`. Then, in `backend/`:
+  1. copy its `migration.sql` to `app/db/migrations/prisma_sql/<name>.sql`;
+  2. copy `versions/20261204120000_payments_storage.py` to `versions/<name>.py`,
+     set `revision`/`down_revision` and write its `downgrade()`;
+  3. add `<name>` to `PRISMA_MIRRORED` in `app/db/migrate.py`;
+  4. change `models.py` until `uv run pytest` passes.
+  `test_every_prisma_migration_is_copied_byte_for_byte` fails until steps 1–3 are done.
+- **A database Alembic created has no `_prisma_migrations` table**, so
+  `prisma migrate deploy` must never be pointed at it: Prisma would try to run
+  `init` again and fail on "relation already exists". Production stays
+  Prisma-built during the switch, and the Python side only stamps it.
+- Run migrations as their own command before starting the API, never from inside
+  the running app: `migrate()` and Alembic's commands start their own event loop
+  (the tests call them through `asyncio.to_thread` for that reason).
+
+### Oddities in the existing schema (kept as-is)
+
+1. **Timestamp defaults use the database's time zone.** The columns are
+   `TIMESTAMP(3)` without a time zone and hold UTC, but their default
+   `CURRENT_TIMESTAMP` gives the database session's local time. On Supabase (UTC)
+   this makes no difference; on a Postgres set to another zone (the one used
+   while writing this was Asia/Kolkata), any row inserted by raw SQL that relies
+   on the default gets a local time. The Python models always fill timestamps
+   themselves, in UTC. Not checked: whether Prisma 6 fills `createdAt` itself or
+   relies on the default (`node_modules` was not installed). It makes no
+   difference on Supabase.
+2. **`Design.updatedAt` has no database default.** Raw SQL inserts into
+   `"Design"` must set it.
+3. **Only five foreign keys exist** (User→Org, Project→Org, Design→Project,
+   DesignVersion→Design, Quote→Rfq). Every other id column (`Comment.designId`,
+   `Rfq.designId`, `Quote.factoryId`, `ProductionOrder.quoteId`, ...) is plain
+   text, so rows can point at things that do not exist.
+4. **`LedgerEntry`, `AuditEvent`, `ApprovalEvent` and `WebhookEvent` use `seq` (a
+   SERIAL) as the primary key.** `LedgerEntry` also has an `id` (a cuid) that is
+   unique but not the key.
+5. **List columns (`TEXT[]`) allow NULL** in the database, although Prisma always
+   writes a list. Rows written by other tools could hold NULL; the models read
+   that back as `None`.
+6. **Column positions differ from schema.prisma** for `Org.subscriptionProvider`,
+   `Org.subscriptionRef` and `Export.storageKey`: the second migration appended
+   them after `createdAt`. The models follow schema.prisma's order, which is also
+   the key order of Prisma's JSON (and so of `to_row()`). Position never affects
+   queries. Tables built from the models (tests only) put them in schema.prisma's
+   order; the catalog comparison ignores position.
+7. **`json()` in apps/api/src/common.ts** (`JSON.parse(JSON.stringify(v))`) is how
+   the TS API writes JSON columns. For prompts 7–9 to check and copy: `json(undefined)`
+   throws (`JSON.parse(undefined)`), and `json(null)` hands Prisma a bare `null`
+   for a `Json?` field, which Prisma's types do not allow (it wants
+   `Prisma.DbNull` or `Prisma.JsonNull`) and which probably fails at run time.
+   Unverified: needs `node_modules`. For example, `POST /projects` with
+   `"brief": null` may be a 500 in the TS API.
+
+### Supabase's pooler
+
+- A URL on port 6543 (Supabase's transaction pooler), or with Prisma's
+  `pgbouncer=true`, now gets: asyncpg's statement cache off, SQLAlchemy's
+  statement cache off, and a unique name for every prepared statement. This is
+  the setup SQLAlchemy's documentation gives for PgBouncer in transaction mode.
+- **Not tested against a real pooler.** PgBouncer is not installed on this
+  machine and Docker is not available. A test checks that these settings work on
+  a direct connection. `test_real_supabase_pooler` runs 100 queries through the
+  real pooler when `TEST_POOLER_DATABASE_URL` is set; it is read-only, so it is
+  safe to point at production. Run it before the switch-over.
+- **`?schema=` on a pooler URL may be refused.** It becomes a `search_path`
+  startup setting; PgBouncer rejects startup settings it is not configured to
+  ignore, and Supavisor (Supabase's pooler) is unverified. The production
+  `DATABASE_URL` is not in the repository; ask Daksh what it looks like.
+- Migrations are safest over the direct connection (port 5432). Stamping a
+  Prisma-built database only creates `alembic_version` and inserts one row.
+
+### Library notes
+
+- **Alembic autogenerate does not see every difference.** Deliberately breaking
+  the models showed it reports changed precision, nullability, defaults, types,
+  foreign-key actions and indexes, but **not** `TEXT[]` changed to `TEXT`. So
+  `tests/test_db_schema.py` also compares tables built from the models with
+  tables built by Prisma's SQL, column by column and constraint by constraint, in
+  Postgres's own catalog.
+- In `__table_args__`, `Index("name", "orgId")` takes **database** column names,
+  not Python attribute names.
+- With `mapped_column("planCode", ...)`, the column's `.key` is `"planCode"`, not
+  the attribute name; `to_row()` asks the mapper for the attribute instead.
+- asyncpg runs one statement per call when parameters are involved, so the
+  migrations split Prisma's SQL at each `;` ending a line. Safe for Prisma's
+  generated DDL; a test checks the statement counts (44 and 5).
+- `alembic init` writes an `alembic.ini` into the current folder; the one here
+  was written by hand.
+
+### Differences from the prompt
+
+- `docker compose up -d db` was not possible (no Docker on this machine). The
+  tests ran against a local Postgres 18. CI runs them on Postgres 16.
+- Each database test works in its own throwaway Postgres *schema* instead of its
+  own database, so the tests need no permission to create databases.

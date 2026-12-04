@@ -1574,6 +1574,13 @@ first, on the branch they start from:
   `Model.to_row()`. Speed: about 11 ms for a 174 KB response, against about
   1.4 ms with `json.dumps`. Worth optimising if large design documents turn
   out to be slow.
+- **`app/zod.py`: request field types that behave like zod 3.25.**
+  - Strings, numbers and booleans are not converted: `"5"` is refused as a
+    number.
+  - `.optional()` refuses null.
+  - `.int()` accepts `5.0`.
+  - String lengths count UTF-16 units.
+  - Its docstring maps each zod form to its Python spelling.
 - `ledger.can_pay()`: the 402 pre-check before paid work (`canPay` in
   `jobs.controller.ts`).
 - `app/design_store.py`: `load_design` / `load_doc`, which the designs,

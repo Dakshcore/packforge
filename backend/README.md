@@ -85,6 +85,7 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/audit.py` | audit events |
 | `app/middleware.py` | Express-compatible request body parsing |
 | `app/schema.py` | `ApiModel` (camelCase JSON) and `Timestamp` (JS date format) |
+| `app/zod.py` | request field types that accept and refuse what the TS API's zod schemas do |
 | `app/routers/` | one module per TS controller |
 | `app/domain/` | business rules ported from `packages/*` (no database, no HTTP) |
 | `app/domain/shared/` | design documents, the version hash, barcode maths, brief schema; `js.py` copies JavaScript behaviour |

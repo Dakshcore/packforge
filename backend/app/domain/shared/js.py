@@ -1,0 +1,245 @@
+"""JavaScript behaviour that the TypeScript code relies on, reproduced exactly.
+
+The TS code hashes the output of `JSON.stringify`, builds messages by adding
+numbers to strings, and measures strings with `.length`. Python's json.dumps,
+str() and len() differ from these in small ways that change hashes and
+messages, so the ported code uses the helpers here instead:
+
+    JavaScript                     Python here               why not the obvious Python
+    JSON.stringify(v)              js_stringify(v)           json.dumps writes 45.0 as "45.0", NaN as "NaN",
+                                                             keeps lone surrogates raw, ignores JS key order
+    String(n), "x" + n             js_number_to_string(n)    str(45.0) == "45.0", str(1e16) == "1e+16"
+    JSON.parse(JSON.stringify(v))  js_clone(v)               copy.deepcopy keeps -0.0, big ints, 45.0 floats
+    s.length                       js_length(s)              len("😀") == 1, but JavaScript says 2
+    Math.round(x)                  js_math_round(x)          round(2.5) == 2 in Python, Math.round(2.5) == 3
+    if (v)                         js_truthy(v)              {} and [] are false in Python, true in JavaScript
+
+The values these work on are what Python's `json.loads` produces: dict, list,
+str, int, float, bool and None.
+"""
+
+import math
+import re
+import sys
+from array import array
+from typing import Any
+
+# The largest integer a JavaScript number holds exactly (Number.MAX_SAFE_INTEGER).
+MAX_SAFE_INTEGER = 2**53 - 1
+
+
+# --- numbers ---
+
+
+def to_js_number(value: int | float) -> int | float:
+    """The value a JavaScript number would hold.
+
+    JavaScript has one number type, a 64-bit float. Python ints are exact at any
+    size, so an int beyond 2**53 is rounded to the nearest float, as JavaScript
+    does when it reads it, and one too big for a float becomes infinity.
+    """
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise TypeError(f"not a number: {value!r}")
+    if isinstance(value, float) or -MAX_SAFE_INTEGER <= value <= MAX_SAFE_INTEGER:
+        return value
+    try:
+        return float(value)
+    except OverflowError:
+        return math.inf if value > 0 else -math.inf
+
+
+def _shortest_digits(x: float) -> tuple[str, int]:
+    """For a positive finite x: (digits, n) with x == 0.<digits> × 10**n, as few digits as possible.
+
+    Python's repr() already finds the shortest digits that read back as the same
+    float, the same digits JavaScript picks; only the layout differs.
+    """
+    mantissa, _, exponent_text = repr(x).partition("e")
+    exponent = int(exponent_text) if exponent_text else 0
+    whole, _, fraction = mantissa.partition(".")
+    digits = (whole + fraction).lstrip("0")
+    exponent -= len(fraction)  # now x == int(digits) × 10**exponent
+    stripped = digits.rstrip("0")
+    exponent += len(digits) - len(stripped)
+    return stripped, len(stripped) + exponent
+
+
+def js_number_to_string(value: int | float) -> str:
+    """JavaScript's String(number), as used by JSON.stringify and by "text" + number.
+
+    45.0 -> "45", 0.1 -> "0.1", 1e21 -> "1e+21", 1e20 -> "100000000000000000000",
+    1e-7 -> "1e-7", 0.000001 -> "0.000001", -0.0 -> "0", nan -> "NaN".
+    """
+    number = to_js_number(value)
+    if isinstance(number, int):
+        return str(number)  # exact, and far below 1e21 where JavaScript switches to e-notation
+    if math.isnan(number):
+        return "NaN"
+    if math.isinf(number):
+        return "Infinity" if number > 0 else "-Infinity"
+    if number == 0:
+        return "0"  # also for -0.0
+    if number < 0:
+        return "-" + js_number_to_string(-number)
+    if number.is_integer() and number <= MAX_SAFE_INTEGER:
+        return str(int(number))
+
+    # The layout rules of the ECMAScript spec (Number::toString): plain digits
+    # between 1e-7 and 1e21, scientific notation outside that range.
+    digits, n = _shortest_digits(number)
+    k = len(digits)
+    if k <= n <= 21:
+        return digits + "0" * (n - k)
+    if 0 < n <= 21:
+        return digits[:n] + "." + digits[n:]
+    if -6 < n <= 0:
+        return "0." + "0" * -n + digits
+    exponent = n - 1
+    sign = "+" if exponent >= 0 else "-"
+    mantissa = digits if k == 1 else digits[0] + "." + digits[1:]
+    return f"{mantissa}e{sign}{abs(exponent)}"
+
+
+def js_math_round(x: float) -> float:
+    """Math.round: halves round up (towards +infinity). Python's round() rounds halves to even."""
+    if not math.isfinite(x):
+        return x
+    floor = math.floor(x)
+    result = floor + 1 if x - floor >= 0.5 else floor
+    if result == 0 and math.copysign(1.0, x) < 0:
+        return -0.0  # Math.round(-0.4) is -0, which prints as "0" anyway
+    return float(result)
+
+
+# --- strings ---
+
+
+def utf16_units(text: str) -> array:
+    """The string as JavaScript stores it: 16-bit units. "😀" is two units."""
+    units = array("H", text.encode("utf-16-le", "surrogatepass"))
+    if sys.byteorder == "big":
+        units.byteswap()
+    return units
+
+
+def js_length(text: str) -> int:
+    """JavaScript's string.length: counts UTF-16 units, so an emoji counts as 2."""
+    return len(text.encode("utf-16-le", "surrogatepass")) // 2
+
+
+# JSON.stringify escapes these and writes everything else as-is.
+_ESCAPES = {'"': '\\"', "\\": "\\\\", "\b": "\\b", "\f": "\\f", "\n": "\\n", "\r": "\\r", "\t": "\\t"}
+# Group 1 is a valid surrogate pair (one emoji split in two), which stays as it
+# is; any other match is escaped. Python strings from json.loads hold emoji as
+# one character, which this pattern never matches.
+_TO_ESCAPE = re.compile('([\ud800-\udbff][\udc00-\udfff])|[\x00-\x1f"\\\\\ud800-\udfff]')
+
+
+def _escape(match: re.Match[str]) -> str:
+    if match.group(1):
+        return match.group(1)
+    char = match.group(0)
+    return _ESCAPES.get(char) or f"\\u{ord(char):04x}"
+
+
+def js_quote(text: str) -> str:
+    """JSON.stringify(string): quotes and escapes; lone surrogates become \\udXXX."""
+    return '"' + _TO_ESCAPE.sub(_escape, text) + '"'
+
+
+# --- objects ---
+
+
+_ARRAY_INDEX = re.compile(r"0|[1-9][0-9]{0,9}")
+
+
+def is_array_index(key: str) -> bool:
+    """Keys like "0" or "42": JavaScript lists them before every other key of an object.
+
+    Exactly the canonical spellings of 0 .. 2**32 - 2; "01", "-1", "1.5" and
+    "4294967295" are ordinary keys.
+    """
+    return _ARRAY_INDEX.fullmatch(key) is not None and int(key) <= 2**32 - 2
+
+
+def js_keys(obj: dict[str, Any]) -> list[str]:
+    """Object.keys(obj) order: array-index keys ascending, then the others in insertion order."""
+    keys = list(obj)
+    for key in keys:
+        if not isinstance(key, str):
+            raise TypeError(f"object keys must be strings, got {key!r}")
+    index_keys = [key for key in keys if is_array_index(key)]
+    if not index_keys:
+        return keys
+    index_keys.sort(key=int)
+    return index_keys + [key for key in keys if not is_array_index(key)]
+
+
+def js_stringify(value: Any) -> str:
+    """JSON.stringify(value), character for character (no spacing).
+
+    Key order matters: it follows the dict's insertion order, with array-index
+    keys first as JavaScript does. Pass the plain dict (from json.loads or the
+    database), never a Pydantic model: a model dump reorders keys.
+    """
+    out: list[str] = []
+    _write(value, out)
+    return "".join(out)
+
+
+def _write(value: Any, out: list[str]) -> None:
+    if value is None:
+        out.append("null")
+    elif value is True:
+        out.append("true")
+    elif value is False:
+        out.append("false")
+    elif isinstance(value, str):
+        out.append(js_quote(value))
+    elif isinstance(value, int | float):
+        number = to_js_number(value)
+        # JSON has no NaN or Infinity; JSON.stringify writes null instead.
+        out.append(js_number_to_string(number) if math.isfinite(number) else "null")
+    elif isinstance(value, dict):
+        out.append("{")
+        for position, key in enumerate(js_keys(value)):
+            if position:
+                out.append(",")
+            out.append(js_quote(key))
+            out.append(":")
+            _write(value[key], out)
+        out.append("}")
+    elif isinstance(value, list | tuple):
+        out.append("[")
+        for position, item in enumerate(value):
+            if position:
+                out.append(",")
+            _write(item, out)
+        out.append("]")
+    else:
+        hint = (
+            " (pass the plain dict: a model dump changes key order)" if hasattr(value, "model_dump") else ""
+        )
+        raise TypeError(f"cannot write {type(value).__name__} as JSON{hint}")
+
+
+def js_clone(value: Any) -> Any:
+    """JSON.parse(JSON.stringify(value)): the TS code's deep copy.
+
+    Besides copying, it normalises values the way JavaScript would: 45.0 becomes
+    45, -0.0 becomes 0, NaN becomes None, and integer-like keys move first.
+    """
+    import json
+
+    return json.loads(js_stringify(value))
+
+
+def js_truthy(value: Any) -> bool:
+    """JavaScript's `if (value)`: only null, undefined, false, 0, NaN and "" are false."""
+    if value is None or value is False:
+        return False
+    if isinstance(value, int | float):
+        return value == value and value != 0  # NaN != NaN
+    if isinstance(value, str):
+        return value != ""
+    return True  # objects and arrays, even empty ones

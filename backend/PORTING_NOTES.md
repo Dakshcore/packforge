@@ -287,12 +287,15 @@ transaction-mode pgbouncer may also need unique prepared-statement names
    queries. Tables built from the models (tests only) put them in schema.prisma's
    order; the catalog comparison ignores position.
 7. **`json()` in apps/api/src/common.ts** (`JSON.parse(JSON.stringify(v))`) is how
-   the TS API writes JSON columns. For prompts 7–9 to check and copy: `json(undefined)`
-   throws (`JSON.parse(undefined)`), and `json(null)` hands Prisma a bare `null`
-   for a `Json?` field, which Prisma's types do not allow (it wants
-   `Prisma.DbNull` or `Prisma.JsonNull`) and which probably fails at run time.
-   Unverified: needs `node_modules`. For example, `POST /projects` with
-   `"brief": null` may be a 500 in the TS API.
+   the TS API writes JSON columns. *(Measured in prompt 3 with Prisma 6.19.3; the
+   guess first written here was wrong.)*
+   - `json(null)` is accepted: Prisma stores the JSON value `null`, **not** SQL
+     NULL. So `POST /projects` with `"brief": null` returns 200 and the row has
+     `brief = 'null'::jsonb` (`brief IS NULL` is false). The Python port must
+     write `sqlalchemy.JSON.NULL` there; plain `None` would store SQL NULL.
+   - `json(undefined)` throws a SyntaxError (`"undefined" is not valid JSON`).
+     `POST /projects` never reaches it, but other callers (the webhook `detail`,
+     prompt 9) might: that would be a 500.
 
 ### Supabase's pooler
 
@@ -336,3 +339,115 @@ transaction-mode pgbouncer may also need unique prepared-statement names
   tests ran against a local Postgres 18. CI runs them on Postgres 16.
 - Each database test works in its own throwaway Postgres *schema* instead of its
   own database, so the tests need no permission to create databases.
+
+## Prompt 3: shared types and the version hash
+
+`packages/shared` is ported to `app/domain/shared/`, one Python module per TS
+file, plus `js.py` for the JavaScript behaviour the code depends on.
+
+### How TypeScript ideas map to the Python code
+
+| TypeScript | Python | Why it is not the obvious Python |
+|---|---|---|
+| `canonicalHash(v)` = `fnv1a(JSON.stringify(v))` | `canonical_hash(v)` in `hash.py` | see "The version hash" below |
+| `JSON.stringify(v)` | `js_stringify(v)` in `js.py` | `json.dumps` writes `45.0` as `45.0`, NaN as `NaN`, and ignores JavaScript's key order |
+| `String(n)`, `"text " + n` | `js_number_to_string(n)` | `str(45.0)` is `"45.0"`, `str(1e16)` is `"1e+16"`; JavaScript prints `"45"` and `"10000000000000000"` |
+| `JSON.parse(JSON.stringify(x))` (deep copy) | `js_clone(x)` | also turns `45.0` into `45` and `-0.0` into `0`, as JavaScript does |
+| `s.length` | `js_length(s)` | JavaScript counts UTF-16 units: an emoji is 2 |
+| `Math.round(x)` | `js_math_round(x)` | Python's `round(2.5)` is 2; `Math.round(2.5)` is 3 |
+| `throw new Error(msg)` | `raise DomainError(msg)` | one class, so prompt 6's `invalid()`/`transition()` can turn it into 422/409 with the same message |
+| `interface DesignDocument`, `Brief`, ... | Pydantic models with camelCase aliases | numbers use `JsNumber` (int or float, never bool), so `90` stays `90` instead of becoming `90.0` |
+| two `interface Brief` declarations | one `Brief` model | TypeScript merges same-named interfaces ("declaration merging") |
+| `doc.materials.gsm = 400` | `doc["materials"]["gsm"] = 400` | design documents are dicts, not models (below) |
+| `key in obj` | `key in obj` **or** an inherited name | JavaScript objects inherit `constructor`, `toString`, ... |
+
+### The version hash: what it depends on
+
+`canonicalHash` is not canonical. It hashes `JSON.stringify` output, which keeps
+keys in the order they were added; nothing is sorted. The same document with its
+keys in another order gets a different hash (`test_key_order_changes_the_hash`).
+FNV-1a then runs over UTF-16 units, not bytes.
+
+So the Python side must build documents with keys in exactly the order the TS
+side had them. That order comes from three places:
+
+1. **New designs** (`createDesign`): `create_design_document` writes keys in the
+   TS order.
+2. **Documents read back from the database** (`saveVersion`, `reorder` load the
+   head version, change it and hash it again). Postgres's jsonb stores object keys
+   shortest first, then by bytes, and prints them in that order. **Measured:**
+   Prisma 6.19.3 passes that order through to JavaScript unchanged, and JavaScript
+   then moves integer-like keys (`"2"`, `"10"`) to the front, as it does for every
+   object. Python's asyncpg + `json.loads` gives the same jsonb order, and
+   `js_stringify` moves integer-like keys first. A test stores a document in
+   Postgres, reads it back and checks the hash against the TS result.
+3. **Parts of a request copied into a document** (`panels`, `params`, `materials`
+   in `POST /designs/:id/versions`). **Measured** with zod 3.25.76: `z.object`
+   returns keys in *schema* order and drops unknown keys; `z.record` keeps the
+   input order (integer-like keys first). Prompt 7 must build these parts the
+   same way: Pydantic models with fields declared in zod's order, dumped by
+   alias, and records passed through as received.
+
+Therefore documents travel as plain dicts. A Pydantic model dump would reorder
+the keys and change the hash; `js_stringify` refuses models to prevent that.
+
+### Numbers
+
+JavaScript has one number type (a 64-bit float) and prints it its own way.
+`js_number_to_string` follows the ECMAScript rules and is tested against 1,600+
+doubles printed by Node: special values, random bit patterns and short decimals.
+Python ints beyond 2**53 are rounded to a float first, as JavaScript would read
+them.
+
+**For prompt 7 and later:** the same difference shows in API *responses*.
+FastAPI writes a float `45.0` as `45.0` where Express writes `45`. Browsers read
+both as the same number, so that is harmless. But Python writes NaN and Infinity
+as `NaN`/`Infinity`, which is not valid JSON and breaks `JSON.parse` in the
+browser, while Express writes `null`. Either make sure no route returns them, or
+render responses with `js_stringify`. Not changed here.
+
+### Oddities kept as-is
+
+1. **The hash depends on key order** (above). Two versions with the same content
+   can get different hashes depending on whether the document was just created or
+   read back from the database. Harmless: hashes only link versions together.
+2. **The hash is 32 bits.** Two different versions of one design can collide (a
+   50% chance somewhere around 77,000 versions of one design). A collision hits
+   the `(designId, versionHash)` unique key: a 500 in both APIs.
+3. **`ean13Checksum` reads JavaScript whitespace as the digit 0** (space, tab,
+   no-break space, ideographic space, ...), because `Number(" ")` is 0. In practice
+   only `isValidEan13` calls it, after a check that allows digits only, so it
+   cannot happen through the API.
+4. **`validateBarcodeSpec` throws for a UPC-A value that is not 12 digits**
+   ("UPC-A must be 12 digits") instead of reporting it. Callers (rules, prompt 4c;
+   preflight) must let it propagate the way the TS code does.
+5. **Any `symbology` string is accepted** (the API's zod schema says
+   `z.string()`); symbologies other than EAN13, UPCA and QR are not checked.
+6. **The validator never reports inherited property names as unexpected**
+   (`constructor`, `toString`, `__proto__`, `valueOf`, ...). A brief with
+   `"constructor": 1` passes `additionalProperties: false`.
+7. **String bounds count UTF-16 units:** a product name of 61 emoji (122 units)
+   fails `maxLength: 120`.
+8. **`detectBriefConflicts` treats `"fillVolumeMl": null` as present** and
+   compares it as 0 (web app only).
+
+### Fixtures from the TypeScript code
+
+- `tools/dump_shared_fixtures.mjs` runs `packages/shared` directly (Node 22.18+
+  understands `.ts` files; no `npm install` needed) and writes
+  `tests/fixtures/shared_*.json`. Inputs are stored as JSON *text*, which each
+  side parses itself, as happens with request bodies and database rows.
+- Re-run it after any change to `packages/shared`:
+  `node backend/tools/dump_shared_fixtures.mjs`.
+  `tests/test_shared_fixtures.py` re-runs it and fails if the committed files
+  are out of date. It is skipped when Node is older than 22.18, which may be the
+  case on CI's runner.
+- The Prisma and zod measurements above used Prisma 6.19.3 and zod 3.25.76 (the
+  versions in pnpm-lock.yaml) installed in a scratch folder, against the local
+  Postgres. Nothing from them is committed.
+
+### Performance
+
+`canonical_hash` takes about 110 ms per megabyte of document text in pure Python
+(Node: about 1 ms). Documents with large inline SVGs make saves slower. If that
+matters, `fnv1a` is the one function to move into a small compiled extension.

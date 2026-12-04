@@ -1,0 +1,316 @@
+{
+  "ean13Checksum": [
+    {
+      "input": "890123456789",
+      "result": 0
+    },
+    {
+      "input": "000000000000",
+      "result": 0
+    },
+    {
+      "input": "400638133393",
+      "result": 1
+    },
+    {
+      "input": "036000291452",
+      "result": 2
+    },
+    {
+      "input": "89012345678 ",
+      "result": 7
+    },
+    {
+      "input": "8901234567 9",
+      "result": 8
+    },
+    {
+      "input": "\t90123456789",
+      "result": 8
+    },
+    {
+      "input": " 90123456789",
+      "result": 8
+    },
+    {
+      "input": "　90123456789",
+      "result": 8
+    },
+    {
+      "input": "᠎90123456789",
+      "throws": "EAN-13 needs 12 numeric digits before the check digit"
+    },
+    {
+      "input": "89012345678",
+      "throws": "EAN-13 needs 12 numeric digits before the check digit"
+    },
+    {
+      "input": "8901234567890123",
+      "result": 0
+    },
+    {
+      "input": "89012345678a",
+      "throws": "EAN-13 needs 12 numeric digits before the check digit"
+    },
+    {
+      "input": "８90123456789",
+      "throws": "EAN-13 needs 12 numeric digits before the check digit"
+    },
+    {
+      "input": "😀0123456789",
+      "throws": "EAN-13 needs 12 numeric digits before the check digit"
+    },
+    {
+      "input": "",
+      "throws": "EAN-13 needs 12 numeric digits before the check digit"
+    },
+    {
+      "input": "-90123456789",
+      "throws": "EAN-13 needs 12 numeric digits before the check digit"
+    }
+  ],
+  "isValidEan13": [
+    {
+      "input": "8901234567890",
+      "result": true
+    },
+    {
+      "input": "8901234567891",
+      "result": false
+    },
+    {
+      "input": "8901234567890\n",
+      "result": false
+    },
+    {
+      "input": "890123456789",
+      "result": false
+    },
+    {
+      "input": "89012345678901",
+      "result": false
+    },
+    {
+      "input": "",
+      "result": false
+    },
+    {
+      "input": "８901234567890",
+      "result": false
+    },
+    {
+      "input": "4006381333931",
+      "result": true
+    },
+    {
+      "input": "0036000291452",
+      "result": true
+    }
+  ],
+  "upcaToEan13": [
+    {
+      "input": "036000291452",
+      "result": "0036000291452"
+    },
+    {
+      "input": "03600029145",
+      "throws": "UPC-A must be 12 digits"
+    },
+    {
+      "input": "abc",
+      "throws": "UPC-A must be 12 digits"
+    },
+    {
+      "input": "0360002914520",
+      "throws": "UPC-A must be 12 digits"
+    },
+    {
+      "input": "03600029145\n",
+      "throws": "UPC-A must be 12 digits"
+    }
+  ],
+  "ean13WidthMm": [
+    {
+      "input": 0.8,
+      "result": "29.83"
+    },
+    {
+      "input": 0.85,
+      "result": "31.7"
+    },
+    {
+      "input": 0.9,
+      "result": "33.56"
+    },
+    {
+      "input": 1,
+      "result": "37.29"
+    },
+    {
+      "input": 1.005,
+      "result": "37.48"
+    },
+    {
+      "input": 1.1,
+      "result": "41.02"
+    },
+    {
+      "input": 1.115,
+      "result": "41.58"
+    },
+    {
+      "input": 1.2,
+      "result": "44.75"
+    },
+    {
+      "input": 1.5,
+      "result": "55.94"
+    },
+    {
+      "input": 1.85,
+      "result": "68.99"
+    },
+    {
+      "input": 2,
+      "result": "74.58"
+    },
+    {
+      "input": 0,
+      "result": "0"
+    },
+    {
+      "input": -1,
+      "result": "-37.29"
+    },
+    {
+      "input": 1.3405,
+      "result": "49.99"
+    },
+    {
+      "input": 0.30000000000000004,
+      "result": "11.19"
+    }
+  ],
+  "validateBarcodeSpec": [
+    {
+      "spec": {
+        "symbology": "EAN13",
+        "value": "8901234567890",
+        "heightMm": 12,
+        "magnification": 1
+      },
+      "result": []
+    },
+    {
+      "spec": {
+        "symbology": "EAN13",
+        "value": "8901234567891",
+        "heightMm": 8,
+        "magnification": 0.5
+      },
+      "result": [
+        "magnification outside GS1 range 0.8-2.0",
+        "bar height below 10mm GS1 minimum",
+        "checksum invalid for EAN13"
+      ]
+    },
+    {
+      "spec": {
+        "symbology": "EAN13",
+        "value": "8901234567890",
+        "heightMm": 10,
+        "magnification": 0.8
+      },
+      "result": []
+    },
+    {
+      "spec": {
+        "symbology": "EAN13",
+        "value": "8901234567890",
+        "heightMm": 9.99,
+        "magnification": 2
+      },
+      "result": [
+        "bar height below 10mm GS1 minimum"
+      ]
+    },
+    {
+      "spec": {
+        "symbology": "EAN13",
+        "value": "8901234567890",
+        "heightMm": 12,
+        "magnification": 2.01
+      },
+      "result": [
+        "magnification outside GS1 range 0.8-2.0"
+      ]
+    },
+    {
+      "spec": {
+        "symbology": "UPCA",
+        "value": "036000291452",
+        "heightMm": 12,
+        "magnification": 1
+      },
+      "result": []
+    },
+    {
+      "spec": {
+        "symbology": "UPCA",
+        "value": "036000291453",
+        "heightMm": 12,
+        "magnification": 1
+      },
+      "result": [
+        "checksum invalid for UPCA"
+      ]
+    },
+    {
+      "spec": {
+        "symbology": "UPCA",
+        "value": "03600029145",
+        "heightMm": 12,
+        "magnification": 1
+      },
+      "throws": "UPC-A must be 12 digits"
+    },
+    {
+      "spec": {
+        "symbology": "QR",
+        "value": "https://example.com",
+        "heightMm": 8,
+        "magnification": 1
+      },
+      "result": [
+        "QR below 10mm minimum scan size"
+      ]
+    },
+    {
+      "spec": {
+        "symbology": "QR",
+        "value": "x",
+        "heightMm": 10,
+        "magnification": 5
+      },
+      "result": []
+    },
+    {
+      "spec": {
+        "symbology": "GS128",
+        "value": "anything",
+        "heightMm": 1,
+        "magnification": 9
+      },
+      "result": []
+    },
+    {
+      "spec": {
+        "symbology": "foo",
+        "value": "",
+        "heightMm": 1,
+        "magnification": 9
+      },
+      "result": []
+    }
+  ]
+}

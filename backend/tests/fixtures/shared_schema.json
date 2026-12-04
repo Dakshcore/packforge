@@ -1,0 +1,1032 @@
+{
+  "briefSchema": "{\"type\":\"object\",\"required\":[\"productName\",\"category\",\"fragile\",\"storage\",\"channel\",\"quantityTiers\",\"style\",\"clarifications\"],\"additionalProperties\":false,\"properties\":{\"productName\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":120},\"category\":{\"type\":\"string\",\"enum\":[\"food\",\"beverage\",\"cosmetic\",\"supplement\",\"electronics\",\"apparel\",\"other\"]},\"dimensions\":{\"type\":\"object\",\"required\":[\"lMm\",\"wMm\",\"hMm\"],\"additionalProperties\":false,\"properties\":{\"lMm\":{\"type\":\"number\",\"minimum\":5,\"maximum\":3000},\"wMm\":{\"type\":\"number\",\"minimum\":5,\"maximum\":3000},\"hMm\":{\"type\":\"number\",\"minimum\":5,\"maximum\":3000}}},\"fillVolumeMl\":{\"type\":\"number\",\"minimum\":1,\"maximum\":50000},\"weightG\":{\"type\":\"number\",\"minimum\":0,\"maximum\":100000},\"fragile\":{\"type\":\"boolean\"},\"storage\":{\"type\":\"string\",\"enum\":[\"ambient\",\"chilled\",\"frozen\"]},\"channel\":{\"type\":\"string\",\"enum\":[\"retail_shelf\",\"ecomm_courier\",\"quick_commerce\",\"export\"]},\"targetUnitCostInr\":{\"type\":\"number\",\"minimum\":1},\"quantityTiers\":{\"type\":\"array\",\"minItems\":1,\"items\":{\"type\":\"number\",\"minimum\":1}},\"launchDate\":{\"type\":\"string\"},\"style\":{\"type\":\"object\",\"required\":[\"minimalism\",\"moodChips\",\"styleTransferOnly\"],\"additionalProperties\":false,\"properties\":{\"minimalism\":{\"type\":\"number\",\"minimum\":0,\"maximum\":100},\"moodChips\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"referenceImageAssetId\":{\"type\":\"string\"},\"styleTransferOnly\":{\"type\":\"boolean\"}}},\"brandKitId\":{\"type\":\"string\"},\"freeText\":{\"type\":\"string\",\"maxLength\":4000},\"clarifications\":{\"type\":\"array\",\"items\":{\"type\":\"object\"}}}}",
+  "validateBrief": [
+    {
+      "name": "valid",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": true,
+        "value": {
+          "productName": "Ashwagandha Gummies 60ct",
+          "category": "supplement",
+          "dimensions": {
+            "lMm": 90,
+            "wMm": 40,
+            "hMm": 150
+          },
+          "fragile": false,
+          "storage": "ambient",
+          "channel": "retail_shelf",
+          "targetUnitCostInr": 18,
+          "quantityTiers": [
+            100,
+            500,
+            1000
+          ],
+          "style": {
+            "minimalism": 35,
+            "moodChips": [
+              "ayurvedic",
+              "premium"
+            ],
+            "styleTransferOnly": true
+          },
+          "clarifications": []
+        }
+      }
+    },
+    {
+      "name": "bad category and negative cost",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"weapons\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":-5,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.category",
+            "keyword": "enum",
+            "message": "$.category: value not in enum"
+          },
+          {
+            "path": "$.targetUnitCostInr",
+            "keyword": "minimum",
+            "message": "$.targetUnitCostInr: -5 < minimum 1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty product name",
+      "json": "{\"productName\":\"\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.productName",
+            "keyword": "minLength",
+            "message": "$.productName: bound violated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "120-character name",
+      "json": "{\"productName\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": true,
+        "value": {
+          "productName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "category": "supplement",
+          "dimensions": {
+            "lMm": 90,
+            "wMm": 40,
+            "hMm": 150
+          },
+          "fragile": false,
+          "storage": "ambient",
+          "channel": "retail_shelf",
+          "targetUnitCostInr": 18,
+          "quantityTiers": [
+            100,
+            500,
+            1000
+          ],
+          "style": {
+            "minimalism": 35,
+            "moodChips": [
+              "ayurvedic",
+              "premium"
+            ],
+            "styleTransferOnly": true
+          },
+          "clarifications": []
+        }
+      }
+    },
+    {
+      "name": "121-character name",
+      "json": "{\"productName\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.productName",
+            "keyword": "maxLength",
+            "message": "$.productName: bound violated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "60 emoji = 120 UTF-16 units",
+      "json": "{\"productName\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": true,
+        "value": {
+          "productName": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+          "category": "supplement",
+          "dimensions": {
+            "lMm": 90,
+            "wMm": 40,
+            "hMm": 150
+          },
+          "fragile": false,
+          "storage": "ambient",
+          "channel": "retail_shelf",
+          "targetUnitCostInr": 18,
+          "quantityTiers": [
+            100,
+            500,
+            1000
+          ],
+          "style": {
+            "minimalism": 35,
+            "moodChips": [
+              "ayurvedic",
+              "premium"
+            ],
+            "styleTransferOnly": true
+          },
+          "clarifications": []
+        }
+      }
+    },
+    {
+      "name": "61 emoji = 122 UTF-16 units",
+      "json": "{\"productName\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.productName",
+            "keyword": "maxLength",
+            "message": "$.productName: bound violated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing required fields",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$",
+            "keyword": "required",
+            "message": "$: missing required property style"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unexpected property",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"colour\":\"red\"}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$",
+            "keyword": "additionalProperties",
+            "message": "$: unexpected property colour"
+          }
+        ]
+      }
+    },
+    {
+      "name": "prototype names are never 'unexpected'",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"constructor\":1,\"toString\":2,\"hasOwnProperty\":3,\"valueOf\":4}",
+      "result": {
+        "ok": true,
+        "value": {
+          "productName": "Ashwagandha Gummies 60ct",
+          "category": "supplement",
+          "dimensions": {
+            "lMm": 90,
+            "wMm": 40,
+            "hMm": 150
+          },
+          "fragile": false,
+          "storage": "ambient",
+          "channel": "retail_shelf",
+          "targetUnitCostInr": 18,
+          "quantityTiers": [
+            100,
+            500,
+            1000
+          ],
+          "style": {
+            "minimalism": 35,
+            "moodChips": [
+              "ayurvedic",
+              "premium"
+            ],
+            "styleTransferOnly": true
+          },
+          "clarifications": [],
+          "constructor": 1,
+          "toString": 2,
+          "hasOwnProperty": 3,
+          "valueOf": 4
+        }
+      }
+    },
+    {
+      "name": "__proto__ key",
+      "json": "{\"__proto__\":1,\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": true,
+        "value": {
+          "__proto__": 1,
+          "productName": "Ashwagandha Gummies 60ct",
+          "category": "supplement",
+          "dimensions": {
+            "lMm": 90,
+            "wMm": 40,
+            "hMm": 150
+          },
+          "fragile": false,
+          "storage": "ambient",
+          "channel": "retail_shelf",
+          "targetUnitCostInr": 18,
+          "quantityTiers": [
+            100,
+            500,
+            1000
+          ],
+          "style": {
+            "minimalism": 35,
+            "moodChips": [
+              "ayurvedic",
+              "premium"
+            ],
+            "styleTransferOnly": true
+          },
+          "clarifications": []
+        }
+      }
+    },
+    {
+      "name": "not an object: array",
+      "json": "[]",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$",
+            "keyword": "type",
+            "message": "$: expected object, got array"
+          }
+        ]
+      }
+    },
+    {
+      "name": "not an object: null",
+      "json": "null",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$",
+            "keyword": "type",
+            "message": "$: expected object, got null"
+          }
+        ]
+      }
+    },
+    {
+      "name": "not an object: string",
+      "json": "\"brief\"",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$",
+            "keyword": "type",
+            "message": "$: expected object, got string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "not an object: number",
+      "json": "5",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$",
+            "keyword": "type",
+            "message": "$: expected object, got number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "style out of range",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":101,\"moodChips\":[1,\"a\"],\"styleTransferOnly\":\"yes\",\"extra\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.style.minimalism",
+            "keyword": "maximum",
+            "message": "$.style.minimalism: 101 > maximum 100"
+          },
+          {
+            "path": "$.style.moodChips[0]",
+            "keyword": "type",
+            "message": "$.style.moodChips[0]: expected string, got number"
+          },
+          {
+            "path": "$.style.styleTransferOnly",
+            "keyword": "type",
+            "message": "$.style.styleTransferOnly: expected boolean, got string"
+          },
+          {
+            "path": "$.style",
+            "keyword": "additionalProperties",
+            "message": "$.style: unexpected property extra"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fractional minimalism below zero",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":-0.5,\"moodChips\":[],\"styleTransferOnly\":false},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.style.minimalism",
+            "keyword": "minimum",
+            "message": "$.style.minimalism: -0.5 < minimum 0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no quantity tiers",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.quantityTiers",
+            "keyword": "minItems",
+            "message": "$.quantityTiers: fewer than 1 items"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bad quantity tiers",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[0,\"a\",0.5,null],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.quantityTiers[0]",
+            "keyword": "minimum",
+            "message": "$.quantityTiers[0]: 0 < minimum 1"
+          },
+          {
+            "path": "$.quantityTiers[1]",
+            "keyword": "type",
+            "message": "$.quantityTiers[1]: expected number, got string"
+          },
+          {
+            "path": "$.quantityTiers[2]",
+            "keyword": "minimum",
+            "message": "$.quantityTiers[2]: 0.5 < minimum 1"
+          },
+          {
+            "path": "$.quantityTiers[3]",
+            "keyword": "type",
+            "message": "$.quantityTiers[3]: expected number, got null"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dimensions too small, extra key",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":4.5,\"wMm\":3001,\"hMm\":5,\"dMm\":1},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.dimensions.lMm",
+            "keyword": "minimum",
+            "message": "$.dimensions.lMm: 4.5 < minimum 5"
+          },
+          {
+            "path": "$.dimensions.wMm",
+            "keyword": "maximum",
+            "message": "$.dimensions.wMm: 3001 > maximum 3000"
+          },
+          {
+            "path": "$.dimensions",
+            "keyword": "additionalProperties",
+            "message": "$.dimensions: unexpected property dMm"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dimensions missing a side",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":10,\"wMm\":10},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.dimensions",
+            "keyword": "required",
+            "message": "$.dimensions: missing required property hMm"
+          }
+        ]
+      }
+    },
+    {
+      "name": "huge numbers",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":0.5,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"fillVolumeMl\":1e+21,\"weightG\":0}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.fillVolumeMl",
+            "keyword": "maximum",
+            "message": "$.fillVolumeMl: 1e+21 > maximum 50000"
+          },
+          {
+            "path": "$.targetUnitCostInr",
+            "keyword": "minimum",
+            "message": "$.targetUnitCostInr: 0.5 < minimum 1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong types",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":\"true\",\"storage\":1,\"channel\":null,\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"launchDate\":20260101,\"freeText\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.fragile",
+            "keyword": "type",
+            "message": "$.fragile: expected boolean, got string"
+          },
+          {
+            "path": "$.storage",
+            "keyword": "type",
+            "message": "$.storage: expected string, got number"
+          },
+          {
+            "path": "$.channel",
+            "keyword": "type",
+            "message": "$.channel: expected string, got null"
+          },
+          {
+            "path": "$.launchDate",
+            "keyword": "type",
+            "message": "$.launchDate: expected string, got number"
+          },
+          {
+            "path": "$.freeText",
+            "keyword": "maxLength",
+            "message": "$.freeText: bound violated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "clarifications must be objects",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[1,{},null,[],\"q\"]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.clarifications[0]",
+            "keyword": "type",
+            "message": "$.clarifications[0]: expected object, got number"
+          },
+          {
+            "path": "$.clarifications[2]",
+            "keyword": "type",
+            "message": "$.clarifications[2]: expected object, got null"
+          },
+          {
+            "path": "$.clarifications[3]",
+            "keyword": "type",
+            "message": "$.clarifications[3]: expected object, got array"
+          },
+          {
+            "path": "$.clarifications[4]",
+            "keyword": "type",
+            "message": "$.clarifications[4]: expected object, got string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "enum is case-sensitive",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"Supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "result": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "$.category",
+            "keyword": "enum",
+            "message": "$.category: value not in enum"
+          }
+        ]
+      }
+    }
+  ],
+  "validateAgainstSchema": [
+    {
+      "schema": {
+        "type": "object",
+        "required": [
+          "a"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "type": "number"
+          }
+        }
+      },
+      "json": "{}",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "required",
+          "message": "$: missing required property a"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "object",
+        "required": [
+          "a"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "type": "number"
+          }
+        }
+      },
+      "json": "{\"a\":1,\"b\":2}",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "additionalProperties",
+          "message": "$: unexpected property b"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "object",
+        "required": [
+          "a"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "type": "number"
+          }
+        }
+      },
+      "json": "{\"a\":1}",
+      "issues": []
+    },
+    {
+      "schema": {
+        "type": "object",
+        "required": [
+          "a"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "type": "number"
+          }
+        }
+      },
+      "json": "{\"a\":\"1\"}",
+      "issues": [
+        {
+          "path": "$.a",
+          "keyword": "type",
+          "message": "$.a: expected number, got string"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "string",
+        "enum": [
+          "x",
+          "y"
+        ]
+      },
+      "json": "\"z\"",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "enum",
+          "message": "$: value not in enum"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "string",
+        "enum": [
+          "x",
+          "y"
+        ]
+      },
+      "json": "\"x\"",
+      "issues": []
+    },
+    {
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "json": "-1",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "minimum",
+          "message": "$: -1 < minimum 0"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "json": "11",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "maximum",
+          "message": "$: 11 > maximum 10"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "json": "5",
+      "issues": []
+    },
+    {
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "json": "10.5",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "maximum",
+          "message": "$: 10.5 > maximum 10"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "json": "true",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "type",
+          "message": "$: expected number, got boolean"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "json": "\"5\"",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "type",
+          "message": "$: expected number, got string"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "number"
+        }
+      },
+      "json": "[1]",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "minItems",
+          "message": "$: fewer than 2 items"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "number"
+        }
+      },
+      "json": "[\"a\",2]",
+      "issues": [
+        {
+          "path": "$[0]",
+          "keyword": "type",
+          "message": "$[0]: expected number, got string"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "number"
+        }
+      },
+      "json": "[1,2]",
+      "issues": []
+    },
+    {
+      "schema": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "number"
+        }
+      },
+      "json": "{}",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "type",
+          "message": "$: expected array, got object"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "enum": [
+          1,
+          "1"
+        ]
+      },
+      "json": "1",
+      "issues": []
+    },
+    {
+      "schema": {
+        "enum": [
+          1,
+          "1"
+        ]
+      },
+      "json": "1.0",
+      "issues": []
+    },
+    {
+      "schema": {
+        "enum": [
+          1,
+          "1"
+        ]
+      },
+      "json": "\"1\"",
+      "issues": []
+    },
+    {
+      "schema": {
+        "enum": [
+          1,
+          "1"
+        ]
+      },
+      "json": "true",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "enum",
+          "message": "$: value not in enum"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "enum": [
+          1,
+          "1"
+        ]
+      },
+      "json": "null",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "enum",
+          "message": "$: value not in enum"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "enum": [
+          1,
+          "1"
+        ]
+      },
+      "json": "2",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "enum",
+          "message": "$: value not in enum"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "minLength": 2,
+        "maxLength": 3
+      },
+      "json": "\"a\"",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "minLength",
+          "message": "$: bound violated"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "minLength": 2,
+        "maxLength": 3
+      },
+      "json": "\"abcd\"",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "maxLength",
+          "message": "$: bound violated"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "minLength": 2,
+        "maxLength": 3
+      },
+      "json": "\"ab\"",
+      "issues": []
+    },
+    {
+      "schema": {
+        "minLength": 2,
+        "maxLength": 3
+      },
+      "json": "\"😀\"",
+      "issues": []
+    },
+    {
+      "schema": {
+        "minLength": 2,
+        "maxLength": 3
+      },
+      "json": "\"😀😀\"",
+      "issues": [
+        {
+          "path": "$",
+          "keyword": "maxLength",
+          "message": "$: bound violated"
+        }
+      ]
+    },
+    {
+      "schema": {
+        "minLength": 2,
+        "maxLength": 3
+      },
+      "json": "5",
+      "issues": []
+    },
+    {
+      "schema": {
+        "type": "object",
+        "required": [
+          "toString"
+        ],
+        "properties": {}
+      },
+      "json": "{}",
+      "issues": []
+    }
+  ],
+  "detectBriefConflicts": [
+    {
+      "name": "fill volume too big",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"fillVolumeMl\":500}",
+      "conflicts": [
+        "Fill volume 500 ml exceeds ~90% of box inner volume 540 ml - confirm dimensions or fill volume."
+      ]
+    },
+    {
+      "name": "fill volume fits",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"fillVolumeMl\":400}",
+      "conflicts": []
+    },
+    {
+      "name": "rounding x.5 up",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":10,\"wMm\":10,\"hMm\":10.005},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"fillVolumeMl\":1000}",
+      "conflicts": [
+        "Fill volume 1000 ml exceeds ~90% of box inner volume 1 ml - confirm dimensions or fill volume."
+      ]
+    },
+    {
+      "name": "fractional fill volume",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":5,\"wMm\":5,\"hMm\":5},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"fillVolumeMl\":0.30000000000000004}",
+      "conflicts": [
+        "Fill volume 0.30000000000000004 ml exceeds ~90% of box inner volume 0 ml - confirm dimensions or fill volume."
+      ]
+    },
+    {
+      "name": "huge fill volume",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"fillVolumeMl\":1e+21}",
+      "conflicts": [
+        "Fill volume 1e+21 ml exceeds ~90% of box inner volume 540 ml - confirm dimensions or fill volume."
+      ]
+    },
+    {
+      "name": "retail cost below 3",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":2.5,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "conflicts": [
+        "Target unit cost below Rs.3 is unusual for retail-shelf packaging - confirm cost target or consider flexible formats."
+      ]
+    },
+    {
+      "name": "cost below 3 but not retail",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"export\",\"targetUnitCostInr\":2.5,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "conflicts": []
+    },
+    {
+      "name": "minimalist cosmetic",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"cosmetic\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":71,\"moodChips\":[],\"styleTransferOnly\":false},\"clarifications\":[]}",
+      "conflicts": [
+        "Minimalist cosmetic retail packs often need a foil/tactile accent to avoid shelf washout - keep maximalist accents?"
+      ]
+    },
+    {
+      "name": "all three, capped at three",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"cosmetic\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":1,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":90,\"moodChips\":[],\"styleTransferOnly\":false},\"clarifications\":[],\"fillVolumeMl\":999}",
+      "conflicts": [
+        "Fill volume 999 ml exceeds ~90% of box inner volume 540 ml - confirm dimensions or fill volume.",
+        "Target unit cost below Rs.3 is unusual for retail-shelf packaging - confirm cost target or consider flexible formats.",
+        "Minimalist cosmetic retail packs often need a foil/tactile accent to avoid shelf washout - keep maximalist accents?"
+      ]
+    },
+    {
+      "name": "null fill volume counts as present",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"dimensions\":{\"lMm\":90,\"wMm\":40,\"hMm\":150},\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[],\"fillVolumeMl\":null}",
+      "conflicts": []
+    },
+    {
+      "name": "no dimensions",
+      "json": "{\"productName\":\"Ashwagandha Gummies 60ct\",\"category\":\"supplement\",\"fragile\":false,\"storage\":\"ambient\",\"channel\":\"retail_shelf\",\"targetUnitCostInr\":18,\"quantityTiers\":[100,500,1000],\"style\":{\"minimalism\":35,\"moodChips\":[\"ayurvedic\",\"premium\"],\"styleTransferOnly\":true},\"clarifications\":[]}",
+      "conflicts": []
+    }
+  ],
+  "constants": "{\"PRODUCT_CATEGORIES\":[\"food\",\"beverage\",\"cosmetic\",\"supplement\",\"electronics\",\"apparel\",\"other\"],\"DIELINE_FAMILIES\":[\"tuck-end\",\"mailer\",\"shipper\",\"tray\",\"auto-bottom\",\"two-piece\",\"sleeve\",\"pouch\",\"label\",\"rigid\"],\"STORAGE_CONDITIONS\":[\"ambient\",\"chilled\",\"frozen\"],\"SALES_CHANNELS\":[\"retail_shelf\",\"ecomm_courier\",\"quick_commerce\",\"export\"],\"SPOT_COLOR_NAMES\":[\"CUT\",\"CREASE\",\"PERF\",\"VAL\"],\"SPOT_COLOR_PREVIEW\":{\"CUT\":\"#FF00AA\",\"CREASE\":\"#0066FF\",\"PERF\":\"#00AA66\",\"VAL\":\"#FF8800\"},\"MIN_GLUE_TAB_MM\":15,\"DEFAULT_BLEED_MM\":3,\"DEFAULT_SAFE_ZONE_MM\":5,\"BARCODE_QUIET_ZONE_MM\":2.5,\"MIN_EFFECTIVE_DPI\":300,\"DEFAULT_TAC_LIMIT_PCT\":300,\"QTY_TIERS\":[100,500,1000,5000,25000],\"MM_PER_INCH\":25.4,\"PT_PER_MM\":2.834645669291339,\"PERFORMANCE_BUDGETS_MS\":{\"dielineInstantiate\":300,\"render3dFirstPaint\":2000,\"aiDirectionSet\":60000,\"pdfx4Export\":30000},\"EAN13_MAG_MIN\":0.8,\"EAN13_MAG_MAX\":2,\"QUIET_ZONE_MULT\":11}"
+}

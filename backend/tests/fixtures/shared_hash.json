@@ -1,0 +1,6801 @@
+{
+  "json": [
+    {
+      "name": "empty object",
+      "json": "{}",
+      "stringified": "{}",
+      "hash": "5465b825"
+    },
+    {
+      "name": "empty array",
+      "json": "[]",
+      "stringified": "[]",
+      "hash": "741638a5"
+    },
+    {
+      "name": "null",
+      "json": "null",
+      "stringified": "null",
+      "hash": "77074ba4"
+    },
+    {
+      "name": "booleans",
+      "json": "[true,false]",
+      "stringified": "[true,false]",
+      "hash": "cf7c9dc8"
+    },
+    {
+      "name": "plain string",
+      "json": "\"hello\"",
+      "stringified": "\"hello\"",
+      "hash": "df47ee8b"
+    },
+    {
+      "name": "insertion order is kept (keys are not sorted)",
+      "json": "{\"b\":1,\"a\":2,\"c\":{\"z\":1,\"y\":2}}",
+      "stringified": "{\"b\":1,\"a\":2,\"c\":{\"z\":1,\"y\":2}}",
+      "hash": "03048f20"
+    },
+    {
+      "name": "integer-like keys move to the front, ascending",
+      "json": "{\"b\":1,\"10\":2,\"2\":3,\"a\":4,\"0\":5}",
+      "stringified": "{\"0\":5,\"2\":3,\"10\":2,\"b\":1,\"a\":4}",
+      "hash": "b15f0b98"
+    },
+    {
+      "name": "keys that are not array indexes keep their place",
+      "json": "{\"b\":1,\"01\":2,\"-1\":3,\"1.5\":4,\" 1\":5,\"1e3\":6,\"4294967295\":7,\"4294967294\":8,\"+1\":9,\"٣\":10}",
+      "stringified": "{\"4294967294\":8,\"b\":1,\"01\":2,\"-1\":3,\"1.5\":4,\" 1\":5,\"1e3\":6,\"4294967295\":7,\"+1\":9,\"٣\":10}",
+      "hash": "f7a88498"
+    },
+    {
+      "name": "nested integer-like keys",
+      "json": "{\"params\":{\"W\":40,\"L\":90,\"3\":1,\"H\":150}}",
+      "stringified": "{\"params\":{\"3\":1,\"W\":40,\"L\":90,\"H\":150}}",
+      "hash": "dbf685bb"
+    },
+    {
+      "name": "duplicate keys: last value, first position",
+      "json": "{\"a\":1,\"b\":2,\"a\":3}",
+      "stringified": "{\"a\":3,\"b\":2}",
+      "hash": "ba1e09dd"
+    },
+    {
+      "name": "__proto__ is an ordinary key in JSON",
+      "json": "{\"__proto__\":{\"x\":1},\"y\":2}",
+      "stringified": "{\"__proto__\":{\"x\":1},\"y\":2}",
+      "hash": "c34f4499"
+    },
+    {
+      "name": "unicode text",
+      "json": "{\"é\":\"café\",\"中文\":\"包装\",\"emoji\":\"😀👍🏽\",\"combining\":\"é\"}",
+      "stringified": "{\"é\":\"café\",\"中文\":\"包装\",\"emoji\":\"😀👍🏽\",\"combining\":\"é\"}",
+      "hash": "528807c0"
+    },
+    {
+      "name": "escaped unicode",
+      "json": "{\"s\":\"é中😀\"}",
+      "stringified": "{\"s\":\"é中😀\"}",
+      "hash": "2ed59987"
+    },
+    {
+      "name": "control characters and escapes",
+      "json": "\"\\u0000\\u0001\\u001f\\b\\f\\n\\r\\t\\\"\\\\\\/\\u007f\"",
+      "stringified": "\"\\u0000\\u0001\\u001f\\b\\f\\n\\r\\t\\\"\\\\/\"",
+      "hash": "cae1cf78"
+    },
+    {
+      "name": "line and paragraph separators stay literal",
+      "json": "\"a b c\"",
+      "stringified": "\"a b c\"",
+      "hash": "75159604"
+    },
+    {
+      "name": "lone surrogates are escaped",
+      "json": "[\"\\ud800\",\"\\udc00\",\"x\\udbffy\",\"\\udc00\\ud800\",\"😀\"]",
+      "stringified": "[\"\\ud800\",\"\\udc00\",\"x\\udbffy\",\"\\udc00\\ud800\",\"😀\"]",
+      "hash": "aaa83ff2"
+    },
+    {
+      "name": "0.1",
+      "json": "0.1",
+      "stringified": "0.1",
+      "hash": "5080ae86"
+    },
+    {
+      "name": "0.1 + 0.2",
+      "json": "0.30000000000000004",
+      "stringified": "0.30000000000000004",
+      "hash": "e387e8ac"
+    },
+    {
+      "name": "whole-number floats print without .0",
+      "json": "[45.0,45.00,1.0e2,1E2,-3.0,350.0,0.0,1.5e1]",
+      "stringified": "[45,45,100,100,-3,350,0,15]",
+      "hash": "1a8d5265"
+    },
+    {
+      "name": "around 1e21 and 1e-7",
+      "json": "[1e21,1e+21,999999999999999900000,1e20,123456789012345678901234567890,1e-7,1e-6,0.000001,1.5e-7,1e300]",
+      "stringified": "[1e+21,1e+21,999999999999999900000,100000000000000000000,1.2345678901234568e+29,1e-7,0.000001,0.000001,1.5e-7,1e+300]",
+      "hash": "09a5092a"
+    },
+    {
+      "name": "negative zero prints as 0",
+      "json": "[-0,-0.0,-0e5,0]",
+      "stringified": "[0,0,0,0]",
+      "hash": "a954b67d"
+    },
+    {
+      "name": "integers beyond 2^53 are rounded like doubles",
+      "json": "[9007199254740991,9007199254740992,9007199254740993,12345678901234567890,-9007199254740993]",
+      "stringified": "[9007199254740991,9007199254740992,9007199254740992,12345678901234567000,-9007199254740992]",
+      "hash": "8eda4776"
+    },
+    {
+      "name": "out-of-range numbers",
+      "json": "[1e400,-1e400,2e-324,5e-324,1.7976931348623157e308]",
+      "stringified": "[null,null,0,5e-324,1.7976931348623157e+308]",
+      "hash": "d154e5fa"
+    },
+    {
+      "name": "number-like strings stay strings",
+      "json": "[\"45.0\",\"1e21\",\"-0\"]",
+      "stringified": "[\"45.0\",\"1e21\",\"-0\"]",
+      "hash": "8618c684"
+    },
+    {
+      "name": "deep nesting",
+      "json": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+      "stringified": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+      "hash": "0b27e335"
+    },
+    {
+      "name": "design-like document",
+      "json": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"projectId\":\"p1\",\"templateCode\":\"STE\",\"params\":{\"L\":90.5,\"W\":40,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg xmlns=\\\"http://www.w3.org/2000/svg\\\">\\n  <text>Café \\\"Chai\\\" 😀</text>\\n</svg>\",\"source\":\"ai\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"brand\",\"text\":\"Masala Chai — ₹45\",\"x\":10.25,\"y\":20,\"fontSizeMm\":4.5,\"fontFamily\":\"Inter\",\"anchor\":\"middle\",\"color\":\"#112233\"}],\"finishes\":[{\"id\":\"f1\",\"kind\":\"foil\",\"path\":\"M0 0L10 10Z\"}]}],\"materials\":{\"substrate\":\"SBS\",\"gsm\":350},\"version\":3,\"parentVersionHash\":\"0a1b2c3d\"}",
+      "stringified": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"projectId\":\"p1\",\"templateCode\":\"STE\",\"params\":{\"L\":90.5,\"W\":40,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg xmlns=\\\"http://www.w3.org/2000/svg\\\">\\n  <text>Café \\\"Chai\\\" 😀</text>\\n</svg>\",\"source\":\"ai\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"brand\",\"text\":\"Masala Chai — ₹45\",\"x\":10.25,\"y\":20,\"fontSizeMm\":4.5,\"fontFamily\":\"Inter\",\"anchor\":\"middle\",\"color\":\"#112233\"}],\"finishes\":[{\"id\":\"f1\",\"kind\":\"foil\",\"path\":\"M0 0L10 10Z\"}]}],\"materials\":{\"substrate\":\"SBS\",\"gsm\":350},\"version\":3,\"parentVersionHash\":\"0a1b2c3d\"}",
+      "hash": "bd8b5e97"
+    }
+  ],
+  "fnv1a": [
+    {
+      "name": "empty string",
+      "text": "",
+      "hash": "811c9dc5"
+    },
+    {
+      "name": "one letter",
+      "text": "a",
+      "hash": "e40c292c"
+    },
+    {
+      "name": "FNV test vector",
+      "text": "foobar",
+      "hash": "bf9cf968"
+    },
+    {
+      "name": "ASCII sentence",
+      "text": "PackForge carton v2",
+      "hash": "97192efe"
+    },
+    {
+      "name": "accented",
+      "text": "é",
+      "hash": "6c0b6c44"
+    },
+    {
+      "name": "emoji (two UTF-16 units)",
+      "text": "😀",
+      "hash": "cb31c4b8"
+    },
+    {
+      "name": "lone high surrogate",
+      "text": "\ud800",
+      "hash": "0481d51f"
+    },
+    {
+      "name": "CJK",
+      "text": "包装设计",
+      "hash": "cfa836d6"
+    },
+    {
+      "name": "long mixed text",
+      "text": "abc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀éabc😀é",
+      "hash": "dde32a45"
+    }
+  ],
+  "numbers": [
+    {
+      "bits": "0000000000000000",
+      "string": "0"
+    },
+    {
+      "bits": "8000000000000000",
+      "string": "0"
+    },
+    {
+      "bits": "3ff0000000000000",
+      "string": "1"
+    },
+    {
+      "bits": "bff0000000000000",
+      "string": "-1"
+    },
+    {
+      "bits": "3fb999999999999a",
+      "string": "0.1"
+    },
+    {
+      "bits": "3fc999999999999a",
+      "string": "0.2"
+    },
+    {
+      "bits": "3fd3333333333333",
+      "string": "0.3"
+    },
+    {
+      "bits": "3fd3333333333334",
+      "string": "0.30000000000000004"
+    },
+    {
+      "bits": "3fd5555555555555",
+      "string": "0.3333333333333333"
+    },
+    {
+      "bits": "3fe5555555555555",
+      "string": "0.6666666666666666"
+    },
+    {
+      "bits": "4046800000000000",
+      "string": "45"
+    },
+    {
+      "bits": "4046c00000000000",
+      "string": "45.5"
+    },
+    {
+      "bits": "4075e00000000000",
+      "string": "350"
+    },
+    {
+      "bits": "444b1ae4d6e2ef50",
+      "string": "1e+21"
+    },
+    {
+      "bits": "444b1ae4d6e2ef50",
+      "string": "1e+21"
+    },
+    {
+      "bits": "444b1ae4d6e2ef4f",
+      "string": "999999999999999900000"
+    },
+    {
+      "bits": "4415af1d78b58c40",
+      "string": "100000000000000000000"
+    },
+    {
+      "bits": "3e7ad7f29abcaf48",
+      "string": "1e-7"
+    },
+    {
+      "bits": "3eb0c6f7a0b5ed8d",
+      "string": "0.000001"
+    },
+    {
+      "bits": "3e7ad7f29abcaf48",
+      "string": "1e-7"
+    },
+    {
+      "bits": "3e8421f5f40d8376",
+      "string": "1.5e-7"
+    },
+    {
+      "bits": "441ac53a7e04bcda",
+      "string": "123456789012345680000"
+    },
+    {
+      "bits": "4340000000000000",
+      "string": "9007199254740992"
+    },
+    {
+      "bits": "4340000000000001",
+      "string": "9007199254740994"
+    },
+    {
+      "bits": "433fffffffffffff",
+      "string": "9007199254740991"
+    },
+    {
+      "bits": "43f0000000000000",
+      "string": "18446744073709552000"
+    },
+    {
+      "bits": "4450000000000000",
+      "string": "1.1805916207174113e+21"
+    },
+    {
+      "bits": "0000000000000001",
+      "string": "5e-324"
+    },
+    {
+      "bits": "0010000000000000",
+      "string": "2.2250738585072014e-308"
+    },
+    {
+      "bits": "7fefffffffffffff",
+      "string": "1.7976931348623157e+308"
+    },
+    {
+      "bits": "400921fb54442d18",
+      "string": "3.141592653589793"
+    },
+    {
+      "bits": "4005bf0a8b145769",
+      "string": "2.718281828459045"
+    },
+    {
+      "bits": "4006ad5ab56ad5ac",
+      "string": "2.834645669291339"
+    },
+    {
+      "bits": "40ad474a3d70a3d5",
+      "string": "3747.644999999999"
+    },
+    {
+      "bits": "3fe0000000000000",
+      "string": "0.5"
+    },
+    {
+      "bits": "3ff8000000000000",
+      "string": "1.5"
+    },
+    {
+      "bits": "4004000000000000",
+      "string": "2.5"
+    },
+    {
+      "bits": "4341c37937e08000",
+      "string": "10000000000000000"
+    },
+    {
+      "bits": "430c6bf526340000",
+      "string": "1000000000000000"
+    },
+    {
+      "bits": "3c36b082c2148b8e",
+      "string": "1.23e-18"
+    },
+    {
+      "bits": "4011666666666666",
+      "string": "4.35"
+    },
+    {
+      "bits": "3eb4b3fd5942cd96",
+      "string": "0.000001234"
+    },
+    {
+      "bits": "3ff0147ae147ae14",
+      "string": "1.005"
+    },
+    {
+      "bits": "4059000000000000",
+      "string": "100"
+    },
+    {
+      "bits": "54b249ad2594c37d",
+      "string": "1e+100"
+    },
+    {
+      "bits": "7ff8000000000000",
+      "string": "NaN"
+    },
+    {
+      "bits": "7ff0000000000000",
+      "string": "Infinity"
+    },
+    {
+      "bits": "fff0000000000000",
+      "string": "-Infinity"
+    },
+    {
+      "bits": "e124b63a8b9a74ab",
+      "string": "-9.099681780743258e+159"
+    },
+    {
+      "bits": "64e1b3ac00174626",
+      "string": "8.966561796249863e+177"
+    },
+    {
+      "bits": "f2adbbaffed75123",
+      "string": "-2.5377420995328043e+244"
+    },
+    {
+      "bits": "8a94501a12751a71",
+      "string": "-1.0569041528988985e-257"
+    },
+    {
+      "bits": "96573f6c46ea7191",
+      "string": "-4.745519427979621e-201"
+    },
+    {
+      "bits": "13d2ea5d9db4cf31",
+      "string": "3.511726596726115e-213"
+    },
+    {
+      "bits": "8e0f4e189e43c23e",
+      "string": "-5.8685129320287254e-241"
+    },
+    {
+      "bits": "268a56bce7e1f2d2",
+      "string": "4.980444398268052e-123"
+    },
+    {
+      "bits": "eec01fef4a8ca751",
+      "string": "-2.9842803972563106e+225"
+    },
+    {
+      "bits": "12bbe422a9cdf49d",
+      "string": "1.9752844233619892e-218"
+    },
+    {
+      "bits": "fc95b9723cc0494f",
+      "string": "-1.3549509990333788e+292"
+    },
+    {
+      "bits": "88dfc4db78d703d9",
+      "string": "-6.157820559026061e-266"
+    },
+    {
+      "bits": "8d219e6f63680239",
+      "string": "-2.0159140719783585e-245"
+    },
+    {
+      "bits": "06cd666eea1e9eae",
+      "string": "6.634118647978753e-276"
+    },
+    {
+      "bits": "00a30b2b590d22c8",
+      "string": "1.355951478320178e-305"
+    },
+    {
+      "bits": "57dfd02216a31f2f",
+      "string": "1.9585887765653988e+115"
+    },
+    {
+      "bits": "dd9e740c70e04de3",
+      "string": "-9.283944475930297e+142"
+    },
+    {
+      "bits": "52de38ed2db9938c",
+      "string": "1.5391013265517325e+91"
+    },
+    {
+      "bits": "e6cb9168083db87b",
+      "string": "-1.499382662763063e+187"
+    },
+    {
+      "bits": "59627ba2d4d02589",
+      "string": "3.8182083245287976e+122"
+    },
+    {
+      "bits": "dc4cda99a4e4fbd6",
+      "string": "-4.194427379800971e+136"
+    },
+    {
+      "bits": "485ae5398b4427a7",
+      "string": "3.6608134146219216e+40"
+    },
+    {
+      "bits": "f9a8cf9feb30a9f2",
+      "string": "-1.0995396062652351e+278"
+    },
+    {
+      "bits": "3fdc48556c00d4fe",
+      "string": "0.4419148974150885"
+    },
+    {
+      "bits": "a57ad99137585015",
+      "string": "-3.8735046053504437e-128"
+    },
+    {
+      "bits": "960739b857302520",
+      "string": "-1.4815537791461493e-202"
+    },
+    {
+      "bits": "211591aaf7339f7a",
+      "string": "2.6356787273083826e-149"
+    },
+    {
+      "bits": "1f4f3f94ef05ba8a",
+      "string": "7.1124561505444806e-158"
+    },
+    {
+      "bits": "52ce02a0c1d3364d",
+      "string": "7.641498799947739e+90"
+    },
+    {
+      "bits": "44427dc074b57f9d",
+      "string": "682205528199840500000"
+    },
+    {
+      "bits": "b390f5fe08c30e49",
+      "string": "-2.6386996631994e-60"
+    },
+    {
+      "bits": "4849434c643e98dc",
+      "string": "1.7193028193005427e+40"
+    },
+    {
+      "bits": "538d2a8e2d4eade0",
+      "string": "3.041928385196195e+94"
+    },
+    {
+      "bits": "e6a8e2b9a5084706",
+      "string": "-3.3837341819412056e+186"
+    },
+    {
+      "bits": "10f2efb2ed95af30",
+      "string": "4.995960007727557e-227"
+    },
+    {
+      "bits": "5603e229629c364a",
+      "string": "2.280132563377149e+106"
+    },
+    {
+      "bits": "6ef5886020c5141c",
+      "string": "3.188126793261137e+226"
+    },
+    {
+      "bits": "ca9c72dfdc31a73c",
+      "string": "-2.6609832346187203e+51"
+    },
+    {
+      "bits": "f21c39b7d0768762",
+      "string": "-4.705194538695273e+241"
+    },
+    {
+      "bits": "13c222cfa4e6c942",
+      "string": "1.6835039224667255e-213"
+    },
+    {
+      "bits": "c418430543682219",
+      "string": "-111887799514745420000"
+    },
+    {
+      "bits": "a24f100c4998b54b",
+      "string": "-1.9900826086084805e-143"
+    },
+    {
+      "bits": "b90ea0b3ce0631df",
+      "string": "-7.373361066812142e-34"
+    },
+    {
+      "bits": "0f876de1a55ca37c",
+      "string": "7.368707006384342e-234"
+    },
+    {
+      "bits": "175447456829bbfb",
+      "string": "2.712792533750904e-196"
+    },
+    {
+      "bits": "b5887e50f2064d51",
+      "string": "-8.18314445399265e-51"
+    },
+    {
+      "bits": "4e22606747feaf70",
+      "string": "2.4771575372126536e+68"
+    },
+    {
+      "bits": "d00c2978f1437ec9",
+      "string": "-4.0761712652813485e+77"
+    },
+    {
+      "bits": "4dd8210476e83af8",
+      "string": "1.0164310347150903e+67"
+    },
+    {
+      "bits": "475746435c71400c",
+      "string": "4.833917332599083e+35"
+    },
+    {
+      "bits": "fa6fbcb4b2de7348",
+      "string": "-5.76094388093353e+281"
+    },
+    {
+      "bits": "ea5eef73c1a201cb",
+      "string": "-2.4247795050991475e+204"
+    },
+    {
+      "bits": "b2ff01c60a3afc05",
+      "string": "-4.7108541817854095e-63"
+    },
+    {
+      "bits": "e2f4add89ebd599f",
+      "string": "-4.877630990374293e+168"
+    },
+    {
+      "bits": "845ac858776578f0",
+      "string": "-1.0993016688302099e-287"
+    },
+    {
+      "bits": "d7198d6d303f98d7",
+      "string": "-3.8407046820866866e+111"
+    },
+    {
+      "bits": "a78631e556ee8638",
+      "string": "-2.7504579949542476e-118"
+    },
+    {
+      "bits": "431160ac8f9e32ee",
+      "string": "1222842216058043.5"
+    },
+    {
+      "bits": "71b917ef3bdf17ed",
+      "string": "6.536085206704371e+239"
+    },
+    {
+      "bits": "fd79b4fcb72c70ef",
+      "string": "-2.6269198940862768e+296"
+    },
+    {
+      "bits": "1f000297f50f4afe",
+      "string": "2.2775461868351975e-159"
+    },
+    {
+      "bits": "96401e1625d00e37",
+      "string": "-1.645020346995186e-201"
+    },
+    {
+      "bits": "a6c97bbcbe695303",
+      "string": "-7.70989143275848e-122"
+    },
+    {
+      "bits": "152659e71d400baa",
+      "string": "8.702288909893749e-207"
+    },
+    {
+      "bits": "9a9df3b0b997d965",
+      "string": "-1.804542895543745e-180"
+    },
+    {
+      "bits": "15d05f38d8dd5443",
+      "string": "1.305460229571794e-203"
+    },
+    {
+      "bits": "38f4a049334710d7",
+      "string": "2.4827785166598043e-34"
+    },
+    {
+      "bits": "faee975928b1c83b",
+      "string": "-1.4215511846157332e+284"
+    },
+    {
+      "bits": "2762bce06f2e177f",
+      "string": "5.805108097278108e-119"
+    },
+    {
+      "bits": "15f5927f50fe15e2",
+      "string": "6.880475937627124e-203"
+    },
+    {
+      "bits": "da0184a3b827acc9",
+      "string": "-3.705747160426219e+125"
+    },
+    {
+      "bits": "fa6be8d6695c06ae",
+      "string": "-5.0661536397823775e+281"
+    },
+    {
+      "bits": "d8bfff2acc0f3c67",
+      "string": "-3.227484198323789e+119"
+    },
+    {
+      "bits": "5bfafd668e91d6ed",
+      "string": "1.2260790837786005e+135"
+    },
+    {
+      "bits": "3dc9b5ab64e6d2b5",
+      "string": "4.6765574583581565e-11"
+    },
+    {
+      "bits": "68b5904d8d37ff73",
+      "string": "2.518605433713672e+196"
+    },
+    {
+      "bits": "29ed65ff2f0a2d96",
+      "string": "1.0014185056087647e-106"
+    },
+    {
+      "bits": "3da3c18af7c6cb23",
+      "string": "8.984000820202302e-12"
+    },
+    {
+      "bits": "faf53232cad8d10b",
+      "string": "-1.9699337844245944e+284"
+    },
+    {
+      "bits": "cfc2f797b73bbeef",
+      "string": "-1.7158179206319264e+76"
+    },
+    {
+      "bits": "dc21ed1cd1c1a67d",
+      "string": "-6.514735801014416e+135"
+    },
+    {
+      "bits": "44c0ebba6f476b41",
+      "string": "1.5981256523595103e+23"
+    },
+    {
+      "bits": "c7ce4096f44c6878",
+      "string": "-8.042441717850612e+37"
+    },
+    {
+      "bits": "5129cff9720da9d2",
+      "string": "9.79393486086543e+82"
+    },
+    {
+      "bits": "21c6c369ccd8683c",
+      "string": "5.696760556846305e-146"
+    },
+    {
+      "bits": "fa2e92b32764376f",
+      "string": "-3.4685239105363563e+280"
+    },
+    {
+      "bits": "90b972cb62e9fadb",
+      "string": "-4.196276043651902e-228"
+    },
+    {
+      "bits": "ebe43442c0e41c74",
+      "string": "-5.313827049544738e+211"
+    },
+    {
+      "bits": "2e3d05e15ead3681",
+      "string": "5.835836332567913e-86"
+    },
+    {
+      "bits": "f7d03d5fff0f0922",
+      "string": "-1.3405264091750836e+269"
+    },
+    {
+      "bits": "db4380d7c07f9a1b",
+      "string": "-4.326094958283839e+131"
+    },
+    {
+      "bits": "54a093259e4618a7",
+      "string": "4.531653434419974e+99"
+    },
+    {
+      "bits": "f70817ce4bc40bf6",
+      "string": "-2.4277106644791062e+265"
+    },
+    {
+      "bits": "9def7bcb20527280",
+      "string": "-1.7085052906591378e-164"
+    },
+    {
+      "bits": "ae4af5a1ef2b161e",
+      "string": "-1.084184296925422e-85"
+    },
+    {
+      "bits": "30fa8daa48b05cad",
+      "string": "9.392925152547131e-73"
+    },
+    {
+      "bits": "279e7adff078391d",
+      "string": "7.554337429968324e-118"
+    },
+    {
+      "bits": "1c27b4b0bc89fce8",
+      "string": "4.7923388397632704e-173"
+    },
+    {
+      "bits": "e1831122f7450ed1",
+      "string": "-5.361282401787645e+161"
+    },
+    {
+      "bits": "857fb65e053dbf04",
+      "string": "-3.412186850898372e-282"
+    },
+    {
+      "bits": "e971ab2a5e842120",
+      "string": "-8.452781678132683e+199"
+    },
+    {
+      "bits": "8ea9c2706a14b963",
+      "string": "-4.944829667846729e-238"
+    },
+    {
+      "bits": "5a2c581ff4d5c188",
+      "string": "2.398352314458797e+126"
+    },
+    {
+      "bits": "d07818babe8910ad",
+      "string": "-4.464312957828337e+79"
+    },
+    {
+      "bits": "0f032283013d926a",
+      "string": "2.350810382664701e-236"
+    },
+    {
+      "bits": "dd61f192892bc75b",
+      "string": "-6.837834357185104e+141"
+    },
+    {
+      "bits": "c9db28db34c3c9db",
+      "string": "-6.202155046629383e+47"
+    },
+    {
+      "bits": "f2e96bc72dad65ef",
+      "string": "-3.471516632125748e+245"
+    },
+    {
+      "bits": "a308698769230dfb",
+      "string": "-6.40618304495247e-140"
+    },
+    {
+      "bits": "1b115f152e8f0aec",
+      "string": "2.6792782602328906e-178"
+    },
+    {
+      "bits": "358f4da55b4bf4b8",
+      "string": "1.0458295910993999e-50"
+    },
+    {
+      "bits": "9e402c96e1868e9f",
+      "string": "-5.617389690940297e-163"
+    },
+    {
+      "bits": "3afba01591ddca49",
+      "string": "1.4281960419255457e-24"
+    },
+    {
+      "bits": "3a0b3e63e5296080",
+      "string": "4.2982998271463243e-29"
+    },
+    {
+      "bits": "ee19879c03a775c9",
+      "string": "-2.307081532640625e+222"
+    },
+    {
+      "bits": "4eda4b86f2fb8233",
+      "string": "7.259264512834359e+71"
+    },
+    {
+      "bits": "d509cecd76d30c05",
+      "string": "-4.515854300945745e+101"
+    },
+    {
+      "bits": "fd27522cfb39ea3d",
+      "string": "-7.447198333653626e+294"
+    },
+    {
+      "bits": "09bb09427afcdc6b",
+      "string": "8.585961963540687e-262"
+    },
+    {
+      "bits": "cf4856b37654dbfc",
+      "string": "-8.600543606543629e+73"
+    },
+    {
+      "bits": "484e804990ba612a",
+      "string": "2.0757988328385576e+40"
+    },
+    {
+      "bits": "4f76a3c5fac78602",
+      "string": "6.400153215887497e+74"
+    },
+    {
+      "bits": "4affa3216de051ec",
+      "string": "1.893902817241708e+53"
+    },
+    {
+      "bits": "9c61a242ad1f7c96",
+      "string": "-5.703732268733745e-172"
+    },
+    {
+      "bits": "133e27d02f4dca72",
+      "string": "5.46726279308551e-216"
+    },
+    {
+      "bits": "567bef1358aac13f",
+      "string": "4.10024548163429e+108"
+    },
+    {
+      "bits": "11290e592ca4f328",
+      "string": "5.2884188034115344e-226"
+    },
+    {
+      "bits": "eaf4e348a526d8c6",
+      "string": "-1.6765260299698246e+207"
+    },
+    {
+      "bits": "b9fadcf9aed434ab",
+      "string": "-2.1191316325063286e-29"
+    },
+    {
+      "bits": "206951eb40d2ace1",
+      "string": "1.5107612556193307e-152"
+    },
+    {
+      "bits": "bc9e4e86dc983001",
+      "string": "-1.0514764519558483e-16"
+    },
+    {
+      "bits": "8997d4ed1243e068",
+      "string": "-1.8920803959754937e-262"
+    },
+    {
+      "bits": "a7943eaf28781f6f",
+      "string": "-5.017605243437066e-118"
+    },
+    {
+      "bits": "5928be0593ef1751",
+      "string": "3.1945365217314075e+121"
+    },
+    {
+      "bits": "51a4f5b32d4cb57a",
+      "string": "2.0358941992407565e+85"
+    },
+    {
+      "bits": "c796b9eb05d1e67e",
+      "string": "-7.552089413363945e+36"
+    },
+    {
+      "bits": "1ad964d1fe28a1f0",
+      "string": "2.4478837410702706e-179"
+    },
+    {
+      "bits": "a8cc4b9b165853c4",
+      "string": "-3.6767700474961627e-112"
+    },
+    {
+      "bits": "983b67546ee23abc",
+      "string": "-6.006353702801124e-192"
+    },
+    {
+      "bits": "1f0062a679c1ca8c",
+      "string": "2.3309239112628084e-159"
+    },
+    {
+      "bits": "529d32446e6ccdee",
+      "string": "9.292817020943053e+89"
+    },
+    {
+      "bits": "0dffb6c69fc661f5",
+      "string": "2.9725835725532354e-241"
+    },
+    {
+      "bits": "2ce5e929a9d0b8e9",
+      "string": "2.1008227683396344e-92"
+    },
+    {
+      "bits": "6775366ff6ae60d3",
+      "string": "2.3628280613619247e+190"
+    },
+    {
+      "bits": "6c37aca9adfacf78",
+      "string": "1.9924943774476403e+213"
+    },
+    {
+      "bits": "76a31b32ad6f6bd0",
+      "string": "3.0081639210635247e+263"
+    },
+    {
+      "bits": "42bc309a514d4b6d",
+      "string": "30995073027403.426"
+    },
+    {
+      "bits": "fc3278ddd619a869",
+      "string": "-1.8001675558525865e+290"
+    },
+    {
+      "bits": "818bc583de40fade",
+      "string": "-3.2397713854644687e-301"
+    },
+    {
+      "bits": "e2701033eeb60108",
+      "string": "-1.480035694253445e+166"
+    },
+    {
+      "bits": "fc75de23b182229b",
+      "string": "-3.409726662422348e+291"
+    },
+    {
+      "bits": "4ff63613afb643a9",
+      "string": "1.6074285249113312e+77"
+    },
+    {
+      "bits": "9fa9594824806208",
+      "string": "-3.6925716260643446e-156"
+    },
+    {
+      "bits": "30efbb6837d9cd89",
+      "string": "5.612409038110724e-73"
+    },
+    {
+      "bits": "c375bd1dee12c9b6",
+      "string": "-97902572109339490"
+    },
+    {
+      "bits": "53ae16a4be211d39",
+      "string": "1.2552449580507678e+95"
+    },
+    {
+      "bits": "2d480cbab7340075",
+      "string": "1.475779289978419e-90"
+    },
+    {
+      "bits": "d06dc6e87eaea4b0",
+      "string": "-2.7583514517992792e+79"
+    },
+    {
+      "bits": "ed26c42c81c8815d",
+      "string": "-6.278550842759655e+217"
+    },
+    {
+      "bits": "ad8e5c2ca7760a09",
+      "string": "-2.9808070864618228e-89"
+    },
+    {
+      "bits": "a0d43b52d073792d",
+      "string": "-1.5451663747790715e-150"
+    },
+    {
+      "bits": "558656467695e5c1",
+      "string": "1.0005841342758077e+104"
+    },
+    {
+      "bits": "8f99ba37a33fcd58",
+      "string": "-1.6183016083500292e-233"
+    },
+    {
+      "bits": "0808e2529c17a613",
+      "string": "5.887831398481689e-270"
+    },
+    {
+      "bits": "726bbd59bdd36899",
+      "string": "1.4797471243361497e+243"
+    },
+    {
+      "bits": "c8c43fd9a8d83086",
+      "string": "-3.527945653834053e+42"
+    },
+    {
+      "bits": "77dc5ba269a4db36",
+      "string": "2.3408356716962047e+269"
+    },
+    {
+      "bits": "aa8e28b79c87101b",
+      "string": "-1.0519841251406402e-103"
+    },
+    {
+      "bits": "ae0da4794ad3ae38",
+      "string": "-7.450505426686179e-87"
+    },
+    {
+      "bits": "dd8287f222eca8cc",
+      "string": "-2.8246700412120987e+142"
+    },
+    {
+      "bits": "495b15f6575dc084",
+      "string": "2.416133215827121e+45"
+    },
+    {
+      "bits": "06ebd362ec720901",
+      "string": "2.5115424029621233e-275"
+    },
+    {
+      "bits": "071d8aa87f52e00c",
+      "string": "2.133135630662717e-274"
+    },
+    {
+      "bits": "493d4505d22f2cab",
+      "string": "6.527343392813372e+44"
+    },
+    {
+      "bits": "c0f0b9b62f0458f5",
+      "string": "-68507.38647875546"
+    },
+    {
+      "bits": "274ff5f8e7e3b900",
+      "string": "2.4754249790155728e-119"
+    },
+    {
+      "bits": "88bddd4151a97dab",
+      "string": "-1.447157731479728e-266"
+    },
+    {
+      "bits": "bd987605d8497a89",
+      "string": "-5.561793542632737e-12"
+    },
+    {
+      "bits": "141c01a511359d91",
+      "string": "8.319184113104863e-212"
+    },
+    {
+      "bits": "f27a769229a57006",
+      "string": "-2.8233085536025326e+243"
+    },
+    {
+      "bits": "731b8954441001cc",
+      "string": "3.0083218306997717e+246"
+    },
+    {
+      "bits": "c11dd8d83ada5ebb",
+      "string": "-489014.0574736406"
+    },
+    {
+      "bits": "50adc19dfb5caf92",
+      "string": "4.4102990047808616e+80"
+    },
+    {
+      "bits": "bb75c0656c555af9",
+      "string": "-2.878793354160183e-22"
+    },
+    {
+      "bits": "264936fc12406057",
+      "string": "2.979936764192873e-124"
+    },
+    {
+      "bits": "d71b6132dc92e92c",
+      "string": "-4.115350391712915e+111"
+    },
+    {
+      "bits": "b752171743a1342f",
+      "string": "-3.244770266131695e-42"
+    },
+    {
+      "bits": "c1b8311d34e5a8d0",
+      "string": "-405871924.8971071"
+    },
+    {
+      "bits": "be02edcf94d4fe52",
+      "string": "-5.509049134100428e-10"
+    },
+    {
+      "bits": "68c9c07d480f4bde",
+      "string": "6.015568264436007e+196"
+    },
+    {
+      "bits": "8fefb7e45b7266cd",
+      "string": "-6.38445220901602e-232"
+    },
+    {
+      "bits": "e2d26e184d360b90",
+      "string": "-1.0867866806379408e+168"
+    },
+    {
+      "bits": "04cdfbf2cdcf234b",
+      "string": "1.5753106454894869e-285"
+    },
+    {
+      "bits": "1d6ca498b603ec87",
+      "string": "6.07169907077194e-167"
+    },
+    {
+      "bits": "b9fe408e4c18b759",
+      "string": "-2.3864755223803727e-29"
+    },
+    {
+      "bits": "0484fe20f356c380",
+      "string": "6.893221586768064e-287"
+    },
+    {
+      "bits": "4ffc147363304b8a",
+      "string": "2.0321428922524308e+77"
+    },
+    {
+      "bits": "2266ebea1c615887",
+      "string": "5.874026207758619e-143"
+    },
+    {
+      "bits": "d945c4df5a1c9230",
+      "string": "-1.124261660391253e+122"
+    },
+    {
+      "bits": "c30435bdf3c55be4",
+      "string": "-711073686137724.5"
+    },
+    {
+      "bits": "4f8700b85d9ab970",
+      "string": "1.3005584952890442e+75"
+    },
+    {
+      "bits": "5c23396a5ac2f94d",
+      "string": "6.986475245167762e+135"
+    },
+    {
+      "bits": "b8802cb81ff93453",
+      "string": "-1.5210600226452003e-36"
+    },
+    {
+      "bits": "171a55aae84854dd",
+      "string": "2.2018626464309866e-197"
+    },
+    {
+      "bits": "b8a33334067e5696",
+      "string": "-7.222242028816443e-36"
+    },
+    {
+      "bits": "5932e8c08177b075",
+      "string": "4.882824686964793e+121"
+    },
+    {
+      "bits": "985c52e9522e06c9",
+      "string": "-2.4832211590217126e-191"
+    },
+    {
+      "bits": "cc1a99f27bb65a60",
+      "string": "-4.174485487135545e+58"
+    },
+    {
+      "bits": "afba41bd163fdd1b",
+      "string": "-8.857737382825389e-79"
+    },
+    {
+      "bits": "5e05b175ed47c960",
+      "string": "8.465091669524685e+144"
+    },
+    {
+      "bits": "9913a9f569828383",
+      "string": "-7.061425671877341e-188"
+    },
+    {
+      "bits": "07ad103a10ea5f0f",
+      "string": "1.074484448937942e-271"
+    },
+    {
+      "bits": "3a79c3ca4210db8a",
+      "string": "5.20316092572934e-27"
+    },
+    {
+      "bits": "7557507a7453a516",
+      "string": "1.750330139108447e+257"
+    },
+    {
+      "bits": "1eddc8ae5ec3320a",
+      "string": "5.29619584419801e-160"
+    },
+    {
+      "bits": "28cfa72b597f8efe",
+      "string": "4.1130744937179357e-112"
+    },
+    {
+      "bits": "bca34f6e7c925ce9",
+      "string": "-1.33991981689581e-16"
+    },
+    {
+      "bits": "d6e38aae517537d5",
+      "string": "-3.671565372871654e+110"
+    },
+    {
+      "bits": "06726e523cb97a4e",
+      "string": "1.299665369310856e-277"
+    },
+    {
+      "bits": "6de6c5761c43a592",
+      "string": "2.572262543309347e+221"
+    },
+    {
+      "bits": "76cbecaa608b89a5",
+      "string": "1.7586168401910153e+264"
+    },
+    {
+      "bits": "265b0e3ab411d374",
+      "string": "6.394972712244541e-124"
+    },
+    {
+      "bits": "419d9d2bb52802d7",
+      "string": "124209901.28907333"
+    },
+    {
+      "bits": "1b25b5ae1f944fa6",
+      "string": "6.696781922017517e-178"
+    },
+    {
+      "bits": "5a78565646e57fef",
+      "string": "6.589762358687145e+127"
+    },
+    {
+      "bits": "ca058703265e9451",
+      "string": "-3.932789797837041e+48"
+    },
+    {
+      "bits": "6e4d095b23a7d3e8",
+      "string": "2.099190114022573e+223"
+    },
+    {
+      "bits": "e28d5fa56642b839",
+      "string": "-5.412838325069892e+166"
+    },
+    {
+      "bits": "19f593fbdade61fe",
+      "string": "1.2695654215260127e-183"
+    },
+    {
+      "bits": "cad4fb4ee21f2390",
+      "string": "-3.1400702552261603e+52"
+    },
+    {
+      "bits": "cbc9346645f5da44",
+      "string": "-1.2360341836642137e+57"
+    },
+    {
+      "bits": "2919865a238b9cd3",
+      "string": "1.061363557550364e-110"
+    },
+    {
+      "bits": "522b4fbb405a78f5",
+      "string": "6.791309596040514e+87"
+    },
+    {
+      "bits": "e7df35b72c537563",
+      "string": "-2.2248902961549038e+192"
+    },
+    {
+      "bits": "1d19b79c56ae6f49",
+      "string": "1.7035960081745535e-168"
+    },
+    {
+      "bits": "f3a75faa121063e3",
+      "string": "-1.3074156803913664e+249"
+    },
+    {
+      "bits": "d3ed96754543da64",
+      "string": "-1.9749687842305176e+96"
+    },
+    {
+      "bits": "ffe7e9035a368460",
+      "string": "-1.34322549069898e+308"
+    },
+    {
+      "bits": "dde2e69da711c6a5",
+      "string": "-1.8438649846782982e+144"
+    },
+    {
+      "bits": "676001a78dce93ad",
+      "string": "8.914616280669605e+189"
+    },
+    {
+      "bits": "a8d89270e84f285b",
+      "string": "-6.38590940106277e-112"
+    },
+    {
+      "bits": "a5cd91d9e921fe62",
+      "string": "-1.3650834842724307e-126"
+    },
+    {
+      "bits": "0b57779451152d86",
+      "string": "5.001303609449168e-254"
+    },
+    {
+      "bits": "60176d543a08daca",
+      "string": "7.852640182222663e+154"
+    },
+    {
+      "bits": "0b60c622673571f0",
+      "string": "7.149724877847082e-254"
+    },
+    {
+      "bits": "e869bbd53d7dffdc",
+      "string": "-9.392686475740192e+194"
+    },
+    {
+      "bits": "d241ed7f12212b88",
+      "string": "-1.78317436594608e+88"
+    },
+    {
+      "bits": "dd563420619500e9",
+      "string": "-4.230597883891593e+141"
+    },
+    {
+      "bits": "f080458dfe02ab35",
+      "string": "-8.083873712099556e+233"
+    },
+    {
+      "bits": "c7ef8e67f24ddbb6",
+      "string": "-3.355638584699584e+38"
+    },
+    {
+      "bits": "6e5cda4b57add8e1",
+      "string": "4.171799645008194e+223"
+    },
+    {
+      "bits": "7a80599947db6940",
+      "string": "1.187144492601645e+282"
+    },
+    {
+      "bits": "749cfb19940a7226",
+      "string": "5.311872240805422e+253"
+    },
+    {
+      "bits": "93953f21ba51a639",
+      "string": "-2.4653166524100684e-214"
+    },
+    {
+      "bits": "5c4eef32b4b51326",
+      "string": "4.496859236368849e+136"
+    },
+    {
+      "bits": "ccead18e4db00683",
+      "string": "-3.447663414743371e+62"
+    },
+    {
+      "bits": "e1684653dde802c2",
+      "string": "-1.7064040640207638e+161"
+    },
+    {
+      "bits": "6bb5af5a158e8ed5",
+      "string": "7.129117525939521e+210"
+    },
+    {
+      "bits": "4eddd31f63776140",
+      "string": "8.233699936112429e+71"
+    },
+    {
+      "bits": "64bbfb0f6098caa2",
+      "string": "1.771642522320411e+177"
+    },
+    {
+      "bits": "405a7ec4ffddd9a5",
+      "string": "105.98077389397675"
+    },
+    {
+      "bits": "d9c221f12275aeef",
+      "string": "-2.397330797631394e+124"
+    },
+    {
+      "bits": "62a8a25baa9cdc6a",
+      "string": "1.81579272472778e+167"
+    },
+    {
+      "bits": "132118a2369d57b8",
+      "string": "1.5497917892215222e-216"
+    },
+    {
+      "bits": "1129282db1bed55b",
+      "string": "5.3097149157048315e-226"
+    },
+    {
+      "bits": "09a59af1e587160c",
+      "string": "3.4306242461801754e-262"
+    },
+    {
+      "bits": "ef94204f182345a1",
+      "string": "-3.0513965151696696e+229"
+    },
+    {
+      "bits": "627ce0aa33522c5e",
+      "string": "2.6607169481829666e+166"
+    },
+    {
+      "bits": "ade33172b26f8614",
+      "string": "-1.2060287820869067e-87"
+    },
+    {
+      "bits": "1709cf02f3da96b6",
+      "string": "1.078941646810216e-197"
+    },
+    {
+      "bits": "808cc03009d342d5",
+      "string": "-5.117800354233534e-306"
+    },
+    {
+      "bits": "50b3903174018c0b",
+      "string": "5.799091511949969e+80"
+    },
+    {
+      "bits": "f59917ab3aef9fbd",
+      "string": "-3.014112633093604e+258"
+    },
+    {
+      "bits": "ea133d113b9a22e9",
+      "string": "-9.42473831124027e+202"
+    },
+    {
+      "bits": "87209c4a019b55de",
+      "string": "-2.3988151076360577e-274"
+    },
+    {
+      "bits": "0f34a98edaa1b50c",
+      "string": "2.0307797285992396e-235"
+    },
+    {
+      "bits": "6c08228c636b42a0",
+      "string": "2.5390628293971307e+212"
+    },
+    {
+      "bits": "6cd7a0df814d9b99",
+      "string": "2.0363452404717472e+216"
+    },
+    {
+      "bits": "75eaf2465fe6d577",
+      "string": "1.0357782981561076e+260"
+    },
+    {
+      "bits": "2c468db343e2fa2b",
+      "string": "2.1117653094628367e-95"
+    },
+    {
+      "bits": "88551b784c7bd245",
+      "string": "-1.5981467245625972e-268"
+    },
+    {
+      "bits": "f05e42dc38be051e",
+      "string": "-1.8792407316242778e+233"
+    },
+    {
+      "bits": "fbaa9b10b1d121f4",
+      "string": "-5.064084568439363e+287"
+    },
+    {
+      "bits": "28128b6356a42c5c",
+      "string": "1.1766205787789392e-115"
+    },
+    {
+      "bits": "b6d77cab7104314a",
+      "string": "-1.6456142202409897e-44"
+    },
+    {
+      "bits": "128c515c8c543cef",
+      "string": "2.5068766334825916e-219"
+    },
+    {
+      "bits": "72f2f86b920e5c14",
+      "string": "5.181228794931167e+245"
+    },
+    {
+      "bits": "6812ea929d56b672",
+      "string": "2.15761234774818e+193"
+    },
+    {
+      "bits": "3882a47eeda71d78",
+      "string": "1.753138083886775e-36"
+    },
+    {
+      "bits": "cf0b55fc132463e6",
+      "string": "-6.037289388869664e+72"
+    },
+    {
+      "bits": "7445650ac46d6678",
+      "string": "1.225441260206547e+252"
+    },
+    {
+      "bits": "7ce81709bf2809ad",
+      "string": "4.807977803382324e+293"
+    },
+    {
+      "bits": "7da322c3269289fe",
+      "string": "1.564343564764057e+297"
+    },
+    {
+      "bits": "82033728782eee3b",
+      "string": "-5.738589091656311e-299"
+    },
+    {
+      "bits": "18d2452f5e862f94",
+      "string": "4.100599155643918e-189"
+    },
+    {
+      "bits": "f5e8a7eec3b7fbe4",
+      "string": "-9.477388154362593e+259"
+    },
+    {
+      "bits": "a5a7d5a1bd689f28",
+      "string": "-2.7507927690300653e-127"
+    },
+    {
+      "bits": "7f34c5ae17afbbae",
+      "string": "5.697939942687606e+304"
+    },
+    {
+      "bits": "fb9b73a3280473d4",
+      "string": "-2.6125538838545762e+287"
+    },
+    {
+      "bits": "69aabd8bfd639246",
+      "string": "1.0234233136926699e+201"
+    },
+    {
+      "bits": "6a49afb3a843edec",
+      "string": "1.0066748667701428e+204"
+    },
+    {
+      "bits": "6a3ee573648b195b",
+      "string": "6.0542931703039423e+203"
+    },
+    {
+      "bits": "f3af2bebcc9a50c2",
+      "string": "-1.743592784078523e+249"
+    },
+    {
+      "bits": "56c823e304393d99",
+      "string": "1.1338849427390055e+110"
+    },
+    {
+      "bits": "52cb87dc6432ce44",
+      "string": "7.01012998899423e+90"
+    },
+    {
+      "bits": "82b04799c22775b8",
+      "string": "-9.957043286999394e-296"
+    },
+    {
+      "bits": "be9c1df099626f41",
+      "string": "-4.189752415091431e-7"
+    },
+    {
+      "bits": "45ce85843ab7a85b",
+      "string": "1.889192372833984e+28"
+    },
+    {
+      "bits": "38295f256a732ea3",
+      "string": "3.7280310613333185e-38"
+    },
+    {
+      "bits": "fb4e6770c3afe8a0",
+      "string": "-9.04227156932536e+285"
+    },
+    {
+      "bits": "e9c5085d511f0b7a",
+      "string": "-3.2198942237463376e+201"
+    },
+    {
+      "bits": "be727b02d35a32eb",
+      "string": "-6.884527156188801e-8"
+    },
+    {
+      "bits": "35e415685e60974c",
+      "string": "4.2943040732036445e-49"
+    },
+    {
+      "bits": "ddaf1008ca6ff43f",
+      "string": "-1.8939400993099271e+143"
+    },
+    {
+      "bits": "a9e9c72bb0911a0d",
+      "string": "-8.780938643806996e-107"
+    },
+    {
+      "bits": "e9ce8f453ce05996",
+      "string": "-4.678380016111532e+201"
+    },
+    {
+      "bits": "cd82cd9f121d9767",
+      "string": "-2.475261219323986e+65"
+    },
+    {
+      "bits": "bed5c4ffcf0edc9a",
+      "string": "-0.000005190260012825172"
+    },
+    {
+      "bits": "872f4c54ba1a9bc6",
+      "string": "-4.5199421234629786e-274"
+    },
+    {
+      "bits": "c527c1979fb2dcbd",
+      "string": "-1.4359753774094072e+25"
+    },
+    {
+      "bits": "4086cb4fa40390b8",
+      "string": "729.4138870504894"
+    },
+    {
+      "bits": "148b8df2c38a1268",
+      "string": "1.0476720011699807e-209"
+    },
+    {
+      "bits": "b92d03eb335d8723",
+      "string": "-2.794072490226447e-33"
+    },
+    {
+      "bits": "f48d791f2e782dc8",
+      "string": "-2.701050229551017e+253"
+    },
+    {
+      "bits": "53e63d281c2d9629",
+      "string": "1.4844371169272538e+96"
+    },
+    {
+      "bits": "73f4cafdbfc8eaa8",
+      "string": "3.721792816281684e+250"
+    },
+    {
+      "bits": "f12ac72690042be1",
+      "string": "-1.3622714094472105e+237"
+    },
+    {
+      "bits": "ba782afd5bdd78ae",
+      "string": "-4.880674281924858e-27"
+    },
+    {
+      "bits": "6dd09b8aaa9d7f9a",
+      "string": "9.380010164437292e+220"
+    },
+    {
+      "bits": "a8a9988decb6df71",
+      "string": "-8.315000967925189e-113"
+    },
+    {
+      "bits": "dc447f7d26d523a8",
+      "string": "-2.9797485302964967e+136"
+    },
+    {
+      "bits": "d6ac3df87371bb51",
+      "string": "-3.316385472373057e+109"
+    },
+    {
+      "bits": "c76c92dcf3d030a7",
+      "string": "-1.1869043959472413e+36"
+    },
+    {
+      "bits": "4d51e2e550a23603",
+      "string": "2.9432007200184315e+64"
+    },
+    {
+      "bits": "da29fb724dbef3f1",
+      "string": "-2.1984892045631593e+126"
+    },
+    {
+      "bits": "ebd3d8318a63bb3b",
+      "string": "-2.6096199521833738e+211"
+    },
+    {
+      "bits": "5d901299a7a0b278",
+      "string": "4.899882222491527e+142"
+    },
+    {
+      "bits": "8c12bb6fb499ecd0",
+      "string": "-1.6352034014276937e-250"
+    },
+    {
+      "bits": "a976a271da2f214d",
+      "string": "-6.023562738964844e-109"
+    },
+    {
+      "bits": "fed5578ed0b30e1c",
+      "string": "-9.147264508920272e+302"
+    },
+    {
+      "bits": "9f6a02243af35bd3",
+      "string": "-2.367910772628127e-157"
+    },
+    {
+      "bits": "60ab71f7dc27411d",
+      "string": "4.7101416094010407e+157"
+    },
+    {
+      "bits": "b49b98ff37077c9d",
+      "string": "-2.813797366705587e-55"
+    },
+    {
+      "bits": "ca02aa3777c4b735",
+      "string": "-3.40984935966039e+48"
+    },
+    {
+      "bits": "c56e9324f6490c81",
+      "string": "-2.9570115432749537e+26"
+    },
+    {
+      "bits": "2cf1aacd2ca8c539",
+      "string": "3.387886826379548e-92"
+    },
+    {
+      "bits": "b5f018fe6b1ff2a9",
+      "string": "-6.884029286376623e-49"
+    },
+    {
+      "bits": "3c19998cea2bdd18",
+      "string": "3.4694207194338267e-19"
+    },
+    {
+      "bits": "a09a2e5c4f6a4274",
+      "string": "-1.2497122239889133e-151"
+    },
+    {
+      "bits": "e3bcfd26ff18666a",
+      "string": "-2.8007150042091405e+172"
+    },
+    {
+      "bits": "897eaf80cd5eb927",
+      "string": "-6.0905686012795406e-263"
+    },
+    {
+      "bits": "5530d75ab4ada657",
+      "string": "2.3575032149937017e+102"
+    },
+    {
+      "bits": "0c8f8ae447bdf5ad",
+      "string": "3.5244416749864632e-248"
+    },
+    {
+      "bits": "d80d0c09480e092f",
+      "string": "-1.430638411252297e+116"
+    },
+    {
+      "bits": "ac5e1afa8f2cc23a",
+      "string": "-5.637746901056706e-95"
+    },
+    {
+      "bits": "fa1ab86f0ff6d264",
+      "string": "-1.5157223906298645e+280"
+    },
+    {
+      "bits": "62fd2f9926c3efde",
+      "string": "6.884162851664806e+168"
+    },
+    {
+      "bits": "3c384a029a7a077e",
+      "string": "1.3167148700090981e-18"
+    },
+    {
+      "bits": "8820ecb42372eb8f",
+      "string": "-1.6018170449889185e-269"
+    },
+    {
+      "bits": "be65a54e53406528",
+      "string": "-4.031830727630398e-8"
+    },
+    {
+      "bits": "a34c119a0e976585",
+      "string": "-1.178515198997323e-138"
+    },
+    {
+      "bits": "a6d12656c16f4c3b",
+      "string": "-1.037719170245382e-121"
+    },
+    {
+      "bits": "35ef31afa88db002",
+      "string": "6.6699563029622e-49"
+    },
+    {
+      "bits": "cf3217c43490f501",
+      "string": "-3.19672770174049e+73"
+    },
+    {
+      "bits": "6c28c339fdb4fade",
+      "string": "1.0420372826689937e+213"
+    },
+    {
+      "bits": "3f0e7e89eb3bfa26",
+      "string": "0.00005816324610740204"
+    },
+    {
+      "bits": "1b9173398b3f7182",
+      "string": "6.890018394636476e-176"
+    },
+    {
+      "bits": "c4ef63a53be12ae8",
+      "string": "-1.1858519599189642e+24"
+    },
+    {
+      "bits": "c9389376b191e57d",
+      "string": "-5.4806378014689326e+44"
+    },
+    {
+      "bits": "2afe7fa24443e9c7",
+      "string": "1.3616984635981829e-101"
+    },
+    {
+      "bits": "1619ba3a0a83b835",
+      "string": "3.282310286983068e-202"
+    },
+    {
+      "bits": "cd21f817b64f41c6",
+      "string": "-3.696031923574795e+63"
+    },
+    {
+      "bits": "9082715d0b9e7f29",
+      "string": "-3.801375553977549e-229"
+    },
+    {
+      "bits": "4b1c9f94c5200f83",
+      "string": "6.853933966974261e+53"
+    },
+    {
+      "bits": "5ed1b08b70dc798b",
+      "string": "5.654791129512955e+148"
+    },
+    {
+      "bits": "0241a9ddd8385e60",
+      "string": "8.440187134627852e-298"
+    },
+    {
+      "bits": "ad72c4da48d63bee",
+      "string": "-9.213855805926329e-90"
+    },
+    {
+      "bits": "7adc3b5b4b539580",
+      "string": "6.559571224838094e+283"
+    },
+    {
+      "bits": "0592a7517e6d524d",
+      "string": "8.028352448698529e-282"
+    },
+    {
+      "bits": "50b793bffac4793f",
+      "string": "6.988920933690599e+80"
+    },
+    {
+      "bits": "c997da0e68166fc5",
+      "string": "-3.4042401293355136e+46"
+    },
+    {
+      "bits": "183d3b725537bfbb",
+      "string": "6.407143847181277e-192"
+    },
+    {
+      "bits": "fad155bbdcadec88",
+      "string": "-4.02770095796553e+283"
+    },
+    {
+      "bits": "46a75ed602c4c568",
+      "string": "2.37004550649754e+32"
+    },
+    {
+      "bits": "d75883dc234f69ed",
+      "string": "-5.895649700424637e+112"
+    },
+    {
+      "bits": "002774543b1de342",
+      "string": "6.523474392561005e-308"
+    },
+    {
+      "bits": "69c9fff890ec4883",
+      "string": "3.980325324557315e+201"
+    },
+    {
+      "bits": "2678abdd536159dc",
+      "string": "2.3325696950236963e-123"
+    },
+    {
+      "bits": "73065bd1b7f8da0f",
+      "string": "1.2213282920454531e+246"
+    },
+    {
+      "bits": "3b94e6334d0866da",
+      "string": "1.1063955098343073e-21"
+    },
+    {
+      "bits": "7bb3c053748d906f",
+      "string": "7.518842252623213e+287"
+    },
+    {
+      "bits": "168276cf532ce6a2",
+      "string": "3.015234265622581e-200"
+    },
+    {
+      "bits": "30e0ea9e9bd4b4a7",
+      "string": "2.991996841107122e-73"
+    },
+    {
+      "bits": "a54a12e705c6acec",
+      "string": "-4.701937212326719e-129"
+    },
+    {
+      "bits": "db33dce1b55a3a76",
+      "string": "-2.2029214553464708e+131"
+    },
+    {
+      "bits": "b084ecfc8e743451",
+      "string": "-5.782979847715685e-75"
+    },
+    {
+      "bits": "173c15ee25b27aee",
+      "string": "9.393069963773352e-197"
+    },
+    {
+      "bits": "371e7cb9e9ad3f5d",
+      "string": "3.4177346466212373e-43"
+    },
+    {
+      "bits": "8691b7bebca3de2d",
+      "string": "-4.99749846396165e-277"
+    },
+    {
+      "bits": "2ba5ae5e53aa0c49",
+      "string": "1.9825003660794918e-98"
+    },
+    {
+      "bits": "56478e5856176e5e",
+      "string": "4.3220587679467137e+107"
+    },
+    {
+      "bits": "c04285b08e6d748a",
+      "string": "-37.04445057243818"
+    },
+    {
+      "bits": "3f78ba742ef3e38f",
+      "string": "0.0060371912397777635"
+    },
+    {
+      "bits": "02c7730e787e6efd",
+      "string": "2.8684463388768168e-295"
+    },
+    {
+      "bits": "0193118d17f28bdc",
+      "string": "4.44899813187456e-301"
+    },
+    {
+      "bits": "97ac3b980b394d17",
+      "string": "-1.2086111394850586e-194"
+    },
+    {
+      "bits": "71ec371a16ee9f3d",
+      "string": "5.8793637453801556e+240"
+    },
+    {
+      "bits": "6422ea99174b1201",
+      "string": "2.3393002156266663e+174"
+    },
+    {
+      "bits": "d46a18047a30a591",
+      "string": "-4.4588846116364967e+98"
+    },
+    {
+      "bits": "bed4e8d05a11dfd7",
+      "string": "-0.0000049851963989030676"
+    },
+    {
+      "bits": "5c8aeb623d33d9b1",
+      "string": "6.26115571355986e+137"
+    },
+    {
+      "bits": "86be8cd3b3bc2f61",
+      "string": "-3.44680489383121e-276"
+    },
+    {
+      "bits": "fc529d695002b856",
+      "string": "-7.256317228669726e+290"
+    },
+    {
+      "bits": "e6070192c09d1388",
+      "string": "-3.05485948767146e+183"
+    },
+    {
+      "bits": "3f687d3e293b0e79",
+      "string": "0.0029894079287673928"
+    },
+    {
+      "bits": "56754a631813ea1f",
+      "string": "3.1251138096726127e+108"
+    },
+    {
+      "bits": "cf572e577926b839",
+      "string": "-1.6382928438372347e+74"
+    },
+    {
+      "bits": "6a182a09847e8905",
+      "string": "1.1837763394600036e+203"
+    },
+    {
+      "bits": "fe9e76ea3826f7ab",
+      "string": "-8.160746545663313e+301"
+    },
+    {
+      "bits": "3caf7c82b4d5f6bd",
+      "string": "2.1848057683315435e-16"
+    },
+    {
+      "bits": "4a48243c973fe83b",
+      "string": "7.056582836820978e+49"
+    },
+    {
+      "bits": "2d2f19c70ce4474c",
+      "string": "4.771131603520002e-91"
+    },
+    {
+      "bits": "05bd2c0aa7bbbe94",
+      "string": "5.022163217735726e-281"
+    },
+    {
+      "bits": "dd4382a00fed514b",
+      "string": "-1.8587069644679306e+141"
+    },
+    {
+      "bits": "1d481689ecbe11e5",
+      "string": "1.2765385212435375e-167"
+    },
+    {
+      "bits": "fed6722422cfa7cd",
+      "string": "-9.620374542109213e+302"
+    },
+    {
+      "bits": "10fbf616a919204a",
+      "string": "7.37701008778611e-227"
+    },
+    {
+      "bits": "2f14fe82a8583ae0",
+      "string": "6.91640042565085e-82"
+    },
+    {
+      "bits": "4f89c122821ae474",
+      "string": "1.4561326081356057e+75"
+    },
+    {
+      "bits": "0c156cfe90d57b5b",
+      "string": "1.870336887384688e-250"
+    },
+    {
+      "bits": "c87e9404453d361b",
+      "string": "-1.664835027924429e+41"
+    },
+    {
+      "bits": "9c3adb642d91212f",
+      "string": "-1.08587529818191e-172"
+    },
+    {
+      "bits": "3f2c7b55b896edb6",
+      "string": "0.00021729871177265735"
+    },
+    {
+      "bits": "c123fbe675b3fde9",
+      "string": "-654835.2298888537"
+    },
+    {
+      "bits": "4bd5c52e9d7fee56",
+      "string": "2.1352191756289803e+57"
+    },
+    {
+      "bits": "7616df8c1106269f",
+      "string": "7.033698984978423e+260"
+    },
+    {
+      "bits": "6f6022d50c6c5e48",
+      "string": "3.058048133408343e+228"
+    },
+    {
+      "bits": "7306aeda7d6a0b34",
+      "string": "1.2390458492389014e+246"
+    },
+    {
+      "bits": "bd9e337205f99fca",
+      "string": "-6.8669029606318205e-12"
+    },
+    {
+      "bits": "f6185d8a4885089e",
+      "string": "-7.492550046332809e+260"
+    },
+    {
+      "bits": "db4136f54e62ef7a",
+      "string": "-3.81844985005668e+131"
+    },
+    {
+      "bits": "6239713ccfc43153",
+      "string": "1.4651247119760932e+165"
+    },
+    {
+      "bits": "7420c124ec8a93e6",
+      "string": "2.399148234757324e+251"
+    },
+    {
+      "bits": "60379f3de9deac75",
+      "string": "3.1671975479804883e+155"
+    },
+    {
+      "bits": "b65259fd50dd6e2b",
+      "string": "-5.022648233791925e-47"
+    },
+    {
+      "bits": "5e166447c1476c08",
+      "string": "1.7475329779816523e+145"
+    },
+    {
+      "bits": "b409370bcfebd19f",
+      "string": "-5.021231344634586e-58"
+    },
+    {
+      "bits": "0ed5051360917728",
+      "string": "3.227992828407919e-237"
+    },
+    {
+      "bits": "80fe52521c32d608",
+      "string": "-6.9086947864397734e-304"
+    },
+    {
+      "bits": "988d5b514f0b36e2",
+      "string": "-2.0590179254430273e-190"
+    },
+    {
+      "bits": "133b23299c992846",
+      "string": "4.920062469470092e-216"
+    },
+    {
+      "bits": "8ba7254e8ed48be9",
+      "string": "-1.578499789486372e-252"
+    },
+    {
+      "bits": "ea9d239d933a39aa",
+      "string": "-3.6543786012876014e+205"
+    },
+    {
+      "bits": "55ed660ddcbbe9fb",
+      "string": "8.428220105214287e+105"
+    },
+    {
+      "bits": "911ffe19b541c797",
+      "string": "-3.3762339363914837e-226"
+    },
+    {
+      "bits": "3bdf488e8b12dcc9",
+      "string": "2.6498091709709258e-20"
+    },
+    {
+      "bits": "c1f9050cca4641a0",
+      "string": "-6716181668.391022"
+    },
+    {
+      "bits": "4c3a53b9cfe3637f",
+      "string": "1.6525759645823852e+59"
+    },
+    {
+      "bits": "d216859956113dab",
+      "string": "-2.8001624407903607e+87"
+    },
+    {
+      "bits": "4528ca59d01b4968",
+      "string": "1.4984897228086712e+25"
+    },
+    {
+      "bits": "9ff4ab935a5f14d0",
+      "string": "-9.63534516909495e-155"
+    },
+    {
+      "bits": "a06c5ef25df36e4b",
+      "string": "-1.6927978607751259e-152"
+    },
+    {
+      "bits": "3778dc96b1ab5683",
+      "string": "1.7837376598455436e-41"
+    },
+    {
+      "bits": "b4103cfec27b0219",
+      "string": "-6.467261089947402e-58"
+    },
+    {
+      "bits": "e53613a5cf16a084",
+      "string": "-3.578430188649289e+179"
+    },
+    {
+      "bits": "7bc38de7459273d8",
+      "string": "1.4887726011881385e+288"
+    },
+    {
+      "bits": "76c7b3ac96fc0d55",
+      "string": "1.4926861437946694e+264"
+    },
+    {
+      "bits": "fd82793ee619edec",
+      "string": "-3.775527679557478e+296"
+    },
+    {
+      "bits": "af2407fed4a1d273",
+      "string": "-1.3198325902396699e-81"
+    },
+    {
+      "bits": "331765842b56c0b7",
+      "string": "1.4218464415220472e-62"
+    },
+    {
+      "bits": "9b4b7bf77289dc4d",
+      "string": "-3.391223131796314e-177"
+    },
+    {
+      "bits": "690b416d25fade3e",
+      "string": "1.0186909899162184e+198"
+    },
+    {
+      "bits": "b9990520be947e7e",
+      "string": "-3.083956908921937e-31"
+    },
+    {
+      "bits": "1a2f7cb34295ab8f",
+      "string": "1.48205883959703e-182"
+    },
+    {
+      "bits": "0b623fdddfae8bb1",
+      "string": "7.778648388170711e-254"
+    },
+    {
+      "bits": "d5cd377d1777736c",
+      "string": "-2.0940181692625015e+105"
+    },
+    {
+      "bits": "da4b73c1325232d8",
+      "string": "-9.291478349000034e+126"
+    },
+    {
+      "bits": "f528135c1f3ef75d",
+      "string": "-2.2593519438078188e+256"
+    },
+    {
+      "bits": "fb73c157e8757f9b",
+      "string": "-4.700221958804273e+286"
+    },
+    {
+      "bits": "b741b758b4f4062d",
+      "string": "-1.5888435253057964e-42"
+    },
+    {
+      "bits": "b2063a95dfc0a7df",
+      "string": "-1.0306423112915043e-67"
+    },
+    {
+      "bits": "ac5f6a0262fe5b2d",
+      "string": "-5.882825764344836e-95"
+    },
+    {
+      "bits": "9aee53e042dd0e89",
+      "string": "-5.8469747035659595e-179"
+    },
+    {
+      "bits": "8287beefde16ec02",
+      "string": "-1.815440232001252e-296"
+    },
+    {
+      "bits": "714314e968199dc6",
+      "string": "3.8829638978175305e+237"
+    },
+    {
+      "bits": "2f8f72d6fb6f95bc",
+      "string": "1.3261491641854633e-79"
+    },
+    {
+      "bits": "32da3b50c3b03088",
+      "string": "9.963395801740014e-64"
+    },
+    {
+      "bits": "718b195846a21108",
+      "string": "8.823073470586609e+238"
+    },
+    {
+      "bits": "94e17a69ce2cf05f",
+      "string": "-4.253134696502831e-208"
+    },
+    {
+      "bits": "54c031cc0dca8eb0",
+      "string": "1.771073765610689e+100"
+    },
+    {
+      "bits": "df88b77ee5856a6d",
+      "string": "-1.6181535126731288e+152"
+    },
+    {
+      "bits": "51d52f29723ed311",
+      "string": "1.6461574874462202e+86"
+    },
+    {
+      "bits": "a3c840dfd1ad53f6",
+      "string": "-2.606903016810078e-136"
+    },
+    {
+      "bits": "01a66dff4f249593",
+      "string": "1.0466400740072038e-300"
+    },
+    {
+      "bits": "6f45f058f89d871f",
+      "string": "1.039443156008677e+228"
+    },
+    {
+      "bits": "47b62720e91eb7a9",
+      "string": "2.944618299152677e+37"
+    },
+    {
+      "bits": "c29a83dccec81f2c",
+      "string": "-7288411894279.793"
+    },
+    {
+      "bits": "6892cefa18ff5ddc",
+      "string": "5.492011595477408e+195"
+    },
+    {
+      "bits": "9bd02bbe4a53394d",
+      "string": "-1.02158844591894e-174"
+    },
+    {
+      "bits": "822b71f06eb5f8ba",
+      "string": "-3.2785267156009807e-298"
+    },
+    {
+      "bits": "e5f8dd0b356186c7",
+      "string": "-1.650740517207798e+183"
+    },
+    {
+      "bits": "b295e77bc12a8886",
+      "string": "-5.1998279943408715e-65"
+    },
+    {
+      "bits": "977a13fb75a63659",
+      "string": "-1.3954620685489439e-195"
+    },
+    {
+      "bits": "dec4b20f582bbfed",
+      "string": "-3.307842186893964e+148"
+    },
+    {
+      "bits": "d51708c6b5f58ae1",
+      "string": "-8.061080029939296e+101"
+    },
+    {
+      "bits": "919cbe15cd9dba7a",
+      "string": "-7.765118358484241e-224"
+    },
+    {
+      "bits": "208a2573e0aa9b41",
+      "string": "6.240256313580284e-152"
+    },
+    {
+      "bits": "cb9eb6a0b41db8a5",
+      "string": "-1.882725306850036e+56"
+    },
+    {
+      "bits": "622a3d0194cbf744",
+      "string": "7.554807936605976e+164"
+    },
+    {
+      "bits": "ae4348f52cece03b",
+      "string": "-7.755515797048388e-86"
+    },
+    {
+      "bits": "ad90d18e4388019e",
+      "string": "-3.302558662412718e-89"
+    },
+    {
+      "bits": "34c7e823f1be7482",
+      "string": "1.9499892356271207e-54"
+    },
+    {
+      "bits": "daeb49b5c86bbb3b",
+      "string": "-9.457552078551797e+129"
+    },
+    {
+      "bits": "5e9c131d43047122",
+      "string": "5.6090909147525976e+147"
+    },
+    {
+      "bits": "692aa1f29f8b1078",
+      "string": "3.981629661369356e+198"
+    },
+    {
+      "bits": "4d09b9fa3cee58c1",
+      "string": "1.3229072238630119e+63"
+    },
+    {
+      "bits": "0936647a72919266",
+      "string": "2.777833880617808e-264"
+    },
+    {
+      "bits": "5b7333089f579da1",
+      "string": "3.406941233479253e+132"
+    },
+    {
+      "bits": "f092f1d07bbc7604",
+      "string": "-1.8823561454424926e+234"
+    },
+    {
+      "bits": "5aed1bfacbd6c153",
+      "string": "1.0088807714879297e+130"
+    },
+    {
+      "bits": "6c69bd0d22ce2dc9",
+      "string": "1.7329652682586888e+214"
+    },
+    {
+      "bits": "0998b032ec41005d",
+      "string": "1.960083494350738e-262"
+    },
+    {
+      "bits": "45120978839c67a6",
+      "string": "5.451347286066719e+24"
+    },
+    {
+      "bits": "e27ca252b0edf069",
+      "string": "-2.638279305454013e+166"
+    },
+    {
+      "bits": "d2fa34391bd69ee7",
+      "string": "-5.33784834114643e+91"
+    },
+    {
+      "bits": "c94946a2d233bbec",
+      "string": "-1.1273437902568555e+45"
+    },
+    {
+      "bits": "0c83402bf4445f68",
+      "string": "2.150995246709973e-248"
+    },
+    {
+      "bits": "8a85773ca83e44ad",
+      "string": "-5.584447112232114e-258"
+    },
+    {
+      "bits": "75d14bf8c962d04f",
+      "string": "3.3243072977942504e+259"
+    },
+    {
+      "bits": "fe0446baacb487b3",
+      "string": "-1.0608503366443495e+299"
+    },
+    {
+      "bits": "b41dcbd2a1962141",
+      "string": "-1.1867014421254348e-57"
+    },
+    {
+      "bits": "d278405e940e4187",
+      "string": "-1.9297289912724153e+89"
+    },
+    {
+      "bits": "dbef7c98bbf0b266",
+      "string": "-7.151799026733124e+134"
+    },
+    {
+      "bits": "1a38b3b885b9067f",
+      "string": "2.325387627298447e-182"
+    },
+    {
+      "bits": "0ba02c44cb3dc150",
+      "string": "1.1029662192243823e-252"
+    },
+    {
+      "bits": "11e8e3bbbe6f2bf4",
+      "string": "2.1517451964270355e-222"
+    },
+    {
+      "bits": "392149fc13c6ff93",
+      "string": "1.664870395001217e-33"
+    },
+    {
+      "bits": "4aabc8a94460dfb6",
+      "string": "5.197582994513614e+51"
+    },
+    {
+      "bits": "ad503fddffd29b88",
+      "string": "-1.9942555481817025e-90"
+    },
+    {
+      "bits": "38da76f9b6a8d29b",
+      "string": "7.963945360690793e-35"
+    },
+    {
+      "bits": "338778264cf91a87",
+      "string": "1.8256253333617775e-60"
+    },
+    {
+      "bits": "9a90673358bfcd08",
+      "string": "-9.882555545231702e-181"
+    },
+    {
+      "bits": "82cd2d67cb5a0437",
+      "string": "-3.569113269866413e-295"
+    },
+    {
+      "bits": "f0489af981eea532",
+      "string": "-7.640056320133291e+232"
+    },
+    {
+      "bits": "fc513d56a48985cb",
+      "string": "-6.720213908702096e+290"
+    },
+    {
+      "bits": "122555b3aafe56ba",
+      "string": "2.951081592825343e-221"
+    },
+    {
+      "bits": "650df36eb76b851e",
+      "string": "6.068445296308362e+178"
+    },
+    {
+      "bits": "3eccf9ba9e86c1a7",
+      "string": "0.000003454149226388327"
+    },
+    {
+      "bits": "90f25d3eb1ebe214",
+      "string": "-4.845026850951304e-227"
+    },
+    {
+      "bits": "78899cc029269048",
+      "string": "4.329869373430778e+272"
+    },
+    {
+      "bits": "9ed2563f56ae5a95",
+      "string": "-3.2606810990771016e-160"
+    },
+    {
+      "bits": "226a390bcc261e6e",
+      "string": "6.720038040795595e-143"
+    },
+    {
+      "bits": "f290eafb16305e9c",
+      "string": "-7.219760632944537e+243"
+    },
+    {
+      "bits": "a199ddcdde262b7d",
+      "string": "-8.091676141555509e-147"
+    },
+    {
+      "bits": "72795df9610c725a",
+      "string": "2.7063695795558804e+243"
+    },
+    {
+      "bits": "07affad9e66072c3",
+      "string": "1.1823086152696598e-271"
+    },
+    {
+      "bits": "ef34bd3f6aff4fb6",
+      "string": "-4.9130339334854175e+227"
+    },
+    {
+      "bits": "e230087284f9044d",
+      "string": "-9.232777381831355e+164"
+    },
+    {
+      "bits": "2a6e38d543e9238f",
+      "string": "2.6354499592158658e-104"
+    },
+    {
+      "bits": "9486f8233bd501a2",
+      "string": "-8.733343797115357e-210"
+    },
+    {
+      "bits": "e7c0861217550ff3",
+      "string": "-5.889723581994085e+191"
+    },
+    {
+      "bits": "63cda0662fe07b46",
+      "string": "5.7246474950085805e+172"
+    },
+    {
+      "bits": "319dcb42964c2838",
+      "string": "1.0792190588966403e-69"
+    },
+    {
+      "bits": "7a2f123d95773f29",
+      "string": "3.5250455765935008e+280"
+    },
+    {
+      "bits": "20d6ea604ec8010d",
+      "string": "1.7501373029086452e-150"
+    },
+    {
+      "bits": "93d94959e4b4b020",
+      "string": "-4.694531734227317e-213"
+    },
+    {
+      "bits": "24a1a6781dbb67af",
+      "string": "3.108302469749411e-132"
+    },
+    {
+      "bits": "58995e0818549324",
+      "string": "6.3969468545038115e+118"
+    },
+    {
+      "bits": "cc3a91bc5fa689fa",
+      "string": "-1.6677807738458453e+59"
+    },
+    {
+      "bits": "5da858768270d785",
+      "string": "1.484388893888213e+143"
+    },
+    {
+      "bits": "888743657d91b110",
+      "string": "-1.4091089572894885e-267"
+    },
+    {
+      "bits": "3dc10de993f85937",
+      "string": "3.102167350799843e-11"
+    },
+    {
+      "bits": "83005e5891a85d9d",
+      "string": "-3.2036433470517575e-294"
+    },
+    {
+      "bits": "d96da290cacd15ef",
+      "string": "-6.1220025254670434e+122"
+    },
+    {
+      "bits": "6668fb3758cad1b0",
+      "string": "2.122963934600165e+185"
+    },
+    {
+      "bits": "5d66c90e0cae2e8d",
+      "string": "8.682885464971733e+141"
+    },
+    {
+      "bits": "e682ac72d29a0b74",
+      "string": "-6.347694587195278e+185"
+    },
+    {
+      "bits": "ed6c934e9fa8f54c",
+      "string": "-1.2608965716319414e+219"
+    },
+    {
+      "bits": "a1278c4c456aa77b",
+      "string": "-5.755020802887021e-149"
+    },
+    {
+      "bits": "213c389963c63a4e",
+      "string": "1.3794181714172152e-148"
+    },
+    {
+      "bits": "357aa9296ba899c6",
+      "string": "4.4536258781761075e-51"
+    },
+    {
+      "bits": "6a9cd44ef2b8e4c4",
+      "string": "3.615526960489669e+205"
+    },
+    {
+      "bits": "2a226954861380d0",
+      "string": "1.0034585290068194e-105"
+    },
+    {
+      "bits": "373681540492299a",
+      "string": "1.0091675439713013e-42"
+    },
+    {
+      "bits": "7588600a48aa850e",
+      "string": "1.4639752062008265e+258"
+    },
+    {
+      "bits": "1962686bd98b69dc",
+      "string": "2.1153237065687176e-186"
+    },
+    {
+      "bits": "22a6c304a201f287",
+      "string": "9.33293954192767e-142"
+    },
+    {
+      "bits": "167ac94fa532d226",
+      "string": "2.187141014987004e-200"
+    },
+    {
+      "bits": "11bbde3d25f52b63",
+      "string": "3.011555744672978e-223"
+    },
+    {
+      "bits": "93b86ecf5259fe1f",
+      "string": "-1.1340109114886435e-213"
+    },
+    {
+      "bits": "dedf32922920b454",
+      "string": "-9.972826501650863e+148"
+    },
+    {
+      "bits": "caef5ba112f606ec",
+      "string": "-9.385914570571721e+52"
+    },
+    {
+      "bits": "975610d9fcee559f",
+      "string": "-2.951909437944244e-196"
+    },
+    {
+      "bits": "fde87891adbe1c6c",
+      "string": "-3.200788338310927e+298"
+    },
+    {
+      "bits": "a846c5d56f77e8cb",
+      "string": "-1.1559202291678387e-114"
+    },
+    {
+      "bits": "dfb6fe7c0f56b640",
+      "string": "-1.2042977145493964e+153"
+    },
+    {
+      "bits": "ea458b6f3e20999b",
+      "string": "-8.443584446107339e+203"
+    },
+    {
+      "bits": "8f6e0d5296492c30",
+      "string": "-2.362911006721886e-234"
+    },
+    {
+      "bits": "ca21cf378b2d8c54",
+      "string": "-1.3014263794639391e+49"
+    },
+    {
+      "bits": "6e4531e7c74f0ebb",
+      "string": "1.532283254576057e+223"
+    },
+    {
+      "bits": "f597c317b351984d",
+      "string": "-2.854307494690726e+258"
+    },
+    {
+      "bits": "8b577441de33b36e",
+      "string": "-4.998537993402961e-254"
+    },
+    {
+      "bits": "a39acf61b4a4d91a",
+      "string": "-3.6021365381783217e-137"
+    },
+    {
+      "bits": "df7655f9ace69cbd",
+      "string": "-7.311393212977464e+151"
+    },
+    {
+      "bits": "915163a519963bd7",
+      "string": "-2.936187618296433e-225"
+    },
+    {
+      "bits": "037a2081aa2e45b4",
+      "string": "6.545357963394158e-292"
+    },
+    {
+      "bits": "31866bf863dba504",
+      "string": "4.0608850563078586e-70"
+    },
+    {
+      "bits": "f81ef999c2948bef",
+      "string": "-4.090981098086693e+270"
+    },
+    {
+      "bits": "2ec1017bd322a78c",
+      "string": "1.750766250878677e-83"
+    },
+    {
+      "bits": "7dbfe8c594461a56",
+      "string": "5.2171404881008164e+297"
+    },
+    {
+      "bits": "b692cbd012ff38a4",
+      "string": "-8.230939786455262e-46"
+    },
+    {
+      "bits": "489388710a2b235f",
+      "string": "4.2539052254153265e+41"
+    },
+    {
+      "bits": "a65e7b9f4c984e29",
+      "string": "-7.205067749090299e-124"
+    },
+    {
+      "bits": "eef4dc67da78ddbb",
+      "string": "-3.0886666604662896e+226"
+    },
+    {
+      "bits": "f83476dcab1678cb",
+      "string": "-1.0811180220167867e+271"
+    },
+    {
+      "bits": "e5ea734cdbf7772d",
+      "string": "-8.780504916207841e+182"
+    },
+    {
+      "bits": "974b7924f59f2773",
+      "string": "-1.837648342779322e-196"
+    },
+    {
+      "bits": "3f58b6ab18358fcd",
+      "string": "0.0015083952756293928"
+    },
+    {
+      "bits": "90431e4b82caf64e",
+      "string": "-2.4628814053570796e-230"
+    },
+    {
+      "bits": "5c6851af9deecaa1",
+      "string": "1.4140842727284574e+137"
+    },
+    {
+      "bits": "d3e3d77c888c7cba",
+      "string": "-1.3244283721483405e+96"
+    },
+    {
+      "bits": "e47cd9d79786c8f4",
+      "string": "-1.1417145660162943e+176"
+    },
+    {
+      "bits": "9d9598b8fed370d9",
+      "string": "-3.662412350724923e-166"
+    },
+    {
+      "bits": "89cb0f1ded33ba29",
+      "string": "-1.7186455904669552e-261"
+    },
+    {
+      "bits": "d4ac355212cdd671",
+      "string": "-7.712323591302433e+99"
+    },
+    {
+      "bits": "a877ec70eac1170c",
+      "string": "-9.714672032718296e-114"
+    },
+    {
+      "bits": "cc3e909cdb8eeeca",
+      "string": "-1.9185894576580315e+59"
+    },
+    {
+      "bits": "cca211c15dd4a70c",
+      "string": "-1.451816842979334e+61"
+    },
+    {
+      "bits": "ef9d31567f4d642d",
+      "string": "-4.4259995531249105e+229"
+    },
+    {
+      "bits": "aadd14e9004629e9",
+      "string": "-3.246093155900257e-102"
+    },
+    {
+      "bits": "6a1601d4efb64c82",
+      "string": "1.0781048631015818e+203"
+    },
+    {
+      "bits": "e2e5edb1b52fa118",
+      "string": "-2.586165877139719e+168"
+    },
+    {
+      "bits": "609cb25e2c362f95",
+      "string": "2.462467231949009e+157"
+    },
+    {
+      "bits": "d15b9597decda803",
+      "string": "-8.37300874244364e+83"
+    },
+    {
+      "bits": "1272414511034168",
+      "string": "8.080236317613927e-220"
+    },
+    {
+      "bits": "5ce1c21ff0e0198e",
+      "string": "2.643439622196939e+139"
+    },
+    {
+      "bits": "89e5aca6b25f215e",
+      "string": "-5.5065707621829855e-261"
+    },
+    {
+      "bits": "98ed86e42e134d7c",
+      "string": "-1.3254118944775289e-188"
+    },
+    {
+      "bits": "b0213ae278db1adc",
+      "string": "-7.440067064765914e-77"
+    },
+    {
+      "bits": "6b92749c853d259c",
+      "string": "1.516851689967058e+210"
+    },
+    {
+      "bits": "10581e3b60718974",
+      "string": "6.213929135291262e-230"
+    },
+    {
+      "bits": "7abb1abb2462bfed",
+      "string": "1.5744034356684116e+283"
+    },
+    {
+      "bits": "007be262fac41359",
+      "string": "2.4817871097028905e-306"
+    },
+    {
+      "bits": "6d4eeecea279a625",
+      "string": "3.4122958335888594e+218"
+    },
+    {
+      "bits": "4114e21b77aa7ab0",
+      "string": "342150.8668612642"
+    },
+    {
+      "bits": "2770bf0e22bd8f86",
+      "string": "1.037625960886297e-118"
+    },
+    {
+      "bits": "faedc22017958df4",
+      "string": "-1.382846828738351e+284"
+    },
+    {
+      "bits": "634082c1100bf2ed",
+      "string": "1.2462196363453576e+170"
+    },
+    {
+      "bits": "a49add06187631fb",
+      "string": "-2.365388490211696e-132"
+    },
+    {
+      "bits": "176ee53fb2e57bbb",
+      "string": "8.266241796000036e-196"
+    },
+    {
+      "bits": "afd0bb32ae624a49",
+      "string": "-2.257716043274926e-78"
+    },
+    {
+      "bits": "0248225cc6778afd",
+      "string": "1.153208170597835e-297"
+    },
+    {
+      "bits": "d22e1c492541a7da",
+      "string": "-7.4873234449186474e+87"
+    },
+    {
+      "bits": "26e70fe7246a012a",
+      "string": "2.7909431926529428e-121"
+    },
+    {
+      "bits": "eda112ad316e7fb7",
+      "string": "-1.2053565962205302e+220"
+    },
+    {
+      "bits": "2d84ff9bfc8f12a0",
+      "string": "2.0616694216439203e-89"
+    },
+    {
+      "bits": "c5b8a46df798f217",
+      "string": "-7.626423375442396e+27"
+    },
+    {
+      "bits": "d296b9bab19e962a",
+      "string": "-7.233229876210107e+89"
+    },
+    {
+      "bits": "08271767b3bbc242",
+      "string": "2.1854689720695798e-269"
+    },
+    {
+      "bits": "b58f10dba51f3931",
+      "string": "-1.0378963952897038e-50"
+    },
+    {
+      "bits": "051e3d8d9750679a",
+      "string": "5.0840783292161975e-284"
+    },
+    {
+      "bits": "efce232b5ec1893e",
+      "string": "-3.6553772281951672e+230"
+    },
+    {
+      "bits": "9329a76d5f4ec56f",
+      "string": "-2.3255647215476993e-216"
+    },
+    {
+      "bits": "7b8fb55e29a24a4c",
+      "string": "1.5088329006015882e+287"
+    },
+    {
+      "bits": "7d94bd19accae842",
+      "string": "8.476893097475567e+296"
+    },
+    {
+      "bits": "c998c4c3f1194423",
+      "string": "-3.535094837401894e+46"
+    },
+    {
+      "bits": "ea34554d73256563",
+      "string": "-3.9844015205476355e+203"
+    },
+    {
+      "bits": "2ea43e4784fdd4d1",
+      "string": "5.210172171373834e-84"
+    },
+    {
+      "bits": "f29a97a2adbe7535",
+      "string": "-1.1348352881305192e+244"
+    },
+    {
+      "bits": "00047399409580e2",
+      "string": "6.190652214085684e-309"
+    },
+    {
+      "bits": "e1beac66b27cb99f",
+      "string": "-6.899858574903091e+162"
+    },
+    {
+      "bits": "8ca62c386d001da8",
+      "string": "-9.909981941650326e-248"
+    },
+    {
+      "bits": "b81074b2664b91d1",
+      "string": "-1.208984711037435e-38"
+    },
+    {
+      "bits": "9a46c6c911673746",
+      "string": "-4.2882463431249643e-182"
+    },
+    {
+      "bits": "067e1ca178a194d4",
+      "string": "2.1233485214213566e-277"
+    },
+    {
+      "bits": "0d5d08e9244fa7e9",
+      "string": "2.6576787257740542e-244"
+    },
+    {
+      "bits": "c6ef19b09ef860dc",
+      "string": "-5.0463205065680006e+33"
+    },
+    {
+      "bits": "ce969c0dbff16246",
+      "string": "-3.9011404832497787e+70"
+    },
+    {
+      "bits": "e48498da846381b5",
+      "string": "-1.6301712418639787e+176"
+    },
+    {
+      "bits": "7efe287fc5c32567",
+      "string": "5.170363280999654e+303"
+    },
+    {
+      "bits": "8c9d2fd005805703",
+      "string": "-6.522432392326589e-248"
+    },
+    {
+      "bits": "e36626d3d036f4ad",
+      "string": "-6.687965471750194e+170"
+    },
+    {
+      "bits": "dac92c7c179ca83f",
+      "string": "-2.1812045312209232e+129"
+    },
+    {
+      "bits": "d1fa273236999a3c",
+      "string": "-8.129093299665664e+86"
+    },
+    {
+      "bits": "be1d02b3d726df56",
+      "string": "-1.6886366442364816e-9"
+    },
+    {
+      "bits": "954f3f302789cae4",
+      "string": "-4.866300492929064e-206"
+    },
+    {
+      "bits": "c47df44e24752fb4",
+      "string": "-8.840954019467919e+21"
+    },
+    {
+      "bits": "b1fe01d54957bfd7",
+      "string": "-6.9564215746860054e-68"
+    },
+    {
+      "bits": "6b0d10a1ea33d18d",
+      "string": "4.6657011553912165e+207"
+    },
+    {
+      "bits": "9045080c19d6856e",
+      "string": "-2.709331987798617e-230"
+    },
+    {
+      "bits": "e61f1bb3a84659e7",
+      "string": "-8.261376137168604e+183"
+    },
+    {
+      "bits": "0c2b831af5575afe",
+      "string": "4.803279165346223e-250"
+    },
+    {
+      "bits": "df1a2abad3e9d41c",
+      "string": "-1.338352001904122e+150"
+    },
+    {
+      "bits": "c42e3589517d8c06",
+      "string": "-278630013183384030000"
+    },
+    {
+      "bits": "ff5ab3788f891ba2",
+      "string": "-2.9297063786294076e+305"
+    },
+    {
+      "bits": "335cb65c177bf677",
+      "string": "2.7918335521457394e-61"
+    },
+    {
+      "bits": "5f11770d4fed1155",
+      "string": "8.932800065255576e+149"
+    },
+    {
+      "bits": "553f3176d124b73e",
+      "string": "4.3665530508481544e+102"
+    },
+    {
+      "bits": "bfa9cf3f4f83ef18",
+      "string": "-0.05040929647108622"
+    },
+    {
+      "bits": "7e7e3328bb768b85",
+      "string": "2.0224617994100975e+301"
+    },
+    {
+      "bits": "2ac5ce46f2a5bfc0",
+      "string": "1.2169785281506641e-102"
+    },
+    {
+      "bits": "eeee30ae37877eb3",
+      "string": "-2.2349723353803356e+226"
+    },
+    {
+      "bits": "d27f21fbfe4b01bb",
+      "string": "-2.4772865065979615e+89"
+    },
+    {
+      "bits": "51f9fe25a9904e5b",
+      "string": "8.079252882232363e+86"
+    },
+    {
+      "bits": "ab34b0b6996faac7",
+      "string": "-1.4780460187620456e-100"
+    },
+    {
+      "bits": "ead8e75c305094e5",
+      "string": "-4.997143240513464e+206"
+    },
+    {
+      "bits": "7b4895e3576ce239",
+      "string": "7.311810901962837e+285"
+    },
+    {
+      "bits": "ae5f522cc744f401",
+      "string": "-2.5191660852371233e-85"
+    },
+    {
+      "bits": "615be483a4bac6a6",
+      "string": "9.80363707883759e+160"
+    },
+    {
+      "bits": "71a16ab1c21bfd8a",
+      "string": "2.2682677000768423e+239"
+    },
+    {
+      "bits": "08f688bfe5c18daf",
+      "string": "1.7471313472500737e-265"
+    },
+    {
+      "bits": "5af4f5354e14d49c",
+      "string": "1.4527295157875695e+130"
+    },
+    {
+      "bits": "4460e53f402202dc",
+      "string": "2.493335181219137e+21"
+    },
+    {
+      "bits": "0f49dee0a62d51ea",
+      "string": "5.085341869593932e-235"
+    },
+    {
+      "bits": "8e12eba2bfbe8031",
+      "string": "-7.093735433959656e-241"
+    },
+    {
+      "bits": "98aa6a4d6997b73c",
+      "string": "-7.410838802314233e-190"
+    },
+    {
+      "bits": "717f6804138b615b",
+      "string": "5.1127378670355015e+238"
+    },
+    {
+      "bits": "8ba7efebbd0c2c06",
+      "string": "-1.6324760884651357e-252"
+    },
+    {
+      "bits": "2912f840b542aaed",
+      "string": "7.88792772284193e-111"
+    },
+    {
+      "bits": "e3f026a203a6b330",
+      "string": "-2.4966318536105495e+173"
+    },
+    {
+      "bits": "6ddbe3d0259c8b00",
+      "string": "1.5752290455685657e+221"
+    },
+    {
+      "bits": "2b66febe6299d826",
+      "string": "1.3141550421293143e-99"
+    },
+    {
+      "bits": "6a3ba9e8ffd26b0b",
+      "string": "5.420851790424707e+203"
+    },
+    {
+      "bits": "e4d918123cbc441f",
+      "string": "-6.355472474780996e+177"
+    },
+    {
+      "bits": "33c03e00b404a400",
+      "string": "2.0215089546163963e-59"
+    },
+    {
+      "bits": "30123c0285dabeab",
+      "string": "3.9368867113527274e-77"
+    },
+    {
+      "bits": "93f9422ccc2f61b2",
+      "string": "-1.8757310090409724e-212"
+    },
+    {
+      "bits": "233f067ebde45746",
+      "string": "6.5132687946940556e-139"
+    },
+    {
+      "bits": "d69d14c0f4a0f682",
+      "string": "-1.7074532382423056e+109"
+    },
+    {
+      "bits": "a468b4faec021da1",
+      "string": "-2.7193877198437246e-133"
+    },
+    {
+      "bits": "597b253a86530154",
+      "string": "1.1215402960286519e+123"
+    },
+    {
+      "bits": "2947bf680bf0d79d",
+      "string": "7.89974012432963e-110"
+    },
+    {
+      "bits": "316c9c9cfd16f183",
+      "string": "1.2954950556515578e-70"
+    },
+    {
+      "bits": "47f68210612df08a",
+      "string": "4.786935474684915e+38"
+    },
+    {
+      "bits": "38a73d943daf91de",
+      "string": "8.742120727685603e-36"
+    },
+    {
+      "bits": "3d12f4941388efd4",
+      "string": "1.683576341906753e-14"
+    },
+    {
+      "bits": "c03f754dfc4e82c6",
+      "string": "-31.458221215408024"
+    },
+    {
+      "bits": "aedccd6dd95fac75",
+      "string": "-5.9304923303718146e-83"
+    },
+    {
+      "bits": "b6f259bd45756cbf",
+      "string": "-5.142917909757365e-44"
+    },
+    {
+      "bits": "f4bde10e5b1cad40",
+      "string": "-2.1906058207796902e+254"
+    },
+    {
+      "bits": "182d895a89d526f9",
+      "string": "3.2369229795996637e-192"
+    },
+    {
+      "bits": "8c481ffc794cdcc7",
+      "string": "-1.6847674243104455e-249"
+    },
+    {
+      "bits": "b85df80decd72fc3",
+      "string": "-3.522834609648642e-37"
+    },
+    {
+      "bits": "2cc621d4f76660ea",
+      "string": "5.305118247199818e-93"
+    },
+    {
+      "bits": "541c97b71ba88c82",
+      "string": "1.526837589291616e+97"
+    },
+    {
+      "bits": "4d21fa5e3f2a6e0b",
+      "string": "3.697860238031239e+63"
+    },
+    {
+      "bits": "2f8dd8be07d00c93",
+      "string": "1.2585971536027497e-79"
+    },
+    {
+      "bits": "ce0f99f29b092a2a",
+      "string": "-1.0649636618320021e+68"
+    },
+    {
+      "bits": "77ca948c8e3bc201",
+      "string": "1.0970477439824302e+269"
+    },
+    {
+      "bits": "3908bebcf53a13b3",
+      "string": "5.957159096250716e-34"
+    },
+    {
+      "bits": "5ec92ab50869583a",
+      "string": "4.022502347117942e+148"
+    },
+    {
+      "bits": "4eaf382d9cf353f8",
+      "string": "1.0773434869134188e+71"
+    },
+    {
+      "bits": "27093f7e1c391ead",
+      "string": "1.222190881579036e-120"
+    },
+    {
+      "bits": "c2788a3bb4cff724",
+      "string": "-1686374141183.4463"
+    },
+    {
+      "bits": "0f41141195a77cf0",
+      "string": "3.357070071918009e-235"
+    },
+    {
+      "bits": "3d117c6c41025162",
+      "string": "1.5530711671427912e-14"
+    },
+    {
+      "bits": "6eec8a550b6ce546",
+      "string": "2.1128380554791026e+226"
+    },
+    {
+      "bits": "6f49ba2459afd262",
+      "string": "1.2189274553524106e+228"
+    },
+    {
+      "bits": "df9bb1f39d152101",
+      "string": "-3.6262782857924447e+152"
+    },
+    {
+      "bits": "1f96aefb837cd03f",
+      "string": "1.6521627013906754e-156"
+    },
+    {
+      "bits": "361cacc2d3131d00",
+      "string": "4.905031758718443e-48"
+    },
+    {
+      "bits": "a6dbee79b980dd93",
+      "string": "-1.6901167942832567e-121"
+    },
+    {
+      "bits": "e46f7dca71113c01",
+      "string": "-6.231018600410725e+175"
+    },
+    {
+      "bits": "84b7de699022fb54",
+      "string": "-6.270103096167843e-286"
+    },
+    {
+      "bits": "264b82f094a096ba",
+      "string": "3.251365614156036e-124"
+    },
+    {
+      "bits": "488525a16a1f0499",
+      "string": "2.302703761078684e+41"
+    },
+    {
+      "bits": "db005a3fd8bd919c",
+      "string": "-2.267009149616968e+130"
+    },
+    {
+      "bits": "3b4abfbbfb00d545",
+      "string": "4.4252445717540046e-23"
+    },
+    {
+      "bits": "d4a8b7b18980255e",
+      "string": "-6.757935646277942e+99"
+    },
+    {
+      "bits": "285fdaabb250b6ee",
+      "string": "3.2337624863643752e-114"
+    },
+    {
+      "bits": "3529b1a8608ab4e6",
+      "string": "1.341288104049476e-52"
+    },
+    {
+      "bits": "f4db924d54dc5184",
+      "string": "-8.085681399423244e+254"
+    },
+    {
+      "bits": "037b60b282cff784",
+      "string": "6.858695991529611e-292"
+    },
+    {
+      "bits": "fbd67afba5a9175f",
+      "string": "-3.4231028095361987e+288"
+    },
+    {
+      "bits": "6f142b3ea4005ee7",
+      "string": "1.1944816702818725e+227"
+    },
+    {
+      "bits": "5441c829c5df0feb",
+      "string": "7.596376194001724e+97"
+    },
+    {
+      "bits": "a06dc2ba1f6b5a47",
+      "string": "-1.775720694270537e-152"
+    },
+    {
+      "bits": "f0538a96a12048d6",
+      "string": "-1.2135326551972336e+233"
+    },
+    {
+      "bits": "af6145ab7d58ae61",
+      "string": "-1.820864028483415e-80"
+    },
+    {
+      "bits": "7a03ff4bb8b92a7e",
+      "string": "5.671739127761681e+279"
+    },
+    {
+      "bits": "23223425d1727836",
+      "string": "1.9107846114514227e-139"
+    },
+    {
+      "bits": "50ea168c55486db1",
+      "string": "6.186584371259862e+81"
+    },
+    {
+      "bits": "4732580e8a405cf7",
+      "string": "9.524734747976507e+34"
+    },
+    {
+      "bits": "ba017f1829a488c9",
+      "string": "-2.7604550401958523e-29"
+    },
+    {
+      "bits": "af036677ba7115b1",
+      "string": "-3.1956473054287604e-82"
+    },
+    {
+      "bits": "802843928312b05f",
+      "string": "-6.748636314846168e-308"
+    },
+    {
+      "bits": "763e60b3ff23e947",
+      "string": "3.7365586870444577e+261"
+    },
+    {
+      "bits": "c3624002e72af3d3",
+      "string": "-41095446346047130"
+    },
+    {
+      "bits": "9349201b5e096c7e",
+      "string": "-9.110587975393859e-216"
+    },
+    {
+      "bits": "0354221d65eff356",
+      "string": "1.260951401311845e-292"
+    },
+    {
+      "bits": "eb2aac146ba61b40",
+      "string": "-1.7126382600852136e+208"
+    },
+    {
+      "bits": "b107abc7cb9256f8",
+      "string": "-1.6746651319399675e-72"
+    },
+    {
+      "bits": "a8efdd9e38dab230",
+      "string": "-1.656284812375662e-111"
+    },
+    {
+      "bits": "bd0c2abe332524f3",
+      "string": "-1.2508645105672e-14"
+    },
+    {
+      "bits": "60daeaee8d61b18d",
+      "string": "3.695691625342705e+158"
+    },
+    {
+      "bits": "d159c885e16a8881",
+      "string": "-7.826312651274274e+83"
+    },
+    {
+      "bits": "bf24e73c5badad7d",
+      "string": "-0.00015947925370638971"
+    },
+    {
+      "bits": "2e4d35fc96acc125",
+      "string": "1.1747243364954572e-85"
+    },
+    {
+      "bits": "df84aa4113594bc7",
+      "string": "-1.3528959700420833e+152"
+    },
+    {
+      "bits": "7e176c37e1a97a1f",
+      "string": "2.4509428044025474e+299"
+    },
+    {
+      "bits": "be2e187432a388dd",
+      "string": "-3.50358e-9"
+    },
+    {
+      "bits": "428a1915aa800000",
+      "string": "3586880000000"
+    },
+    {
+      "bits": "41c3d0e810000000",
+      "string": "664916000"
+    },
+    {
+      "bits": "c2d15d7fdfbcc000",
+      "string": "-76373100000000"
+    },
+    {
+      "bits": "c0b621d47ae147ae",
+      "string": "-5665.83"
+    },
+    {
+      "bits": "c1068b8800000000",
+      "string": "-184689"
+    },
+    {
+      "bits": "bd49e4cb53dbceff",
+      "string": "-1.83986e-13"
+    },
+    {
+      "bits": "3de785590f115b99",
+      "string": "1.71137e-10"
+    },
+    {
+      "bits": "3df61a4c45fa2be8",
+      "string": "3.21637e-10"
+    },
+    {
+      "bits": "c2f8b2322c284000",
+      "string": "-434458000000000"
+    },
+    {
+      "bits": "bdaad8b7dcb2ee7a",
+      "string": "-1.22084e-11"
+    },
+    {
+      "bits": "bee4619737d52f78",
+      "string": "-0.00000971852"
+    },
+    {
+      "bits": "3e5b78a42c1b0eae",
+      "string": "2.55846e-8"
+    },
+    {
+      "bits": "c120e75200000000",
+      "string": "-553897"
+    },
+    {
+      "bits": "3ce102ee2ea6e2ab",
+      "string": "1.88865e-15"
+    },
+    {
+      "bits": "c03a4b0f27bb2fed",
+      "string": "-26.293200000000002"
+    },
+    {
+      "bits": "40a20e3333333333",
+      "string": "2311.1"
+    },
+    {
+      "bits": "43a4257b470db960",
+      "string": "725851000000000000"
+    },
+    {
+      "bits": "4038e1d14e3bcd36",
+      "string": "24.8821"
+    },
+    {
+      "bits": "c402cfc51f0c21ac",
+      "string": "-43376600000000000000"
+    },
+    {
+      "bits": "3fb5db53784d18b8",
+      "string": "0.0853779"
+    },
+    {
+      "bits": "3f0a9a0f543e982c",
+      "string": "0.000050738899999999996"
+    },
+    {
+      "bits": "41f2bc8fec000000",
+      "string": "5029560000"
+    },
+    {
+      "bits": "be91042dde14280f",
+      "string": "-2.53563e-7"
+    },
+    {
+      "bits": "41d62c6c10000000",
+      "string": "1488040000"
+    },
+    {
+      "bits": "3dc6b9504f751672",
+      "string": "4.13345e-11"
+    },
+    {
+      "bits": "bb4f77ad9c4bdc51",
+      "string": "-5.205860000000001e-23"
+    },
+    {
+      "bits": "bf133f10d0cc7a87",
+      "string": "-0.00007341900000000001"
+    },
+    {
+      "bits": "bea7526651535f10",
+      "string": "-6.950460000000001e-7"
+    },
+    {
+      "bits": "4194ed8ff0000000",
+      "string": "87778300"
+    },
+    {
+      "bits": "c19618c7f0000000",
+      "string": "-92680700"
+    },
+    {
+      "bits": "3df813dcb82d373c",
+      "string": "3.5037500000000004e-10"
+    },
+    {
+      "bits": "3c5ac3ae78bff235",
+      "string": "5.8036e-18"
+    },
+    {
+      "bits": "3fab669e9a8a5a62",
+      "string": "0.053517300000000004"
+    },
+    {
+      "bits": "c0b6e98ccccccccd",
+      "string": "-5865.55"
+    },
+    {
+      "bits": "3b6eb8c9ae0d842d",
+      "string": "2.033e-22"
+    },
+    {
+      "bits": "bc11a3ad8de9570c",
+      "string": "-2.3905800000000003e-19"
+    },
+    {
+      "bits": "408be6c49ba5e354",
+      "string": "892.846"
+    },
+    {
+      "bits": "be9a35411a9e872a",
+      "string": "-3.9053e-7"
+    },
+    {
+      "bits": "bd1606ff29606b09",
+      "string": "-1.95642e-14"
+    },
+    {
+      "bits": "41c68c29d4000000",
+      "string": "756569000"
+    },
+    {
+      "bits": "43a0b09d404ccea0",
+      "string": "601317000000000000"
+    },
+    {
+      "bits": "c4acb89d5723ece9",
+      "string": "-6.781589999999999e+22"
+    },
+    {
+      "bits": "3cc79ece49d16ad2",
+      "string": "6.55596e-16"
+    },
+    {
+      "bits": "430c64e66228e000",
+      "string": "999030000000000"
+    },
+    {
+      "bits": "42965eb89c7c0000",
+      "string": "6149020000000"
+    },
+    {
+      "bits": "4086f78d4fdf3b64",
+      "string": "734.944"
+    },
+    {
+      "bits": "c0beab68f5c28f5d",
+      "string": "-7851.410000000001"
+    },
+    {
+      "bits": "bdb908573e537e43",
+      "string": "-2.2767e-11"
+    },
+    {
+      "bits": "4404c39d576affc8",
+      "string": "47878800000000000000"
+    },
+    {
+      "bits": "4303de922f709000",
+      "string": "699093000000000"
+    },
+    {
+      "bits": "c3f43f908f6e80fc",
+      "string": "-23344700000000000000"
+    },
+    {
+      "bits": "c054017dbf487fcc",
+      "string": "-80.0233"
+    },
+    {
+      "bits": "3d2e8a4e7d48d7cc",
+      "string": "5.42504e-14"
+    },
+    {
+      "bits": "bf9b9bb7810b2d5b",
+      "string": "-0.0269612"
+    },
+    {
+      "bits": "3c6107e9bd9ae366",
+      "string": "7.385980000000001e-18"
+    },
+    {
+      "bits": "3dcdf9fe370db771",
+      "string": "5.4527e-11"
+    },
+    {
+      "bits": "41403bdc00000000",
+      "string": "2127800"
+    },
+    {
+      "bits": "bf13ef02ff243d15",
+      "string": "-0.0000760408"
+    },
+    {
+      "bits": "402053fd0d0678c0",
+      "string": "8.16404"
+    },
+    {
+      "bits": "3bc0a28384257071",
+      "string": "7.04512e-21"
+    },
+    {
+      "bits": "3dd516920777af40",
+      "string": "7.67183e-11"
+    },
+    {
+      "bits": "bc07537388dbeff4",
+      "string": "-1.58063e-19"
+    },
+    {
+      "bits": "3ee4708984c06ffa",
+      "string": "0.00000974636"
+    },
+    {
+      "bits": "bf175193362150e8",
+      "string": "-0.0000889536"
+    },
+    {
+      "bits": "c268044942080000",
+      "string": "-825209000000"
+    },
+    {
+      "bits": "c07ed0bc6a7ef9dc",
+      "string": "-493.04600000000005"
+    },
+    {
+      "bits": "40f66824cccccccc",
+      "string": "91778.29999999999"
+    },
+    {
+      "bits": "c095afe147ae147b",
+      "string": "-1387.97"
+    },
+    {
+      "bits": "41d818b574000001",
+      "string": "1617090000.0000002"
+    },
+    {
+      "bits": "40af040000000000",
+      "string": "3970"
+    },
+    {
+      "bits": "425fa3acd8800000",
+      "string": "543560000000"
+    },
+    {
+      "bits": "3ea0eb8b119cc143",
+      "string": "5.04258e-7"
+    },
+    {
+      "bits": "3fa54ba36c81329a",
+      "string": "0.041592699999999996"
+    },
+    {
+      "bits": "bf907badf647f05a",
+      "string": "-0.0160968"
+    },
+    {
+      "bits": "c47d3df297989e3a",
+      "string": "-8.63071e+21"
+    },
+    {
+      "bits": "3c8f537e4565b53f",
+      "string": "5.4342200000000003e-17"
+    },
+    {
+      "bits": "c2c4b09e24a00000",
+      "string": "-45497600000000"
+    },
+    {
+      "bits": "bcd14efc7fce60fb",
+      "string": "-9.60817e-16"
+    },
+    {
+      "bits": "429d230e3debffff",
+      "string": "8009099999999.999"
+    },
+    {
+      "bits": "3e5af89a6947ac83",
+      "string": "2.51188e-8"
+    },
+    {
+      "bits": "bdb7be32e433bc43",
+      "string": "-2.1594099999999998e-11"
+    },
+    {
+      "bits": "c0e5838ccccccccd",
+      "string": "-44060.4"
+    },
+    {
+      "bits": "3ba9c75b5738fd6f",
+      "string": "2.7294300000000004e-21"
+    },
+    {
+      "bits": "c3278309331fa001",
+      "string": "-3309000000000000.5"
+    },
+    {
+      "bits": "bedc895d12530980",
+      "string": "-0.0000068036500000000005"
+    },
+    {
+      "bits": "c392135a4c11a140",
+      "string": "-325621000000000000"
+    },
+    {
+      "bits": "c081f25a1cac0831",
+      "string": "-574.294"
+    },
+    {
+      "bits": "4054d3cd35a8587a",
+      "string": "83.30940000000001"
+    },
+    {
+      "bits": "3ee1122ab3b58a1d",
+      "string": "0.00000814007"
+    },
+    {
+      "bits": "4372182d06f36080",
+      "string": "81490100000000000"
+    },
+    {
+      "bits": "40164754f3775b81",
+      "string": "5.56966"
+    },
+    {
+      "bits": "c3393f52f818a800",
+      "string": "-7106500000000000"
+    },
+    {
+      "bits": "3cc6a85207042f39",
+      "string": "6.28872e-16"
+    },
+    {
+      "bits": "c1c4d684b8000000",
+      "string": "-699206000"
+    },
+    {
+      "bits": "c334bb543c728c00",
+      "string": "-5835470000000000"
+    },
+    {
+      "bits": "c0c03e3333333333",
+      "string": "-8316.4"
+    },
+    {
+      "bits": "3cbe99560998984b",
+      "string": "4.24646e-16"
+    },
+    {
+      "bits": "bc72d7e5b988522e",
+      "string": "-1.6344e-17"
+    },
+    {
+      "bits": "c2f544b371342000",
+      "string": "-374157000000000"
+    },
+    {
+      "bits": "c295c5930f640000",
+      "string": "-5984580000000"
+    },
+    {
+      "bits": "bd64bf84b47b2937",
+      "string": "-5.89697e-13"
+    },
+    {
+      "bits": "429acdbbb7c20000",
+      "string": "7367730000000"
+    },
+    {
+      "bits": "42b66b4088830000",
+      "string": "24649900000000"
+    },
+    {
+      "bits": "4265cfb049300000",
+      "string": "749430000000"
+    },
+    {
+      "bits": "c3353d0cdeee8800",
+      "string": "-5978100000000000"
+    },
+    {
+      "bits": "3fae0a3aec651889",
+      "string": "0.0586718"
+    },
+    {
+      "bits": "3ee1215ad99874c5",
+      "string": "0.00000816836"
+    },
+    {
+      "bits": "c3cf17cd3ca59750",
+      "string": "-4480970000000000000"
+    },
+    {
+      "bits": "3e684805304b365c",
+      "string": "4.52275e-8"
+    },
+    {
+      "bits": "c4470b745c7894f1",
+      "string": "-850201000000000000000"
+    },
+    {
+      "bits": "3bc185bb394a7210",
+      "string": "7.42102e-21"
+    },
+    {
+      "bits": "c0139465e8922532",
+      "string": "-4.894920000000001"
+    },
+    {
+      "bits": "c35312d3b2859200",
+      "string": "-21474900000000000"
+    },
+    {
+      "bits": "3e7a6b85a73eb74c",
+      "string": "9.842219999999999e-8"
+    },
+    {
+      "bits": "bf721fb277e1e3e0",
+      "string": "-0.00442476"
+    },
+    {
+      "bits": "427e40e0e7600001",
+      "string": "2079000000000.0002"
+    },
+    {
+      "bits": "403612339c0ebee0",
+      "string": "22.0711"
+    },
+    {
+      "bits": "3ec725a3351e4edc",
+      "string": "0.0000027593400000000002"
+    },
+    {
+      "bits": "3f3a1a1475a5400d",
+      "string": "0.000398283"
+    },
+    {
+      "bits": "bc0870a4fb927fb0",
+      "string": "-1.6561200000000002e-19"
+    },
+    {
+      "bits": "408cdfc083126e97",
+      "string": "923.9689999999999"
+    },
+    {
+      "bits": "43baed4b79933e21",
+      "string": "1940290000000000300"
+    },
+    {
+      "bits": "bc21991bfa75a212",
+      "string": "-4.76997e-19"
+    },
+    {
+      "bits": "3e9ff160910ef2db",
+      "string": "4.7598599999999996e-7"
+    },
+    {
+      "bits": "be42b8049cf59c04",
+      "string": "-8.716629999999999e-9"
+    },
+    {
+      "bits": "447b1d21b6e83958",
+      "string": "8.00258e+21"
+    },
+    {
+      "bits": "c0e8d5b333333334",
+      "string": "-50861.600000000006"
+    },
+    {
+      "bits": "bed856cb8236b3eb",
+      "string": "-0.000005802879999999999"
+    },
+    {
+      "bits": "be5f10d99dfef25d",
+      "string": "-2.8932300000000004e-8"
+    },
+    {
+      "bits": "44c44f1a0e6f95d9",
+      "string": "1.91813e+23"
+    },
+    {
+      "bits": "3e79eefd18001147",
+      "string": "9.661e-8"
+    },
+    {
+      "bits": "c058cb972474538f",
+      "string": "-99.1811"
+    },
+    {
+      "bits": "c01a5daf8df7a4e8",
+      "string": "-6.59149"
+    },
+    {
+      "bits": "40efdb8333333334",
+      "string": "65244.100000000006"
+    },
+    {
+      "bits": "43342812a0697000",
+      "string": "5673560000000000"
+    },
+    {
+      "bits": "be3ef8b8a6183fc9",
+      "string": "-7.21113e-9"
+    },
+    {
+      "bits": "bdd46d90d9283523",
+      "string": "-7.43166e-11"
+    },
+    {
+      "bits": "3f828f0fa7e8bcc3",
+      "string": "0.009061930000000001"
+    },
+    {
+      "bits": "413150d000000000",
+      "string": "1134800"
+    },
+    {
+      "bits": "c083d65810624dd3",
+      "string": "-634.793"
+    },
+    {
+      "bits": "c058e41205bc01a4",
+      "string": "-99.56360000000001"
+    },
+    {
+      "bits": "c3763852282ac600",
+      "string": "-100070000000000000"
+    },
+    {
+      "bits": "412a078000000000",
+      "string": "852928"
+    },
+    {
+      "bits": "c0ea6dc000000000",
+      "string": "-54126"
+    },
+    {
+      "bits": "40aa003851eb851e",
+      "string": "3328.1099999999997"
+    },
+    {
+      "bits": "3ee04e71f5053b2b",
+      "string": "0.00000777551"
+    },
+    {
+      "bits": "bbfa8798197c1d59",
+      "string": "-8.988600000000001e-20"
+    },
+    {
+      "bits": "3d9d72f26c2e90bd",
+      "string": "6.6959300000000005e-12"
+    },
+    {
+      "bits": "42e94cf0e8d68000",
+      "string": "222546000000000"
+    },
+    {
+      "bits": "bdd1b70154a63d92",
+      "string": "-6.44463e-11"
+    },
+    {
+      "bits": "3f60c8549807c923",
+      "string": "0.0020486500000000004"
+    },
+    {
+      "bits": "4128a89600000000",
+      "string": "808011"
+    },
+    {
+      "bits": "bc31e842c8b588e1",
+      "string": "-9.70755e-19"
+    },
+    {
+      "bits": "c3df6cdf1668bce0",
+      "string": "-9057720000000000000"
+    },
+    {
+      "bits": "4129815dffffffff",
+      "string": "835758.9999999999"
+    },
+    {
+      "bits": "3d86776977447412",
+      "string": "2.55414e-12"
+    },
+    {
+      "bits": "3fb96a30f642111d",
+      "string": "0.0992766"
+    },
+    {
+      "bits": "c1cac9141c000000",
+      "string": "-898771000"
+    },
+    {
+      "bits": "bf6959d8b96a1979",
+      "string": "-0.0030946"
+    },
+    {
+      "bits": "3c21f58de9030328",
+      "string": "4.86785e-19"
+    },
+    {
+      "bits": "bd39994e84bb2e27",
+      "string": "-9.094539999999999e-14"
+    },
+    {
+      "bits": "4080d295810624dd",
+      "string": "538.323"
+    },
+    {
+      "bits": "3f0a65913c43764e",
+      "string": "0.0000503478"
+    },
+    {
+      "bits": "be3882fa94a14e0a",
+      "string": "-5.70706e-9"
+    },
+    {
+      "bits": "bcbfe6141587c098",
+      "string": "-4.42684e-16"
+    },
+    {
+      "bits": "c23626477de00000",
+      "string": "-95131500000"
+    },
+    {
+      "bits": "3d34fe92fd54c2a2",
+      "string": "7.458720000000001e-14"
+    },
+    {
+      "bits": "bf1e527b77f07c7f",
+      "string": "-0.00011567"
+    },
+    {
+      "bits": "beb091373d608b14",
+      "string": "-9.87485e-7"
+    },
+    {
+      "bits": "c3969c97bc40ea00",
+      "string": "-407336000000000000"
+    },
+    {
+      "bits": "bf8415d57f4de8ec",
+      "string": "-0.00980727"
+    },
+    {
+      "bits": "c39d0a7e70d87500",
+      "string": "-523156000000000000"
+    },
+    {
+      "bits": "bf93885828b601af",
+      "string": "-0.0190748"
+    },
+    {
+      "bits": "be3f12bc58c5087b",
+      "string": "-7.23479e-9"
+    },
+    {
+      "bits": "c2a1b20bcf840000",
+      "string": "-9728200000000"
+    },
+    {
+      "bits": "3de8698dc0d35829",
+      "string": "1.77623e-10"
+    },
+    {
+      "bits": "bfd400d5e8d5410f",
+      "string": "-0.31255099999999997"
+    },
+    {
+      "bits": "3cb1cc1b2168be9b",
+      "string": "2.46987e-16"
+    },
+    {
+      "bits": "42d5b006f2c1c000",
+      "string": "95383100000000"
+    },
+    {
+      "bits": "bde53e96d14e62f7",
+      "string": "-1.5457400000000002e-10"
+    },
+    {
+      "bits": "3d6d0e9872fc17bb",
+      "string": "8.258500000000001e-13"
+    },
+    {
+      "bits": "3b56ec0d6bc59f0e",
+      "string": "7.58428e-23"
+    },
+    {
+      "bits": "442c7947c11de860",
+      "string": "262624000000000000000"
+    },
+    {
+      "bits": "c302781d1c00f000",
+      "string": "-649827000000000"
+    },
+    {
+      "bits": "be092d61928dd92d",
+      "string": "-7.32755e-10"
+    },
+    {
+      "bits": "43fa4b0f663b9310",
+      "string": "30314000000000000000"
+    },
+    {
+      "bits": "c1d789e2f4000000",
+      "string": "-1579650000"
+    },
+    {
+      "bits": "bd9a2c5d8e5e240d",
+      "string": "-5.951120000000001e-12"
+    },
+    {
+      "bits": "bfe32d03d9a95422",
+      "string": "-0.599245"
+    },
+    {
+      "bits": "3cb8e8c341f41778",
+      "string": "3.45685e-16"
+    },
+    {
+      "bits": "3eade9a0443a0af8",
+      "string": "8.914649999999999e-7"
+    },
+    {
+      "bits": "c1f2985023000000",
+      "string": "-4991550000"
+    },
+    {
+      "bits": "3f053a2757d89017",
+      "string": "0.0000404876"
+    },
+    {
+      "bits": "3d6966049653ec91",
+      "string": "7.21869e-13"
+    },
+    {
+      "bits": "bbf2f6b6b0e99fc5",
+      "string": "-6.42516e-20"
+    },
+    {
+      "bits": "bd320a350d1202eb",
+      "string": "-6.40905e-14"
+    },
+    {
+      "bits": "bd03f1f47aa95e3a",
+      "string": "-8.85742e-15"
+    },
+    {
+      "bits": "3d6422c66cca0b56",
+      "string": "5.72295e-13"
+    },
+    {
+      "bits": "3e9010ff84e5baa0",
+      "string": "2.39408e-7"
+    },
+    {
+      "bits": "3e5484eab38425bb",
+      "string": "1.911e-8"
+    },
+    {
+      "bits": "bf705f435c76229c",
+      "string": "-0.0039971"
+    },
+    {
+      "bits": "c0bf533333333333",
+      "string": "-8019.2"
+    },
+    {
+      "bits": "3c1508b0156b3707",
+      "string": "2.8506300000000003e-19"
+    },
+    {
+      "bits": "4087f9e978d4fdf4",
+      "string": "767.239"
+    },
+    {
+      "bits": "c40a630a7d13cef0",
+      "string": "-60844000000000000000"
+    },
+    {
+      "bits": "43704399396ef200",
+      "string": "73246800000000000"
+    },
+    {
+      "bits": "bc5c0142bba907ca",
+      "string": "-6.072600000000001e-18"
+    },
+    {
+      "bits": "4260e5f2db180000",
+      "string": "580619000000"
+    },
+    {
+      "bits": "3dbd21250b6b5055",
+      "string": "2.64931e-11"
+    },
+    {
+      "bits": "41f9826158000000",
+      "string": "6847600000"
+    },
+    {
+      "bits": "c1c61eb64c000000",
+      "string": "-742223000"
+    },
+    {
+      "bits": "4045670a3d70a3d7",
+      "string": "42.805"
+    },
+    {
+      "bits": "43d3fd8630cdef70",
+      "string": "5761820000000000000"
+    },
+    {
+      "bits": "4287f58f62240000",
+      "string": "3292930000000"
+    },
+    {
+      "bits": "c25bc15218e00000",
+      "string": "-476830000000"
+    },
+    {
+      "bits": "3bbe5bbc9e6252c1",
+      "string": "6.428630000000001e-21"
+    },
+    {
+      "bits": "44036595604080f8",
+      "string": "44726000000000000000"
+    },
+    {
+      "bits": "bf4e94c4e261785a",
+      "string": "-0.000933262"
+    },
+    {
+      "bits": "4125b0ac00000000",
+      "string": "710742"
+    },
+    {
+      "bits": "3da0af608c62379b",
+      "string": "7.58749e-12"
+    },
+    {
+      "bits": "c1cd8f7970000000",
+      "string": "-991884000"
+    },
+    {
+      "bits": "c09997c28f5c28f6",
+      "string": "-1637.94"
+    },
+    {
+      "bits": "c2d0fac4863c4000",
+      "string": "-74676900000000"
+    },
+    {
+      "bits": "bcf156d9ff8d7100",
+      "string": "-3.85009e-15"
+    },
+    {
+      "bits": "3e6ea70221d98d1f",
+      "string": "5.70945e-8"
+    },
+    {
+      "bits": "beabb8ef6beac47c",
+      "string": "-8.26192e-7"
+    },
+    {
+      "bits": "408d41999999999a",
+      "string": "936.2"
+    },
+    {
+      "bits": "bd2704862f9c2676",
+      "string": "-4.0887600000000006e-14"
+    },
+    {
+      "bits": "bc2b40d56c7ae630",
+      "string": "-7.387010000000001e-19"
+    },
+    {
+      "bits": "c057aa2d0e560418",
+      "string": "-94.65899999999999"
+    },
+    {
+      "bits": "bf4a5d101dd1c47b",
+      "string": "-0.000804551"
+    },
+    {
+      "bits": "bcecf50819071168",
+      "string": "-3.2148899999999997e-15"
+    },
+    {
+      "bits": "3d28b68e4de20459",
+      "string": "4.38993e-14"
+    },
+    {
+      "bits": "3e6f8fd7fa1b75ce",
+      "string": "5.87886e-8"
+    },
+    {
+      "bits": "c0bcfcfae147ae15",
+      "string": "-7420.9800000000005"
+    },
+    {
+      "bits": "431a9bb71352f000",
+      "string": "1872390000000000"
+    },
+    {
+      "bits": "3d99334577bb75e3",
+      "string": "5.72988e-12"
+    },
+    {
+      "bits": "3bea1e30e010cbd7",
+      "string": "4.42455e-20"
+    },
+    {
+      "bits": "443cf47931959f84",
+      "string": "534125000000000000000"
+    },
+    {
+      "bits": "44c92209006552d3",
+      "string": "2.37374e+23"
+    },
+    {
+      "bits": "3da59f03966c6c58",
+      "string": "9.83216e-12"
+    },
+    {
+      "bits": "c24ddb1a85800001",
+      "string": "-256460000000.00003"
+    },
+    {
+      "bits": "c330f7381cc0d800",
+      "string": "-4775420000000000"
+    },
+    {
+      "bits": "418ea271a0000000",
+      "string": "64245300"
+    },
+    {
+      "bits": "bf811e809ea0ea71",
+      "string": "-0.00835896"
+    },
+    {
+      "bits": "3b4acfa67558af57",
+      "string": "4.43553e-23"
+    },
+    {
+      "bits": "bf761f5be5d9e40d",
+      "string": "-0.005401"
+    },
+    {
+      "bits": "bd8f4fdded787afa",
+      "string": "-3.5597599999999998e-12"
+    },
+    {
+      "bits": "c1298b0c00000000",
+      "string": "-836998"
+    },
+    {
+      "bits": "baa830078d99c5ca",
+      "string": "-3.9077199999999994e-26"
+    },
+    {
+      "bits": "bd35299401a5e802",
+      "string": "-7.5184e-14"
+    },
+    {
+      "bits": "c14ccb9500000000",
+      "string": "-3774250"
+    },
+    {
+      "bits": "422f3b458d000000",
+      "string": "67069200000"
+    },
+    {
+      "bits": "c02071f9f01b866e",
+      "string": "-8.22261"
+    },
+    {
+      "bits": "c0e77b6000000000",
+      "string": "-48091"
+    },
+    {
+      "bits": "435e2867a9fd1e00",
+      "string": "33954700000000000"
+    },
+    {
+      "bits": "4277aad971e80000",
+      "string": "1626410000000"
+    },
+    {
+      "bits": "bdedb1b96d833d63",
+      "string": "-2.16054e-10"
+    },
+    {
+      "bits": "c120d16200000000",
+      "string": "-551089"
+    },
+    {
+      "bits": "c0b4ce7ae147ae15",
+      "string": "-5326.4800000000005"
+    },
+    {
+      "bits": "c1f1404b4a000000",
+      "string": "-4630820000"
+    },
+    {
+      "bits": "3e0052e8d16df8bb",
+      "string": "4.75087e-10"
+    },
+    {
+      "bits": "3bfb14467bb8adf8",
+      "string": "9.17479e-20"
+    },
+    {
+      "bits": "3b0847eb75d08d37",
+      "string": "2.51059e-24"
+    },
+    {
+      "bits": "c355f01b675f3600",
+      "string": "-24699900000000000"
+    },
+    {
+      "bits": "c16acbe980000000",
+      "string": "-14049100"
+    },
+    {
+      "bits": "bd00ba32c6d19965",
+      "string": "-7.42843e-15"
+    },
+    {
+      "bits": "c08b0295810624dd",
+      "string": "-864.323"
+    },
+    {
+      "bits": "c2a0493225e00000",
+      "string": "-8953280000000"
+    },
+    {
+      "bits": "c30402c891f9e000",
+      "string": "-704070000000000"
+    },
+    {
+      "bits": "be6374c620459a75",
+      "string": "-3.62399e-8"
+    },
+    {
+      "bits": "c084fd70a3d70a3d",
+      "string": "-671.68"
+    },
+    {
+      "bits": "be31a603a43cb87d",
+      "string": "-4.10911e-9"
+    },
+    {
+      "bits": "c4370beeee09c9b2",
+      "string": "-425135000000000000000"
+    },
+    {
+      "bits": "bc5d2342de1d0808",
+      "string": "-6.31824e-18"
+    },
+    {
+      "bits": "be60ef359ca70695",
+      "string": "-3.15428e-8"
+    },
+    {
+      "bits": "be95df8e15efc2ae",
+      "string": "-3.25937e-7"
+    },
+    {
+      "bits": "3fb585993194cd82",
+      "string": "0.0840698"
+    },
+    {
+      "bits": "40cf87599999999a",
+      "string": "16142.7"
+    },
+    {
+      "bits": "be432a14d3c3d0ea",
+      "string": "-8.92411e-9"
+    },
+    {
+      "bits": "40f2b71e66666666",
+      "string": "76657.9"
+    },
+    {
+      "bits": "c2faf246f6fec000",
+      "string": "-474046000000000"
+    },
+    {
+      "bits": "bfe9c26351deefe5",
+      "string": "-0.804979"
+    },
+    {
+      "bits": "c0e9b62ccccccccd",
+      "string": "-52657.4"
+    },
+    {
+      "bits": "c449166b0c10b660",
+      "string": "-925568000000000000000"
+    },
+    {
+      "bits": "c035f3c9eecbfb15",
+      "string": "-21.952299999999997"
+    },
+    {
+      "bits": "bbfc34d2c095e422",
+      "string": "-9.556679999999999e-20"
+    },
+    {
+      "bits": "4374607c87840300",
+      "string": "91769400000000000"
+    },
+    {
+      "bits": "3ddb4c5751feeeae",
+      "string": "9.931030000000001e-11"
+    },
+    {
+      "bits": "3dc3bd0d87f2ccce",
+      "string": "3.59041e-11"
+    },
+    {
+      "bits": "c12de5f200000000",
+      "string": "-979705"
+    },
+    {
+      "bits": "426cac446dcfffff",
+      "string": "985193999999.9999"
+    },
+    {
+      "bits": "4292b19054fc0000",
+      "string": "5138460000000"
+    },
+    {
+      "bits": "4202163b5b000000",
+      "string": "9710300000"
+    },
+    {
+      "bits": "429843bc3d280000",
+      "string": "6669800000000"
+    },
+    {
+      "bits": "beddd704a1e3df9f",
+      "string": "-0.000007114389999999999"
+    },
+    {
+      "bits": "c23724ef24600000",
+      "string": "-99403900000"
+    },
+    {
+      "bits": "c17974d87fffffff",
+      "string": "-26692999.999999996"
+    },
+    {
+      "bits": "bcd1f9028d15e6f4",
+      "string": "-9.97685e-16"
+    },
+    {
+      "bits": "c12053d000000000",
+      "string": "-535016"
+    },
+    {
+      "bits": "c3beebfa9ea84960",
+      "string": "-2228150000000000000"
+    },
+    {
+      "bits": "3c3083120d8947df",
+      "string": "8.95117e-19"
+    },
+    {
+      "bits": "4073dc10624dd2f1",
+      "string": "317.75399999999996"
+    },
+    {
+      "bits": "bd3b08b4eeb7a640",
+      "string": "-9.604410000000001e-14"
+    },
+    {
+      "bits": "3f456baccc5151d7",
+      "string": "0.000653705"
+    },
+    {
+      "bits": "bf3abdd7a2a4ec45",
+      "string": "-0.00040804400000000004"
+    },
+    {
+      "bits": "c1b9c2b230000000",
+      "string": "-432190000"
+    },
+    {
+      "bits": "444f503a0095c8e3",
+      "string": "1.15526e+21"
+    },
+    {
+      "bits": "3d90a44aeb9a1f2e",
+      "string": "3.7839e-12"
+    },
+    {
+      "bits": "be3353058c476691",
+      "string": "-4.49929e-9"
+    },
+    {
+      "bits": "bfad8a28e34e1892",
+      "string": "-0.0576947"
+    },
+    {
+      "bits": "4280c9077b6c0000",
+      "string": "2306950000000"
+    },
+    {
+      "bits": "44034b3a0fea138c",
+      "string": "44488600000000000000"
+    },
+    {
+      "bits": "c1e16ed55a000000",
+      "string": "-2339810000"
+    },
+    {
+      "bits": "3e0647ded92289e3",
+      "string": "6.48455e-10"
+    },
+    {
+      "bits": "43394cd22d065800",
+      "string": "7121340000000000"
+    },
+    {
+      "bits": "bd832a5b4656ec3f",
+      "string": "-2.17886e-12"
+    },
+    {
+      "bits": "446d8de8e261856e",
+      "string": "4.36145e+21"
+    },
+    {
+      "bits": "3f26dba8769b00bc",
+      "string": "0.000174393"
+    },
+    {
+      "bits": "bb4dd52567ab3894",
+      "string": "-4.93539e-23"
+    },
+    {
+      "bits": "bb31f8ddb5a659b7",
+      "string": "-1.48662e-23"
+    },
+    {
+      "bits": "3f41eca0967cc86d",
+      "string": "0.0005470070000000001"
+    },
+    {
+      "bits": "bdb52d4ae0e203a5",
+      "string": "-1.9260300000000002e-11"
+    },
+    {
+      "bits": "3d3a1a70edb482fd",
+      "string": "9.27375e-14"
+    },
+    {
+      "bits": "3e050e6bf63a0169",
+      "string": "6.128200000000001e-10"
+    },
+    {
+      "bits": "4051e178d4fdf3b6",
+      "string": "71.523"
+    },
+    {
+      "bits": "c30175e01b95b000",
+      "string": "-614335000000000"
+    },
+    {
+      "bits": "42a04d7fa44c0000",
+      "string": "8962520000000"
+    },
+    {
+      "bits": "bfd04bd33d29563a",
+      "string": "-0.25462799999999997"
+    },
+    {
+      "bits": "41425b6f00000000",
+      "string": "2406110"
+    },
+    {
+      "bits": "415f5b7380000000",
+      "string": "8220110"
+    },
+    {
+      "bits": "c368e47730155000",
+      "string": "-56052800000000000"
+    },
+    {
+      "bits": "bfef093b7d84901d",
+      "string": "-0.969877"
+    },
+    {
+      "bits": "43b4603367ee9260",
+      "string": "1468230000000000000"
+    },
+    {
+      "bits": "3eb070789027991d",
+      "string": "9.79861e-7"
+    },
+    {
+      "bits": "4311b47c2b54c000",
+      "string": "1245880000000000"
+    },
+    {
+      "bits": "43a1937820384b80",
+      "string": "633244000000000000"
+    },
+    {
+      "bits": "bb619f03cb14e576",
+      "string": "-1.16607e-22"
+    },
+    {
+      "bits": "3bc5f50d3d216100",
+      "string": "9.299250000000001e-21"
+    },
+    {
+      "bits": "bfca55757d5a9eb2",
+      "string": "-0.205733"
+    },
+    {
+      "bits": "bc31125406cb5040",
+      "string": "-9.25453e-19"
+    },
+    {
+      "bits": "422f35713dc00000",
+      "string": "67020300000"
+    },
+    {
+      "bits": "3fee2363b256ffc1",
+      "string": "0.94182"
+    },
+    {
+      "bits": "3ee4b69aad272c75",
+      "string": "0.00000987687"
+    },
+    {
+      "bits": "c119251400000000",
+      "string": "-411973"
+    },
+    {
+      "bits": "c150fa5e00000000",
+      "string": "-4450680"
+    },
+    {
+      "bits": "bb85a141e7808560",
+      "string": "-5.72539e-22"
+    },
+    {
+      "bits": "3c2396465c37ebcb",
+      "string": "5.30907e-19"
+    },
+    {
+      "bits": "4087384189374bc7",
+      "string": "743.032"
+    },
+    {
+      "bits": "bc986b06a9c825bd",
+      "string": "-8.47172e-17"
+    },
+    {
+      "bits": "bdd060dd860f267f",
+      "string": "-5.95842e-11"
+    },
+    {
+      "bits": "44363de3ca337578",
+      "string": "410288000000000000000"
+    },
+    {
+      "bits": "c3139588f40bb000",
+      "string": "-1378110000000000"
+    },
+    {
+      "bits": "bc20d8770ef806b5",
+      "string": "-4.566e-19"
+    },
+    {
+      "bits": "c0ba7b428f5c28f5",
+      "string": "-6779.259999999999"
+    },
+    {
+      "bits": "43399cb605059800",
+      "string": "7209180000000000"
+    },
+    {
+      "bits": "3edfbba986431d03",
+      "string": "0.00000756575"
+    },
+    {
+      "bits": "42d99e2407860000",
+      "string": "112668000000000"
+    },
+    {
+      "bits": "43971c01da752380",
+      "string": "416302000000000000"
+    },
+    {
+      "bits": "40a2e9570a3d70a4",
+      "string": "2420.67"
+    },
+    {
+      "bits": "bd03a3829d9d1a52",
+      "string": "-8.721340000000001e-15"
+    },
+    {
+      "bits": "c33b8a7e6ec36801",
+      "string": "-7752100000000001"
+    },
+    {
+      "bits": "c392852ade91a780",
+      "string": "-333630000000000000"
+    },
+    {
+      "bits": "c4455b5e9eee6b27",
+      "string": "-787930999999999900000"
+    },
+    {
+      "bits": "bbd10ed24739d494",
+      "string": "-1.44486e-20"
+    },
+    {
+      "bits": "415bb63a80000001",
+      "string": "7264490.000000001"
+    },
+    {
+      "bits": "c3a698a6323d36a0",
+      "string": "-814117000000000000"
+    },
+    {
+      "bits": "3edab29fd9307ebf",
+      "string": "0.00000636524"
+    },
+    {
+      "bits": "c056a123a29c779b",
+      "string": "-90.51780000000001"
+    },
+    {
+      "bits": "4197184630000000",
+      "string": "96866700"
+    },
+    {
+      "bits": "44011e92740858e6",
+      "string": "39474700000000000000"
+    },
+    {
+      "bits": "bf122406ffd56111",
+      "string": "-0.0000692014"
+    },
+    {
+      "bits": "bf79a07a895e0d27",
+      "string": "-0.00625656"
+    },
+    {
+      "bits": "3e1e780600b66be4",
+      "string": "1.7735199999999999e-9"
+    },
+    {
+      "bits": "44325a9a452de401",
+      "string": "338570000000000000000"
+    },
+    {
+      "bits": "c15a74f800000000",
+      "string": "-6935520"
+    },
+    {
+      "bits": "bf501cd34a6a5c6b",
+      "string": "-0.0009834350000000002"
+    },
+    {
+      "bits": "439df25bb3f91400",
+      "string": "539472000000000000"
+    },
+    {
+      "bits": "c39ca6f609886e00",
+      "string": "-516152000000000000"
+    },
+    {
+      "bits": "beda52aa0285b3e4",
+      "string": "-0.00000627587"
+    },
+    {
+      "bits": "bed25d29f0a210a2",
+      "string": "-0.0000043783"
+    },
+    {
+      "bits": "3d798053f463cf96",
+      "string": "1.44958e-12"
+    },
+    {
+      "bits": "c4100cbdba6006cd",
+      "string": "-74016500000000000000"
+    },
+    {
+      "bits": "c02353cb3e5753a4",
+      "string": "-9.66366"
+    },
+    {
+      "bits": "3ae70b6d927523bb",
+      "string": "5.9569e-25"
+    },
+    {
+      "bits": "3ee2d3aef69d8aa6",
+      "string": "0.00000897736"
+    },
+    {
+      "bits": "443d688889c6801c",
+      "string": "542488000000000000000"
+    },
+    {
+      "bits": "3f43f005fbb15592",
+      "string": "0.000608447"
+    },
+    {
+      "bits": "c2317ca915e00000",
+      "string": "-75105900000"
+    },
+    {
+      "bits": "3da06349f0869162",
+      "string": "7.452330000000002e-12"
+    },
+    {
+      "bits": "c23429a624200000",
+      "string": "-86598100000"
+    },
+    {
+      "bits": "3c0e8352b490cb79",
+      "string": "2.06764e-19"
+    },
+    {
+      "bits": "4124494a00000000",
+      "string": "664741"
+    },
+    {
+      "bits": "3c9aec1a1f017777",
+      "string": "9.34054e-17"
+    },
+    {
+      "bits": "3e9ca219b573e608",
+      "string": "4.2666800000000005e-7"
+    },
+    {
+      "bits": "be7e809819a879dd",
+      "string": "-1.1363e-7"
+    },
+    {
+      "bits": "436207af843c3000",
+      "string": "40600000000000000"
+    },
+    {
+      "bits": "bc55d0c3da509e8a",
+      "string": "-4.73048e-18"
+    },
+    {
+      "bits": "bc52f0258f0ed4ee",
+      "string": "-4.1065399999999994e-18"
+    },
+    {
+      "bits": "c17a29f940000000",
+      "string": "-27434900"
+    },
+    {
+      "bits": "42d586a2bb880000",
+      "string": "94672000000000"
+    },
+    {
+      "bits": "42a712a24ff80000",
+      "string": "12684400000000"
+    },
+    {
+      "bits": "be71f2c89386608d",
+      "string": "-6.68629e-8"
+    },
+    {
+      "bits": "3cde71d7736a9141",
+      "string": "1.69002e-15"
+    },
+    {
+      "bits": "c02dc24dd2f1a9fc",
+      "string": "-14.8795"
+    },
+    {
+      "bits": "3f8164d74520c674",
+      "string": "0.00849312"
+    },
+    {
+      "bits": "422a830fcb000000",
+      "string": "56934000000"
+    },
+    {
+      "bits": "41c8844e60000000",
+      "string": "822648000"
+    },
+    {
+      "bits": "bf1370af9c639919",
+      "string": "-0.00007415839999999999"
+    },
+    {
+      "bits": "3e65a9efc853ca7d",
+      "string": "4.0351999999999996e-8"
+    },
+    {
+      "bits": "3edf68b9f4763dad",
+      "string": "0.000007488509999999999"
+    },
+    {
+      "bits": "3dcda0784c19d703",
+      "string": "5.3890900000000003e-11"
+    },
+    {
+      "bits": "3fac855391778c29",
+      "string": "0.0557047"
+    },
+    {
+      "bits": "bea27839f6761914",
+      "string": "-5.50438e-7"
+    },
+    {
+      "bits": "c2cf9df625d10000",
+      "string": "-69526600000000"
+    },
+    {
+      "bits": "c1b27c3938000000",
+      "string": "-310131000"
+    },
+    {
+      "bits": "3fd674538ef34d6b",
+      "string": "0.35085000000000005"
+    },
+    {
+      "bits": "41d4b2a714000000",
+      "string": "1389010000"
+    },
+    {
+      "bits": "42328e2068e00000",
+      "string": "79693900000"
+    },
+    {
+      "bits": "c083d7d2f1a9fbe7",
+      "string": "-634.978"
+    },
+    {
+      "bits": "3d83893f54b3a0bc",
+      "string": "2.2210000000000003e-12"
+    },
+    {
+      "bits": "3e70562bd048442a",
+      "string": "6.085860000000001e-8"
+    },
+    {
+      "bits": "c05a210624dd2f1b",
+      "string": "-104.516"
+    },
+    {
+      "bits": "bbae8eca2bafe2ad",
+      "string": "-3.23543e-21"
+    },
+    {
+      "bits": "bea6b3173b7d5107",
+      "string": "-6.765000000000001e-7"
+    },
+    {
+      "bits": "c225889b6ac00000",
+      "string": "-46243100000"
+    },
+    {
+      "bits": "c32d73fbe294d800",
+      "string": "-4145150000000000"
+    },
+    {
+      "bits": "3f970c8549807c92",
+      "string": "0.0225087"
+    },
+    {
+      "bits": "be6095c39f60a123",
+      "string": "-3.0892e-8"
+    },
+    {
+      "bits": "be94b6cea0d87df1",
+      "string": "-3.08664e-7"
+    },
+    {
+      "bits": "c3c497b1b695f6a0",
+      "string": "-2967700000000000000"
+    },
+    {
+      "bits": "be28322fcc9ec4c7",
+      "string": "-2.81679e-9"
+    },
+    {
+      "bits": "3e6e69eaadc7f4ad",
+      "string": "5.665e-8"
+    },
+    {
+      "bits": "3b8fb869aa8f63a6",
+      "string": "8.39631e-22"
+    },
+    {
+      "bits": "3fb41ed75b9c0809",
+      "string": "0.0785956"
+    },
+    {
+      "bits": "41504aa000000000",
+      "string": "4270720"
+    },
+    {
+      "bits": "408302645a1cac08",
+      "string": "608.299"
+    },
+    {
+      "bits": "3b5615c7cd7b9d5e",
+      "string": "7.30734e-23"
+    },
+    {
+      "bits": "43155fb3b7e5d000",
+      "string": "1504050000000000"
+    },
+    {
+      "bits": "3d396c0df694765a",
+      "string": "9.03174e-14"
+    },
+    {
+      "bits": "4138dde600000000",
+      "string": "1629670"
+    },
+    {
+      "bits": "c2f7170f8bb22000",
+      "string": "-406205000000000"
+    },
+    {
+      "bits": "41abefa44fffffff",
+      "string": "234344999.99999997"
+    },
+    {
+      "bits": "c4ad8acc4c9da3b2",
+      "string": "-6.975449999999999e+22"
+    },
+    {
+      "bits": "bfb50bf6ae47a688",
+      "string": "-0.0822138"
+    },
+    {
+      "bits": "bb7daf097274cd9d",
+      "string": "-3.92861e-22"
+    },
+    {
+      "bits": "42ec3633ed474001",
+      "string": "248153000000000.03"
+    },
+    {
+      "bits": "bd51ed13f46b6ea3",
+      "string": "-2.54745e-13"
+    },
+    {
+      "bits": "bcc556b08dbd6ca4",
+      "string": "-5.92266e-16"
+    },
+    {
+      "bits": "c26f122a53b00000",
+      "string": "-1067590000000"
+    },
+    {
+      "bits": "bfe96a39c51dabe3",
+      "string": "-0.7942170000000001"
+    },
+    {
+      "bits": "408840810624dd2f",
+      "string": "776.063"
+    },
+    {
+      "bits": "bfd75831f03d145e",
+      "string": "-0.364758"
+    },
+    {
+      "bits": "bd553b853ee6fd86",
+      "string": "-3.01732e-13"
+    },
+    {
+      "bits": "405cff0a3d70a3d7",
+      "string": "115.985"
+    },
+    {
+      "bits": "3db44337c882dc1f",
+      "string": "1.8428700000000004e-11"
+    },
+    {
+      "bits": "41b0228de0000000",
+      "string": "270700000"
+    },
+    {
+      "bits": "425a9c14ab700000",
+      "string": "457151000000"
+    },
+    {
+      "bits": "412d7f2600000000",
+      "string": "966547"
+    },
+    {
+      "bits": "c011a19652bd3c36",
+      "string": "-4.4078"
+    },
+    {
+      "bits": "bf1051a0a062d049",
+      "string": "-0.0000622515"
+    },
+    {
+      "bits": "bfba9b068123810f",
+      "string": "-0.103928"
+    },
+    {
+      "bits": "bc63e696dd26d780",
+      "string": "-8.63057e-18"
+    },
+    {
+      "bits": "44307c7fbb355f06",
+      "string": "304119000000000000000"
+    },
+    {
+      "bits": "43c875acf597d990",
+      "string": "3525010000000000000"
+    },
+    {
+      "bits": "448cbea75371b3f5",
+      "string": "1.69679e+22"
+    },
+    {
+      "bits": "3e936b2abd0b4263",
+      "string": "2.8936000000000004e-7"
+    },
+    {
+      "bits": "3e3091f888ad933c",
+      "string": "3.85805e-9"
+    },
+    {
+      "bits": "3faf83dff3f0fe04",
+      "string": "0.061553"
+    },
+    {
+      "bits": "bccef49c4e8d30e0",
+      "string": "-8.59188e-16"
+    },
+    {
+      "bits": "bf7bf0c6fcff19a5",
+      "string": "-0.006821419999999999"
+    },
+    {
+      "bits": "3ed948554b376929",
+      "string": "0.00000602783"
+    },
+    {
+      "bits": "4127da4800000000",
+      "string": "781604"
+    },
+    {
+      "bits": "c2fa4febe6a5a000",
+      "string": "-462889000000000"
+    },
+    {
+      "bits": "c155d86200000000",
+      "string": "-5726600"
+    },
+    {
+      "bits": "41873ba1c0000000",
+      "string": "48723000"
+    },
+    {
+      "bits": "bdd0883c9462f118",
+      "string": "-6.01437e-11"
+    },
+    {
+      "bits": "c322f643a6a71000",
+      "string": "-2668660000000000"
+    },
+    {
+      "bits": "3f4d7439e3a6830c",
+      "string": "0.000898865"
+    },
+    {
+      "bits": "becf69c49624cb8e",
+      "string": "-0.00000374474"
+    },
+    {
+      "bits": "c25b59389f400000",
+      "string": "-469844000000"
+    },
+    {
+      "bits": "bccbff7922bf9428",
+      "string": "-7.770990000000001e-16"
+    },
+    {
+      "bits": "4124625400000000",
+      "string": "667946"
+    },
+    {
+      "bits": "be721f342a52f47c",
+      "string": "-6.75093e-8"
+    },
+    {
+      "bits": "417a294a40000000",
+      "string": "27432100"
+    },
+    {
+      "bits": "40c090a7ae147ae1",
+      "string": "8481.31"
+    },
+    {
+      "bits": "c44efdee6900ead3",
+      "string": "-1.1434000000000001e+21"
+    },
+    {
+      "bits": "3c976070e9683698",
+      "string": "8.110429999999999e-17"
+    },
+    {
+      "bits": "bfb50ba11df2594e",
+      "string": "-0.0822087"
+    },
+    {
+      "bits": "c20d467f4f000000",
+      "string": "-15717100000"
+    },
+    {
+      "bits": "bbf8544f6d8369c6",
+      "string": "-8.2431e-20"
+    },
+    {
+      "bits": "c17e078c80000000",
+      "string": "-31488200"
+    },
+    {
+      "bits": "3d75cbf5be846868",
+      "string": "1.2389999999999999e-12"
+    },
+    {
+      "bits": "c33a36e5cc735c00",
+      "string": "-7378710000000000"
+    },
+    {
+      "bits": "bfdcbe6e653868fd",
+      "string": "-0.449123"
+    },
+    {
+      "bits": "c1543ffc00000000",
+      "string": "-5308400"
+    },
+    {
+      "bits": "c39e5d5668508e00",
+      "string": "-547000000000000000"
+    },
+    {
+      "bits": "3c89502a02be24ec",
+      "string": "4.3911299999999995e-17"
+    },
+    {
+      "bits": "bfb34959e6256367",
+      "string": "-0.075338"
+    },
+    {
+      "bits": "3b16f85070d7280d",
+      "string": "4.7500799999999996e-24"
+    },
+    {
+      "bits": "3ca036c6925ff0ad",
+      "string": "1.12507e-16"
+    },
+    {
+      "bits": "3b4483ca57a61057",
+      "string": "3.39389e-23"
+    },
+    {
+      "bits": "3f6f742ed0f8d66b",
+      "string": "0.00383958"
+    },
+    {
+      "bits": "bf43075fabf349a0",
+      "string": "-0.0005807130000000001"
+    },
+    {
+      "bits": "bea24710f3e0bd66",
+      "string": "-5.44715e-7"
+    },
+    {
+      "bits": "bae99fa05b24840b",
+      "string": "-6.62353e-25"
+    },
+    {
+      "bits": "c0f7af4000000000",
+      "string": "-97012"
+    },
+    {
+      "bits": "3d679d8876a8aa58",
+      "string": "6.711889999999999e-13"
+    },
+    {
+      "bits": "be05b50bce41e968",
+      "string": "-6.31763e-10"
+    },
+    {
+      "bits": "be3d355c5b2a8cf8",
+      "string": "-6.8006200000000004e-9"
+    },
+    {
+      "bits": "42356ba098000000",
+      "string": "92000000000"
+    },
+    {
+      "bits": "bf47dc50df7cb8f5",
+      "string": "-0.0007281680000000001"
+    },
+    {
+      "bits": "42c8ddf360178000",
+      "string": "54683100000000"
+    },
+    {
+      "bits": "3bb02ab8a585d03a",
+      "string": "3.42347e-21"
+    },
+    {
+      "bits": "c15710b500000001",
+      "string": "-6046420.000000001"
+    },
+    {
+      "bits": "c0c2720a3d70a3d7",
+      "string": "-9444.08"
+    },
+    {
+      "bits": "3c575ff25a31f337",
+      "string": "5.0686e-18"
+    },
+    {
+      "bits": "3e7e4dcf79889252",
+      "string": "1.12891e-7"
+    },
+    {
+      "bits": "3f8215148f2e30c0",
+      "string": "0.00882927"
+    },
+    {
+      "bits": "43ab82c1eac0f180",
+      "string": "991180000000000000"
+    },
+    {
+      "bits": "3be9293b79a2db38",
+      "string": "4.26245e-20"
+    },
+    {
+      "bits": "4021c25d8d79d0a6",
+      "string": "8.87962"
+    },
+    {
+      "bits": "406d67d70a3d70a4",
+      "string": "235.245"
+    },
+    {
+      "bits": "3edcb1254c4bd03c",
+      "string": "0.0000068407"
+    },
+    {
+      "bits": "3bede58b0b0165f1",
+      "string": "5.0646899999999994e-20"
+    },
+    {
+      "bits": "3c9abdbddea2c89f",
+      "string": "9.277710000000002e-17"
+    },
+    {
+      "bits": "436dfa93e8f33b00",
+      "string": "67506300000000000"
+    },
+    {
+      "bits": "bbf75cf4dc49722e",
+      "string": "-7.915729999999999e-20"
+    },
+    {
+      "bits": "3f79f239c3c612f4",
+      "string": "0.00633452"
+    },
+    {
+      "bits": "4060e24dd2f1a9fc",
+      "string": "135.072"
+    },
+    {
+      "bits": "bfeb8f2389720429",
+      "string": "-0.861223"
+    },
+    {
+      "bits": "44988618283a341b",
+      "string": "2.8952600000000002e+22"
+    },
+    {
+      "bits": "be71000d74ebce0a",
+      "string": "-6.33307e-8"
+    },
+    {
+      "bits": "bf121e7da8ff108c",
+      "string": "-0.00006911889999999999"
+    },
+    {
+      "bits": "bd6dc45a0e2457d9",
+      "string": "-8.460290000000001e-13"
+    },
+    {
+      "bits": "c39c9c3b5cfd3540",
+      "string": "-515397000000000000"
+    },
+    {
+      "bits": "bb8c596c6934a448",
+      "string": "-7.504000000000001e-22"
+    },
+    {
+      "bits": "beaea4709fd0510a",
+      "string": "-9.132129999999999e-7"
+    },
+    {
+      "bits": "3f4107938bfd3d9d",
+      "string": "0.000519702"
+    },
+    {
+      "bits": "bd6e28f8a0a3b51f",
+      "string": "-8.571999999999999e-13"
+    },
+    {
+      "bits": "3d99090cd41f07b0",
+      "string": "5.692379999999999e-12"
+    },
+    {
+      "bits": "3c9e480f4a6f5272",
+      "string": "1.0506e-16"
+    },
+    {
+      "bits": "42015148a7800000",
+      "string": "9297270000"
+    },
+    {
+      "bits": "3c709450bf6bbe02",
+      "string": "1.43803e-17"
+    },
+    {
+      "bits": "433a61c56f67c400",
+      "string": "7425850000000000"
+    },
+    {
+      "bits": "44d87bd03c140325",
+      "string": "4.6248299999999996e+23"
+    },
+    {
+      "bits": "c1801f5800000000",
+      "string": "-33811200"
+    },
+    {
+      "bits": "42e0fbf009a68000",
+      "string": "149394000000000"
+    },
+    {
+      "bits": "4080ff3333333333",
+      "string": "543.9"
+    },
+    {
+      "bits": "3eaae1e512c879fe",
+      "string": "8.01158e-7"
+    },
+    {
+      "bits": "be42398d5c7e4059",
+      "string": "-8.486589999999999e-9"
+    },
+    {
+      "bits": "c0e785c333333333",
+      "string": "-48174.1"
+    },
+    {
+      "bits": "40c09771eb851eb8",
+      "string": "8494.89"
+    },
+    {
+      "bits": "3c91b8ddb3c7803a",
+      "string": "6.1486e-17"
+    },
+    {
+      "bits": "c060eee978d4fdf4",
+      "string": "-135.466"
+    },
+    {
+      "bits": "bc29ebae34668b2e",
+      "string": "-7.0258e-19"
+    },
+    {
+      "bits": "41c8107238000000",
+      "string": "807462000"
+    },
+    {
+      "bits": "4082dec28f5c28f5",
+      "string": "603.8449999999999"
+    },
+    {
+      "bits": "3ccacab886d7b1a6",
+      "string": "7.436239999999999e-16"
+    },
+    {
+      "bits": "3eedfd0a0f1f1824",
+      "string": "0.000014299600000000001"
+    },
+    {
+      "bits": "be0ed75b025896a0",
+      "string": "-8.975980000000001e-10"
+    },
+    {
+      "bits": "c3ab510fe7b5d340",
+      "string": "-984186000000000000"
+    },
+    {
+      "bits": "414950be00000000",
+      "string": "3318140"
+    },
+    {
+      "bits": "bb2147a7a9e92746",
+      "string": "-7.1468e-24"
+    },
+    {
+      "bits": "414391f100000000",
+      "string": "2565090"
+    },
+    {
+      "bits": "3fcbe81450efdc9c",
+      "string": "0.21802"
+    },
+    {
+      "bits": "43a2ffd243b5e140",
+      "string": "684522000000000000"
+    },
+    {
+      "bits": "3b763569e9464488",
+      "string": "2.9392899999999997e-22"
+    },
+    {
+      "bits": "bbee1d8fcdfc684c",
+      "string": "-5.101759999999999e-20"
+    },
+    {
+      "bits": "428c422427b00000",
+      "string": "3883800000000"
+    },
+    {
+      "bits": "bfd68fe260b2c83e",
+      "string": "-0.35253199999999996"
+    },
+    {
+      "bits": "3fb8b6e27fbc78c2",
+      "string": "0.0965406"
+    },
+    {
+      "bits": "baf049cd8e41e8a7",
+      "string": "-8.42085e-25"
+    },
+    {
+      "bits": "c1f75846c2000001",
+      "string": "-6266580000.000001"
+    },
+    {
+      "bits": "bf44265d61dae66c",
+      "string": "-0.0006149250000000001"
+    },
+    {
+      "bits": "426d6b6b5d900000",
+      "string": "1010850000000"
+    },
+    {
+      "bits": "c0e9bec666666667",
+      "string": "-52726.200000000004"
+    },
+    {
+      "bits": "447fe3bd20d4ac4e",
+      "string": "9.41215e+21"
+    },
+    {
+      "bits": "c2c12986a08c8000",
+      "string": "-37740100000000"
+    },
+    {
+      "bits": "be4207be8b7bb65b",
+      "string": "-8.39599e-9"
+    },
+    {
+      "bits": "42d4067d0774ffff",
+      "string": "88072399999999.98"
+    },
+    {
+      "bits": "40b27e30a3d70a3d",
+      "string": "4734.19"
+    },
+    {
+      "bits": "40c0632147ae147b",
+      "string": "8390.26"
+    },
+    {
+      "bits": "bec28a42cfe37696",
+      "string": "-0.0000022101500000000003"
+    },
+    {
+      "bits": "3d88ae92a2b4c6c3",
+      "string": "2.8060099999999997e-12"
+    },
+    {
+      "bits": "4266d35d1b980000",
+      "string": "784283000000"
+    },
+    {
+      "bits": "bce19a19f9be5f11",
+      "string": "-1.9542100000000003e-15"
+    },
+    {
+      "bits": "3c66facfb1da8102",
+      "string": "9.96587e-18"
+    },
+    {
+      "bits": "bdd67850691507f0",
+      "string": "-8.17453e-11"
+    },
+    {
+      "bits": "3ce05c6cebf8fc4b",
+      "string": "1.8164400000000004e-15"
+    },
+    {
+      "bits": "c23036d1dd000000",
+      "string": "-69639200000"
+    },
+    {
+      "bits": "bde2839dcc15ccef",
+      "string": "-1.34708e-10"
+    },
+    {
+      "bits": "3dfcd86cf71676e5",
+      "string": "4.19756e-10"
+    },
+    {
+      "bits": "bd7070bc46623003",
+      "string": "-9.345270000000001e-13"
+    },
+    {
+      "bits": "bf435952707f07e2",
+      "string": "-0.000590482"
+    },
+    {
+      "bits": "be45b009f7f9666b",
+      "string": "-1.00991e-8"
+    },
+    {
+      "bits": "c0a26df0a3d70a3e",
+      "string": "-2358.9700000000003"
+    },
+    {
+      "bits": "40c0355d70a3d70a",
+      "string": "8298.73"
+    },
+    {
+      "bits": "be70dfa1769dee6c",
+      "string": "-6.28589e-8"
+    },
+    {
+      "bits": "bd3937ad06622f37",
+      "string": "-8.95905e-14"
+    },
+    {
+      "bits": "bfec9700cd855970",
+      "string": "-0.8934329999999999"
+    },
+    {
+      "bits": "c11ff063ffffffff",
+      "string": "-523288.99999999994"
+    },
+    {
+      "bits": "4129f7b800000000",
+      "string": "850908"
+    },
+    {
+      "bits": "40c139ae147ae148",
+      "string": "8819.36"
+    },
+    {
+      "bits": "c0213f56eac86057",
+      "string": "-8.62371"
+    },
+    {
+      "bits": "be77add215170668",
+      "string": "-8.821109999999999e-8"
+    },
+    {
+      "bits": "be42c3f56e6e3ffc",
+      "string": "-8.738350000000001e-9"
+    },
+    {
+      "bits": "c12acd6e00000000",
+      "string": "-878263"
+    },
+    {
+      "bits": "414e944300000000",
+      "string": "4008070"
+    },
+    {
+      "bits": "3c567f6bf9673599",
+      "string": "4.8784200000000004e-18"
+    },
+    {
+      "bits": "4147fff200000000",
+      "string": "3145700"
+    },
+    {
+      "bits": "3e794dc957fe8f8d",
+      "string": "9.42642e-8"
+    },
+    {
+      "bits": "c292423e28c20000",
+      "string": "-5018930000000"
+    },
+    {
+      "bits": "44575471dbdae11d",
+      "string": "1.7214400000000003e+21"
+    },
+    {
+      "bits": "bf19b2666bb02c77",
+      "string": "-0.0000980258"
+    },
+    {
+      "bits": "be30b189ae33ee6c",
+      "string": "-3.88676e-9"
+    },
+    {
+      "bits": "4358210f86273c00",
+      "string": "27167000000000000"
+    },
+    {
+      "bits": "3dd26990ddebcf99",
+      "string": "6.69838e-11"
+    },
+    {
+      "bits": "c1891898e0000000",
+      "string": "-52630300"
+    },
+    {
+      "bits": "3c93c5bc23e8f318",
+      "string": "6.85993e-17"
+    },
+    {
+      "bits": "bf5898e899b1ed4d",
+      "string": "-0.0015013"
+    },
+    {
+      "bits": "c0f09ca000000000",
+      "string": "-68042"
+    },
+    {
+      "bits": "c14b341500000001",
+      "string": "-3565610.0000000005"
+    },
+    {
+      "bits": "c04b2e4c2f837b4a",
+      "string": "-54.3617"
+    },
+    {
+      "bits": "3cfe37c1e63de477",
+      "string": "6.7097e-15"
+    },
+    {
+      "bits": "3e37a2c1637a5a6e",
+      "string": "5.50313e-9"
+    },
+    {
+      "bits": "3f0a710afe378840",
+      "string": "0.000050433300000000004"
+    },
+    {
+      "bits": "c2263baeec400000",
+      "string": "-47745300000"
+    },
+    {
+      "bits": "bcfdbaf4237e51e5",
+      "string": "-6.60145e-15"
+    },
+    {
+      "bits": "3f4c585499a41a3f",
+      "string": "0.0008650219999999999"
+    },
+    {
+      "bits": "bf4b3f20a73f748a",
+      "string": "-0.0008315"
+    },
+    {
+      "bits": "baa2348476680d48",
+      "string": "-2.9411999999999996e-26"
+    },
+    {
+      "bits": "c115489400000000",
+      "string": "-348709"
+    },
+    {
+      "bits": "3f7555e2b5975115",
+      "string": "0.00520886"
+    },
+    {
+      "bits": "40f200019999999a",
+      "string": "73728.1"
+    },
+    {
+      "bits": "408a146872b020c5",
+      "string": "834.551"
+    },
+    {
+      "bits": "40f5d90b33333333",
+      "string": "89488.7"
+    },
+    {
+      "bits": "3ea43339fd758bc6",
+      "string": "6.0201e-7"
+    },
+    {
+      "bits": "431518f17e88c000",
+      "string": "1484600000000000"
+    },
+    {
+      "bits": "3e0f1f1af0b3dcc3",
+      "string": "9.057549999999999e-10"
+    },
+    {
+      "bits": "3cd1c33a7ddbc49d",
+      "string": "9.860229999999999e-16"
+    },
+    {
+      "bits": "bc6213102f7785f9",
+      "string": "-7.838549999999999e-18"
+    },
+    {
+      "bits": "415bd8e300000000",
+      "string": "7299980"
+    },
+    {
+      "bits": "3f079266f70f5376",
+      "string": "0.0000449598"
+    },
+    {
+      "bits": "43044862a23b4000",
+      "string": "713636000000000"
+    },
+    {
+      "bits": "3f0a06011a081e45",
+      "string": "0.000049635800000000003"
+    },
+    {
+      "bits": "3b924a8fb757a78e",
+      "string": "9.683310000000001e-22"
+    },
+    {
+      "bits": "3b9ee4f0128c3ddf",
+      "string": "1.6355300000000002e-21"
+    },
+    {
+      "bits": "c2242cb4eac00000",
+      "string": "-43324700000"
+    },
+    {
+      "bits": "3c9b273feac0f534",
+      "string": "9.4207e-17"
+    },
+    {
+      "bits": "bdca96e8cbef3c94",
+      "string": "-4.8366e-11"
+    },
+    {
+      "bits": "3ec7612fefaba4d7",
+      "string": "0.00000278707"
+    },
+    {
+      "bits": "bcc7e7d623234ccc",
+      "string": "-6.635140000000001e-16"
+    },
+    {
+      "bits": "c183e1c860000000",
+      "string": "-41695500"
+    },
+    {
+      "bits": "4265dd9d1ed80000",
+      "string": "751299000000"
+    },
+    {
+      "bits": "bede492ae7156aa4",
+      "string": "-0.0000072207"
+    },
+    {
+      "bits": "c1ca9dd5cc000000",
+      "string": "-893103000"
+    },
+    {
+      "bits": "3eb05efb5a0cacf9",
+      "string": "9.757890000000002e-7"
+    },
+    {
+      "bits": "3f74c7d063b028a7",
+      "string": "0.00507337"
+    },
+    {
+      "bits": "43aaee344e384e20",
+      "string": "970273000000000000"
+    },
+    {
+      "bits": "3d862561002caf96",
+      "string": "2.51771e-12"
+    },
+    {
+      "bits": "be5bd9f9be9e2eb8",
+      "string": "-2.5938700000000002e-8"
+    },
+    {
+      "bits": "bfb82e9da23cd64b",
+      "string": "-0.09446130000000001"
+    },
+    {
+      "bits": "3d56a1aec9816284",
+      "string": "3.2161399999999997e-13"
+    },
+    {
+      "bits": "bfbe98aa8650e779",
+      "string": "-0.119517"
+    },
+    {
+      "bits": "3e4376a6be9d1bf5",
+      "string": "9.06339e-9"
+    },
+    {
+      "bits": "3fd42584f4c6e6da",
+      "string": "0.31479"
+    },
+    {
+      "bits": "be1039f7d6f76751",
+      "string": "-9.445030000000001e-10"
+    },
+    {
+      "bits": "3f95f61240746456",
+      "string": "0.0214465"
+    },
+    {
+      "bits": "be6c95d743477a09",
+      "string": "-5.3244300000000006e-8"
+    },
+    {
+      "bits": "42fa6c62919c2000",
+      "string": "464845000000000"
+    },
+    {
+      "bits": "42932002642a0000",
+      "string": "5257050000000"
+    },
+    {
+      "bits": "bcf2d6c0590415fb",
+      "string": "-4.1830699999999996e-15"
+    },
+    {
+      "bits": "c1041f4000000000",
+      "string": "-164840"
+    },
+    {
+      "bits": "c0cc6ba666666667",
+      "string": "-14551.300000000001"
+    },
+    {
+      "bits": "40ec753ccccccccd",
+      "string": "58281.9"
+    },
+    {
+      "bits": "4104283000000000",
+      "string": "165126"
+    },
+    {
+      "bits": "3ed3f7371058d9de",
+      "string": "0.00000476019"
+    },
+    {
+      "bits": "4071d1f3b645a1cb",
+      "string": "285.122"
+    },
+    {
+      "bits": "4235fc38e3e00000",
+      "string": "94425900000"
+    },
+    {
+      "bits": "413b116000000000",
+      "string": "1773920"
+    },
+    {
+      "bits": "c22fa7b7643fffff",
+      "string": "-67978899999.99999"
+    },
+    {
+      "bits": "400ad0d5a5b9628c",
+      "string": "3.3519699999999997"
+    },
+    {
+      "bits": "bc89ab7b9d1ec38a",
+      "string": "-4.45301e-17"
+    },
+    {
+      "bits": "bf2d025e17fd10a7",
+      "string": "-0.00022132300000000002"
+    },
+    {
+      "bits": "44b759bfa95c8034",
+      "string": "1.1027e+23"
+    },
+    {
+      "bits": "3f1397d9c8553b3d",
+      "string": "0.000074742"
+    },
+    {
+      "bits": "c01f892f6e82949a",
+      "string": "-7.88397"
+    },
+    {
+      "bits": "bd3b4925db10217b",
+      "string": "-9.693840000000001e-14"
+    },
+    {
+      "bits": "bd5fd37ae7da01ab",
+      "string": "-4.5227600000000003e-13"
+    },
+    {
+      "bits": "be00d6fb97a01b08",
+      "string": "-4.90102e-10"
+    },
+    {
+      "bits": "3c2cf83b22b4338f",
+      "string": "7.85224e-19"
+    },
+    {
+      "bits": "bbf2b4f693394e35",
+      "string": "-6.33814e-20"
+    },
+    {
+      "bits": "424ac918dec00000",
+      "string": "230086000000"
+    },
+    {
+      "bits": "440ea3cdaa9cc586",
+      "string": "70650700000000000000"
+    },
+    {
+      "bits": "bf3efc629a31a298",
+      "string": "-0.000472807"
+    },
+    {
+      "bits": "c42ccc6167641b6a",
+      "string": "-265618000000000000000"
+    },
+    {
+      "bits": "c4489fe6df4fe88a",
+      "string": "-908488000000000000000"
+    },
+    {
+      "bits": "41b20dbc10000000",
+      "string": "302890000"
+    },
+    {
+      "bits": "40816595810624dd",
+      "string": "556.698"
+    },
+    {
+      "bits": "423526f678000000",
+      "string": "90848000000"
+    },
+    {
+      "bits": "bb474f51daa6ff11",
+      "string": "-3.85629e-23"
+    },
+    {
+      "bits": "3f71c4d3da0747f3",
+      "string": "0.0043381"
+    },
+    {
+      "bits": "4053aa7a0f9096bc",
+      "string": "78.6637"
+    },
+    {
+      "bits": "bd24f48b33eaab80",
+      "string": "-3.7224000000000004e-14"
+    },
+    {
+      "bits": "bd299080538c05fd",
+      "string": "-4.54116e-14"
+    },
+    {
+      "bits": "407d3ca3d70a3d71",
+      "string": "467.79"
+    },
+    {
+      "bits": "3b8b56af30f3a139",
+      "string": "7.236470000000001e-22"
+    },
+    {
+      "bits": "c468eb3cc74cfbc0",
+      "string": "-3.6773800000000004e+21"
+    },
+    {
+      "bits": "bf01db8cbd99fd38",
+      "string": "-0.000034060700000000004"
+    },
+    {
+      "bits": "bd1fb92dd815d8e0",
+      "string": "-2.8176e-14"
+    },
+    {
+      "bits": "c4404440952ea45d",
+      "string": "-600132000000000000000"
+    },
+    {
+      "bits": "3d002601f0ce0336",
+      "string": "7.17136e-15"
+    },
+    {
+      "bits": "403a57381d7dbf49",
+      "string": "26.340700000000002"
+    },
+    {
+      "bits": "40b0af7ae147ae15",
+      "string": "4271.4800000000005"
+    },
+    {
+      "bits": "44c2c1e7814fb1f2",
+      "string": "1.77159e+23"
+    },
+    {
+      "bits": "c0fafd3000000000",
+      "string": "-110547"
+    },
+    {
+      "bits": "c25176c7ce500000",
+      "string": "-300029000000"
+    },
+    {
+      "bits": "c300a42af302d000",
+      "string": "-585513000000000"
+    },
+    {
+      "bits": "43a792accb9ded20",
+      "string": "849305000000000000"
+    },
+    {
+      "bits": "41fe21c41effffff",
+      "string": "8088469999.999999"
+    },
+    {
+      "bits": "c3328fd6438ed800",
+      "string": "-5224700000000000"
+    },
+    {
+      "bits": "bd9114a28c18c3c5",
+      "string": "-3.8836799999999995e-12"
+    },
+    {
+      "bits": "3bb0ea93eae9e9b4",
+      "string": "3.58217e-21"
+    },
+    {
+      "bits": "c2a9913dee9c0000",
+      "string": "-14055800000000"
+    },
+    {
+      "bits": "3e01a1f61ff210a2",
+      "string": "5.131780000000001e-10"
+    },
+    {
+      "bits": "3f2b9db7adce2661",
+      "string": "0.000210694"
+    },
+    {
+      "bits": "3fa6b8f9b13165d3",
+      "string": "0.044379999999999996"
+    },
+    {
+      "bits": "3cc2ba459aaa8c46",
+      "string": "5.19796e-16"
+    },
+    {
+      "bits": "be0b6e0fd1ef9483",
+      "string": "-7.983160000000001e-10"
+    },
+    {
+      "bits": "c3711e4db7db5180",
+      "string": "-77094300000000000"
+    },
+    {
+      "bits": "bb62446f3f03c880",
+      "string": "-1.20883e-22"
+    },
+    {
+      "bits": "3e0ba04096fd0e8c",
+      "string": "8.040220000000001e-10"
+    },
+    {
+      "bits": "3c4c7855cc2ed3dd",
+      "string": "3.0867300000000003e-18"
+    },
+    {
+      "bits": "c05055a36e2eb1c4",
+      "string": "-65.3381"
+    },
+    {
+      "bits": "3e41b9f86991a892",
+      "string": "8.25452e-9"
+    },
+    {
+      "bits": "3d60d2f208c07563",
+      "string": "4.78167e-13"
+    },
+    {
+      "bits": "bdc95b8b77dfd459",
+      "string": "-4.61252e-11"
+    },
+    {
+      "bits": "3e25699d7f137a9e",
+      "string": "2.49275e-9"
+    },
+    {
+      "bits": "42c50c06ed360000",
+      "string": "46282800000000"
+    },
+    {
+      "bits": "44411429900e8ae1",
+      "string": "630095000000000000000"
+    },
+    {
+      "bits": "3e657da057499ed8",
+      "string": "4.00296e-8"
+    },
+    {
+      "bits": "bc886880a4bacdc9",
+      "string": "-4.2341499999999996e-17"
+    },
+    {
+      "bits": "41588e8880000000",
+      "string": "6437410"
+    },
+    {
+      "bits": "c44328457ca8d74b",
+      "string": "-706780000000000000000"
+    },
+    {
+      "bits": "40c0f02000000000",
+      "string": "8672.25"
+    },
+    {
+      "bits": "bdf0694ba60b4ff4",
+      "string": "-2.38816e-10"
+    },
+    {
+      "bits": "bd79a0a9ee595ceb",
+      "string": "-1.4567600000000001e-12"
+    },
+    {
+      "bits": "c086ca4189374bc7",
+      "string": "-729.282"
+    },
+    {
+      "bits": "c49e2a24ab3407e1",
+      "string": "-3.5612099999999996e+22"
+    },
+    {
+      "bits": "3bc3dd0522032af3",
+      "string": "8.41246e-21"
+    },
+    {
+      "bits": "43e337b58690d770",
+      "string": "11078200000000000000"
+    },
+    {
+      "bits": "40e7bd7999999999",
+      "string": "48619.799999999996"
+    },
+    {
+      "bits": "c1c09842b0000000",
+      "string": "-556828000"
+    },
+    {
+      "bits": "bda55bfbcaca3152",
+      "string": "-9.713090000000001e-12"
+    },
+    {
+      "bits": "becd2b0eef82947b",
+      "string": "-0.0000034771200000000003"
+    },
+    {
+      "bits": "433a693cf989f801",
+      "string": "7434060000000001"
+    },
+    {
+      "bits": "c01733458cd20afa",
+      "string": "-5.80007"
+    },
+    {
+      "bits": "beced6475b71885e",
+      "string": "-0.00000367606"
+    },
+    {
+      "bits": "c04c9a64c2f837b5",
+      "string": "-57.2062"
+    },
+    {
+      "bits": "4045995810624dd3",
+      "string": "43.198"
+    },
+    {
+      "bits": "3b491ab82377ce32",
+      "string": "4.15317e-23"
+    },
+    {
+      "bits": "bd9cdb808e001f48",
+      "string": "-6.56142e-12"
+    },
+    {
+      "bits": "bf7404b49aa6dfd3",
+      "string": "-0.0048873"
+    },
+    {
+      "bits": "4295806a18b00000",
+      "string": "5910320000000"
+    },
+    {
+      "bits": "bf735d5cfd5c0bc5",
+      "string": "-0.00472771"
+    },
+    {
+      "bits": "40d5cd7333333334",
+      "string": "22325.800000000003"
+    },
+    {
+      "bits": "3df3af1b13c792e6",
+      "string": "2.8644e-10"
+    },
+    {
+      "bits": "44ac9e1de0b1b2e8",
+      "string": "6.757150000000001e+22"
+    },
+    {
+      "bits": "3ea967ff717b7496",
+      "string": "7.57165e-7"
+    },
+    {
+      "bits": "429de1adc1b40000",
+      "string": "8213780000000"
+    },
+    {
+      "bits": "430b9fd85d676fff",
+      "string": "971946999999999.9"
+    },
+    {
+      "bits": "c01a65f30e7ff585",
+      "string": "-6.599560000000001"
+    },
+    {
+      "bits": "bf6a556bc245e034",
+      "string": "-0.00321456"
+    },
+    {
+      "bits": "c2131a3417000000",
+      "string": "-20511000000"
+    },
+    {
+      "bits": "bfb959ff4fd6d7e9",
+      "string": "-0.0990295"
+    },
+    {
+      "bits": "c0ad3a47ae147ae1",
+      "string": "-3741.14"
+    },
+    {
+      "bits": "be404e93867393bd",
+      "string": "-7.59351e-9"
+    },
+    {
+      "bits": "c07f0789374bc6a8",
+      "string": "-496.471"
+    },
+    {
+      "bits": "c2d1639c7ef34000",
+      "string": "-76478100000000"
+    },
+    {
+      "bits": "3c8f700c7e90e952",
+      "string": "5.453569999999999e-17"
+    },
+    {
+      "bits": "4052d836113404ea",
+      "string": "75.3783"
+    },
+    {
+      "bits": "3d6b6be5563d7e92",
+      "string": "7.793649999999999e-13"
+    },
+    {
+      "bits": "3ea6d3542aaa2a4a",
+      "string": "6.80253e-7"
+    },
+    {
+      "bits": "3eff4a1d2f90bc50",
+      "string": "0.00002984"
+    },
+    {
+      "bits": "bcd6498825b137ac",
+      "string": "-1.2371899999999999e-15"
+    },
+    {
+      "bits": "42f6003b421e8000",
+      "string": "387044000000000"
+    },
+    {
+      "bits": "420236824b800000",
+      "string": "9777990000"
+    },
+    {
+      "bits": "42f7ffc6635d2000",
+      "string": "422197000000000"
+    },
+    {
+      "bits": "c2583dc844700000",
+      "string": "-416463000000"
+    },
+    {
+      "bits": "bd6bf20ede55e3b1",
+      "string": "-7.9426e-13"
+    },
+    {
+      "bits": "c2905284b7ca0000",
+      "string": "-4486650000000"
+    },
+    {
+      "bits": "c3027a90d2204000",
+      "string": "-650164000000000"
+    },
+    {
+      "bits": "c2cd8f8510ce8000",
+      "string": "-65004500000000"
+    },
+    {
+      "bits": "bdd6cb866fcc8784",
+      "string": "-8.292780000000001e-11"
+    },
+    {
+      "bits": "c39a6af963e79780",
+      "string": "-475902000000000000"
+    },
+    {
+      "bits": "3c2f77ca608dd54f",
+      "string": "8.529399999999999e-19"
+    },
+    {
+      "bits": "40b309a147ae147b",
+      "string": "4873.63"
+    },
+    {
+      "bits": "bed28e3bdc3df2c4",
+      "string": "-0.000004424"
+    }
+  ]
+}

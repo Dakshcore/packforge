@@ -1,0 +1,343 @@
+{
+  "cases": [
+    {
+      "args": "[\"d1\",\"p1\",\"STE\",{\"L\":90,\"W\":40,\"H\":150},\"SBS\",350]",
+      "created": "{\"id\":\"d1\",\"projectId\":\"p1\",\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"panels\":[],\"materials\":{\"substrate\":\"SBS\",\"gsm\":350},\"version\":1,\"versionHash\":\"758f7f0d\"}",
+      "chain": [
+        {
+          "name": "change gsm (packages/shared test)",
+          "sets": [
+            [
+              [
+                "materials",
+                "gsm"
+              ],
+              "400"
+            ]
+          ],
+          "document": "{\"id\":\"d1\",\"projectId\":\"p1\",\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"panels\":[],\"materials\":{\"substrate\":\"SBS\",\"gsm\":400},\"version\":2,\"versionHash\":\"311e319d\",\"parentVersionHash\":\"758f7f0d\"}"
+        },
+        {
+          "name": "save panels (POST /designs/:id/versions)",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ]
+          ],
+          "document": "{\"id\":\"d1\",\"projectId\":\"p1\",\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"SBS\",\"gsm\":400},\"version\":3,\"versionHash\":\"8d308e24\",\"parentVersionHash\":\"311e319d\"}"
+        },
+        {
+          "name": "save panels and params",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ],
+            [
+              [
+                "params"
+              ],
+              "{\"W\":41,\"L\":90.25,\"H\":150,\"7\":1}"
+            ]
+          ],
+          "document": "{\"id\":\"d1\",\"projectId\":\"p1\",\"templateCode\":\"STE\",\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"SBS\",\"gsm\":400},\"version\":4,\"versionHash\":\"8c476978\",\"parentVersionHash\":\"8d308e24\"}"
+        },
+        {
+          "name": "no change (reorder)",
+          "sets": [],
+          "document": "{\"id\":\"d1\",\"projectId\":\"p1\",\"templateCode\":\"STE\",\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"SBS\",\"gsm\":400},\"version\":5,\"versionHash\":\"fee9c4d3\",\"parentVersionHash\":\"8c476978\"}"
+        }
+      ],
+      "fromDatabase": [
+        {
+          "name": "change gsm (packages/shared test)",
+          "sets": [
+            [
+              [
+                "materials",
+                "gsm"
+              ],
+              "400"
+            ]
+          ],
+          "stored": "{\"id\":\"d1\",\"panels\":[],\"params\":{\"H\":150,\"L\":90,\"W\":40},\"version\":1,\"materials\":{\"gsm\":350,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"758f7f0d\",\"templateCode\":\"STE\"}",
+          "document": "{\"id\":\"d1\",\"panels\":[],\"params\":{\"H\":150,\"L\":90,\"W\":40},\"version\":2,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"10704e17\",\"templateCode\":\"STE\",\"parentVersionHash\":\"758f7f0d\"}"
+        },
+        {
+          "name": "save panels (POST /designs/:id/versions)",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ]
+          ],
+          "stored": "{\"id\":\"d1\",\"panels\":[],\"params\":{\"H\":150,\"L\":90,\"W\":40},\"version\":2,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"10704e17\",\"templateCode\":\"STE\",\"parentVersionHash\":\"758f7f0d\"}",
+          "document": "{\"id\":\"d1\",\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"params\":{\"H\":150,\"L\":90,\"W\":40},\"version\":3,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"c1d0baf0\",\"templateCode\":\"STE\",\"parentVersionHash\":\"10704e17\"}"
+        },
+        {
+          "name": "save panels and params",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ],
+            [
+              [
+                "params"
+              ],
+              "{\"W\":41,\"L\":90.25,\"H\":150,\"7\":1}"
+            ]
+          ],
+          "stored": "{\"id\":\"d1\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"H\":150,\"L\":90,\"W\":40},\"version\":3,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"c1d0baf0\",\"templateCode\":\"STE\",\"parentVersionHash\":\"10704e17\"}",
+          "document": "{\"id\":\"d1\",\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"version\":4,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"a38f322d\",\"templateCode\":\"STE\",\"parentVersionHash\":\"c1d0baf0\"}"
+        },
+        {
+          "name": "no change (reorder)",
+          "sets": [],
+          "stored": "{\"id\":\"d1\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":4,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"a38f322d\",\"templateCode\":\"STE\",\"parentVersionHash\":\"c1d0baf0\"}",
+          "document": "{\"id\":\"d1\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":5,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"46e95aba\",\"templateCode\":\"STE\",\"parentVersionHash\":\"a38f322d\"}"
+        }
+      ],
+      "reorder": {
+        "stored": "{\"id\":\"d1\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":5,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"46e95aba\",\"templateCode\":\"STE\",\"parentVersionHash\":\"a38f322d\"}",
+        "version": 9,
+        "document": "{\"id\":\"d1\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":9,\"materials\":{\"gsm\":400,\"substrate\":\"SBS\"},\"projectId\":\"p1\",\"versionHash\":\"d6f9df04\",\"templateCode\":\"STE\",\"parentVersionHash\":\"46e95aba\"}"
+      }
+    },
+    {
+      "args": "[\"cmi8k2w3e0000ab12x9y8z7wq\",\"cmi8k2w3e0001ab12x9y8z7wr\",\"MAILER\",{\"2\":1,\"10\":3,\"L\":90.5,\"W\":40,\"H\":150},\"Kraft 300\",300]",
+      "created": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"templateCode\":\"MAILER\",\"params\":{\"2\":1,\"10\":3,\"L\":90.5,\"W\":40,\"H\":150},\"panels\":[],\"materials\":{\"substrate\":\"Kraft 300\",\"gsm\":300},\"version\":1,\"versionHash\":\"e23b41e5\"}",
+      "chain": [
+        {
+          "name": "change gsm (packages/shared test)",
+          "sets": [
+            [
+              [
+                "materials",
+                "gsm"
+              ],
+              "400"
+            ]
+          ],
+          "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"templateCode\":\"MAILER\",\"params\":{\"2\":1,\"10\":3,\"L\":90.5,\"W\":40,\"H\":150},\"panels\":[],\"materials\":{\"substrate\":\"Kraft 300\",\"gsm\":400},\"version\":2,\"versionHash\":\"47ccaaea\",\"parentVersionHash\":\"e23b41e5\"}"
+        },
+        {
+          "name": "save panels (POST /designs/:id/versions)",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ]
+          ],
+          "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"templateCode\":\"MAILER\",\"params\":{\"2\":1,\"10\":3,\"L\":90.5,\"W\":40,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"Kraft 300\",\"gsm\":400},\"version\":3,\"versionHash\":\"a35f7e87\",\"parentVersionHash\":\"47ccaaea\"}"
+        },
+        {
+          "name": "save panels and params",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ],
+            [
+              [
+                "params"
+              ],
+              "{\"W\":41,\"L\":90.25,\"H\":150,\"7\":1}"
+            ]
+          ],
+          "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"templateCode\":\"MAILER\",\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"Kraft 300\",\"gsm\":400},\"version\":4,\"versionHash\":\"b3e268b3\",\"parentVersionHash\":\"a35f7e87\"}"
+        },
+        {
+          "name": "no change (reorder)",
+          "sets": [],
+          "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"templateCode\":\"MAILER\",\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"Kraft 300\",\"gsm\":400},\"version\":5,\"versionHash\":\"3aa089c7\",\"parentVersionHash\":\"b3e268b3\"}"
+        }
+      ],
+      "fromDatabase": [
+        {
+          "name": "change gsm (packages/shared test)",
+          "sets": [
+            [
+              [
+                "materials",
+                "gsm"
+              ],
+              "400"
+            ]
+          ],
+          "stored": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[],\"params\":{\"2\":1,\"H\":150,\"L\":90.5,\"W\":40,\"10\":3},\"version\":1,\"materials\":{\"gsm\":300,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"e23b41e5\",\"templateCode\":\"MAILER\"}",
+          "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[],\"params\":{\"2\":1,\"10\":3,\"H\":150,\"L\":90.5,\"W\":40},\"version\":2,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"f48613be\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"e23b41e5\"}"
+        },
+        {
+          "name": "save panels (POST /designs/:id/versions)",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ]
+          ],
+          "stored": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[],\"params\":{\"2\":1,\"H\":150,\"L\":90.5,\"W\":40,\"10\":3},\"version\":2,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"f48613be\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"e23b41e5\"}",
+          "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"params\":{\"2\":1,\"10\":3,\"H\":150,\"L\":90.5,\"W\":40},\"version\":3,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"3d2f624b\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"f48613be\"}"
+        },
+        {
+          "name": "save panels and params",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ],
+            [
+              [
+                "params"
+              ],
+              "{\"W\":41,\"L\":90.25,\"H\":150,\"7\":1}"
+            ]
+          ],
+          "stored": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"2\":1,\"H\":150,\"L\":90.5,\"W\":40,\"10\":3},\"version\":3,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"3d2f624b\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"f48613be\"}",
+          "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"version\":4,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"f4a66712\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"3d2f624b\"}"
+        },
+        {
+          "name": "no change (reorder)",
+          "sets": [],
+          "stored": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":4,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"f4a66712\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"3d2f624b\"}",
+          "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":5,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"de2866db\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"f4a66712\"}"
+        }
+      ],
+      "reorder": {
+        "stored": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":5,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"de2866db\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"f4a66712\"}",
+        "version": 9,
+        "document": "{\"id\":\"cmi8k2w3e0000ab12x9y8z7wq\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":9,\"materials\":{\"gsm\":400,\"substrate\":\"Kraft 300\"},\"projectId\":\"cmi8k2w3e0001ab12x9y8z7wr\",\"versionHash\":\"6a746a99\",\"templateCode\":\"MAILER\",\"parentVersionHash\":\"de2866db\"}"
+      }
+    },
+    {
+      "args": "[\"dé😀\",\"p\",\"STE\",{},\"SBS — café\",350.5]",
+      "created": "{\"id\":\"dé😀\",\"projectId\":\"p\",\"templateCode\":\"STE\",\"params\":{},\"panels\":[],\"materials\":{\"substrate\":\"SBS — café\",\"gsm\":350.5},\"version\":1,\"versionHash\":\"99a9286f\"}",
+      "chain": [
+        {
+          "name": "change gsm (packages/shared test)",
+          "sets": [
+            [
+              [
+                "materials",
+                "gsm"
+              ],
+              "400"
+            ]
+          ],
+          "document": "{\"id\":\"dé😀\",\"projectId\":\"p\",\"templateCode\":\"STE\",\"params\":{},\"panels\":[],\"materials\":{\"substrate\":\"SBS — café\",\"gsm\":400},\"version\":2,\"versionHash\":\"78c1aea5\",\"parentVersionHash\":\"99a9286f\"}"
+        },
+        {
+          "name": "save panels (POST /designs/:id/versions)",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ]
+          ],
+          "document": "{\"id\":\"dé😀\",\"projectId\":\"p\",\"templateCode\":\"STE\",\"params\":{},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"SBS — café\",\"gsm\":400},\"version\":3,\"versionHash\":\"84ec6861\",\"parentVersionHash\":\"78c1aea5\"}"
+        },
+        {
+          "name": "save panels and params",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ],
+            [
+              [
+                "params"
+              ],
+              "{\"W\":41,\"L\":90.25,\"H\":150,\"7\":1}"
+            ]
+          ],
+          "document": "{\"id\":\"dé😀\",\"projectId\":\"p\",\"templateCode\":\"STE\",\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"SBS — café\",\"gsm\":400},\"version\":4,\"versionHash\":\"3d2086bc\",\"parentVersionHash\":\"84ec6861\"}"
+        },
+        {
+          "name": "no change (reorder)",
+          "sets": [],
+          "document": "{\"id\":\"dé😀\",\"projectId\":\"p\",\"templateCode\":\"STE\",\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"materials\":{\"substrate\":\"SBS — café\",\"gsm\":400},\"version\":5,\"versionHash\":\"ea2c1824\",\"parentVersionHash\":\"3d2086bc\"}"
+        }
+      ],
+      "fromDatabase": [
+        {
+          "name": "change gsm (packages/shared test)",
+          "sets": [
+            [
+              [
+                "materials",
+                "gsm"
+              ],
+              "400"
+            ]
+          ],
+          "stored": "{\"id\":\"dé😀\",\"panels\":[],\"params\":{},\"version\":1,\"materials\":{\"gsm\":350.5,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"99a9286f\",\"templateCode\":\"STE\"}",
+          "document": "{\"id\":\"dé😀\",\"panels\":[],\"params\":{},\"version\":2,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"613cecb5\",\"templateCode\":\"STE\",\"parentVersionHash\":\"99a9286f\"}"
+        },
+        {
+          "name": "save panels (POST /designs/:id/versions)",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ]
+          ],
+          "stored": "{\"id\":\"dé😀\",\"panels\":[],\"params\":{},\"version\":2,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"613cecb5\",\"templateCode\":\"STE\",\"parentVersionHash\":\"99a9286f\"}",
+          "document": "{\"id\":\"dé😀\",\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"params\":{},\"version\":3,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"16ccff7a\",\"templateCode\":\"STE\",\"parentVersionHash\":\"613cecb5\"}"
+        },
+        {
+          "name": "save panels and params",
+          "sets": [
+            [
+              [
+                "panels"
+              ],
+              "[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}]"
+            ],
+            [
+              [
+                "params"
+              ],
+              "{\"W\":41,\"L\":90.25,\"H\":150,\"7\":1}"
+            ]
+          ],
+          "stored": "{\"id\":\"dé😀\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{},\"version\":3,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"16ccff7a\",\"templateCode\":\"STE\",\"parentVersionHash\":\"613cecb5\"}",
+          "document": "{\"id\":\"dé😀\",\"panels\":[{\"panelId\":\"front\",\"graphics\":[{\"id\":\"g1\",\"kind\":\"svg\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"source\":\"ai\"},{\"id\":\"g2\",\"kind\":\"barcode\",\"svg\":\"<svg/>\",\"source\":\"engine\",\"digits\":\"8901234567890\"}],\"texts\":[{\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"x\":12.5,\"y\":30,\"fontSizeMm\":6,\"fontFamily\":\"Inter\",\"anchor\":\"start\",\"color\":\"#000\"}],\"finishes\":[]}],\"params\":{\"7\":1,\"W\":41,\"L\":90.25,\"H\":150},\"version\":4,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"7f116b74\",\"templateCode\":\"STE\",\"parentVersionHash\":\"16ccff7a\"}"
+        },
+        {
+          "name": "no change (reorder)",
+          "sets": [],
+          "stored": "{\"id\":\"dé😀\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":4,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"7f116b74\",\"templateCode\":\"STE\",\"parentVersionHash\":\"16ccff7a\"}",
+          "document": "{\"id\":\"dé😀\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":5,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"6fc199a4\",\"templateCode\":\"STE\",\"parentVersionHash\":\"7f116b74\"}"
+        }
+      ],
+      "reorder": {
+        "stored": "{\"id\":\"dé😀\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":5,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"6fc199a4\",\"templateCode\":\"STE\",\"parentVersionHash\":\"7f116b74\"}",
+        "version": 9,
+        "document": "{\"id\":\"dé😀\",\"panels\":[{\"texts\":[{\"x\":12.5,\"y\":30,\"id\":\"t1\",\"role\":\"product-name\",\"text\":\"Chai 😀 \\\"Masala\\\"\",\"color\":\"#000\",\"anchor\":\"start\",\"fontFamily\":\"Inter\",\"fontSizeMm\":6}],\"panelId\":\"front\",\"finishes\":[],\"graphics\":[{\"id\":\"g1\",\"svg\":\"<svg viewBox=\\\"0 0 10 10\\\">\\n<path d=\\\"M0 0h10\\\"/></svg>\",\"kind\":\"svg\",\"source\":\"ai\"},{\"id\":\"g2\",\"svg\":\"<svg/>\",\"kind\":\"barcode\",\"digits\":\"8901234567890\",\"source\":\"engine\"}]}],\"params\":{\"7\":1,\"H\":150,\"L\":90.25,\"W\":41},\"version\":9,\"materials\":{\"gsm\":400,\"substrate\":\"SBS — café\"},\"projectId\":\"p\",\"versionHash\":\"3725de1b\",\"templateCode\":\"STE\",\"parentVersionHash\":\"6fc199a4\"}"
+      }
+    }
+  ]
+}

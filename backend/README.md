@@ -59,9 +59,12 @@ CI runs both commands against Postgres 16 (`.github/workflows/ci.yml`, job `back
 | `app/schema.py` | `ApiModel` (camelCase JSON) and `Timestamp` (JS date format) |
 | `app/routers/` | one module per TS controller |
 | `app/domain/` | business rules ported from `packages/*` (no database, no HTTP) |
+| `app/domain/shared/` | design documents, the version hash, barcode maths, brief schema; `js.py` copies JavaScript behaviour |
 | `app/db/` | connection pool, sessions, the 18 table models, ids |
 | `app/db/migrations/` | Alembic: one revision per Prisma migration, running Prisma's own SQL (`prisma_sql/`) |
 | `app/jobs/` | background jobs (prompt 10) |
 | `app/services/` | Clerk, Stripe, Razorpay, S3, prepress clients |
 | `app/engine/` | interface to the dieline/rendering engine (prompt 5) |
 | `tests/` | pytest suite |
+| `tests/fixtures/` | expected results recorded from the TS code |
+| `tools/` | scripts that record those fixtures (`node tools/dump_shared_fixtures.mjs`) |

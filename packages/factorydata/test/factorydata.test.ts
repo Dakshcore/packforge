@@ -1,0 +1,5 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { INDIA_FACTORIES, INTERNATIONAL_FACTORIES, qualityScore, searchFactories } from "../src/index.ts";
+test("registry: every factory has contact, coords, source tag", () => { for (const f of [...INDIA_FACTORIES, ...INTERNATIONAL_FACTORIES]) { assert.ok(f.contactEmail.length > 3 && f.lat !== 0 && f.source.length > 0, f.id); } });
+test("quality: certified+AQL factory outscores uncertified", () => { const good = INDIA_FACTORIES.find(f => f.id === "in-tup-001")!; const weak = INDIA_FACTORIES.find(f => f.id === "in-pan-001")!; assert.ok(qualityScore(good) > qualityScore(weak)); });
+test("search: category filter + quality sort + reasons", () => { const r = searchFactories([...INDIA_FACTORIES, ...INTERNATIONAL_FACTORIES], { category: "tee", sortBy: "quality" }); assert.ok(r.length >= 3); assert.ok(r[0]!.quality >= r[1]!.quality); assert.ok(r[0]!.matchReasons.length > 0); });
+test("search: MOQ ceiling excludes big factories", () => { const r = searchFactories(INDIA_FACTORIES, { maxMoq: 300 }); assert.ok(r.every(x => x.factory.moq <= 300)); });

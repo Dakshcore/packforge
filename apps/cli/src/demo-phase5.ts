@@ -1,0 +1,27 @@
+// Phase 5 acceptance demo: color loop -> reorder -> collab -> billing -> funnel.
+import { applyFeedback, correctedRender, reorderFromSnapshot, postComment, recordApproval, latestDecision, grantCredits, spendCredits, balanceOf, commissionInr, conversionRates, PLANS } from "@packforge/collab";
+import { createDesignDocument, bumpVersion } from "@packforge/shared";
+console.log("== Color feedback loop ==");
+let cal = { brightness: 0, saturation: 0 };
+cal = applyFeedback(cal, { orderId: "po-1", designVersionHash: "snap1", observedBrightnessDelta: 0.15, observedSaturationDelta: -0.05, note: "print slightly darker greens" });
+console.log("  calibration:", JSON.stringify(cal), "-> next renders for this factory are corrected");
+console.log("  sample px [120,180,90] ->", correctedRender([120, 180, 90], cal));
+console.log("== Version lock & reorder ==");
+const v1 = createDesignDocument("doc", "proj", "STE", { L: 90, W: 40, H: 150 }, "SBS", 350);
+const v3 = bumpVersion(bumpVersion(v1, () => {}), (d) => { d.materials.gsm = 400; });
+const reordered = reorderFromSnapshot(v1, { pinnedVersionHash: v1.versionHash, qty: 10000 });
+console.log("  reordered from v1 pin", v1.versionHash, "-> new head v" + reordered.version);
+console.log("== Collaboration ==");
+const c = postComment({ id: "c1", designVersionHash: v3.versionHash, authorId: "founder", body: "Gold foil too strong @designer", anchor: { kind: "point3d", point3d: [10, 20, 5] }, createdAtIso: new Date().toISOString() });
+console.log("  comment mentions:", c.mentions.join(","));
+let trail: Parameters<typeof recordApproval>[0] = [];
+trail = recordApproval(trail, { decision: "approved", designVersionHash: v3.versionHash, actorId: "owner", actorRole: "Owner", atIso: new Date().toISOString() });
+console.log("  approval:", latestDecision(trail, v3.versionHash));
+console.log("== Billing ==");
+let led: ReturnType<typeof grantCredits> = [];
+led = grantCredits(led, "org", "subscription_grant", PLANS.PRO.monthlyCredits, "e1");
+led = spendCredits(led, "org", "generation", "job-a", "e2");
+led = spendCredits(led, "org", "export", "job-b", "e3");
+console.log("  balance after gen+export:", balanceOf(led, "org"), "credits");
+console.log("  commission on Rs.14.5 x 5000 @5%:", "Rs." + commissionInr(14.5, 5000));
+console.log("== Funnel ==", JSON.stringify(conversionRates({ projects: 120, designs: 96, exports: 51, rfqs: 30, quotes: 22, orders: 9 })));

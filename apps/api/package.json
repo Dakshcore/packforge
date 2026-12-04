@@ -1,0 +1,38 @@
+{
+  "name": "@packforge/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "dev": "pnpm build && node dist/main.js",
+    "db:migrate": "prisma migrate deploy",
+    "test": "pnpm build && node --test test/e2e.test.mjs"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.35.1",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@packforge/ai": "workspace:*",
+    "@packforge/collab": "workspace:*",
+    "@packforge/cost": "workspace:*",
+    "@packforge/dielines": "workspace:*",
+    "@packforge/layout": "workspace:*",
+    "@packforge/marketplace": "workspace:*",
+    "@packforge/preflight": "workspace:*",
+    "@packforge/rules": "workspace:*",
+    "@packforge/shared": "workspace:*",
+    "@prisma/client": "^6.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "prisma": "^6.0.0",
+    "typescript": "^5.9.0"
+  }
+}

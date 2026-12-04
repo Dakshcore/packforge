@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.next/
+.turbo/
+out/
+*.exe
+*.pdb
+.env
+.env.*
+!.env.example
+coverage/
+test-results/
+playwright-report/

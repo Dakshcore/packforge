@@ -1,0 +1,14 @@
+# Local development database for apps/api. Matches DATABASE_URL in .env.example.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: packforge
+      POSTGRES_PASSWORD: packforge
+      POSTGRES_DB: packforge
+    ports:
+      - "5432:5432"
+    volumes:
+      - packforge-pg:/var/lib/postgresql/data
+volumes:
+  packforge-pg:

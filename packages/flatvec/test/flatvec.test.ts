@@ -1,0 +1,9 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { planBook, spineWidthMm, tileBanner, planRoll } from "../src/index.ts";
+const book = { pageCount: 24, trimWidthMm: 148, trimHeightMm: 210, binding: "saddle-stitch" as const, paperGsmInner: 120, paperGsmCover: 250, caliperUmPerGsm: 1.1 };
+test("saddle-stitch: 20 inner pages = 5 sheets, 4 pages per sheet, correct pairing", () => { const p = planBook(book); assert.equal(p.valid, true, p.issues.join("; ")); assert.equal(p.innerSheets, 5); assert.equal(p.imposition.length, 5); assert.equal(p.imposition[0]!.frontPages[0], 20); assert.equal(p.imposition[0]!.frontPages[1], 2); });
+test("spine math: 10 inner sheets x 120gsm x 1.1 + cover", () => { const sw = spineWidthMm(book); const expect = ((10 * 2 * 120 * 1.1) + (2 * 250 * 1.1)) / 1000; assert.ok(Math.abs(sw - expect) < 0.01, sw + " vs " + expect); });
+test("negative: saddle-stitch with non-multiple-of-4 invalid", () => { const p = planBook({ ...book, pageCount: 22 }); assert.equal(p.valid, false); assert.ok(p.issues[0]!.includes("divisible by 4")); });
+test("banner tiling: 6m on 1220mm media = 5 tiles, overlap honored", () => { const t = tileBanner(6000, 500, 1220, 10); assert.equal(t.columns, 5); assert.ok(t.tiles.every(x => x.wMm <= 1220)); for (let i = 1; i < t.tiles.length; i++) assert.equal(t.tiles[i - 1]!.xMm + t.tiles[i - 1]!.wMm - t.tiles[i]!.xMm, 10); const last = t.tiles[t.tiles.length - 1]!; assert.equal(last.xMm + last.wMm, 6000); assert.ok(t.totalTileAreaM2 > 3 && t.totalTileAreaM2 < 3.2); });
+test("roll labels: 50mm labels on 300mm web = 5 across, waste sane", () => { const r = planRoll({ labelWmm: 50, labelHmm: 80, gapMm: 4, webWidthMm: 300 }); assert.equal(r.across, 5); assert.ok(r.labelsPerMeter > 50 && r.labelsPerMeter < 70); assert.equal(r.wastePct, 11.3); /* (300 - (5*54 - 4)) / 300 */ });

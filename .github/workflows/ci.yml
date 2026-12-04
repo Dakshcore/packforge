@@ -1,0 +1,33 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request: {}
+jobs:
+  core:
+    name: core (shared + dielines, zero-dep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test --experimental-strip-types "packages/shared/test/*.test.ts" "packages/dielines/test/*.test.ts"
+      - run: node --experimental-strip-types apps/cli/src/demo-phase1.ts
+  oracle:
+    name: fixture oracle (independent C# implementation)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File tools/fixture-oracle/build.ps1
+      - run: powershell -ExecutionPolicy Bypass -File tools/fixture-oracle/run.ps1 -Check
+  web-api-build:
+    name: web + api typecheck (requires install)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.12.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install
+      - run: pnpm --filter @packforge/api exec prisma generate
+      - run: pnpm -r --filter "./apps/**" exec tsc --noEmit

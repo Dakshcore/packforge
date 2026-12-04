@@ -1,0 +1,42 @@
+/* Shared styles for the API-backed screens. Older demo pages use inline styles. */
+:root { --ink: #1c1f23; --muted: #667080; --line: #dfe3e8; --bg: #f6f7f9; --accent: #1f5fbf; --ok: #1a7f4b; --warn: #a05a00; --bad: #b3261e; }
+.shell { min-height: 100vh; background: var(--bg); color: var(--ink); }
+.shell-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.shell-bar a { color: var(--ink); text-decoration: none; font-size: 14px; }
+.shell-bar a.on { color: var(--accent); font-weight: 600; }
+.shell-bar .brand { font-weight: 700; font-size: 16px; }
+.shell-id { margin-left: auto; display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.shell-id input, .shell-id select { width: 110px; padding: 3px 6px; font-size: 12px; }
+.shell-main { max-width: 1040px; margin: 0 auto; padding: 24px; }
+.shell-main h1 { margin: 0 0 4px; font-size: 24px; }
+.shell-main h2 { margin: 0 0 12px; font-size: 16px; }
+.sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.field input, .field select, .field textarea { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; color: var(--ink); min-width: 140px; }
+.btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); text-decoration: none; display: inline-block; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:focus-visible, .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.t th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.t td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #eceff3; color: var(--muted); white-space: nowrap; }
+.badge.ok { background: #e2f3ea; color: var(--ok); }
+.badge.warn { background: #fbefdc; color: var(--warn); }
+.badge.bad { background: #fbe4e2; color: var(--bad); }
+.note { font-size: 13px; color: var(--muted); }
+.err { background: #fbe4e2; color: var(--bad); border-radius: 6px; padding: 8px 12px; font-size: 14px; margin-bottom: 12px; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.modal-back { position: fixed; inset: 0; background: rgba(20, 24, 30, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.modal { background: #fff; border-radius: 10px; padding: 20px; width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; }
+.gate { display: flex; gap: 8px; align-items: baseline; font-size: 14px; margin: 6px 0; }
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.kind { border: 1px solid var(--line); border-radius: 6px; padding: 10px; text-align: left; background: #fff; cursor: pointer; font: inherit; }
+.kind.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.kind:disabled { cursor: not-allowed; background: var(--bg); color: var(--muted); }
+.kind small { display: block; color: var(--muted); margin-top: 2px; }

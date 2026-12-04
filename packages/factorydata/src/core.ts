@@ -1,0 +1,3 @@
+// Factory intelligence: verified registry data, quality scoring, compliant sourcing.
+export interface Certification { code: string; registry: string; verified: boolean; expiresYear: number }
+export interface FactoryRecord { id: string; legalName: string; country: string; city: string; lat: number; lng: number; categories: string[]; processes: string[]; certifications: Certification[]; moq: number; leadTimeDays: number; capacityPerMonth: number; employees: number; contactEmail: string; contactPhone: string; website: string; source: "gov-registry" | "self-onboard" | "partner-api"; aqlProcess: boolean; auditRecencyYears: number }

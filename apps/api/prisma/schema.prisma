@@ -1,0 +1,262 @@
+// PackForge API persistence. Domain rules live in packages/*; this schema only
+// stores their inputs and outputs. Design history and the ledger are append-only.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Org {
+  id        String   @id
+  name      String
+  planCode  String   @default("FREE")
+  createdAt DateTime @default(now())
+  users     User[]
+  projects  Project[]
+}
+
+model User {
+  id        String   @id
+  orgId     String
+  role      String   @default("Owner") // Owner | Editor | Viewer
+  createdAt DateTime @default(now())
+  org       Org      @relation(fields: [orgId], references: [id])
+
+  @@index([orgId])
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  orgId     String
+  name      String
+  brief     Json?
+  createdAt DateTime @default(now())
+  org       Org      @relation(fields: [orgId], references: [id])
+  designs   Design[]
+
+  @@index([orgId])
+}
+
+model Design {
+  id              String          @id @default(cuid())
+  projectId       String
+  orgId           String
+  templateCode    String
+  headVersion     Int
+  headVersionHash String
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  project         Project         @relation(fields: [projectId], references: [id])
+  versions        DesignVersion[]
+
+  @@index([orgId])
+  @@index([projectId])
+}
+
+// Law #7: rows are only ever inserted. `doc` is the full DesignDocument.
+model DesignVersion {
+  id                String   @id @default(cuid())
+  designId          String
+  version           Int
+  versionHash       String
+  parentVersionHash String?
+  doc               Json
+  createdById       String
+  createdAt         DateTime @default(now())
+  design            Design   @relation(fields: [designId], references: [id])
+
+  @@unique([designId, version])
+  @@unique([designId, versionHash])
+}
+
+model ComplianceReport {
+  id                String    @id @default(cuid())
+  designId          String
+  orgId             String
+  designVersionHash String
+  rulesetVersion    String
+  report            Json
+  approvedByUserId  String?
+  approvedAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  @@index([designId, designVersionHash])
+}
+
+model PreflightReport {
+  id                String   @id @default(cuid())
+  designId          String
+  orgId             String
+  designVersionHash String
+  overallPass       Boolean
+  report            Json
+  createdAt         DateTime @default(now())
+
+  @@index([designId, designVersionHash])
+}
+
+model Export {
+  id                String   @id @default(cuid())
+  designId          String
+  orgId             String
+  designVersionHash String
+  kind              String
+  watermarked       Boolean
+  contentHash       String
+  createdById       String
+  createdAt         DateTime @default(now())
+
+  @@index([orgId])
+}
+
+model Factory {
+  id                String    @id @default(cuid())
+  orgId             String
+  legalName         String
+  gstin             String    @unique
+  udyamReg          String
+  lat               Float
+  lng               Float
+  city              String
+  state             String
+  processes         String[]
+  substrates        String[]
+  maxSheetW         Float
+  maxSheetH         Float
+  minQty            Int
+  certifications    String[]
+  finishes          String[]
+  leadTimeDays      Int
+  rating            Float     @default(0)
+  capacityPerMonth  Int
+  dielineFamilies   String[]
+  onboardingSource  String
+  status            String    @default("pending")
+  description       String?
+  registryLookup    Json?
+  verifiedByAdminId String?
+  verifiedAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  @@index([status])
+}
+
+model Rfq {
+  id                 String   @id @default(cuid())
+  orgId              String
+  designId           String
+  designVersionHash  String
+  qty                Int
+  targetUnitPriceInr Float?
+  deadlineIso        String
+  questions          String[]
+  invitedFactoryIds  String[]
+  status             String   @default("draft")
+  createdAt          DateTime @default(now())
+  quotes             Quote[]
+
+  @@index([orgId])
+}
+
+model Quote {
+  id            String   @id @default(cuid())
+  rfqId         String
+  factoryId     String
+  unitPriceInr  Float
+  toolingCostInr Float
+  leadTimeDays  Int
+  sampleCostInr Float
+  terms         String
+  status        String
+  createdAt     DateTime @default(now())
+  rfq           Rfq      @relation(fields: [rfqId], references: [id])
+
+  @@unique([rfqId, factoryId])
+}
+
+model SampleOrder {
+  id           String   @id @default(cuid())
+  quoteId      String   @unique
+  address      String
+  trackingCode String?
+  status       String
+  createdAt    DateTime @default(now())
+}
+
+model ProductionOrder {
+  id                  String   @id @default(cuid())
+  quoteId             String   @unique
+  orgId               String
+  factoryId           String
+  designVersionHash   String
+  qty                 Int
+  escrowStatus        String
+  milestonesCompleted String[]
+  commissionInr       Float
+  createdAt           DateTime @default(now())
+
+  @@index([orgId])
+  @@index([factoryId])
+}
+
+model Comment {
+  id                String   @id @default(cuid())
+  designId          String
+  orgId             String
+  designVersionHash String
+  authorId          String
+  body              String
+  mentions          String[]
+  anchor            Json
+  status            String
+  createdAt         DateTime @default(now())
+
+  @@index([designId])
+}
+
+// Append-only approval trail (D41).
+model ApprovalEvent {
+  seq               Int      @id @default(autoincrement())
+  designId          String
+  orgId             String
+  decision          String
+  designVersionHash String
+  actorId           String
+  actorRole         String
+  note              String?
+  at                DateTime @default(now())
+
+  @@index([designId])
+}
+
+// Double-entry credit ledger (D42). Balance is the last row's balanceAfter.
+model LedgerEntry {
+  seq          Int      @id @default(autoincrement())
+  id           String   @unique @default(cuid())
+  orgId        String
+  reason       String
+  debit        Int
+  credit       Int
+  balanceAfter Int
+  refId        String?
+  createdAt    DateTime @default(now())
+
+  @@index([orgId, seq])
+}
+
+model AuditEvent {
+  seq        Int      @id @default(autoincrement())
+  orgId      String
+  actorId    String
+  action     String
+  entityType String
+  entityId   String
+  data       Json?
+  createdAt  DateTime @default(now())
+
+  @@index([orgId, seq])
+}

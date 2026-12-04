@@ -1,0 +1,1232 @@
+{
+  "conversionRates": [
+    {
+      "counts": "{\"projects\":100,\"designs\":80,\"exports\":40,\"rfqs\":20,\"quotes\":12,\"orders\":6}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":80},{\"stage\":\"design->export\",\"pct\":50},{\"stage\":\"export->rfq\",\"pct\":50},{\"stage\":\"rfq->quote\",\"pct\":60},{\"stage\":\"quote->order\",\"pct\":50}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":0,\"rfqs\":0,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":5,\"exports\":3,\"rfqs\":0,\"quotes\":2,\"orders\":1}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":60},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":50}]"
+    },
+    {
+      "counts": "{\"projects\":1,\"designs\":3,\"exports\":7,\"rfqs\":1,\"quotes\":4,\"orders\":1}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":300},{\"stage\":\"design->export\",\"pct\":233.3},{\"stage\":\"export->rfq\",\"pct\":14.3},{\"stage\":\"rfq->quote\",\"pct\":400},{\"stage\":\"quote->order\",\"pct\":25}]"
+    },
+    {
+      "counts": "{\"projects\":16,\"designs\":1,\"exports\":8,\"rfqs\":1,\"quotes\":3,\"orders\":2}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":6.3},{\"stage\":\"design->export\",\"pct\":800},{\"stage\":\"export->rfq\",\"pct\":12.5},{\"stage\":\"rfq->quote\",\"pct\":300},{\"stage\":\"quote->order\",\"pct\":66.7}]"
+    },
+    {
+      "counts": "{\"projects\":200,\"designs\":1,\"exports\":2000,\"rfqs\":1,\"quotes\":40,\"orders\":1}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0.5},{\"stage\":\"design->export\",\"pct\":200000},{\"stage\":\"export->rfq\",\"pct\":0.1},{\"stage\":\"rfq->quote\",\"pct\":4000},{\"stage\":\"quote->order\",\"pct\":2.5}]"
+    },
+    {
+      "counts": "{\"projects\":3,\"designs\":2,\"exports\":3,\"rfqs\":1,\"quotes\":7,\"orders\":6}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":66.7},{\"stage\":\"design->export\",\"pct\":150},{\"stage\":\"export->rfq\",\"pct\":33.3},{\"stage\":\"rfq->quote\",\"pct\":700},{\"stage\":\"quote->order\",\"pct\":85.7}]"
+    },
+    {
+      "counts": "{\"projects\":71,\"designs\":669,\"exports\":0,\"rfqs\":465,\"quotes\":363,\"orders\":786}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":942.3},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":78.1},{\"stage\":\"quote->order\",\"pct\":216.5}]"
+    },
+    {
+      "counts": "{\"projects\":145,\"designs\":0,\"exports\":699,\"rfqs\":0,\"quotes\":935,\"orders\":814}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":87.1}]"
+    },
+    {
+      "counts": "{\"projects\":921,\"designs\":835,\"exports\":387,\"rfqs\":460,\"quotes\":669,\"orders\":852}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":90.7},{\"stage\":\"design->export\",\"pct\":46.3},{\"stage\":\"export->rfq\",\"pct\":118.9},{\"stage\":\"rfq->quote\",\"pct\":145.4},{\"stage\":\"quote->order\",\"pct\":127.4}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":834,\"exports\":0,\"rfqs\":774,\"quotes\":206,\"orders\":329}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":26.6},{\"stage\":\"quote->order\",\"pct\":159.7}]"
+    },
+    {
+      "counts": "{\"projects\":127,\"designs\":34,\"exports\":272,\"rfqs\":0,\"quotes\":951,\"orders\":803}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":26.8},{\"stage\":\"design->export\",\"pct\":800},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":84.4}]"
+    },
+    {
+      "counts": "{\"projects\":689,\"designs\":697,\"exports\":437,\"rfqs\":0,\"quotes\":684,\"orders\":631}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":101.2},{\"stage\":\"design->export\",\"pct\":62.7},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":92.3}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":226,\"exports\":914,\"rfqs\":351,\"quotes\":357,\"orders\":367}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":404.4},{\"stage\":\"export->rfq\",\"pct\":38.4},{\"stage\":\"rfq->quote\",\"pct\":101.7},{\"stage\":\"quote->order\",\"pct\":102.8}]"
+    },
+    {
+      "counts": "{\"projects\":885,\"designs\":323,\"exports\":0,\"rfqs\":0,\"quotes\":26,\"orders\":246}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":36.5},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":946.2}]"
+    },
+    {
+      "counts": "{\"projects\":726,\"designs\":566,\"exports\":0,\"rfqs\":911,\"quotes\":0,\"orders\":557}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":78},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":909,\"designs\":0,\"exports\":727,\"rfqs\":0,\"quotes\":372,\"orders\":12}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":3.2}]"
+    },
+    {
+      "counts": "{\"projects\":131,\"designs\":552,\"exports\":68,\"rfqs\":345,\"quotes\":687,\"orders\":966}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":421.4},{\"stage\":\"design->export\",\"pct\":12.3},{\"stage\":\"export->rfq\",\"pct\":507.4},{\"stage\":\"rfq->quote\",\"pct\":199.1},{\"stage\":\"quote->order\",\"pct\":140.6}]"
+    },
+    {
+      "counts": "{\"projects\":241,\"designs\":463,\"exports\":721,\"rfqs\":55,\"quotes\":372,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":192.1},{\"stage\":\"design->export\",\"pct\":155.7},{\"stage\":\"export->rfq\",\"pct\":7.6},{\"stage\":\"rfq->quote\",\"pct\":676.4},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":815,\"rfqs\":0,\"quotes\":0,\"orders\":192}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":680,\"rfqs\":304,\"quotes\":381,\"orders\":696}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":44.7},{\"stage\":\"rfq->quote\",\"pct\":125.3},{\"stage\":\"quote->order\",\"pct\":182.7}]"
+    },
+    {
+      "counts": "{\"projects\":323,\"designs\":30,\"exports\":0,\"rfqs\":61,\"quotes\":799,\"orders\":81}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":9.3},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":1309.8},{\"stage\":\"quote->order\",\"pct\":10.1}]"
+    },
+    {
+      "counts": "{\"projects\":326,\"designs\":869,\"exports\":146,\"rfqs\":0,\"quotes\":133,\"orders\":111}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":266.6},{\"stage\":\"design->export\",\"pct\":16.8},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":83.5}]"
+    },
+    {
+      "counts": "{\"projects\":152,\"designs\":153,\"exports\":543,\"rfqs\":942,\"quotes\":513,\"orders\":317}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":100.7},{\"stage\":\"design->export\",\"pct\":354.9},{\"stage\":\"export->rfq\",\"pct\":173.5},{\"stage\":\"rfq->quote\",\"pct\":54.5},{\"stage\":\"quote->order\",\"pct\":61.8}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":311,\"exports\":352,\"rfqs\":256,\"quotes\":407,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":113.2},{\"stage\":\"export->rfq\",\"pct\":72.7},{\"stage\":\"rfq->quote\",\"pct\":159},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":200,\"designs\":73,\"exports\":810,\"rfqs\":0,\"quotes\":240,\"orders\":439}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":36.5},{\"stage\":\"design->export\",\"pct\":1109.6},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":182.9}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":319,\"rfqs\":859,\"quotes\":318,\"orders\":593}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":269.3},{\"stage\":\"rfq->quote\",\"pct\":37},{\"stage\":\"quote->order\",\"pct\":186.5}]"
+    },
+    {
+      "counts": "{\"projects\":20,\"designs\":682,\"exports\":336,\"rfqs\":0,\"quotes\":944,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":3410},{\"stage\":\"design->export\",\"pct\":49.3},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":115,\"exports\":621,\"rfqs\":0,\"quotes\":410,\"orders\":474}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":540},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":115.6}]"
+    },
+    {
+      "counts": "{\"projects\":243,\"designs\":984,\"exports\":535,\"rfqs\":0,\"quotes\":509,\"orders\":373}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":404.9},{\"stage\":\"design->export\",\"pct\":54.4},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":73.3}]"
+    },
+    {
+      "counts": "{\"projects\":533,\"designs\":826,\"exports\":663,\"rfqs\":586,\"quotes\":914,\"orders\":984}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":155},{\"stage\":\"design->export\",\"pct\":80.3},{\"stage\":\"export->rfq\",\"pct\":88.4},{\"stage\":\"rfq->quote\",\"pct\":156},{\"stage\":\"quote->order\",\"pct\":107.7}]"
+    },
+    {
+      "counts": "{\"projects\":47,\"designs\":759,\"exports\":411,\"rfqs\":694,\"quotes\":0,\"orders\":357}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":1614.9},{\"stage\":\"design->export\",\"pct\":54.2},{\"stage\":\"export->rfq\",\"pct\":168.9},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":280,\"rfqs\":704,\"quotes\":746,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":251.4},{\"stage\":\"rfq->quote\",\"pct\":106},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":579,\"designs\":553,\"exports\":681,\"rfqs\":155,\"quotes\":852,\"orders\":835}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":95.5},{\"stage\":\"design->export\",\"pct\":123.1},{\"stage\":\"export->rfq\",\"pct\":22.8},{\"stage\":\"rfq->quote\",\"pct\":549.7},{\"stage\":\"quote->order\",\"pct\":98}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":857,\"exports\":549,\"rfqs\":537,\"quotes\":963,\"orders\":671}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":64.1},{\"stage\":\"export->rfq\",\"pct\":97.8},{\"stage\":\"rfq->quote\",\"pct\":179.3},{\"stage\":\"quote->order\",\"pct\":69.7}]"
+    },
+    {
+      "counts": "{\"projects\":383,\"designs\":901,\"exports\":956,\"rfqs\":0,\"quotes\":912,\"orders\":944}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":235.2},{\"stage\":\"design->export\",\"pct\":106.1},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":103.5}]"
+    },
+    {
+      "counts": "{\"projects\":108,\"designs\":248,\"exports\":724,\"rfqs\":0,\"quotes\":338,\"orders\":905}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":229.6},{\"stage\":\"design->export\",\"pct\":291.9},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":267.8}]"
+    },
+    {
+      "counts": "{\"projects\":639,\"designs\":0,\"exports\":865,\"rfqs\":67,\"quotes\":852,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":7.7},{\"stage\":\"rfq->quote\",\"pct\":1271.6},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":997,\"designs\":0,\"exports\":562,\"rfqs\":670,\"quotes\":0,\"orders\":14}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":119.2},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":53,\"designs\":737,\"exports\":87,\"rfqs\":0,\"quotes\":765,\"orders\":648}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":1390.6},{\"stage\":\"design->export\",\"pct\":11.8},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":84.7}]"
+    },
+    {
+      "counts": "{\"projects\":375,\"designs\":910,\"exports\":800,\"rfqs\":529,\"quotes\":485,\"orders\":247}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":242.7},{\"stage\":\"design->export\",\"pct\":87.9},{\"stage\":\"export->rfq\",\"pct\":66.1},{\"stage\":\"rfq->quote\",\"pct\":91.7},{\"stage\":\"quote->order\",\"pct\":50.9}]"
+    },
+    {
+      "counts": "{\"projects\":351,\"designs\":0,\"exports\":429,\"rfqs\":405,\"quotes\":445,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":94.4},{\"stage\":\"rfq->quote\",\"pct\":109.9},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":858,\"designs\":0,\"exports\":621,\"rfqs\":386,\"quotes\":558,\"orders\":86}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":62.2},{\"stage\":\"rfq->quote\",\"pct\":144.6},{\"stage\":\"quote->order\",\"pct\":15.4}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":618,\"exports\":778,\"rfqs\":0,\"quotes\":855,\"orders\":167}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":125.9},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":19.5}]"
+    },
+    {
+      "counts": "{\"projects\":9,\"designs\":553,\"exports\":93,\"rfqs\":711,\"quotes\":0,\"orders\":93}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":6144.4},{\"stage\":\"design->export\",\"pct\":16.8},{\"stage\":\"export->rfq\",\"pct\":764.5},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":627,\"exports\":417,\"rfqs\":40,\"quotes\":608,\"orders\":866}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":66.5},{\"stage\":\"export->rfq\",\"pct\":9.6},{\"stage\":\"rfq->quote\",\"pct\":1520},{\"stage\":\"quote->order\",\"pct\":142.4}]"
+    },
+    {
+      "counts": "{\"projects\":699,\"designs\":217,\"exports\":0,\"rfqs\":0,\"quotes\":83,\"orders\":632}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":31},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":761.4}]"
+    },
+    {
+      "counts": "{\"projects\":414,\"designs\":514,\"exports\":272,\"rfqs\":0,\"quotes\":967,\"orders\":344}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":124.2},{\"stage\":\"design->export\",\"pct\":52.9},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":35.6}]"
+    },
+    {
+      "counts": "{\"projects\":497,\"designs\":545,\"exports\":0,\"rfqs\":374,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":109.7},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":161,\"designs\":6,\"exports\":207,\"rfqs\":0,\"quotes\":0,\"orders\":90}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":3.7},{\"stage\":\"design->export\",\"pct\":3450},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":410,\"designs\":266,\"exports\":619,\"rfqs\":301,\"quotes\":792,\"orders\":109}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":64.9},{\"stage\":\"design->export\",\"pct\":232.7},{\"stage\":\"export->rfq\",\"pct\":48.6},{\"stage\":\"rfq->quote\",\"pct\":263.1},{\"stage\":\"quote->order\",\"pct\":13.8}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":252,\"exports\":48,\"rfqs\":608,\"quotes\":0,\"orders\":1}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":19},{\"stage\":\"export->rfq\",\"pct\":1266.7},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":797,\"designs\":250,\"exports\":538,\"rfqs\":382,\"quotes\":0,\"orders\":152}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":31.4},{\"stage\":\"design->export\",\"pct\":215.2},{\"stage\":\"export->rfq\",\"pct\":71},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":21,\"designs\":163,\"exports\":353,\"rfqs\":776,\"quotes\":6,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":776.2},{\"stage\":\"design->export\",\"pct\":216.6},{\"stage\":\"export->rfq\",\"pct\":219.8},{\"stage\":\"rfq->quote\",\"pct\":0.8},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":113,\"designs\":120,\"exports\":0,\"rfqs\":298,\"quotes\":394,\"orders\":659}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":106.2},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":132.2},{\"stage\":\"quote->order\",\"pct\":167.3}]"
+    },
+    {
+      "counts": "{\"projects\":783,\"designs\":338,\"exports\":832,\"rfqs\":294,\"quotes\":370,\"orders\":998}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":43.2},{\"stage\":\"design->export\",\"pct\":246.2},{\"stage\":\"export->rfq\",\"pct\":35.3},{\"stage\":\"rfq->quote\",\"pct\":125.9},{\"stage\":\"quote->order\",\"pct\":269.7}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":380,\"exports\":0,\"rfqs\":398,\"quotes\":998,\"orders\":377}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":250.8},{\"stage\":\"quote->order\",\"pct\":37.8}]"
+    },
+    {
+      "counts": "{\"projects\":175,\"designs\":85,\"exports\":962,\"rfqs\":81,\"quotes\":278,\"orders\":200}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":48.6},{\"stage\":\"design->export\",\"pct\":1131.8},{\"stage\":\"export->rfq\",\"pct\":8.4},{\"stage\":\"rfq->quote\",\"pct\":343.2},{\"stage\":\"quote->order\",\"pct\":71.9}]"
+    },
+    {
+      "counts": "{\"projects\":139,\"designs\":0,\"exports\":892,\"rfqs\":0,\"quotes\":433,\"orders\":949}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":219.2}]"
+    },
+    {
+      "counts": "{\"projects\":191,\"designs\":770,\"exports\":343,\"rfqs\":360,\"quotes\":0,\"orders\":749}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":403.1},{\"stage\":\"design->export\",\"pct\":44.5},{\"stage\":\"export->rfq\",\"pct\":105},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":536,\"designs\":0,\"exports\":0,\"rfqs\":448,\"quotes\":209,\"orders\":525}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":46.7},{\"stage\":\"quote->order\",\"pct\":251.2}]"
+    },
+    {
+      "counts": "{\"projects\":977,\"designs\":355,\"exports\":72,\"rfqs\":0,\"quotes\":608,\"orders\":394}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":36.3},{\"stage\":\"design->export\",\"pct\":20.3},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":64.8}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":226,\"exports\":335,\"rfqs\":0,\"quotes\":182,\"orders\":530}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":148.2},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":291.2}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":560,\"rfqs\":354,\"quotes\":751,\"orders\":42}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":63.2},{\"stage\":\"rfq->quote\",\"pct\":212.1},{\"stage\":\"quote->order\",\"pct\":5.6}]"
+    },
+    {
+      "counts": "{\"projects\":832,\"designs\":183,\"exports\":639,\"rfqs\":712,\"quotes\":0,\"orders\":939}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":22},{\"stage\":\"design->export\",\"pct\":349.2},{\"stage\":\"export->rfq\",\"pct\":111.4},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":991,\"exports\":844,\"rfqs\":812,\"quotes\":134,\"orders\":641}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":85.2},{\"stage\":\"export->rfq\",\"pct\":96.2},{\"stage\":\"rfq->quote\",\"pct\":16.5},{\"stage\":\"quote->order\",\"pct\":478.4}]"
+    },
+    {
+      "counts": "{\"projects\":592,\"designs\":19,\"exports\":980,\"rfqs\":998,\"quotes\":256,\"orders\":673}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":3.2},{\"stage\":\"design->export\",\"pct\":5157.9},{\"stage\":\"export->rfq\",\"pct\":101.8},{\"stage\":\"rfq->quote\",\"pct\":25.7},{\"stage\":\"quote->order\",\"pct\":262.9}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":618,\"exports\":657,\"rfqs\":0,\"quotes\":98,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":106.3},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":875,\"designs\":578,\"exports\":0,\"rfqs\":733,\"quotes\":240,\"orders\":79}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":66.1},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":32.7},{\"stage\":\"quote->order\",\"pct\":32.9}]"
+    },
+    {
+      "counts": "{\"projects\":422,\"designs\":452,\"exports\":808,\"rfqs\":549,\"quotes\":311,\"orders\":586}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":107.1},{\"stage\":\"design->export\",\"pct\":178.8},{\"stage\":\"export->rfq\",\"pct\":67.9},{\"stage\":\"rfq->quote\",\"pct\":56.6},{\"stage\":\"quote->order\",\"pct\":188.4}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":47,\"exports\":807,\"rfqs\":121,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":1717},{\"stage\":\"export->rfq\",\"pct\":15},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":581,\"exports\":568,\"rfqs\":901,\"quotes\":635,\"orders\":292}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":97.8},{\"stage\":\"export->rfq\",\"pct\":158.6},{\"stage\":\"rfq->quote\",\"pct\":70.5},{\"stage\":\"quote->order\",\"pct\":46}]"
+    },
+    {
+      "counts": "{\"projects\":244,\"designs\":250,\"exports\":361,\"rfqs\":487,\"quotes\":612,\"orders\":369}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":102.5},{\"stage\":\"design->export\",\"pct\":144.4},{\"stage\":\"export->rfq\",\"pct\":134.9},{\"stage\":\"rfq->quote\",\"pct\":125.7},{\"stage\":\"quote->order\",\"pct\":60.3}]"
+    },
+    {
+      "counts": "{\"projects\":604,\"designs\":348,\"exports\":610,\"rfqs\":0,\"quotes\":402,\"orders\":248}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":57.6},{\"stage\":\"design->export\",\"pct\":175.3},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":61.7}]"
+    },
+    {
+      "counts": "{\"projects\":765,\"designs\":943,\"exports\":733,\"rfqs\":647,\"quotes\":593,\"orders\":559}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":123.3},{\"stage\":\"design->export\",\"pct\":77.7},{\"stage\":\"export->rfq\",\"pct\":88.3},{\"stage\":\"rfq->quote\",\"pct\":91.7},{\"stage\":\"quote->order\",\"pct\":94.3}]"
+    },
+    {
+      "counts": "{\"projects\":210,\"designs\":0,\"exports\":0,\"rfqs\":477,\"quotes\":0,\"orders\":251}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":48,\"exports\":592,\"rfqs\":0,\"quotes\":146,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":1233.3},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":64,\"designs\":638,\"exports\":721,\"rfqs\":654,\"quotes\":698,\"orders\":272}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":996.9},{\"stage\":\"design->export\",\"pct\":113},{\"stage\":\"export->rfq\",\"pct\":90.7},{\"stage\":\"rfq->quote\",\"pct\":106.7},{\"stage\":\"quote->order\",\"pct\":39}]"
+    },
+    {
+      "counts": "{\"projects\":556,\"designs\":879,\"exports\":305,\"rfqs\":307,\"quotes\":736,\"orders\":903}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":158.1},{\"stage\":\"design->export\",\"pct\":34.7},{\"stage\":\"export->rfq\",\"pct\":100.7},{\"stage\":\"rfq->quote\",\"pct\":239.7},{\"stage\":\"quote->order\",\"pct\":122.7}]"
+    },
+    {
+      "counts": "{\"projects\":556,\"designs\":56,\"exports\":57,\"rfqs\":0,\"quotes\":225,\"orders\":989}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":10.1},{\"stage\":\"design->export\",\"pct\":101.8},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":439.6}]"
+    },
+    {
+      "counts": "{\"projects\":568,\"designs\":49,\"exports\":404,\"rfqs\":615,\"quotes\":607,\"orders\":155}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":8.6},{\"stage\":\"design->export\",\"pct\":824.5},{\"stage\":\"export->rfq\",\"pct\":152.2},{\"stage\":\"rfq->quote\",\"pct\":98.7},{\"stage\":\"quote->order\",\"pct\":25.5}]"
+    },
+    {
+      "counts": "{\"projects\":32,\"designs\":867,\"exports\":49,\"rfqs\":304,\"quotes\":989,\"orders\":650}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":2709.4},{\"stage\":\"design->export\",\"pct\":5.7},{\"stage\":\"export->rfq\",\"pct\":620.4},{\"stage\":\"rfq->quote\",\"pct\":325.3},{\"stage\":\"quote->order\",\"pct\":65.7}]"
+    },
+    {
+      "counts": "{\"projects\":843,\"designs\":786,\"exports\":386,\"rfqs\":0,\"quotes\":317,\"orders\":598}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":93.2},{\"stage\":\"design->export\",\"pct\":49.1},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":188.6}]"
+    },
+    {
+      "counts": "{\"projects\":601,\"designs\":994,\"exports\":667,\"rfqs\":842,\"quotes\":21,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":165.4},{\"stage\":\"design->export\",\"pct\":67.1},{\"stage\":\"export->rfq\",\"pct\":126.2},{\"stage\":\"rfq->quote\",\"pct\":2.5},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":229,\"designs\":427,\"exports\":269,\"rfqs\":821,\"quotes\":0,\"orders\":584}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":186.5},{\"stage\":\"design->export\",\"pct\":63},{\"stage\":\"export->rfq\",\"pct\":305.2},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":681,\"designs\":0,\"exports\":0,\"rfqs\":677,\"quotes\":284,\"orders\":544}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":41.9},{\"stage\":\"quote->order\",\"pct\":191.5}]"
+    },
+    {
+      "counts": "{\"projects\":192,\"designs\":761,\"exports\":777,\"rfqs\":942,\"quotes\":932,\"orders\":163}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":396.4},{\"stage\":\"design->export\",\"pct\":102.1},{\"stage\":\"export->rfq\",\"pct\":121.2},{\"stage\":\"rfq->quote\",\"pct\":98.9},{\"stage\":\"quote->order\",\"pct\":17.5}]"
+    },
+    {
+      "counts": "{\"projects\":782,\"designs\":313,\"exports\":0,\"rfqs\":378,\"quotes\":694,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":40},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":183.6},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":921,\"designs\":155,\"exports\":664,\"rfqs\":451,\"quotes\":126,\"orders\":525}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":16.8},{\"stage\":\"design->export\",\"pct\":428.4},{\"stage\":\"export->rfq\",\"pct\":67.9},{\"stage\":\"rfq->quote\",\"pct\":27.9},{\"stage\":\"quote->order\",\"pct\":416.7}]"
+    },
+    {
+      "counts": "{\"projects\":843,\"designs\":0,\"exports\":634,\"rfqs\":399,\"quotes\":454,\"orders\":996}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":62.9},{\"stage\":\"rfq->quote\",\"pct\":113.8},{\"stage\":\"quote->order\",\"pct\":219.4}]"
+    },
+    {
+      "counts": "{\"projects\":588,\"designs\":39,\"exports\":977,\"rfqs\":699,\"quotes\":961,\"orders\":971}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":6.6},{\"stage\":\"design->export\",\"pct\":2505.1},{\"stage\":\"export->rfq\",\"pct\":71.5},{\"stage\":\"rfq->quote\",\"pct\":137.5},{\"stage\":\"quote->order\",\"pct\":101}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":350,\"exports\":917,\"rfqs\":136,\"quotes\":87,\"orders\":685}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":262},{\"stage\":\"export->rfq\",\"pct\":14.8},{\"stage\":\"rfq->quote\",\"pct\":64},{\"stage\":\"quote->order\",\"pct\":787.4}]"
+    },
+    {
+      "counts": "{\"projects\":373,\"designs\":363,\"exports\":269,\"rfqs\":365,\"quotes\":868,\"orders\":428}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":97.3},{\"stage\":\"design->export\",\"pct\":74.1},{\"stage\":\"export->rfq\",\"pct\":135.7},{\"stage\":\"rfq->quote\",\"pct\":237.8},{\"stage\":\"quote->order\",\"pct\":49.3}]"
+    },
+    {
+      "counts": "{\"projects\":108,\"designs\":0,\"exports\":754,\"rfqs\":0,\"quotes\":570,\"orders\":200}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":35.1}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":274,\"exports\":575,\"rfqs\":0,\"quotes\":97,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":209.9},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":616,\"designs\":710,\"exports\":0,\"rfqs\":0,\"quotes\":607,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":115.3},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":551,\"exports\":760,\"rfqs\":0,\"quotes\":944,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":137.9},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":660,\"designs\":595,\"exports\":977,\"rfqs\":954,\"quotes\":198,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":90.2},{\"stage\":\"design->export\",\"pct\":164.2},{\"stage\":\"export->rfq\",\"pct\":97.6},{\"stage\":\"rfq->quote\",\"pct\":20.8},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":739,\"exports\":638,\"rfqs\":980,\"quotes\":750,\"orders\":231}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":86.3},{\"stage\":\"export->rfq\",\"pct\":153.6},{\"stage\":\"rfq->quote\",\"pct\":76.5},{\"stage\":\"quote->order\",\"pct\":30.8}]"
+    },
+    {
+      "counts": "{\"projects\":575,\"designs\":350,\"exports\":110,\"rfqs\":722,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":60.9},{\"stage\":\"design->export\",\"pct\":31.4},{\"stage\":\"export->rfq\",\"pct\":656.4},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":461,\"designs\":0,\"exports\":501,\"rfqs\":780,\"quotes\":868,\"orders\":458}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":155.7},{\"stage\":\"rfq->quote\",\"pct\":111.3},{\"stage\":\"quote->order\",\"pct\":52.8}]"
+    },
+    {
+      "counts": "{\"projects\":976,\"designs\":246,\"exports\":3,\"rfqs\":569,\"quotes\":647,\"orders\":967}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":25.2},{\"stage\":\"design->export\",\"pct\":1.2},{\"stage\":\"export->rfq\",\"pct\":18966.7},{\"stage\":\"rfq->quote\",\"pct\":113.7},{\"stage\":\"quote->order\",\"pct\":149.5}]"
+    },
+    {
+      "counts": "{\"projects\":883,\"designs\":0,\"exports\":281,\"rfqs\":143,\"quotes\":0,\"orders\":255}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":50.9},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":910,\"designs\":710,\"exports\":156,\"rfqs\":817,\"quotes\":652,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":78},{\"stage\":\"design->export\",\"pct\":22},{\"stage\":\"export->rfq\",\"pct\":523.7},{\"stage\":\"rfq->quote\",\"pct\":79.8},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":200,\"designs\":324,\"exports\":3,\"rfqs\":0,\"quotes\":417,\"orders\":116}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":162},{\"stage\":\"design->export\",\"pct\":0.9},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":27.8}]"
+    },
+    {
+      "counts": "{\"projects\":631,\"designs\":348,\"exports\":0,\"rfqs\":569,\"quotes\":532,\"orders\":566}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":55.2},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":93.5},{\"stage\":\"quote->order\",\"pct\":106.4}]"
+    },
+    {
+      "counts": "{\"projects\":192,\"designs\":533,\"exports\":522,\"rfqs\":618,\"quotes\":77,\"orders\":187}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":277.6},{\"stage\":\"design->export\",\"pct\":97.9},{\"stage\":\"export->rfq\",\"pct\":118.4},{\"stage\":\"rfq->quote\",\"pct\":12.5},{\"stage\":\"quote->order\",\"pct\":242.9}]"
+    },
+    {
+      "counts": "{\"projects\":582,\"designs\":871,\"exports\":978,\"rfqs\":669,\"quotes\":339,\"orders\":611}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":149.7},{\"stage\":\"design->export\",\"pct\":112.3},{\"stage\":\"export->rfq\",\"pct\":68.4},{\"stage\":\"rfq->quote\",\"pct\":50.7},{\"stage\":\"quote->order\",\"pct\":180.2}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":585,\"exports\":0,\"rfqs\":803,\"quotes\":872,\"orders\":346}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":108.6},{\"stage\":\"quote->order\",\"pct\":39.7}]"
+    },
+    {
+      "counts": "{\"projects\":784,\"designs\":0,\"exports\":523,\"rfqs\":291,\"quotes\":118,\"orders\":769}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":55.6},{\"stage\":\"rfq->quote\",\"pct\":40.5},{\"stage\":\"quote->order\",\"pct\":651.7}]"
+    },
+    {
+      "counts": "{\"projects\":76,\"designs\":869,\"exports\":815,\"rfqs\":0,\"quotes\":780,\"orders\":834}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":1143.4},{\"stage\":\"design->export\",\"pct\":93.8},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":106.9}]"
+    },
+    {
+      "counts": "{\"projects\":66,\"designs\":573,\"exports\":122,\"rfqs\":246,\"quotes\":688,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":868.2},{\"stage\":\"design->export\",\"pct\":21.3},{\"stage\":\"export->rfq\",\"pct\":201.6},{\"stage\":\"rfq->quote\",\"pct\":279.7},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":433,\"designs\":0,\"exports\":228,\"rfqs\":648,\"quotes\":773,\"orders\":316}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":284.2},{\"stage\":\"rfq->quote\",\"pct\":119.3},{\"stage\":\"quote->order\",\"pct\":40.9}]"
+    },
+    {
+      "counts": "{\"projects\":406,\"designs\":677,\"exports\":0,\"rfqs\":967,\"quotes\":206,\"orders\":574}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":166.7},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":21.3},{\"stage\":\"quote->order\",\"pct\":278.6}]"
+    },
+    {
+      "counts": "{\"projects\":352,\"designs\":0,\"exports\":0,\"rfqs\":714,\"quotes\":992,\"orders\":153}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":138.9},{\"stage\":\"quote->order\",\"pct\":15.4}]"
+    },
+    {
+      "counts": "{\"projects\":821,\"designs\":643,\"exports\":282,\"rfqs\":823,\"quotes\":231,\"orders\":694}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":78.3},{\"stage\":\"design->export\",\"pct\":43.9},{\"stage\":\"export->rfq\",\"pct\":291.8},{\"stage\":\"rfq->quote\",\"pct\":28.1},{\"stage\":\"quote->order\",\"pct\":300.4}]"
+    },
+    {
+      "counts": "{\"projects\":493,\"designs\":517,\"exports\":763,\"rfqs\":193,\"quotes\":182,\"orders\":69}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":104.9},{\"stage\":\"design->export\",\"pct\":147.6},{\"stage\":\"export->rfq\",\"pct\":25.3},{\"stage\":\"rfq->quote\",\"pct\":94.3},{\"stage\":\"quote->order\",\"pct\":37.9}]"
+    },
+    {
+      "counts": "{\"projects\":387,\"designs\":0,\"exports\":450,\"rfqs\":0,\"quotes\":401,\"orders\":125}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":31.2}]"
+    },
+    {
+      "counts": "{\"projects\":168,\"designs\":573,\"exports\":243,\"rfqs\":604,\"quotes\":916,\"orders\":300}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":341.1},{\"stage\":\"design->export\",\"pct\":42.4},{\"stage\":\"export->rfq\",\"pct\":248.6},{\"stage\":\"rfq->quote\",\"pct\":151.7},{\"stage\":\"quote->order\",\"pct\":32.8}]"
+    },
+    {
+      "counts": "{\"projects\":826,\"designs\":486,\"exports\":646,\"rfqs\":380,\"quotes\":329,\"orders\":402}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":58.8},{\"stage\":\"design->export\",\"pct\":132.9},{\"stage\":\"export->rfq\",\"pct\":58.8},{\"stage\":\"rfq->quote\",\"pct\":86.6},{\"stage\":\"quote->order\",\"pct\":122.2}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":111,\"exports\":0,\"rfqs\":278,\"quotes\":8,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":2.9},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":614,\"designs\":0,\"exports\":968,\"rfqs\":0,\"quotes\":847,\"orders\":147}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":17.4}]"
+    },
+    {
+      "counts": "{\"projects\":277,\"designs\":23,\"exports\":346,\"rfqs\":0,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":8.3},{\"stage\":\"design->export\",\"pct\":1504.3},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":238,\"designs\":246,\"exports\":75,\"rfqs\":943,\"quotes\":198,\"orders\":853}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":103.4},{\"stage\":\"design->export\",\"pct\":30.5},{\"stage\":\"export->rfq\",\"pct\":1257.3},{\"stage\":\"rfq->quote\",\"pct\":21},{\"stage\":\"quote->order\",\"pct\":430.8}]"
+    },
+    {
+      "counts": "{\"projects\":370,\"designs\":566,\"exports\":52,\"rfqs\":0,\"quotes\":0,\"orders\":223}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":153},{\"stage\":\"design->export\",\"pct\":9.2},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":25,\"exports\":817,\"rfqs\":0,\"quotes\":995,\"orders\":226}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":3268},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":22.7}]"
+    },
+    {
+      "counts": "{\"projects\":867,\"designs\":713,\"exports\":673,\"rfqs\":0,\"quotes\":60,\"orders\":363}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":82.2},{\"stage\":\"design->export\",\"pct\":94.4},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":605}]"
+    },
+    {
+      "counts": "{\"projects\":567,\"designs\":270,\"exports\":602,\"rfqs\":85,\"quotes\":867,\"orders\":480}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":47.6},{\"stage\":\"design->export\",\"pct\":223},{\"stage\":\"export->rfq\",\"pct\":14.1},{\"stage\":\"rfq->quote\",\"pct\":1020},{\"stage\":\"quote->order\",\"pct\":55.4}]"
+    },
+    {
+      "counts": "{\"projects\":647,\"designs\":0,\"exports\":403,\"rfqs\":845,\"quotes\":796,\"orders\":841}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":209.7},{\"stage\":\"rfq->quote\",\"pct\":94.2},{\"stage\":\"quote->order\",\"pct\":105.7}]"
+    },
+    {
+      "counts": "{\"projects\":879,\"designs\":0,\"exports\":470,\"rfqs\":344,\"quotes\":757,\"orders\":689}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":73.2},{\"stage\":\"rfq->quote\",\"pct\":220.1},{\"stage\":\"quote->order\",\"pct\":91}]"
+    },
+    {
+      "counts": "{\"projects\":436,\"designs\":438,\"exports\":125,\"rfqs\":773,\"quotes\":0,\"orders\":175}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":100.5},{\"stage\":\"design->export\",\"pct\":28.5},{\"stage\":\"export->rfq\",\"pct\":618.4},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":975,\"designs\":305,\"exports\":682,\"rfqs\":640,\"quotes\":769,\"orders\":764}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":31.3},{\"stage\":\"design->export\",\"pct\":223.6},{\"stage\":\"export->rfq\",\"pct\":93.8},{\"stage\":\"rfq->quote\",\"pct\":120.2},{\"stage\":\"quote->order\",\"pct\":99.3}]"
+    },
+    {
+      "counts": "{\"projects\":328,\"designs\":401,\"exports\":764,\"rfqs\":198,\"quotes\":0,\"orders\":640}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":122.3},{\"stage\":\"design->export\",\"pct\":190.5},{\"stage\":\"export->rfq\",\"pct\":25.9},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":2,\"designs\":0,\"exports\":349,\"rfqs\":0,\"quotes\":420,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":153,\"designs\":286,\"exports\":0,\"rfqs\":0,\"quotes\":320,\"orders\":840}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":186.9},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":262.5}]"
+    },
+    {
+      "counts": "{\"projects\":172,\"designs\":923,\"exports\":72,\"rfqs\":253,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":536.6},{\"stage\":\"design->export\",\"pct\":7.8},{\"stage\":\"export->rfq\",\"pct\":351.4},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":376,\"designs\":865,\"exports\":230,\"rfqs\":41,\"quotes\":408,\"orders\":813}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":230.1},{\"stage\":\"design->export\",\"pct\":26.6},{\"stage\":\"export->rfq\",\"pct\":17.8},{\"stage\":\"rfq->quote\",\"pct\":995.1},{\"stage\":\"quote->order\",\"pct\":199.3}]"
+    },
+    {
+      "counts": "{\"projects\":191,\"designs\":0,\"exports\":0,\"rfqs\":0,\"quotes\":0,\"orders\":967}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":306,\"designs\":438,\"exports\":912,\"rfqs\":787,\"quotes\":6,\"orders\":3}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":143.1},{\"stage\":\"design->export\",\"pct\":208.2},{\"stage\":\"export->rfq\",\"pct\":86.3},{\"stage\":\"rfq->quote\",\"pct\":0.8},{\"stage\":\"quote->order\",\"pct\":50}]"
+    },
+    {
+      "counts": "{\"projects\":753,\"designs\":957,\"exports\":798,\"rfqs\":0,\"quotes\":0,\"orders\":566}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":127.1},{\"stage\":\"design->export\",\"pct\":83.4},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":672,\"designs\":721,\"exports\":940,\"rfqs\":644,\"quotes\":0,\"orders\":303}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":107.3},{\"stage\":\"design->export\",\"pct\":130.4},{\"stage\":\"export->rfq\",\"pct\":68.5},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":0,\"rfqs\":0,\"quotes\":577,\"orders\":174}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":30.2}]"
+    },
+    {
+      "counts": "{\"projects\":390,\"designs\":866,\"exports\":7,\"rfqs\":972,\"quotes\":919,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":222.1},{\"stage\":\"design->export\",\"pct\":0.8},{\"stage\":\"export->rfq\",\"pct\":13885.7},{\"stage\":\"rfq->quote\",\"pct\":94.5},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":305,\"designs\":896,\"exports\":626,\"rfqs\":0,\"quotes\":0,\"orders\":644}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":293.8},{\"stage\":\"design->export\",\"pct\":69.9},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":445,\"exports\":0,\"rfqs\":760,\"quotes\":448,\"orders\":996}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":58.9},{\"stage\":\"quote->order\",\"pct\":222.3}]"
+    },
+    {
+      "counts": "{\"projects\":410,\"designs\":312,\"exports\":0,\"rfqs\":103,\"quotes\":763,\"orders\":611}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":76.1},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":740.8},{\"stage\":\"quote->order\",\"pct\":80.1}]"
+    },
+    {
+      "counts": "{\"projects\":811,\"designs\":42,\"exports\":702,\"rfqs\":0,\"quotes\":0,\"orders\":837}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":5.2},{\"stage\":\"design->export\",\"pct\":1671.4},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":720,\"designs\":867,\"exports\":0,\"rfqs\":256,\"quotes\":471,\"orders\":758}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":120.4},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":184},{\"stage\":\"quote->order\",\"pct\":160.9}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":0,\"rfqs\":0,\"quotes\":305,\"orders\":305}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":100}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":8,\"exports\":0,\"rfqs\":280,\"quotes\":0,\"orders\":685}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":642,\"exports\":386,\"rfqs\":795,\"quotes\":393,\"orders\":23}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":60.1},{\"stage\":\"export->rfq\",\"pct\":206},{\"stage\":\"rfq->quote\",\"pct\":49.4},{\"stage\":\"quote->order\",\"pct\":5.9}]"
+    },
+    {
+      "counts": "{\"projects\":604,\"designs\":716,\"exports\":584,\"rfqs\":918,\"quotes\":554,\"orders\":322}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":118.5},{\"stage\":\"design->export\",\"pct\":81.6},{\"stage\":\"export->rfq\",\"pct\":157.2},{\"stage\":\"rfq->quote\",\"pct\":60.3},{\"stage\":\"quote->order\",\"pct\":58.1}]"
+    },
+    {
+      "counts": "{\"projects\":280,\"designs\":695,\"exports\":435,\"rfqs\":907,\"quotes\":955,\"orders\":375}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":248.2},{\"stage\":\"design->export\",\"pct\":62.6},{\"stage\":\"export->rfq\",\"pct\":208.5},{\"stage\":\"rfq->quote\",\"pct\":105.3},{\"stage\":\"quote->order\",\"pct\":39.3}]"
+    },
+    {
+      "counts": "{\"projects\":842,\"designs\":345,\"exports\":842,\"rfqs\":95,\"quotes\":784,\"orders\":771}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":41},{\"stage\":\"design->export\",\"pct\":244.1},{\"stage\":\"export->rfq\",\"pct\":11.3},{\"stage\":\"rfq->quote\",\"pct\":825.3},{\"stage\":\"quote->order\",\"pct\":98.3}]"
+    },
+    {
+      "counts": "{\"projects\":813,\"designs\":338,\"exports\":0,\"rfqs\":294,\"quotes\":772,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":41.6},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":262.6},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":455,\"exports\":260,\"rfqs\":967,\"quotes\":374,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":57.1},{\"stage\":\"export->rfq\",\"pct\":371.9},{\"stage\":\"rfq->quote\",\"pct\":38.7},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":603,\"designs\":35,\"exports\":412,\"rfqs\":701,\"quotes\":744,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":5.8},{\"stage\":\"design->export\",\"pct\":1177.1},{\"stage\":\"export->rfq\",\"pct\":170.1},{\"stage\":\"rfq->quote\",\"pct\":106.1},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":825,\"designs\":760,\"exports\":477,\"rfqs\":0,\"quotes\":644,\"orders\":337}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":92.1},{\"stage\":\"design->export\",\"pct\":62.8},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":52.3}]"
+    },
+    {
+      "counts": "{\"projects\":238,\"designs\":843,\"exports\":769,\"rfqs\":506,\"quotes\":513,\"orders\":536}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":354.2},{\"stage\":\"design->export\",\"pct\":91.2},{\"stage\":\"export->rfq\",\"pct\":65.8},{\"stage\":\"rfq->quote\",\"pct\":101.4},{\"stage\":\"quote->order\",\"pct\":104.5}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":200,\"exports\":975,\"rfqs\":0,\"quotes\":529,\"orders\":815}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":487.5},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":154.1}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":520,\"exports\":383,\"rfqs\":996,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":73.7},{\"stage\":\"export->rfq\",\"pct\":260.1},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":733,\"designs\":111,\"exports\":0,\"rfqs\":892,\"quotes\":829,\"orders\":215}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":15.1},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":92.9},{\"stage\":\"quote->order\",\"pct\":25.9}]"
+    },
+    {
+      "counts": "{\"projects\":360,\"designs\":301,\"exports\":0,\"rfqs\":668,\"quotes\":708,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":83.6},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":106},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":633,\"designs\":12,\"exports\":202,\"rfqs\":555,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":1.9},{\"stage\":\"design->export\",\"pct\":1683.3},{\"stage\":\"export->rfq\",\"pct\":274.8},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":673,\"designs\":0,\"exports\":0,\"rfqs\":4,\"quotes\":315,\"orders\":733}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":7875},{\"stage\":\"quote->order\",\"pct\":232.7}]"
+    },
+    {
+      "counts": "{\"projects\":137,\"designs\":133,\"exports\":546,\"rfqs\":423,\"quotes\":253,\"orders\":546}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":97.1},{\"stage\":\"design->export\",\"pct\":410.5},{\"stage\":\"export->rfq\",\"pct\":77.5},{\"stage\":\"rfq->quote\",\"pct\":59.8},{\"stage\":\"quote->order\",\"pct\":215.8}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":991,\"exports\":487,\"rfqs\":891,\"quotes\":783,\"orders\":466}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":49.1},{\"stage\":\"export->rfq\",\"pct\":183},{\"stage\":\"rfq->quote\",\"pct\":87.9},{\"stage\":\"quote->order\",\"pct\":59.5}]"
+    },
+    {
+      "counts": "{\"projects\":86,\"designs\":0,\"exports\":606,\"rfqs\":0,\"quotes\":566,\"orders\":97}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":17.1}]"
+    },
+    {
+      "counts": "{\"projects\":452,\"designs\":860,\"exports\":673,\"rfqs\":523,\"quotes\":0,\"orders\":473}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":190.3},{\"stage\":\"design->export\",\"pct\":78.3},{\"stage\":\"export->rfq\",\"pct\":77.7},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":395,\"designs\":521,\"exports\":877,\"rfqs\":0,\"quotes\":868,\"orders\":424}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":131.9},{\"stage\":\"design->export\",\"pct\":168.3},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":48.8}]"
+    },
+    {
+      "counts": "{\"projects\":663,\"designs\":704,\"exports\":0,\"rfqs\":0,\"quotes\":609,\"orders\":766}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":106.2},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":125.8}]"
+    },
+    {
+      "counts": "{\"projects\":939,\"designs\":340,\"exports\":887,\"rfqs\":412,\"quotes\":43,\"orders\":577}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":36.2},{\"stage\":\"design->export\",\"pct\":260.9},{\"stage\":\"export->rfq\",\"pct\":46.4},{\"stage\":\"rfq->quote\",\"pct\":10.4},{\"stage\":\"quote->order\",\"pct\":1341.9}]"
+    },
+    {
+      "counts": "{\"projects\":103,\"designs\":865,\"exports\":251,\"rfqs\":920,\"quotes\":906,\"orders\":1}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":839.8},{\"stage\":\"design->export\",\"pct\":29},{\"stage\":\"export->rfq\",\"pct\":366.5},{\"stage\":\"rfq->quote\",\"pct\":98.5},{\"stage\":\"quote->order\",\"pct\":0.1}]"
+    },
+    {
+      "counts": "{\"projects\":680,\"designs\":595,\"exports\":789,\"rfqs\":496,\"quotes\":0,\"orders\":839}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":87.5},{\"stage\":\"design->export\",\"pct\":132.6},{\"stage\":\"export->rfq\",\"pct\":62.9},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":0,\"rfqs\":923,\"quotes\":12,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":1.3},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":334,\"designs\":0,\"exports\":209,\"rfqs\":782,\"quotes\":0,\"orders\":487}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":374.2},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":723,\"designs\":129,\"exports\":0,\"rfqs\":47,\"quotes\":261,\"orders\":995}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":17.8},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":555.3},{\"stage\":\"quote->order\",\"pct\":381.2}]"
+    },
+    {
+      "counts": "{\"projects\":949,\"designs\":161,\"exports\":483,\"rfqs\":660,\"quotes\":922,\"orders\":524}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":17},{\"stage\":\"design->export\",\"pct\":300},{\"stage\":\"export->rfq\",\"pct\":136.6},{\"stage\":\"rfq->quote\",\"pct\":139.7},{\"stage\":\"quote->order\",\"pct\":56.8}]"
+    },
+    {
+      "counts": "{\"projects\":812,\"designs\":394,\"exports\":390,\"rfqs\":32,\"quotes\":513,\"orders\":76}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":48.5},{\"stage\":\"design->export\",\"pct\":99},{\"stage\":\"export->rfq\",\"pct\":8.2},{\"stage\":\"rfq->quote\",\"pct\":1603.1},{\"stage\":\"quote->order\",\"pct\":14.8}]"
+    },
+    {
+      "counts": "{\"projects\":83,\"designs\":0,\"exports\":0,\"rfqs\":870,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":643,\"designs\":868,\"exports\":369,\"rfqs\":900,\"quotes\":595,\"orders\":27}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":135},{\"stage\":\"design->export\",\"pct\":42.5},{\"stage\":\"export->rfq\",\"pct\":243.9},{\"stage\":\"rfq->quote\",\"pct\":66.1},{\"stage\":\"quote->order\",\"pct\":4.5}]"
+    },
+    {
+      "counts": "{\"projects\":853,\"designs\":0,\"exports\":438,\"rfqs\":868,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":198.2},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":894,\"designs\":399,\"exports\":862,\"rfqs\":493,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":44.6},{\"stage\":\"design->export\",\"pct\":216},{\"stage\":\"export->rfq\",\"pct\":57.2},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":363,\"designs\":790,\"exports\":0,\"rfqs\":0,\"quotes\":217,\"orders\":325}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":217.6},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":149.8}]"
+    },
+    {
+      "counts": "{\"projects\":763,\"designs\":615,\"exports\":552,\"rfqs\":0,\"quotes\":180,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":80.6},{\"stage\":\"design->export\",\"pct\":89.8},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":396,\"designs\":164,\"exports\":469,\"rfqs\":0,\"quotes\":0,\"orders\":238}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":41.4},{\"stage\":\"design->export\",\"pct\":286},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":621,\"designs\":0,\"exports\":295,\"rfqs\":272,\"quotes\":318,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":92.2},{\"stage\":\"rfq->quote\",\"pct\":116.9},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":308,\"designs\":724,\"exports\":171,\"rfqs\":72,\"quotes\":450,\"orders\":71}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":235.1},{\"stage\":\"design->export\",\"pct\":23.6},{\"stage\":\"export->rfq\",\"pct\":42.1},{\"stage\":\"rfq->quote\",\"pct\":625},{\"stage\":\"quote->order\",\"pct\":15.8}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":871,\"exports\":0,\"rfqs\":497,\"quotes\":680,\"orders\":833}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":136.8},{\"stage\":\"quote->order\",\"pct\":122.5}]"
+    },
+    {
+      "counts": "{\"projects\":405,\"designs\":696,\"exports\":923,\"rfqs\":0,\"quotes\":41,\"orders\":513}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":171.9},{\"stage\":\"design->export\",\"pct\":132.6},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":1251.2}]"
+    },
+    {
+      "counts": "{\"projects\":31,\"designs\":0,\"exports\":208,\"rfqs\":236,\"quotes\":0,\"orders\":43}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":113.5},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":52,\"rfqs\":210,\"quotes\":258,\"orders\":454}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":403.8},{\"stage\":\"rfq->quote\",\"pct\":122.9},{\"stage\":\"quote->order\",\"pct\":176}]"
+    },
+    {
+      "counts": "{\"projects\":833,\"designs\":305,\"exports\":0,\"rfqs\":954,\"quotes\":0,\"orders\":665}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":36.6},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":36,\"designs\":397,\"exports\":0,\"rfqs\":14,\"quotes\":481,\"orders\":316}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":1102.8},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":3435.7},{\"stage\":\"quote->order\",\"pct\":65.7}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":636,\"exports\":301,\"rfqs\":470,\"quotes\":851,\"orders\":353}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":47.3},{\"stage\":\"export->rfq\",\"pct\":156.1},{\"stage\":\"rfq->quote\",\"pct\":181.1},{\"stage\":\"quote->order\",\"pct\":41.5}]"
+    },
+    {
+      "counts": "{\"projects\":888,\"designs\":0,\"exports\":334,\"rfqs\":0,\"quotes\":138,\"orders\":419}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":303.6}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":61,\"exports\":357,\"rfqs\":161,\"quotes\":804,\"orders\":106}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":585.2},{\"stage\":\"export->rfq\",\"pct\":45.1},{\"stage\":\"rfq->quote\",\"pct\":499.4},{\"stage\":\"quote->order\",\"pct\":13.2}]"
+    },
+    {
+      "counts": "{\"projects\":751,\"designs\":773,\"exports\":0,\"rfqs\":0,\"quotes\":0,\"orders\":643}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":102.9},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":556,\"designs\":32,\"exports\":533,\"rfqs\":290,\"quotes\":298,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":5.8},{\"stage\":\"design->export\",\"pct\":1665.6},{\"stage\":\"export->rfq\",\"pct\":54.4},{\"stage\":\"rfq->quote\",\"pct\":102.8},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":258,\"designs\":0,\"exports\":466,\"rfqs\":50,\"quotes\":959,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":10.7},{\"stage\":\"rfq->quote\",\"pct\":1918},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":536,\"designs\":0,\"exports\":102,\"rfqs\":976,\"quotes\":99,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":956.9},{\"stage\":\"rfq->quote\",\"pct\":10.1},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":300,\"designs\":929,\"exports\":732,\"rfqs\":595,\"quotes\":806,\"orders\":925}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":309.7},{\"stage\":\"design->export\",\"pct\":78.8},{\"stage\":\"export->rfq\",\"pct\":81.3},{\"stage\":\"rfq->quote\",\"pct\":135.5},{\"stage\":\"quote->order\",\"pct\":114.8}]"
+    },
+    {
+      "counts": "{\"projects\":612,\"designs\":875,\"exports\":0,\"rfqs\":0,\"quotes\":226,\"orders\":63}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":143},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":27.9}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":805,\"rfqs\":0,\"quotes\":876,\"orders\":338}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":38.6}]"
+    },
+    {
+      "counts": "{\"projects\":258,\"designs\":110,\"exports\":567,\"rfqs\":887,\"quotes\":232,\"orders\":875}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":42.6},{\"stage\":\"design->export\",\"pct\":515.5},{\"stage\":\"export->rfq\",\"pct\":156.4},{\"stage\":\"rfq->quote\",\"pct\":26.2},{\"stage\":\"quote->order\",\"pct\":377.2}]"
+    },
+    {
+      "counts": "{\"projects\":681,\"designs\":844,\"exports\":567,\"rfqs\":0,\"quotes\":0,\"orders\":332}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":123.9},{\"stage\":\"design->export\",\"pct\":67.2},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":968,\"designs\":0,\"exports\":880,\"rfqs\":408,\"quotes\":105,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":46.4},{\"stage\":\"rfq->quote\",\"pct\":25.7},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":430,\"designs\":992,\"exports\":869,\"rfqs\":308,\"quotes\":719,\"orders\":871}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":230.7},{\"stage\":\"design->export\",\"pct\":87.6},{\"stage\":\"export->rfq\",\"pct\":35.4},{\"stage\":\"rfq->quote\",\"pct\":233.4},{\"stage\":\"quote->order\",\"pct\":121.1}]"
+    },
+    {
+      "counts": "{\"projects\":858,\"designs\":634,\"exports\":8,\"rfqs\":9,\"quotes\":401,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":73.9},{\"stage\":\"design->export\",\"pct\":1.3},{\"stage\":\"export->rfq\",\"pct\":112.5},{\"stage\":\"rfq->quote\",\"pct\":4455.6},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":871,\"designs\":0,\"exports\":815,\"rfqs\":839,\"quotes\":33,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":102.9},{\"stage\":\"rfq->quote\",\"pct\":3.9},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":215,\"designs\":16,\"exports\":674,\"rfqs\":150,\"quotes\":926,\"orders\":714}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":7.4},{\"stage\":\"design->export\",\"pct\":4212.5},{\"stage\":\"export->rfq\",\"pct\":22.3},{\"stage\":\"rfq->quote\",\"pct\":617.3},{\"stage\":\"quote->order\",\"pct\":77.1}]"
+    },
+    {
+      "counts": "{\"projects\":763,\"designs\":0,\"exports\":282,\"rfqs\":318,\"quotes\":180,\"orders\":556}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":112.8},{\"stage\":\"rfq->quote\",\"pct\":56.6},{\"stage\":\"quote->order\",\"pct\":308.9}]"
+    },
+    {
+      "counts": "{\"projects\":142,\"designs\":109,\"exports\":158,\"rfqs\":269,\"quotes\":0,\"orders\":771}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":76.8},{\"stage\":\"design->export\",\"pct\":145},{\"stage\":\"export->rfq\",\"pct\":170.3},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":312,\"designs\":620,\"exports\":0,\"rfqs\":302,\"quotes\":965,\"orders\":587}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":198.7},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":319.5},{\"stage\":\"quote->order\",\"pct\":60.8}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":254,\"exports\":797,\"rfqs\":418,\"quotes\":210,\"orders\":626}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":313.8},{\"stage\":\"export->rfq\",\"pct\":52.4},{\"stage\":\"rfq->quote\",\"pct\":50.2},{\"stage\":\"quote->order\",\"pct\":298.1}]"
+    },
+    {
+      "counts": "{\"projects\":581,\"designs\":0,\"exports\":349,\"rfqs\":716,\"quotes\":480,\"orders\":100}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":205.2},{\"stage\":\"rfq->quote\",\"pct\":67},{\"stage\":\"quote->order\",\"pct\":20.8}]"
+    },
+    {
+      "counts": "{\"projects\":407,\"designs\":383,\"exports\":372,\"rfqs\":748,\"quotes\":732,\"orders\":683}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":94.1},{\"stage\":\"design->export\",\"pct\":97.1},{\"stage\":\"export->rfq\",\"pct\":201.1},{\"stage\":\"rfq->quote\",\"pct\":97.9},{\"stage\":\"quote->order\",\"pct\":93.3}]"
+    },
+    {
+      "counts": "{\"projects\":959,\"designs\":0,\"exports\":0,\"rfqs\":94,\"quotes\":884,\"orders\":238}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":940.4},{\"stage\":\"quote->order\",\"pct\":26.9}]"
+    },
+    {
+      "counts": "{\"projects\":646,\"designs\":418,\"exports\":131,\"rfqs\":649,\"quotes\":122,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":64.7},{\"stage\":\"design->export\",\"pct\":31.3},{\"stage\":\"export->rfq\",\"pct\":495.4},{\"stage\":\"rfq->quote\",\"pct\":18.8},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":326,\"designs\":0,\"exports\":22,\"rfqs\":611,\"quotes\":538,\"orders\":594}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":2777.3},{\"stage\":\"rfq->quote\",\"pct\":88.1},{\"stage\":\"quote->order\",\"pct\":110.4}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":979,\"exports\":135,\"rfqs\":325,\"quotes\":453,\"orders\":323}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":13.8},{\"stage\":\"export->rfq\",\"pct\":240.7},{\"stage\":\"rfq->quote\",\"pct\":139.4},{\"stage\":\"quote->order\",\"pct\":71.3}]"
+    },
+    {
+      "counts": "{\"projects\":757,\"designs\":0,\"exports\":664,\"rfqs\":182,\"quotes\":0,\"orders\":946}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":27.4},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":340,\"designs\":481,\"exports\":262,\"rfqs\":842,\"quotes\":439,\"orders\":940}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":141.5},{\"stage\":\"design->export\",\"pct\":54.5},{\"stage\":\"export->rfq\",\"pct\":321.4},{\"stage\":\"rfq->quote\",\"pct\":52.1},{\"stage\":\"quote->order\",\"pct\":214.1}]"
+    },
+    {
+      "counts": "{\"projects\":776,\"designs\":223,\"exports\":747,\"rfqs\":556,\"quotes\":671,\"orders\":308}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":28.7},{\"stage\":\"design->export\",\"pct\":335},{\"stage\":\"export->rfq\",\"pct\":74.4},{\"stage\":\"rfq->quote\",\"pct\":120.7},{\"stage\":\"quote->order\",\"pct\":45.9}]"
+    },
+    {
+      "counts": "{\"projects\":569,\"designs\":8,\"exports\":457,\"rfqs\":632,\"quotes\":773,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":1.4},{\"stage\":\"design->export\",\"pct\":5712.5},{\"stage\":\"export->rfq\",\"pct\":138.3},{\"stage\":\"rfq->quote\",\"pct\":122.3},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":0,\"rfqs\":0,\"quotes\":662,\"orders\":810}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":122.4}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":303,\"exports\":377,\"rfqs\":76,\"quotes\":22,\"orders\":886}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":124.4},{\"stage\":\"export->rfq\",\"pct\":20.2},{\"stage\":\"rfq->quote\",\"pct\":28.9},{\"stage\":\"quote->order\",\"pct\":4027.3}]"
+    },
+    {
+      "counts": "{\"projects\":429,\"designs\":636,\"exports\":775,\"rfqs\":0,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":148.3},{\"stage\":\"design->export\",\"pct\":121.9},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":335,\"designs\":697,\"exports\":599,\"rfqs\":211,\"quotes\":739,\"orders\":861}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":208.1},{\"stage\":\"design->export\",\"pct\":85.9},{\"stage\":\"export->rfq\",\"pct\":35.2},{\"stage\":\"rfq->quote\",\"pct\":350.2},{\"stage\":\"quote->order\",\"pct\":116.5}]"
+    },
+    {
+      "counts": "{\"projects\":48,\"designs\":428,\"exports\":370,\"rfqs\":0,\"quotes\":0,\"orders\":36}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":891.7},{\"stage\":\"design->export\",\"pct\":86.4},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":775,\"exports\":793,\"rfqs\":48,\"quotes\":479,\"orders\":391}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":102.3},{\"stage\":\"export->rfq\",\"pct\":6.1},{\"stage\":\"rfq->quote\",\"pct\":997.9},{\"stage\":\"quote->order\",\"pct\":81.6}]"
+    },
+    {
+      "counts": "{\"projects\":580,\"designs\":931,\"exports\":719,\"rfqs\":701,\"quotes\":685,\"orders\":561}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":160.5},{\"stage\":\"design->export\",\"pct\":77.2},{\"stage\":\"export->rfq\",\"pct\":97.5},{\"stage\":\"rfq->quote\",\"pct\":97.7},{\"stage\":\"quote->order\",\"pct\":81.9}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":958,\"exports\":984,\"rfqs\":933,\"quotes\":740,\"orders\":917}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":102.7},{\"stage\":\"export->rfq\",\"pct\":94.8},{\"stage\":\"rfq->quote\",\"pct\":79.3},{\"stage\":\"quote->order\",\"pct\":123.9}]"
+    },
+    {
+      "counts": "{\"projects\":645,\"designs\":57,\"exports\":994,\"rfqs\":563,\"quotes\":902,\"orders\":812}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":8.8},{\"stage\":\"design->export\",\"pct\":1743.9},{\"stage\":\"export->rfq\",\"pct\":56.6},{\"stage\":\"rfq->quote\",\"pct\":160.2},{\"stage\":\"quote->order\",\"pct\":90}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":426,\"exports\":0,\"rfqs\":718,\"quotes\":463,\"orders\":5}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":64.5},{\"stage\":\"quote->order\",\"pct\":1.1}]"
+    },
+    {
+      "counts": "{\"projects\":741,\"designs\":339,\"exports\":884,\"rfqs\":549,\"quotes\":794,\"orders\":240}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":45.7},{\"stage\":\"design->export\",\"pct\":260.8},{\"stage\":\"export->rfq\",\"pct\":62.1},{\"stage\":\"rfq->quote\",\"pct\":144.6},{\"stage\":\"quote->order\",\"pct\":30.2}]"
+    },
+    {
+      "counts": "{\"projects\":71,\"designs\":925,\"exports\":703,\"rfqs\":516,\"quotes\":705,\"orders\":286}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":1302.8},{\"stage\":\"design->export\",\"pct\":76},{\"stage\":\"export->rfq\",\"pct\":73.4},{\"stage\":\"rfq->quote\",\"pct\":136.6},{\"stage\":\"quote->order\",\"pct\":40.6}]"
+    },
+    {
+      "counts": "{\"projects\":70,\"designs\":685,\"exports\":391,\"rfqs\":173,\"quotes\":899,\"orders\":354}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":978.6},{\"stage\":\"design->export\",\"pct\":57.1},{\"stage\":\"export->rfq\",\"pct\":44.2},{\"stage\":\"rfq->quote\",\"pct\":519.7},{\"stage\":\"quote->order\",\"pct\":39.4}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":908,\"rfqs\":791,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":87.1},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":921,\"designs\":764,\"exports\":61,\"rfqs\":0,\"quotes\":0,\"orders\":264}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":83},{\"stage\":\"design->export\",\"pct\":8},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":687,\"exports\":575,\"rfqs\":412,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":83.7},{\"stage\":\"export->rfq\",\"pct\":71.7},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":367,\"designs\":0,\"exports\":507,\"rfqs\":277,\"quotes\":282,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":54.6},{\"stage\":\"rfq->quote\",\"pct\":101.8},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":273,\"designs\":463,\"exports\":849,\"rfqs\":178,\"quotes\":0,\"orders\":508}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":169.6},{\"stage\":\"design->export\",\"pct\":183.4},{\"stage\":\"export->rfq\",\"pct\":21},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":27,\"designs\":666,\"exports\":173,\"rfqs\":549,\"quotes\":979,\"orders\":230}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":2466.7},{\"stage\":\"design->export\",\"pct\":26},{\"stage\":\"export->rfq\",\"pct\":317.3},{\"stage\":\"rfq->quote\",\"pct\":178.3},{\"stage\":\"quote->order\",\"pct\":23.5}]"
+    },
+    {
+      "counts": "{\"projects\":481,\"designs\":0,\"exports\":0,\"rfqs\":324,\"quotes\":343,\"orders\":616}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":105.9},{\"stage\":\"quote->order\",\"pct\":179.6}]"
+    },
+    {
+      "counts": "{\"projects\":542,\"designs\":973,\"exports\":468,\"rfqs\":0,\"quotes\":993,\"orders\":159}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":179.5},{\"stage\":\"design->export\",\"pct\":48.1},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":16}]"
+    },
+    {
+      "counts": "{\"projects\":182,\"designs\":216,\"exports\":870,\"rfqs\":545,\"quotes\":0,\"orders\":245}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":118.7},{\"stage\":\"design->export\",\"pct\":402.8},{\"stage\":\"export->rfq\",\"pct\":62.6},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":632,\"designs\":0,\"exports\":495,\"rfqs\":209,\"quotes\":0,\"orders\":300}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":42.2},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":691,\"designs\":870,\"exports\":818,\"rfqs\":211,\"quotes\":26,\"orders\":833}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":125.9},{\"stage\":\"design->export\",\"pct\":94},{\"stage\":\"export->rfq\",\"pct\":25.8},{\"stage\":\"rfq->quote\",\"pct\":12.3},{\"stage\":\"quote->order\",\"pct\":3203.8}]"
+    },
+    {
+      "counts": "{\"projects\":491,\"designs\":297,\"exports\":357,\"rfqs\":0,\"quotes\":562,\"orders\":949}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":60.5},{\"stage\":\"design->export\",\"pct\":120.2},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":168.9}]"
+    },
+    {
+      "counts": "{\"projects\":665,\"designs\":305,\"exports\":454,\"rfqs\":910,\"quotes\":0,\"orders\":90}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":45.9},{\"stage\":\"design->export\",\"pct\":148.9},{\"stage\":\"export->rfq\",\"pct\":200.4},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":418,\"designs\":0,\"exports\":972,\"rfqs\":813,\"quotes\":596,\"orders\":383}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":83.6},{\"stage\":\"rfq->quote\",\"pct\":73.3},{\"stage\":\"quote->order\",\"pct\":64.3}]"
+    },
+    {
+      "counts": "{\"projects\":437,\"designs\":0,\"exports\":676,\"rfqs\":911,\"quotes\":0,\"orders\":299}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":134.8},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":99,\"designs\":0,\"exports\":476,\"rfqs\":436,\"quotes\":0,\"orders\":587}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":91.6},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":644,\"designs\":228,\"exports\":0,\"rfqs\":469,\"quotes\":613,\"orders\":972}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":35.4},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":130.7},{\"stage\":\"quote->order\",\"pct\":158.6}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":615,\"exports\":74,\"rfqs\":117,\"quotes\":52,\"orders\":650}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":12},{\"stage\":\"export->rfq\",\"pct\":158.1},{\"stage\":\"rfq->quote\",\"pct\":44.4},{\"stage\":\"quote->order\",\"pct\":1250}]"
+    },
+    {
+      "counts": "{\"projects\":926,\"designs\":0,\"exports\":121,\"rfqs\":166,\"quotes\":16,\"orders\":973}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":137.2},{\"stage\":\"rfq->quote\",\"pct\":9.6},{\"stage\":\"quote->order\",\"pct\":6081.3}]"
+    },
+    {
+      "counts": "{\"projects\":625,\"designs\":817,\"exports\":768,\"rfqs\":0,\"quotes\":934,\"orders\":948}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":130.7},{\"stage\":\"design->export\",\"pct\":94},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":101.5}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":922,\"exports\":0,\"rfqs\":735,\"quotes\":690,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":93.9},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":655,\"designs\":0,\"exports\":643,\"rfqs\":659,\"quotes\":0,\"orders\":165}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":102.5},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":852,\"designs\":911,\"exports\":269,\"rfqs\":0,\"quotes\":298,\"orders\":89}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":106.9},{\"stage\":\"design->export\",\"pct\":29.5},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":29.9}]"
+    },
+    {
+      "counts": "{\"projects\":320,\"designs\":327,\"exports\":31,\"rfqs\":379,\"quotes\":650,\"orders\":493}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":102.2},{\"stage\":\"design->export\",\"pct\":9.5},{\"stage\":\"export->rfq\",\"pct\":1222.6},{\"stage\":\"rfq->quote\",\"pct\":171.5},{\"stage\":\"quote->order\",\"pct\":75.8}]"
+    },
+    {
+      "counts": "{\"projects\":536,\"designs\":731,\"exports\":792,\"rfqs\":824,\"quotes\":586,\"orders\":43}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":136.4},{\"stage\":\"design->export\",\"pct\":108.3},{\"stage\":\"export->rfq\",\"pct\":104},{\"stage\":\"rfq->quote\",\"pct\":71.1},{\"stage\":\"quote->order\",\"pct\":7.3}]"
+    },
+    {
+      "counts": "{\"projects\":884,\"designs\":336,\"exports\":657,\"rfqs\":210,\"quotes\":227,\"orders\":61}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":38},{\"stage\":\"design->export\",\"pct\":195.5},{\"stage\":\"export->rfq\",\"pct\":32},{\"stage\":\"rfq->quote\",\"pct\":108.1},{\"stage\":\"quote->order\",\"pct\":26.9}]"
+    },
+    {
+      "counts": "{\"projects\":846,\"designs\":308,\"exports\":0,\"rfqs\":603,\"quotes\":588,\"orders\":32}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":36.4},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":97.5},{\"stage\":\"quote->order\",\"pct\":5.4}]"
+    },
+    {
+      "counts": "{\"projects\":566,\"designs\":0,\"exports\":564,\"rfqs\":0,\"quotes\":722,\"orders\":419}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":58}]"
+    },
+    {
+      "counts": "{\"projects\":292,\"designs\":0,\"exports\":0,\"rfqs\":994,\"quotes\":93,\"orders\":200}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":9.4},{\"stage\":\"quote->order\",\"pct\":215.1}]"
+    },
+    {
+      "counts": "{\"projects\":66,\"designs\":150,\"exports\":298,\"rfqs\":255,\"quotes\":19,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":227.3},{\"stage\":\"design->export\",\"pct\":198.7},{\"stage\":\"export->rfq\",\"pct\":85.6},{\"stage\":\"rfq->quote\",\"pct\":7.5},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":526,\"exports\":562,\"rfqs\":312,\"quotes\":832,\"orders\":293}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":106.8},{\"stage\":\"export->rfq\",\"pct\":55.5},{\"stage\":\"rfq->quote\",\"pct\":266.7},{\"stage\":\"quote->order\",\"pct\":35.2}]"
+    },
+    {
+      "counts": "{\"projects\":24,\"designs\":133,\"exports\":0,\"rfqs\":0,\"quotes\":530,\"orders\":115}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":554.2},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":21.7}]"
+    },
+    {
+      "counts": "{\"projects\":34,\"designs\":0,\"exports\":694,\"rfqs\":269,\"quotes\":653,\"orders\":541}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":38.8},{\"stage\":\"rfq->quote\",\"pct\":242.8},{\"stage\":\"quote->order\",\"pct\":82.8}]"
+    },
+    {
+      "counts": "{\"projects\":577,\"designs\":328,\"exports\":421,\"rfqs\":305,\"quotes\":790,\"orders\":914}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":56.8},{\"stage\":\"design->export\",\"pct\":128.4},{\"stage\":\"export->rfq\",\"pct\":72.4},{\"stage\":\"rfq->quote\",\"pct\":259},{\"stage\":\"quote->order\",\"pct\":115.7}]"
+    },
+    {
+      "counts": "{\"projects\":914,\"designs\":302,\"exports\":286,\"rfqs\":801,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":33},{\"stage\":\"design->export\",\"pct\":94.7},{\"stage\":\"export->rfq\",\"pct\":280.1},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":568,\"exports\":770,\"rfqs\":825,\"quotes\":552,\"orders\":316}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":135.6},{\"stage\":\"export->rfq\",\"pct\":107.1},{\"stage\":\"rfq->quote\",\"pct\":66.9},{\"stage\":\"quote->order\",\"pct\":57.2}]"
+    },
+    {
+      "counts": "{\"projects\":697,\"designs\":689,\"exports\":299,\"rfqs\":118,\"quotes\":31,\"orders\":295}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":98.9},{\"stage\":\"design->export\",\"pct\":43.4},{\"stage\":\"export->rfq\",\"pct\":39.5},{\"stage\":\"rfq->quote\",\"pct\":26.3},{\"stage\":\"quote->order\",\"pct\":951.6}]"
+    },
+    {
+      "counts": "{\"projects\":930,\"designs\":852,\"exports\":742,\"rfqs\":527,\"quotes\":573,\"orders\":15}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":91.6},{\"stage\":\"design->export\",\"pct\":87.1},{\"stage\":\"export->rfq\",\"pct\":71},{\"stage\":\"rfq->quote\",\"pct\":108.7},{\"stage\":\"quote->order\",\"pct\":2.6}]"
+    },
+    {
+      "counts": "{\"projects\":860,\"designs\":0,\"exports\":0,\"rfqs\":974,\"quotes\":524,\"orders\":223}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":53.8},{\"stage\":\"quote->order\",\"pct\":42.6}]"
+    },
+    {
+      "counts": "{\"projects\":859,\"designs\":326,\"exports\":893,\"rfqs\":827,\"quotes\":714,\"orders\":399}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":38},{\"stage\":\"design->export\",\"pct\":273.9},{\"stage\":\"export->rfq\",\"pct\":92.6},{\"stage\":\"rfq->quote\",\"pct\":86.3},{\"stage\":\"quote->order\",\"pct\":55.9}]"
+    },
+    {
+      "counts": "{\"projects\":33,\"designs\":643,\"exports\":0,\"rfqs\":260,\"quotes\":711,\"orders\":862}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":1948.5},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":273.5},{\"stage\":\"quote->order\",\"pct\":121.2}]"
+    },
+    {
+      "counts": "{\"projects\":425,\"designs\":865,\"exports\":0,\"rfqs\":360,\"quotes\":551,\"orders\":958}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":203.5},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":153.1},{\"stage\":\"quote->order\",\"pct\":173.9}]"
+    },
+    {
+      "counts": "{\"projects\":236,\"designs\":420,\"exports\":0,\"rfqs\":904,\"quotes\":0,\"orders\":705}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":178},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":927,\"designs\":710,\"exports\":667,\"rfqs\":906,\"quotes\":0,\"orders\":355}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":76.6},{\"stage\":\"design->export\",\"pct\":93.9},{\"stage\":\"export->rfq\",\"pct\":135.8},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":73,\"designs\":25,\"exports\":868,\"rfqs\":556,\"quotes\":299,\"orders\":75}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":34.2},{\"stage\":\"design->export\",\"pct\":3472},{\"stage\":\"export->rfq\",\"pct\":64.1},{\"stage\":\"rfq->quote\",\"pct\":53.8},{\"stage\":\"quote->order\",\"pct\":25.1}]"
+    },
+    {
+      "counts": "{\"projects\":604,\"designs\":572,\"exports\":0,\"rfqs\":651,\"quotes\":626,\"orders\":67}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":94.7},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":96.2},{\"stage\":\"quote->order\",\"pct\":10.7}]"
+    },
+    {
+      "counts": "{\"projects\":335,\"designs\":491,\"exports\":0,\"rfqs\":59,\"quotes\":733,\"orders\":127}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":146.6},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":1242.4},{\"stage\":\"quote->order\",\"pct\":17.3}]"
+    },
+    {
+      "counts": "{\"projects\":980,\"designs\":105,\"exports\":424,\"rfqs\":0,\"quotes\":48,\"orders\":722}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":10.7},{\"stage\":\"design->export\",\"pct\":403.8},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":1504.2}]"
+    },
+    {
+      "counts": "{\"projects\":491,\"designs\":0,\"exports\":972,\"rfqs\":918,\"quotes\":340,\"orders\":763}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":94.4},{\"stage\":\"rfq->quote\",\"pct\":37},{\"stage\":\"quote->order\",\"pct\":224.4}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":625,\"exports\":804,\"rfqs\":67,\"quotes\":734,\"orders\":938}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":128.6},{\"stage\":\"export->rfq\",\"pct\":8.3},{\"stage\":\"rfq->quote\",\"pct\":1095.5},{\"stage\":\"quote->order\",\"pct\":127.8}]"
+    },
+    {
+      "counts": "{\"projects\":546,\"designs\":153,\"exports\":424,\"rfqs\":931,\"quotes\":64,\"orders\":766}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":28},{\"stage\":\"design->export\",\"pct\":277.1},{\"stage\":\"export->rfq\",\"pct\":219.6},{\"stage\":\"rfq->quote\",\"pct\":6.9},{\"stage\":\"quote->order\",\"pct\":1196.9}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":560,\"exports\":952,\"rfqs\":703,\"quotes\":292,\"orders\":589}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":170},{\"stage\":\"export->rfq\",\"pct\":73.8},{\"stage\":\"rfq->quote\",\"pct\":41.5},{\"stage\":\"quote->order\",\"pct\":201.7}]"
+    },
+    {
+      "counts": "{\"projects\":733,\"designs\":69,\"exports\":566,\"rfqs\":521,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":9.4},{\"stage\":\"design->export\",\"pct\":820.3},{\"stage\":\"export->rfq\",\"pct\":92},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":495,\"designs\":0,\"exports\":682,\"rfqs\":394,\"quotes\":824,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":57.8},{\"stage\":\"rfq->quote\",\"pct\":209.1},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":422,\"exports\":785,\"rfqs\":859,\"quotes\":8,\"orders\":197}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":186},{\"stage\":\"export->rfq\",\"pct\":109.4},{\"stage\":\"rfq->quote\",\"pct\":0.9},{\"stage\":\"quote->order\",\"pct\":2462.5}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":749,\"exports\":0,\"rfqs\":0,\"quotes\":0,\"orders\":64}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":665,\"designs\":0,\"exports\":1,\"rfqs\":997,\"quotes\":418,\"orders\":876}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":99700},{\"stage\":\"rfq->quote\",\"pct\":41.9},{\"stage\":\"quote->order\",\"pct\":209.6}]"
+    },
+    {
+      "counts": "{\"projects\":94,\"designs\":0,\"exports\":201,\"rfqs\":491,\"quotes\":0,\"orders\":118}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":244.3},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":881,\"exports\":180,\"rfqs\":0,\"quotes\":189,\"orders\":276}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":20.4},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":146}]"
+    },
+    {
+      "counts": "{\"projects\":836,\"designs\":0,\"exports\":0,\"rfqs\":0,\"quotes\":759,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":974,\"designs\":333,\"exports\":383,\"rfqs\":0,\"quotes\":89,\"orders\":569}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":34.2},{\"stage\":\"design->export\",\"pct\":115},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":639.3}]"
+    },
+    {
+      "counts": "{\"projects\":991,\"designs\":144,\"exports\":0,\"rfqs\":0,\"quotes\":711,\"orders\":760}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":14.5},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":106.9}]"
+    },
+    {
+      "counts": "{\"projects\":245,\"designs\":891,\"exports\":0,\"rfqs\":0,\"quotes\":114,\"orders\":212}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":363.7},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":186}]"
+    },
+    {
+      "counts": "{\"projects\":816,\"designs\":337,\"exports\":203,\"rfqs\":735,\"quotes\":627,\"orders\":82}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":41.3},{\"stage\":\"design->export\",\"pct\":60.2},{\"stage\":\"export->rfq\",\"pct\":362.1},{\"stage\":\"rfq->quote\",\"pct\":85.3},{\"stage\":\"quote->order\",\"pct\":13.1}]"
+    },
+    {
+      "counts": "{\"projects\":109,\"designs\":340,\"exports\":413,\"rfqs\":0,\"quotes\":0,\"orders\":465}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":311.9},{\"stage\":\"design->export\",\"pct\":121.5},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":678,\"designs\":716,\"exports\":0,\"rfqs\":833,\"quotes\":0,\"orders\":242}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":105.6},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":0,\"exports\":75,\"rfqs\":108,\"quotes\":0,\"orders\":0}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":144},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":661,\"exports\":0,\"rfqs\":556,\"quotes\":129,\"orders\":924}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":0},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":23.2},{\"stage\":\"quote->order\",\"pct\":716.3}]"
+    },
+    {
+      "counts": "{\"projects\":0,\"designs\":859,\"exports\":161,\"rfqs\":0,\"quotes\":0,\"orders\":891}",
+      "result": "[{\"stage\":\"project->design\",\"pct\":0},{\"stage\":\"design->export\",\"pct\":18.7},{\"stage\":\"export->rfq\",\"pct\":0},{\"stage\":\"rfq->quote\",\"pct\":0},{\"stage\":\"quote->order\",\"pct\":0}]"
+    }
+  ]
+}

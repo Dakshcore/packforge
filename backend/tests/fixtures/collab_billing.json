@@ -1,0 +1,2350 @@
+{
+  "constants": "{\"PLANS\":{\"FREE\":{\"code\":\"FREE\",\"name\":\"Free\",\"monthlyInr\":0,\"monthlyCredits\":30,\"maxProjects\":3,\"seats\":1,\"whiteLabel\":false,\"watermarkExports\":true},\"PRO\":{\"code\":\"PRO\",\"name\":\"Pro\",\"monthlyInr\":2499,\"monthlyCredits\":500,\"maxProjects\":25,\"seats\":3,\"whiteLabel\":false,\"watermarkExports\":false},\"BUSINESS\":{\"code\":\"BUSINESS\",\"name\":\"Business\",\"monthlyInr\":9999,\"monthlyCredits\":2000,\"maxProjects\":100000,\"seats\":10,\"whiteLabel\":true,\"watermarkExports\":false}},\"COST_PER_ACTION\":{\"generation\":10,\"render\":2,\"export\":5},\"CREDIT_PACKS\":{\"CREDITS_100\":{\"code\":\"CREDITS_100\",\"name\":\"100 credits\",\"credits\":100,\"inr\":499},\"CREDITS_500\":{\"code\":\"CREDITS_500\",\"name\":\"500 credits\",\"credits\":500,\"inr\":1999}}}",
+  "creditPackList": "[{\"code\":\"CREDITS_100\",\"name\":\"100 credits\",\"credits\":100,\"inr\":499},{\"code\":\"CREDITS_500\",\"name\":\"500 credits\",\"credits\":500,\"inr\":1999}]",
+  "ledgerChain": [
+    {
+      "op": "spend",
+      "orgId": "org1",
+      "reason": "export",
+      "refId": "j0",
+      "nextId": "e0",
+      "throws": "insufficient credits: have 0, need 5 for export",
+      "balances": {
+        "org1": "0",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "grant",
+      "orgId": "org1",
+      "reason": "subscription_grant",
+      "amount": "500",
+      "nextId": "e1",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500}]",
+      "balances": {
+        "org1": "500",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org1",
+      "reason": "generation",
+      "refId": "job1",
+      "nextId": "e2",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"}]",
+      "balances": {
+        "org1": "490",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org1",
+      "reason": "render",
+      "refId": "job2",
+      "nextId": "e3",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"}]",
+      "balances": {
+        "org1": "488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org2",
+      "reason": "export",
+      "refId": "j",
+      "nextId": "e4",
+      "throws": "insufficient credits: have 0, need 5 for export",
+      "balances": {
+        "org1": "488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "grant",
+      "orgId": "org2",
+      "reason": "purchase",
+      "amount": "5",
+      "nextId": "e5",
+      "refId": "pi_9",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"}]",
+      "balances": {
+        "org1": "488",
+        "org2": "5",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org2",
+      "reason": "export",
+      "refId": "",
+      "nextId": "e6",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"}]",
+      "balances": {
+        "org1": "488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org2",
+      "reason": "render",
+      "refId": "x",
+      "nextId": "e7",
+      "throws": "insufficient credits: have 0, need 2 for render",
+      "balances": {
+        "org1": "488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "grant",
+      "orgId": "org2",
+      "reason": "purchase",
+      "amount": "0",
+      "nextId": "e8",
+      "throws": "grant must be positive",
+      "balances": {
+        "org1": "488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "grant",
+      "orgId": "org2",
+      "reason": "purchase",
+      "amount": "-5",
+      "nextId": "e9",
+      "throws": "grant must be positive",
+      "balances": {
+        "org1": "488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "grant",
+      "orgId": "org2",
+      "reason": "purchase",
+      "amount": "0.5",
+      "nextId": "e10",
+      "refId": "",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"},{\"id\":\"e10\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":0.5,\"balanceAfter\":0.5}]",
+      "balances": {
+        "org1": "488",
+        "org2": "0.5",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org2",
+      "reason": "render",
+      "refId": "y",
+      "nextId": "e11",
+      "throws": "insufficient credits: have 0.5, need 2 for render",
+      "balances": {
+        "org1": "488",
+        "org2": "0.5",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "grant",
+      "orgId": "org2",
+      "reason": "purchase",
+      "amount": "9.5",
+      "nextId": "e12",
+      "refId": "pi_10",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"},{\"id\":\"e10\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":0.5,\"balanceAfter\":0.5},{\"id\":\"e12\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":9.5,\"balanceAfter\":10,\"refId\":\"pi_10\"}]",
+      "balances": {
+        "org1": "488",
+        "org2": "10",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org2",
+      "reason": "generation",
+      "refId": "z",
+      "nextId": "e13",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"},{\"id\":\"e10\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":0.5,\"balanceAfter\":0.5},{\"id\":\"e12\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":9.5,\"balanceAfter\":10,\"refId\":\"pi_10\"},{\"id\":\"e13\",\"orgId\":\"org2\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":0,\"refId\":\"z\"}]",
+      "balances": {
+        "org1": "488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org2",
+      "reason": "generation",
+      "refId": "z2",
+      "nextId": "e14",
+      "throws": "insufficient credits: have 0, need 10 for generation",
+      "balances": {
+        "org1": "488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "grant",
+      "orgId": "org1",
+      "reason": "purchase",
+      "amount": "1000000",
+      "nextId": "e15",
+      "refId": "pi_11",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"},{\"id\":\"e10\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":0.5,\"balanceAfter\":0.5},{\"id\":\"e12\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":9.5,\"balanceAfter\":10,\"refId\":\"pi_10\"},{\"id\":\"e13\",\"orgId\":\"org2\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":0,\"refId\":\"z\"},{\"id\":\"e15\",\"orgId\":\"org1\",\"reason\":\"purchase\",\"debit\":0,\"credit\":1000000,\"balanceAfter\":1000488,\"refId\":\"pi_11\"}]",
+      "balances": {
+        "org1": "1000488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "grant",
+      "orgId": "org3",
+      "reason": "subscription_grant",
+      "amount": "30",
+      "nextId": "e16",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"},{\"id\":\"e10\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":0.5,\"balanceAfter\":0.5},{\"id\":\"e12\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":9.5,\"balanceAfter\":10,\"refId\":\"pi_10\"},{\"id\":\"e13\",\"orgId\":\"org2\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":0,\"refId\":\"z\"},{\"id\":\"e15\",\"orgId\":\"org1\",\"reason\":\"purchase\",\"debit\":0,\"credit\":1000000,\"balanceAfter\":1000488,\"refId\":\"pi_11\"},{\"id\":\"e16\",\"orgId\":\"org3\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":30,\"balanceAfter\":30}]",
+      "balances": {
+        "org1": "1000488",
+        "org2": "0",
+        "org3": "30",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org3",
+      "reason": "generation",
+      "refId": "a",
+      "nextId": "e17",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"},{\"id\":\"e10\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":0.5,\"balanceAfter\":0.5},{\"id\":\"e12\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":9.5,\"balanceAfter\":10,\"refId\":\"pi_10\"},{\"id\":\"e13\",\"orgId\":\"org2\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":0,\"refId\":\"z\"},{\"id\":\"e15\",\"orgId\":\"org1\",\"reason\":\"purchase\",\"debit\":0,\"credit\":1000000,\"balanceAfter\":1000488,\"refId\":\"pi_11\"},{\"id\":\"e16\",\"orgId\":\"org3\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":30,\"balanceAfter\":30},{\"id\":\"e17\",\"orgId\":\"org3\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":20,\"refId\":\"a\"}]",
+      "balances": {
+        "org1": "1000488",
+        "org2": "0",
+        "org3": "20",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org3",
+      "reason": "generation",
+      "refId": "b",
+      "nextId": "e18",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"},{\"id\":\"e10\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":0.5,\"balanceAfter\":0.5},{\"id\":\"e12\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":9.5,\"balanceAfter\":10,\"refId\":\"pi_10\"},{\"id\":\"e13\",\"orgId\":\"org2\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":0,\"refId\":\"z\"},{\"id\":\"e15\",\"orgId\":\"org1\",\"reason\":\"purchase\",\"debit\":0,\"credit\":1000000,\"balanceAfter\":1000488,\"refId\":\"pi_11\"},{\"id\":\"e16\",\"orgId\":\"org3\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":30,\"balanceAfter\":30},{\"id\":\"e17\",\"orgId\":\"org3\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":20,\"refId\":\"a\"},{\"id\":\"e18\",\"orgId\":\"org3\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":10,\"refId\":\"b\"}]",
+      "balances": {
+        "org1": "1000488",
+        "org2": "0",
+        "org3": "10",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org3",
+      "reason": "generation",
+      "refId": "c",
+      "nextId": "e19",
+      "result": "[{\"id\":\"e1\",\"orgId\":\"org1\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":500,\"balanceAfter\":500},{\"id\":\"e2\",\"orgId\":\"org1\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":490,\"refId\":\"job1\"},{\"id\":\"e3\",\"orgId\":\"org1\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":488,\"refId\":\"job2\"},{\"id\":\"e5\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi_9\"},{\"id\":\"e6\",\"orgId\":\"org2\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"\"},{\"id\":\"e10\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":0.5,\"balanceAfter\":0.5},{\"id\":\"e12\",\"orgId\":\"org2\",\"reason\":\"purchase\",\"debit\":0,\"credit\":9.5,\"balanceAfter\":10,\"refId\":\"pi_10\"},{\"id\":\"e13\",\"orgId\":\"org2\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":0,\"refId\":\"z\"},{\"id\":\"e15\",\"orgId\":\"org1\",\"reason\":\"purchase\",\"debit\":0,\"credit\":1000000,\"balanceAfter\":1000488,\"refId\":\"pi_11\"},{\"id\":\"e16\",\"orgId\":\"org3\",\"reason\":\"subscription_grant\",\"debit\":0,\"credit\":30,\"balanceAfter\":30},{\"id\":\"e17\",\"orgId\":\"org3\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":20,\"refId\":\"a\"},{\"id\":\"e18\",\"orgId\":\"org3\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":10,\"refId\":\"b\"},{\"id\":\"e19\",\"orgId\":\"org3\",\"reason\":\"generation\",\"debit\":10,\"credit\":0,\"balanceAfter\":0,\"refId\":\"c\"}]",
+      "balances": {
+        "org1": "1000488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    },
+    {
+      "op": "spend",
+      "orgId": "org3",
+      "reason": "generation",
+      "refId": "d",
+      "nextId": "e20",
+      "throws": "insufficient credits: have 0, need 10 for generation",
+      "balances": {
+        "org1": "1000488",
+        "org2": "0",
+        "org3": "0",
+        "org4": "0"
+      }
+    }
+  ],
+  "fromRow": [
+    {
+      "entries": "[{\"id\":\"cx\",\"orgId\":\"o\",\"reason\":\"purchase\",\"debit\":0,\"credit\":4,\"balanceAfter\":4}]",
+      "reason": "export",
+      "throws": "insufficient credits: have 4, need 5 for export"
+    },
+    {
+      "entries": "[{\"id\":\"cx\",\"orgId\":\"o\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi\"}]",
+      "reason": "export",
+      "result": "[{\"id\":\"cx\",\"orgId\":\"o\",\"reason\":\"purchase\",\"debit\":0,\"credit\":5,\"balanceAfter\":5,\"refId\":\"pi\"},{\"id\":\"new\",\"orgId\":\"o\",\"reason\":\"export\",\"debit\":5,\"credit\":0,\"balanceAfter\":0,\"refId\":\"job\"}]"
+    },
+    {
+      "entries": "[{\"id\":\"cx\",\"orgId\":\"o\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":4.5,\"refId\":\"r\"}]",
+      "reason": "export",
+      "throws": "insufficient credits: have 4.5, need 5 for export"
+    },
+    {
+      "entries": "[{\"id\":\"cx\",\"orgId\":\"o\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":9.999999999999998}]",
+      "reason": "generation",
+      "throws": "insufficient credits: have 9.999999999999998, need 10 for generation"
+    },
+    {
+      "entries": "[{\"id\":\"cx\",\"orgId\":\"o\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":2147483647}]",
+      "reason": "render",
+      "result": "[{\"id\":\"cx\",\"orgId\":\"o\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":2147483647},{\"id\":\"new\",\"orgId\":\"o\",\"reason\":\"render\",\"debit\":2,\"credit\":0,\"balanceAfter\":2147483645,\"refId\":\"job\"}]"
+    },
+    {
+      "entries": "[]",
+      "reason": "generation",
+      "throws": "insufficient credits: have 0, need 10 for generation"
+    }
+  ],
+  "commissionInr": [
+    {
+      "args": "[14.5,5000]",
+      "result": "3625"
+    },
+    {
+      "args": "[10,100,25]",
+      "throws": "commission pct outside 0-20 guardrail"
+    },
+    {
+      "args": "[10,100,20]",
+      "result": "200"
+    },
+    {
+      "args": "[10,100,0]",
+      "result": "0"
+    },
+    {
+      "args": "[10,100,-0.0001]",
+      "throws": "commission pct outside 0-20 guardrail"
+    },
+    {
+      "args": "[10,100,20.000001]",
+      "throws": "commission pct outside 0-20 guardrail"
+    },
+    {
+      "args": "[0.5,1,1]",
+      "result": "0.01"
+    },
+    {
+      "args": "[0.1,3]",
+      "result": "0.02"
+    },
+    {
+      "args": "[1.005,1000]",
+      "result": "50.25"
+    },
+    {
+      "args": "[-0.5,1,1]",
+      "result": "0"
+    },
+    {
+      "args": "[99.99,12345]",
+      "result": "61718.83"
+    },
+    {
+      "args": "[0.01,1]",
+      "result": "0"
+    },
+    {
+      "args": "[1000000,1000000]",
+      "result": "50000000000"
+    },
+    {
+      "args": "[14.5,5000,5]",
+      "result": "3625"
+    },
+    {
+      "args": "[33.33,3,7.5]",
+      "result": "7.5"
+    },
+    {
+      "args": "[0.3,3,5]",
+      "result": "0.05"
+    },
+    {
+      "args": "[2.675,1,20]",
+      "result": "0.54"
+    },
+    {
+      "args": "[0.07,1,1]",
+      "result": "0"
+    },
+    {
+      "args": "[1.15,1,10]",
+      "result": "0.12"
+    },
+    {
+      "args": "[0,5000]",
+      "result": "0"
+    },
+    {
+      "args": "[1e+300,10000000000,20]",
+      "result": "Infinity"
+    },
+    {
+      "args": "[536.43,52682,0]",
+      "result": "0"
+    },
+    {
+      "args": "[246.52,73453,7.5]",
+      "result": "1358072.52"
+    },
+    {
+      "args": "[960.79,73459]",
+      "result": "3528933.63"
+    },
+    {
+      "args": "[259.36,42071,0]",
+      "result": "0"
+    },
+    {
+      "args": "[613.38,69851,20]",
+      "result": "8569041.28"
+    },
+    {
+      "args": "[725.1,44811]",
+      "result": "1624622.81"
+    },
+    {
+      "args": "[697.24,48422,12.5]",
+      "result": "4220219.41"
+    },
+    {
+      "args": "[67.94,67501,20]",
+      "result": "917203.59"
+    },
+    {
+      "args": "[570.3,89184,7.5]",
+      "result": "3814622.64"
+    },
+    {
+      "args": "[300.73,49736,20]",
+      "result": "2991421.46"
+    },
+    {
+      "args": "[207.01,88597,20]",
+      "result": "3668092.99"
+    },
+    {
+      "args": "[275.92,94134,15]",
+      "result": "3896017.99"
+    },
+    {
+      "args": "[472.48,59273,10]",
+      "result": "2800530.7"
+    },
+    {
+      "args": "[466.15,16454]",
+      "result": "383501.61"
+    },
+    {
+      "args": "[507.73,90493,20]",
+      "result": "9189202.18"
+    },
+    {
+      "args": "[162.91,85090,5]",
+      "result": "693100.6"
+    },
+    {
+      "args": "[666,82991,0]",
+      "result": "0"
+    },
+    {
+      "args": "[344.71,37393,7.5]",
+      "result": "966730.58"
+    },
+    {
+      "args": "[979.63,31081,0]",
+      "result": "0"
+    },
+    {
+      "args": "[326.07,48449,7.5]",
+      "result": "1184832.41"
+    },
+    {
+      "args": "[480.8,71705,1]",
+      "result": "344757.64"
+    },
+    {
+      "args": "[140.2,27920,15]",
+      "result": "587157.6"
+    },
+    {
+      "args": "[116.16,49748,1]",
+      "result": "57787.28"
+    },
+    {
+      "args": "[594.74,76146,2.5]",
+      "result": "1132176.8"
+    },
+    {
+      "args": "[392.08,12782,20]",
+      "result": "1002313.31"
+    },
+    {
+      "args": "[878.63,28270,7.5]",
+      "result": "1862915.26"
+    },
+    {
+      "args": "[118.08,497,0]",
+      "result": "0"
+    },
+    {
+      "args": "[118.36,61728,1]",
+      "result": "73061.26"
+    },
+    {
+      "args": "[235.85,27586,2.5]",
+      "result": "162653.95"
+    },
+    {
+      "args": "[854.01,71567,10]",
+      "result": "6111893.37"
+    },
+    {
+      "args": "[425.13,15023,1]",
+      "result": "63867.28"
+    },
+    {
+      "args": "[387.95,97896,10]",
+      "result": "3797875.32"
+    },
+    {
+      "args": "[583.59,74296]",
+      "result": "2167920.13"
+    },
+    {
+      "args": "[784.95,63347,12.5]",
+      "result": "6215528.46"
+    },
+    {
+      "args": "[805.85,62363]",
+      "result": "2512761.18"
+    },
+    {
+      "args": "[74.23,72317,10]",
+      "result": "536809.09"
+    },
+    {
+      "args": "[695.85,76130,5]",
+      "result": "2648753.03"
+    },
+    {
+      "args": "[721.15,76301,10]",
+      "result": "5502446.62"
+    },
+    {
+      "args": "[711.37,57710,0]",
+      "result": "0"
+    },
+    {
+      "args": "[487.04,70700,0]",
+      "result": "0"
+    },
+    {
+      "args": "[345.55,99071,0]",
+      "result": "0"
+    },
+    {
+      "args": "[206.22,19714,1]",
+      "result": "40654.21"
+    },
+    {
+      "args": "[413.99,35176,20]",
+      "result": "2912502.45"
+    },
+    {
+      "args": "[123.77,96275,5]",
+      "result": "595797.84"
+    },
+    {
+      "args": "[816.03,5294,20]",
+      "result": "864012.56"
+    },
+    {
+      "args": "[606.18,20267,15]",
+      "result": "1842817.51"
+    },
+    {
+      "args": "[40.98,28133,12.5]",
+      "result": "144111.29"
+    },
+    {
+      "args": "[207.83,45255]",
+      "result": "470267.33"
+    },
+    {
+      "args": "[159.45,48074,20]",
+      "result": "1533079.86"
+    },
+    {
+      "args": "[318.93,65545,0]",
+      "result": "0"
+    },
+    {
+      "args": "[41.88,56576,15]",
+      "result": "355410.43"
+    },
+    {
+      "args": "[376.86,96803,12.5]",
+      "result": "4560147.32"
+    },
+    {
+      "args": "[716.1,45132,15]",
+      "result": "4847853.78"
+    },
+    {
+      "args": "[259.26,36203,2.5]",
+      "result": "234649.74"
+    },
+    {
+      "args": "[801.64,33416,5]",
+      "result": "1339380.11"
+    },
+    {
+      "args": "[938.18,76984,5]",
+      "result": "3611242.46"
+    },
+    {
+      "args": "[61.65,14187,15]",
+      "result": "131194.28"
+    },
+    {
+      "args": "[182.11,81021,10]",
+      "result": "1475473.43"
+    },
+    {
+      "args": "[606.17,67229,7.5]",
+      "result": "3056415.22"
+    },
+    {
+      "args": "[927.23,60970,1]",
+      "result": "565332.13"
+    },
+    {
+      "args": "[703.37,15710,15]",
+      "result": "1657491.41"
+    },
+    {
+      "args": "[147.62,35896,2.5]",
+      "result": "132474.19"
+    },
+    {
+      "args": "[848.49,5653,10]",
+      "result": "479651.4"
+    },
+    {
+      "args": "[533.71,30574,15]",
+      "result": "2447647.43"
+    },
+    {
+      "args": "[532.35,38540,1]",
+      "result": "205167.69"
+    },
+    {
+      "args": "[525.45,86647,10]",
+      "result": "4552866.62"
+    },
+    {
+      "args": "[7.43,73434,10]",
+      "result": "54561.46"
+    },
+    {
+      "args": "[388.02,652]",
+      "result": "12649.45"
+    },
+    {
+      "args": "[513.16,92282]",
+      "result": "2367771.56"
+    },
+    {
+      "args": "[682.76,6120,12.5]",
+      "result": "522311.4"
+    },
+    {
+      "args": "[59.02,33451,10]",
+      "result": "197427.8"
+    },
+    {
+      "args": "[664.51,3999]",
+      "result": "132868.77"
+    },
+    {
+      "args": "[84.46,35307,10]",
+      "result": "298202.92"
+    },
+    {
+      "args": "[24.33,39189,7.5]",
+      "result": "71510.13"
+    },
+    {
+      "args": "[921.7,25742,1]",
+      "result": "237264.01"
+    },
+    {
+      "args": "[631.8,74012,7.5]",
+      "result": "3507058.62"
+    },
+    {
+      "args": "[448.06,86059,7.5]",
+      "result": "2891969.67"
+    },
+    {
+      "args": "[771.34,67342,5]",
+      "result": "2597178.91"
+    },
+    {
+      "args": "[124.92,5152,15]",
+      "result": "96538.18"
+    },
+    {
+      "args": "[532.79,41683,5]",
+      "result": "1110414.28"
+    },
+    {
+      "args": "[337.83,72842,7.5]",
+      "result": "1845615.96"
+    },
+    {
+      "args": "[542.64,1096,0]",
+      "result": "0"
+    },
+    {
+      "args": "[379.56,82951,12.5]",
+      "result": "3935610.2"
+    },
+    {
+      "args": "[108.76,12279,12.5]",
+      "result": "166933.01"
+    },
+    {
+      "args": "[295.4,82604,15]",
+      "result": "3660183.24"
+    },
+    {
+      "args": "[227.86,84608,15]",
+      "result": "2891816.83"
+    },
+    {
+      "args": "[131.28,90109]",
+      "result": "591475.48"
+    },
+    {
+      "args": "[193.56,71572,20]",
+      "result": "2770695.26"
+    },
+    {
+      "args": "[905.43,12149,15]",
+      "result": "1650010.36"
+    },
+    {
+      "args": "[316.58,836,20]",
+      "result": "52932.18"
+    },
+    {
+      "args": "[555.68,52145,0]",
+      "result": "0"
+    },
+    {
+      "args": "[732.22,87643,12.5]",
+      "result": "8021744.68"
+    },
+    {
+      "args": "[881.02,79054,10]",
+      "result": "6964815.51"
+    },
+    {
+      "args": "[971.64,65522,5]",
+      "result": "3183189.8"
+    },
+    {
+      "args": "[383.81,17255,15]",
+      "result": "993396.23"
+    },
+    {
+      "args": "[63.79,16754,15]",
+      "result": "160310.65"
+    },
+    {
+      "args": "[187.59,15521,1]",
+      "result": "29115.84"
+    },
+    {
+      "args": "[355.92,9135,12.5]",
+      "result": "406416.15"
+    },
+    {
+      "args": "[769.68,71433,2.5]",
+      "result": "1374513.79"
+    },
+    {
+      "args": "[951.65,30950,15]",
+      "result": "4418035.13"
+    },
+    {
+      "args": "[229.13,79521]",
+      "result": "911032.34"
+    },
+    {
+      "args": "[834.88,68130,7.5]",
+      "result": "4266028.08"
+    },
+    {
+      "args": "[532.88,38698,0]",
+      "result": "0"
+    },
+    {
+      "args": "[97.3,23675,12.5]",
+      "result": "287947.19"
+    },
+    {
+      "args": "[94.66,71790,7.5]",
+      "result": "509673.1"
+    },
+    {
+      "args": "[586.45,42465,1]",
+      "result": "249035.99"
+    },
+    {
+      "args": "[982.8,14523,2.5]",
+      "result": "356830.11"
+    },
+    {
+      "args": "[971.41,8909,20]",
+      "result": "1730858.34"
+    },
+    {
+      "args": "[392.53,53513]",
+      "result": "1050272.89"
+    },
+    {
+      "args": "[694.21,60011,10]",
+      "result": "4166023.63"
+    },
+    {
+      "args": "[911.74,14734,0]",
+      "result": "0"
+    },
+    {
+      "args": "[39.11,48024]",
+      "result": "93910.93"
+    },
+    {
+      "args": "[718.24,76231,5]",
+      "result": "2737607.67"
+    },
+    {
+      "args": "[566.4,62647,10]",
+      "result": "3548326.08"
+    },
+    {
+      "args": "[627.74,11743,20]",
+      "result": "1474310.16"
+    },
+    {
+      "args": "[107.69,64416,1]",
+      "result": "69369.59"
+    },
+    {
+      "args": "[986.76,33749,5]",
+      "result": "1665108.16"
+    },
+    {
+      "args": "[440.55,82293,5]",
+      "result": "1812709.06"
+    },
+    {
+      "args": "[214,4078,10]",
+      "result": "87269.2"
+    },
+    {
+      "args": "[980.66,11615,20]",
+      "result": "2278073.18"
+    },
+    {
+      "args": "[945.94,69119,7.5]",
+      "result": "4903682.01"
+    },
+    {
+      "args": "[368.37,51880,5]",
+      "result": "955551.78"
+    },
+    {
+      "args": "[903.66,59033,12.5]",
+      "result": "6668220.1"
+    },
+    {
+      "args": "[935.4,58986,1]",
+      "result": "551755.04"
+    },
+    {
+      "args": "[485.38,38224,1]",
+      "result": "185531.65"
+    },
+    {
+      "args": "[243.58,29372]",
+      "result": "357721.59"
+    },
+    {
+      "args": "[0.29,99004,2.5]",
+      "result": "717.78"
+    },
+    {
+      "args": "[962.74,34717,0]",
+      "result": "0"
+    },
+    {
+      "args": "[967.25,29176,0]",
+      "result": "0"
+    },
+    {
+      "args": "[352.62,1905,2.5]",
+      "result": "16793.53"
+    },
+    {
+      "args": "[206.44,19112,0]",
+      "result": "0"
+    },
+    {
+      "args": "[43.74,73167,7.5]",
+      "result": "240024.34"
+    },
+    {
+      "args": "[161.01,86481,2.5]",
+      "result": "348107.65"
+    },
+    {
+      "args": "[58.02,4032,7.5]",
+      "result": "17545.25"
+    },
+    {
+      "args": "[931.66,65523,20]",
+      "result": "12209031.64"
+    },
+    {
+      "args": "[104.95,94941,2.5]",
+      "result": "249101.45"
+    },
+    {
+      "args": "[577.7,2818,5]",
+      "result": "81397.93"
+    },
+    {
+      "args": "[336.78,44568,12.5]",
+      "result": "1876201.38"
+    },
+    {
+      "args": "[308.05,39120,0]",
+      "result": "0"
+    },
+    {
+      "args": "[139.56,6281,2.5]",
+      "result": "21914.41"
+    },
+    {
+      "args": "[675.16,65735,12.5]",
+      "result": "5547705.33"
+    },
+    {
+      "args": "[226.5,31170,15]",
+      "result": "1059000.75"
+    },
+    {
+      "args": "[213.77,5814,1]",
+      "result": "12428.59"
+    },
+    {
+      "args": "[334.47,94891,2.5]",
+      "result": "793454.82"
+    },
+    {
+      "args": "[495.52,40151,12.5]",
+      "result": "2486952.94"
+    },
+    {
+      "args": "[985.73,62510,1]",
+      "result": "616179.82"
+    },
+    {
+      "args": "[579.62,15854,12.5]",
+      "result": "1148661.94"
+    },
+    {
+      "args": "[8.31,77579,2.5]",
+      "result": "16117.04"
+    },
+    {
+      "args": "[373.1,61897,7.5]",
+      "result": "1732032.8"
+    },
+    {
+      "args": "[509.13,10733,20]",
+      "result": "1092898.46"
+    },
+    {
+      "args": "[324.14,23542,20]",
+      "result": "1526180.78"
+    },
+    {
+      "args": "[507.49,89014,10]",
+      "result": "4517371.49"
+    },
+    {
+      "args": "[578.03,67947,7.5]",
+      "result": "2945655.33"
+    },
+    {
+      "args": "[563.5,52102]",
+      "result": "1467973.85"
+    },
+    {
+      "args": "[195.9,39513,12.5]",
+      "result": "967574.59"
+    },
+    {
+      "args": "[142.47,61145,0]",
+      "result": "0"
+    },
+    {
+      "args": "[766.78,85140,0]",
+      "result": "0"
+    },
+    {
+      "args": "[781.33,25577,2.5]",
+      "result": "499601.94"
+    },
+    {
+      "args": "[841.38,6493,10]",
+      "result": "546308.03"
+    },
+    {
+      "args": "[55.94,90853,1]",
+      "result": "50823.17"
+    },
+    {
+      "args": "[150.33,91377,20]",
+      "result": "2747340.88"
+    },
+    {
+      "args": "[376.39,95240,12.5]",
+      "result": "4480922.95"
+    },
+    {
+      "args": "[200.88,58743,20]",
+      "result": "2360058.77"
+    },
+    {
+      "args": "[51.82,15519,12.5]",
+      "result": "100524.32"
+    },
+    {
+      "args": "[80.44,59403,15]",
+      "result": "716756.6"
+    },
+    {
+      "args": "[287.08,32518,12.5]",
+      "result": "1166908.43"
+    },
+    {
+      "args": "[958.77,81697,5]",
+      "result": "3916431.63"
+    },
+    {
+      "args": "[657.15,53184,12.5]",
+      "result": "4368733.2"
+    },
+    {
+      "args": "[428.26,90729]",
+      "result": "1942780.08"
+    },
+    {
+      "args": "[703.03,75332,0]",
+      "result": "0"
+    },
+    {
+      "args": "[446.27,752,10]",
+      "result": "33559.5"
+    },
+    {
+      "args": "[592.89,85017,15]",
+      "result": "7560859.37"
+    },
+    {
+      "args": "[125.72,8321,0]",
+      "result": "0"
+    },
+    {
+      "args": "[51.44,79162,5]",
+      "result": "203604.66"
+    },
+    {
+      "args": "[687.33,87585,20]",
+      "result": "12039959.61"
+    },
+    {
+      "args": "[72.39,14780,10]",
+      "result": "106992.42"
+    },
+    {
+      "args": "[375.8,95029]",
+      "result": "1785594.91"
+    },
+    {
+      "args": "[736.87,58258,1]",
+      "result": "429285.72"
+    },
+    {
+      "args": "[160.26,77531,1]",
+      "result": "124251.18"
+    },
+    {
+      "args": "[65.55,91117,1]",
+      "result": "59727.19"
+    },
+    {
+      "args": "[740.09,5287,1]",
+      "result": "39128.56"
+    },
+    {
+      "args": "[845.65,15521,5]",
+      "result": "656266.68"
+    },
+    {
+      "args": "[730.46,80401,5]",
+      "result": "2936485.72"
+    },
+    {
+      "args": "[612.85,80133,20]",
+      "result": "9821901.81"
+    },
+    {
+      "args": "[564.15,86198,0]",
+      "result": "0"
+    },
+    {
+      "args": "[521.85,88109,1]",
+      "result": "459796.82"
+    },
+    {
+      "args": "[218.91,46959,7.5]",
+      "result": "770984.6"
+    },
+    {
+      "args": "[454.05,74093,1]",
+      "result": "336419.27"
+    },
+    {
+      "args": "[891.74,56899,10]",
+      "result": "5073911.43"
+    },
+    {
+      "args": "[365.38,62499,0]",
+      "result": "0"
+    },
+    {
+      "args": "[993.61,80825,2.5]",
+      "result": "2007713.21"
+    },
+    {
+      "args": "[638.27,3064,1]",
+      "result": "19556.59"
+    },
+    {
+      "args": "[688.54,50276,1]",
+      "result": "346170.37"
+    },
+    {
+      "args": "[413.45,23377,0]",
+      "result": "0"
+    },
+    {
+      "args": "[107.73,8210,20]",
+      "result": "176892.66"
+    },
+    {
+      "args": "[270.22,98457,0]",
+      "result": "0"
+    },
+    {
+      "args": "[763.61,89954,0]",
+      "result": "0"
+    },
+    {
+      "args": "[933.75,94081,12.5]",
+      "result": "10981016.72"
+    },
+    {
+      "args": "[2.82,14114,2.5]",
+      "result": "995.04"
+    },
+    {
+      "args": "[622.24,13752,5]",
+      "result": "427852.22"
+    },
+    {
+      "args": "[814.28,14038,10]",
+      "result": "1143086.26"
+    },
+    {
+      "args": "[283.32,65876,1]",
+      "result": "186639.88"
+    },
+    {
+      "args": "[108.64,71500,10]",
+      "result": "776776"
+    },
+    {
+      "args": "[79.73,81353,0]",
+      "result": "0"
+    },
+    {
+      "args": "[258.99,41690,12.5]",
+      "result": "1349661.64"
+    },
+    {
+      "args": "[144.38,7297,1]",
+      "result": "10535.41"
+    },
+    {
+      "args": "[432.99,92395,12.5]",
+      "result": "5000763.88"
+    },
+    {
+      "args": "[393.99,28849]",
+      "result": "568310.88"
+    },
+    {
+      "args": "[67.36,82439,20]",
+      "result": "1110618.21"
+    },
+    {
+      "args": "[796.12,21601,10]",
+      "result": "1719698.81"
+    },
+    {
+      "args": "[885.89,74189,0]",
+      "result": "0"
+    },
+    {
+      "args": "[180.06,91144,7.5]",
+      "result": "1230854.15"
+    },
+    {
+      "args": "[960.87,89437,5]",
+      "result": "4296866.51"
+    },
+    {
+      "args": "[847.53,48453,15]",
+      "result": "6159805.66"
+    },
+    {
+      "args": "[628.8,76942,15]",
+      "result": "7257169.44"
+    },
+    {
+      "args": "[872.99,81220,5]",
+      "result": "3545212.39"
+    },
+    {
+      "args": "[237.29,51784,20]",
+      "result": "2457565.07"
+    },
+    {
+      "args": "[983.44,96958,0]",
+      "result": "0"
+    },
+    {
+      "args": "[88.36,70995,10]",
+      "result": "627311.82"
+    },
+    {
+      "args": "[570.02,66737,5]",
+      "result": "1902071.24"
+    },
+    {
+      "args": "[772.83,24739,20]",
+      "result": "3823808.27"
+    },
+    {
+      "args": "[288.47,13231,12.5]",
+      "result": "477093.32"
+    },
+    {
+      "args": "[719.87,28480,15]",
+      "result": "3075284.64"
+    },
+    {
+      "args": "[616.96,40987,2.5]",
+      "result": "632183.49"
+    },
+    {
+      "args": "[665.5,66482]",
+      "result": "2212188.55"
+    },
+    {
+      "args": "[562.87,39266,15]",
+      "result": "3315248.01"
+    },
+    {
+      "args": "[917,16990,1]",
+      "result": "155798.3"
+    },
+    {
+      "args": "[688.41,18571,1]",
+      "result": "127844.62"
+    },
+    {
+      "args": "[350,58018,12.5]",
+      "result": "2538287.5"
+    },
+    {
+      "args": "[282.26,87651,20]",
+      "result": "4948074.25"
+    },
+    {
+      "args": "[642.42,41937,12.5]",
+      "result": "3367645.94"
+    },
+    {
+      "args": "[668.02,66342,1]",
+      "result": "443177.83"
+    },
+    {
+      "args": "[118.41,98568,12.5]",
+      "result": "1458929.61"
+    },
+    {
+      "args": "[966.15,25530,2.5]",
+      "result": "616645.24"
+    },
+    {
+      "args": "[818.05,73622,10]",
+      "result": "6022647.71"
+    },
+    {
+      "args": "[412.81,26350]",
+      "result": "543877.18"
+    },
+    {
+      "args": "[620.1,94537,20]",
+      "result": "11724478.74"
+    },
+    {
+      "args": "[289.57,52261,7.5]",
+      "result": "1134991.33"
+    },
+    {
+      "args": "[234.04,40099,1]",
+      "result": "93847.7"
+    },
+    {
+      "args": "[892.71,11190,12.5]",
+      "result": "1248678.11"
+    },
+    {
+      "args": "[373.89,30392,7.5]",
+      "result": "852244.87"
+    },
+    {
+      "args": "[884.25,68910,12.5]",
+      "result": "7616708.44"
+    },
+    {
+      "args": "[114.2,60668,12.5]",
+      "result": "866035.7"
+    },
+    {
+      "args": "[191.33,97330,20]",
+      "result": "3724429.78"
+    },
+    {
+      "args": "[401.5,88546,15]",
+      "result": "5332682.85"
+    },
+    {
+      "args": "[340.13,56632,5]",
+      "result": "963112.11"
+    },
+    {
+      "args": "[173.1,12780,0]",
+      "result": "0"
+    },
+    {
+      "args": "[458.54,81848,1]",
+      "result": "375305.82"
+    },
+    {
+      "args": "[652.78,82943,12.5]",
+      "result": "6767941.44"
+    },
+    {
+      "args": "[182.92,36494,20]",
+      "result": "1335096.5"
+    },
+    {
+      "args": "[923.9,7654,0]",
+      "result": "0"
+    },
+    {
+      "args": "[872.03,49670,10]",
+      "result": "4331373.01"
+    },
+    {
+      "args": "[653.18,25231,2.5]",
+      "result": "412009.61"
+    },
+    {
+      "args": "[987.41,78198,12.5]",
+      "result": "9651685.9"
+    },
+    {
+      "args": "[163.87,67184,7.5]",
+      "result": "825708.16"
+    },
+    {
+      "args": "[925.79,67492,0]",
+      "result": "0"
+    },
+    {
+      "args": "[228.42,11068,10]",
+      "result": "252815.26"
+    },
+    {
+      "args": "[127.8,85993,20]",
+      "result": "2197981.08"
+    },
+    {
+      "args": "[527.03,94885]",
+      "result": "2500362.08"
+    },
+    {
+      "args": "[889.74,9574,0]",
+      "result": "0"
+    },
+    {
+      "args": "[380.95,682,20]",
+      "result": "51961.58"
+    },
+    {
+      "args": "[216.96,95650,1]",
+      "result": "207522.24"
+    },
+    {
+      "args": "[54.39,70144]",
+      "result": "190756.61"
+    },
+    {
+      "args": "[451.09,82061,7.5]",
+      "result": "2776267.24"
+    },
+    {
+      "args": "[823.19,69876,20]",
+      "result": "11504244.89"
+    },
+    {
+      "args": "[796.88,80590,20]",
+      "result": "12844111.84"
+    },
+    {
+      "args": "[863.97,94086,0]",
+      "result": "0"
+    },
+    {
+      "args": "[476.43,70618,0]",
+      "result": "0"
+    },
+    {
+      "args": "[593.59,23849,0]",
+      "result": "0"
+    },
+    {
+      "args": "[986.54,17729,12.5]",
+      "result": "2186295.96"
+    },
+    {
+      "args": "[848.34,14911,20]",
+      "result": "2529919.55"
+    },
+    {
+      "args": "[477.59,52658,0]",
+      "result": "0"
+    },
+    {
+      "args": "[853.17,9867,2.5]",
+      "result": "210455.71"
+    },
+    {
+      "args": "[945.42,31709,15]",
+      "result": "4496748.42"
+    },
+    {
+      "args": "[987.87,18625,7.5]",
+      "result": "1379930.91"
+    },
+    {
+      "args": "[827.17,49261]",
+      "result": "2037361.07"
+    },
+    {
+      "args": "[878.55,9481,20]",
+      "result": "1665906.51"
+    },
+    {
+      "args": "[723.8,91803,2.5]",
+      "result": "1661175.29"
+    },
+    {
+      "args": "[677.38,69235,5]",
+      "result": "2344920.22"
+    },
+    {
+      "args": "[610.19,91122,5]",
+      "result": "2780086.66"
+    },
+    {
+      "args": "[404.09,80239,12.5]",
+      "result": "4052972.19"
+    },
+    {
+      "args": "[493.2,6279,0]",
+      "result": "0"
+    },
+    {
+      "args": "[857.2,8153,5]",
+      "result": "349437.58"
+    },
+    {
+      "args": "[396.29,93450,10]",
+      "result": "3703330.05"
+    },
+    {
+      "args": "[753.4,87723,0]",
+      "result": "0"
+    },
+    {
+      "args": "[89.81,44191,1]",
+      "result": "39687.94"
+    },
+    {
+      "args": "[124.71,22822,2.5]",
+      "result": "71153.29"
+    },
+    {
+      "args": "[933.02,11519,0]",
+      "result": "0"
+    },
+    {
+      "args": "[340.48,24769,1]",
+      "result": "84333.49"
+    },
+    {
+      "args": "[383.01,74972,5]",
+      "result": "1435751.29"
+    },
+    {
+      "args": "[57.23,14270,0]",
+      "result": "0"
+    },
+    {
+      "args": "[577.08,52459,10]",
+      "result": "3027303.97"
+    },
+    {
+      "args": "[110.83,5382]",
+      "result": "29824.35"
+    },
+    {
+      "args": "[189.21,98573,0]",
+      "result": "0"
+    },
+    {
+      "args": "[797.23,64988,20]",
+      "result": "10362076.65"
+    },
+    {
+      "args": "[191.17,77585,15]",
+      "result": "2224788.67"
+    },
+    {
+      "args": "[175.73,87340,1]",
+      "result": "153482.58"
+    },
+    {
+      "args": "[114.92,58419,15]",
+      "result": "1007026.72"
+    },
+    {
+      "args": "[777.51,87264,20]",
+      "result": "13569726.53"
+    },
+    {
+      "args": "[654.85,47596,20]",
+      "result": "6233648.12"
+    }
+  ],
+  "checkoutItem": [
+    {
+      "args": {},
+      "throws": "choose exactly one of packCode or planCode"
+    },
+    {
+      "args": {
+        "packCode": "CREDITS_100",
+        "planCode": "PRO"
+      },
+      "throws": "choose exactly one of packCode or planCode"
+    },
+    {
+      "args": {
+        "packCode": "CREDITS_100"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\",\"pack\":{\"code\":\"CREDITS_100\",\"name\":\"100 credits\",\"credits\":100,\"inr\":499}}",
+      "type": "object",
+      "reads": {
+        "code": "CREDITS_100",
+        "name": "100 credits",
+        "credits": "100",
+        "inr": "499"
+      }
+    },
+    {
+      "args": {
+        "packCode": "CREDITS_500"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\",\"pack\":{\"code\":\"CREDITS_500\",\"name\":\"500 credits\",\"credits\":500,\"inr\":1999}}",
+      "type": "object",
+      "reads": {
+        "code": "CREDITS_500",
+        "name": "500 credits",
+        "credits": "500",
+        "inr": "1999"
+      }
+    },
+    {
+      "args": {
+        "packCode": "NOPE"
+      },
+      "throws": "unknown credit pack: NOPE"
+    },
+    {
+      "args": {
+        "packCode": ""
+      },
+      "throws": "choose exactly one of packCode or planCode"
+    },
+    {
+      "args": {
+        "packCode": "",
+        "planCode": "PRO"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\",\"plan\":{\"code\":\"PRO\",\"name\":\"Pro\",\"monthlyInr\":2499,\"monthlyCredits\":500,\"maxProjects\":25,\"seats\":3,\"whiteLabel\":false,\"watermarkExports\":false}}",
+      "type": "object",
+      "reads": {
+        "code": "PRO",
+        "name": "Pro",
+        "monthlyInr": "2499",
+        "monthlyCredits": "500",
+        "maxProjects": "25",
+        "watermarkExports": "false"
+      }
+    },
+    {
+      "args": {
+        "packCode": "credits_100"
+      },
+      "throws": "unknown credit pack: credits_100"
+    },
+    {
+      "args": {
+        "planCode": "PRO"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\",\"plan\":{\"code\":\"PRO\",\"name\":\"Pro\",\"monthlyInr\":2499,\"monthlyCredits\":500,\"maxProjects\":25,\"seats\":3,\"whiteLabel\":false,\"watermarkExports\":false}}",
+      "type": "object",
+      "reads": {
+        "code": "PRO",
+        "name": "Pro",
+        "monthlyInr": "2499",
+        "monthlyCredits": "500",
+        "maxProjects": "25",
+        "watermarkExports": "false"
+      }
+    },
+    {
+      "args": {
+        "planCode": "BUSINESS"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\",\"plan\":{\"code\":\"BUSINESS\",\"name\":\"Business\",\"monthlyInr\":9999,\"monthlyCredits\":2000,\"maxProjects\":100000,\"seats\":10,\"whiteLabel\":true,\"watermarkExports\":false}}",
+      "type": "object",
+      "reads": {
+        "code": "BUSINESS",
+        "name": "Business",
+        "monthlyInr": "9999",
+        "monthlyCredits": "2000",
+        "maxProjects": "100000",
+        "watermarkExports": "false"
+      }
+    },
+    {
+      "args": {
+        "planCode": "FREE"
+      },
+      "throws": "not a paid plan: FREE"
+    },
+    {
+      "args": {
+        "planCode": "NOPE"
+      },
+      "throws": "not a paid plan: NOPE"
+    },
+    {
+      "args": {
+        "planCode": ""
+      },
+      "throws": "choose exactly one of packCode or planCode"
+    },
+    {
+      "args": {
+        "packCode": "CREDITS_100",
+        "planCode": ""
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\",\"pack\":{\"code\":\"CREDITS_100\",\"name\":\"100 credits\",\"credits\":100,\"inr\":499}}",
+      "type": "object",
+      "reads": {
+        "code": "CREDITS_100",
+        "name": "100 credits",
+        "credits": "100",
+        "inr": "499"
+      }
+    },
+    {
+      "args": {
+        "planCode": "pro"
+      },
+      "throws": "not a paid plan: pro"
+    },
+    {
+      "args": {
+        "packCode": "",
+        "planCode": ""
+      },
+      "throws": "choose exactly one of packCode or planCode"
+    },
+    {
+      "args": {
+        "packCode": "constructor"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "Object",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "constructor"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "Object",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "__defineGetter__"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "__defineGetter__",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "__defineGetter__"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "__defineGetter__",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "__defineSetter__"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "__defineSetter__",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "__defineSetter__"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "__defineSetter__",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "hasOwnProperty"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "hasOwnProperty",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "hasOwnProperty"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "hasOwnProperty",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "__lookupGetter__"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "__lookupGetter__",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "__lookupGetter__"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "__lookupGetter__",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "__lookupSetter__"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "__lookupSetter__",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "__lookupSetter__"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "__lookupSetter__",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "isPrototypeOf"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "isPrototypeOf",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "isPrototypeOf"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "isPrototypeOf",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "propertyIsEnumerable"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "propertyIsEnumerable",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "propertyIsEnumerable"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "propertyIsEnumerable",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "toString"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "toString",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "toString"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "toString",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "valueOf"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "valueOf",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "valueOf"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "valueOf",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "__proto__"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\",\"pack\":{}}",
+      "type": "object",
+      "reads": {
+        "code": "undefined",
+        "name": "undefined",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "__proto__"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\",\"plan\":{}}",
+      "type": "object",
+      "reads": {
+        "code": "undefined",
+        "name": "undefined",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    },
+    {
+      "args": {
+        "packCode": "toLocaleString"
+      },
+      "kind": "pack",
+      "json": "{\"kind\":\"pack\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "toLocaleString",
+        "credits": "undefined",
+        "inr": "undefined"
+      }
+    },
+    {
+      "args": {
+        "planCode": "toLocaleString"
+      },
+      "kind": "plan",
+      "json": "{\"kind\":\"plan\"}",
+      "type": "function",
+      "reads": {
+        "code": "undefined",
+        "name": "toLocaleString",
+        "monthlyInr": "undefined",
+        "monthlyCredits": "undefined",
+        "maxProjects": "undefined",
+        "watermarkExports": "undefined"
+      }
+    }
+  ],
+  "applyPayment": [
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"inr\",\"paymentRef\":\"pi_1\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null,\"grant\":{\"reason\":\"purchase\",\"amount\":100,\"refId\":\"pi_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null,\"grant\":{\"reason\":\"purchase\",\"amount\":100,\"refId\":\"pi_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"Inr\",\"paymentRef\":\"pi_1\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null,\"grant\":{\"reason\":\"purchase\",\"amount\":100,\"refId\":\"pi_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"ınr\",\"paymentRef\":\"pi_1\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null,\"grant\":{\"reason\":\"purchase\",\"amount\":100,\"refId\":\"pi_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"İNR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "credit packs are sold in INR, got İNR"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"INR \",\"paymentRef\":\"pi_1\"}",
+      "throws": "credit packs are sold in INR, got INR "
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"USD\",\"paymentRef\":\"pi_1\"}",
+      "throws": "credit packs are sold in INR, got USD"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"\",\"paymentRef\":\"pi_1\"}",
+      "throws": "credit packs are sold in INR, got "
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900,\"currency\":\"ｉｎｒ\",\"paymentRef\":\"pi_1\"}",
+      "throws": "credit packs are sold in INR, got ｉｎｒ"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":100,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "paid 100 paise for CREDITS_100, price is 49900"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900.5,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "paid 49900.5 paise for CREDITS_100, price is 49900"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":1e+21,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "paid 1e+21 paise for CREDITS_100, price is 49900"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":-49900,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "paid -49900 paise for CREDITS_100, price is 49900"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":0,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "nanAmount": true,
+      "throws": "paid NaN paise for CREDITS_100, price is 49900"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_100\",\"amountPaise\":49900.0,\"currency\":\"INR\",\"paymentRef\":\"pi_f\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null,\"grant\":{\"reason\":\"purchase\",\"amount\":100,\"refId\":\"pi_f\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_500\",\"amountPaise\":199900,\"currency\":\"inr\",\"paymentRef\":\"pi_1\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null,\"grant\":{\"reason\":\"purchase\",\"amount\":500,\"refId\":\"pi_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_500\",\"amountPaise\":199900,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "result": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\",\"grant\":{\"reason\":\"purchase\",\"amount\":500,\"refId\":\"pi_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"CREDITS_500\",\"amountPaise\":49900,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "paid 49900 paise for CREDITS_500, price is 199900"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"\",\"amountPaise\":49900,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "choose exactly one of packCode or planCode"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"NOPE\",\"amountPaise\":1,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "unknown credit pack: NOPE"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"constructor\",\"amountPaise\":49900,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "throws": "paid 49900 paise for undefined, price is NaN"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"toString\",\"amountPaise\":49900,\"currency\":\"USD\",\"paymentRef\":\"pi_1\"}",
+      "throws": "credit packs are sold in INR, got USD"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"__proto__\",\"amountPaise\":0,\"currency\":\"INR\",\"paymentRef\":\"pi_1\"}",
+      "nanAmount": true,
+      "throws": "paid NaN paise for undefined, price is NaN"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"credit_pack\",\"orgId\":\"o\",\"packCode\":\"valueOf\",\"amountPaise\":0,\"currency\":\"inr\",\"paymentRef\":\"pi_1\"}",
+      "throws": "paid 0 paise for undefined, price is NaN"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "result": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_1\",\"grant\":{\"reason\":\"subscription_grant\",\"amount\":500,\"refId\":\"in_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"BUSINESS\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "result": "{\"planCode\":\"BUSINESS\",\"subscriptionRef\":\"sub_1\",\"grant\":{\"reason\":\"subscription_grant\",\"amount\":2000,\"refId\":\"in_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"BUSINESS\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "result": "{\"planCode\":\"BUSINESS\",\"subscriptionRef\":\"sub_1\",\"grant\":{\"reason\":\"subscription_grant\",\"amount\":2000,\"refId\":\"in_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"FREE\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "throws": "not a paid plan: FREE"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "throws": "choose exactly one of packCode or planCode"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"NOPE\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "throws": "not a paid plan: NOPE"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"pro\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "throws": "not a paid plan: pro"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"toString\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "result": "{\"subscriptionRef\":\"sub_1\",\"grant\":{\"reason\":\"subscription_grant\",\"refId\":\"in_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"__proto__\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "result": "{\"subscriptionRef\":\"sub_1\",\"grant\":{\"reason\":\"subscription_grant\",\"refId\":\"in_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"plan_paid\",\"orgId\":\"o\",\"planCode\":\"constructor\",\"subscriptionRef\":\"sub_1\",\"paymentRef\":\"in_1\"}",
+      "result": "{\"subscriptionRef\":\"sub_1\",\"grant\":{\"reason\":\"subscription_grant\",\"refId\":\"in_1\"}}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"plan_ended\",\"orgId\":\"o\",\"subscriptionRef\":\"sub_1\"}",
+      "result": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\",\"ignored\":\"subscription sub_1 is not the org's active subscription\"}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"plan_ended\",\"orgId\":\"o\",\"subscriptionRef\":\"sub_2\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"plan_ended\",\"orgId\":\"o\",\"subscriptionRef\":\"\"}",
+      "result": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\",\"ignored\":\"subscription  is not the org's active subscription\"}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_ended\",\"orgId\":\"o\",\"subscriptionRef\":\"\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null,\"ignored\":\"subscription  is not the org's active subscription\"}"
+    },
+    {
+      "org": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}",
+      "event": "{\"kind\":\"plan_ended\",\"orgId\":\"o\",\"subscriptionRef\":\"sub_1\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null,\"ignored\":\"subscription sub_1 is not the org's active subscription\"}"
+    },
+    {
+      "org": "{\"planCode\":\"BUSINESS\",\"subscriptionRef\":\"\"}",
+      "event": "{\"kind\":\"plan_ended\",\"orgId\":\"o\",\"subscriptionRef\":\"\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"refund\",\"orgId\":\"o\",\"subscriptionRef\":\"sub_2\"}",
+      "result": "{\"planCode\":\"FREE\",\"subscriptionRef\":null}"
+    },
+    {
+      "org": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\"}",
+      "event": "{\"kind\":\"refund\",\"orgId\":\"o\",\"subscriptionRef\":\"sub_9\"}",
+      "result": "{\"planCode\":\"PRO\",\"subscriptionRef\":\"sub_2\",\"ignored\":\"subscription sub_9 is not the org's active subscription\"}"
+    }
+  ]
+}

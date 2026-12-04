@@ -1,0 +1,2329 @@
+{
+  "MAX_OFFSET": "0.35",
+  "applyFeedback": [
+    {
+      "current": "{\"brightness\":0,\"saturation\":0}",
+      "feedback": "{\"orderId\":\"o1\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.2,\"observedSaturationDelta\":0}",
+      "result": "{\"brightness\":0.06,\"saturation\":0}"
+    },
+    {
+      "current": "{\"brightness\":0.35,\"saturation\":-0.35}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":1,\"observedSaturationDelta\":-1}",
+      "result": "{\"brightness\":0.35,\"saturation\":-0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.0,\"saturation\":0}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.0,\"observedSaturationDelta\":0}",
+      "result": "{\"brightness\":0,\"saturation\":0}"
+    },
+    {
+      "current": "{\"brightness\":-0.12669999999999998,\"saturation\":-0.24534999999999996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.377,\"observedSaturationDelta\":-0.829}",
+      "result": "{\"brightness\":0.024410000000000015,\"saturation\":-0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.0196,\"saturation\":0.18165}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.874,\"observedSaturationDelta\":0.822}",
+      "result": "{\"brightness\":-0.24847999999999998,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.175,\"saturation\":-0.02345}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.239,\"observedSaturationDelta\":-0.25}",
+      "result": "{\"brightness\":0.19419999999999998,\"saturation\":-0.091415}"
+    },
+    {
+      "current": "{\"brightness\":0.2317,\"saturation\":-0.2226}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.427,\"observedSaturationDelta\":-0.661}",
+      "result": "{\"brightness\":0.03408999999999998,\"saturation\":-0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.3283,\"saturation\":-0.06509999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.973,\"observedSaturationDelta\":-0.794}",
+      "result": "{\"brightness\":0.35,\"saturation\":-0.28376999999999997}"
+    },
+    {
+      "current": "{\"brightness\":0.0266,\"saturation\":0.23905}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.71,\"observedSaturationDelta\":-0.553}",
+      "result": "{\"brightness\":0.23162,\"saturation\":0.0014349999999999918}"
+    },
+    {
+      "current": "{\"brightness\":-0.04025,\"saturation\":-0.09869999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.302,\"observedSaturationDelta\":-0.275}",
+      "result": "{\"brightness\":0.062425,\"saturation\":-0.15159}"
+    },
+    {
+      "current": "{\"brightness\":0.08925,\"saturation\":0.19774999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.813,\"observedSaturationDelta\":0.368}",
+      "result": "{\"brightness\":-0.18142499999999998,\"saturation\":0.24882499999999996}"
+    },
+    {
+      "current": "{\"brightness\":-0.027999999999999997,\"saturation\":-0.0644}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.782,\"observedSaturationDelta\":0.511}",
+      "result": "{\"brightness\":-0.2542,\"saturation\":0.10822}"
+    },
+    {
+      "current": "{\"brightness\":0.08329999999999999,\"saturation\":0.1631}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.306,\"observedSaturationDelta\":0.811}",
+      "result": "{\"brightness\":0.15010999999999997,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.0017499999999999998,\"saturation\":0.30065}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.028,\"observedSaturationDelta\":0.828}",
+      "result": "{\"brightness\":0.009625,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.06019999999999999,\"saturation\":0.34125}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.866,\"observedSaturationDelta\":-0.646}",
+      "result": "{\"brightness\":0.30194,\"saturation\":0.045074999999999976}"
+    },
+    {
+      "current": "{\"brightness\":-0.20264999999999997,\"saturation\":0.2667}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.051,\"observedSaturationDelta\":0.424}",
+      "result": "{\"brightness\":-0.12655499999999997,\"saturation\":0.31389}"
+    },
+    {
+      "current": "{\"brightness\":0.1309,\"saturation\":-0.015049999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.886,\"observedSaturationDelta\":0.435}",
+      "result": "{\"brightness\":-0.17417,\"saturation\":0.119965}"
+    },
+    {
+      "current": "{\"brightness\":0.03675,\"saturation\":-0.053899999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.737,\"observedSaturationDelta\":0.885}",
+      "result": "{\"brightness\":-0.195375,\"saturation\":0.22777000000000003}"
+    },
+    {
+      "current": "{\"brightness\":0.13545,\"saturation\":0.0322}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.084,\"observedSaturationDelta\":0.404}",
+      "result": "{\"brightness\":0.06961499999999998,\"saturation\":0.14374}"
+    },
+    {
+      "current": "{\"brightness\":-0.33949999999999997,\"saturation\":0.006299999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.383,\"observedSaturationDelta\":0.638}",
+      "result": "{\"brightness\":-0.35,\"saturation\":0.19580999999999998}"
+    },
+    {
+      "current": "{\"brightness\":-0.05985,\"saturation\":0.14525}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.914,\"observedSaturationDelta\":0.248}",
+      "result": "{\"brightness\":0.232305,\"saturation\":0.17607499999999998}"
+    },
+    {
+      "current": "{\"brightness\":0.30555,\"saturation\":-0.23345}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.038,\"observedSaturationDelta\":-0.033}",
+      "result": "{\"brightness\":0.202485,\"saturation\":-0.17331499999999997}"
+    },
+    {
+      "current": "{\"brightness\":0.26915,\"saturation\":0.21034999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.679,\"observedSaturationDelta\":-0.815}",
+      "result": "{\"brightness\":-0.01529500000000003,\"saturation\":-0.09725499999999998}"
+    },
+    {
+      "current": "{\"brightness\":-0.18515,\"saturation\":0.33004999999999995}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.325,\"observedSaturationDelta\":-0.922}",
+      "result": "{\"brightness\":-0.227105,\"saturation\":-0.04556500000000005}"
+    },
+    {
+      "current": "{\"brightness\":-0.34369999999999995,\"saturation\":0.12635}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.459,\"observedSaturationDelta\":0.024}",
+      "result": "{\"brightness\":-0.10288999999999995,\"saturation\":0.09564499999999998}"
+    },
+    {
+      "current": "{\"brightness\":-0.27895,\"saturation\":-0.10394999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.258,\"observedSaturationDelta\":0.44}",
+      "result": "{\"brightness\":-0.11786499999999997,\"saturation\":0.059235000000000024}"
+    },
+    {
+      "current": "{\"brightness\":0.19949999999999998,\"saturation\":0.26565}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.691,\"observedSaturationDelta\":-0.851}",
+      "result": "{\"brightness\":-0.06765000000000002,\"saturation\":-0.06934499999999999}"
+    },
+    {
+      "current": "{\"brightness\":-0.33985,\"saturation\":0.2709}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.652,\"observedSaturationDelta\":0.693}",
+      "result": "{\"brightness\":-0.04229499999999997,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.2317,\"saturation\":0.0034999999999999996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.504,\"observedSaturationDelta\":-0.634}",
+      "result": "{\"brightness\":0.31338999999999995,\"saturation\":-0.18775}"
+    },
+    {
+      "current": "{\"brightness\":-0.18725,\"saturation\":0.0392}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.747,\"observedSaturationDelta\":0.365}",
+      "result": "{\"brightness\":0.093025,\"saturation\":0.13694}"
+    },
+    {
+      "current": "{\"brightness\":0.33635,\"saturation\":-0.0224}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.721,\"observedSaturationDelta\":-0.901}",
+      "result": "{\"brightness\":0.35,\"saturation\":-0.28598}"
+    },
+    {
+      "current": "{\"brightness\":-0.2772,\"saturation\":0.0749}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.055,\"observedSaturationDelta\":0.335}",
+      "result": "{\"brightness\":-0.17753999999999998,\"saturation\":0.15293}"
+    },
+    {
+      "current": "{\"brightness\":0.20825,\"saturation\":0.2401}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.062,\"observedSaturationDelta\":0.792}",
+      "result": "{\"brightness\":0.12717499999999998,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.1785,\"saturation\":0.2688}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.583,\"observedSaturationDelta\":-0.98}",
+      "result": "{\"brightness\":0.29984999999999995,\"saturation\":-0.10584000000000002}"
+    },
+    {
+      "current": "{\"brightness\":0.17254999999999998,\"saturation\":0.2814}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.55,\"observedSaturationDelta\":-0.838}",
+      "result": "{\"brightness\":0.28578499999999996,\"saturation\":-0.05441999999999997}"
+    },
+    {
+      "current": "{\"brightness\":-0.23065,\"saturation\":0.012949999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.519,\"observedSaturationDelta\":-0.454}",
+      "result": "{\"brightness\":-0.31715499999999996,\"saturation\":-0.127135}"
+    },
+    {
+      "current": "{\"brightness\":-0.04655,\"saturation\":-0.3094}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.707,\"observedSaturationDelta\":-0.096}",
+      "result": "{\"brightness\":-0.24468499999999999,\"saturation\":-0.24538}"
+    },
+    {
+      "current": "{\"brightness\":0.25479999999999997,\"saturation\":0.27965}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.347,\"observedSaturationDelta\":-0.159}",
+      "result": "{\"brightness\":0.07425999999999998,\"saturation\":0.148055}"
+    },
+    {
+      "current": "{\"brightness\":0.161,\"saturation\":-0.18795}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.917,\"observedSaturationDelta\":-0.274}",
+      "result": "{\"brightness\":0.35,\"saturation\":-0.21376499999999998}"
+    },
+    {
+      "current": "{\"brightness\":0.175,\"saturation\":0.22119999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.054,\"observedSaturationDelta\":-0.609}",
+      "result": "{\"brightness\":0.10629999999999998,\"saturation\":-0.027860000000000024}"
+    },
+    {
+      "current": "{\"brightness\":-0.28979999999999995,\"saturation\":-0.1876}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.865,\"observedSaturationDelta\":0.165}",
+      "result": "{\"brightness\":0.05664000000000005,\"saturation\":-0.08181999999999999}"
+    },
+    {
+      "current": "{\"brightness\":-0.2954,\"saturation\":-0.031849999999999996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.767,\"observedSaturationDelta\":-0.794}",
+      "result": "{\"brightness\":0.023320000000000007,\"saturation\":-0.260495}"
+    },
+    {
+      "current": "{\"brightness\":0.2338,\"saturation\":0.301}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.579,\"observedSaturationDelta\":-0.635}",
+      "result": "{\"brightness\":0.33736,\"saturation\":0.020199999999999968}"
+    },
+    {
+      "current": "{\"brightness\":0.05495,\"saturation\":0.057749999999999996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.391,\"observedSaturationDelta\":-0.585}",
+      "result": "{\"brightness\":-0.078835,\"saturation\":-0.135075}"
+    },
+    {
+      "current": "{\"brightness\":0.0021,\"saturation\":-0.00105}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.707,\"observedSaturationDelta\":-0.494}",
+      "result": "{\"brightness\":0.21356999999999998,\"saturation\":-0.148935}"
+    },
+    {
+      "current": "{\"brightness\":-0.18409999999999999,\"saturation\":-0.06054999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.996,\"observedSaturationDelta\":0.546}",
+      "result": "{\"brightness\":0.16993000000000003,\"saturation\":0.12141500000000001}"
+    },
+    {
+      "current": "{\"brightness\":-0.30624999999999997,\"saturation\":-0.34299999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.693,\"observedSaturationDelta\":0.564}",
+      "result": "{\"brightness\":-0.006474999999999981,\"saturation\":-0.07089999999999996}"
+    },
+    {
+      "current": "{\"brightness\":-0.23135,\"saturation\":0.027649999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.34,\"observedSaturationDelta\":-0.695}",
+      "result": "{\"brightness\":-0.263945,\"saturation\":-0.189145}"
+    },
+    {
+      "current": "{\"brightness\":0.22399999999999998,\"saturation\":0.11655}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.25,\"observedSaturationDelta\":-0.313}",
+      "result": "{\"brightness\":0.08179999999999997,\"saturation\":-0.012315000000000006}"
+    },
+    {
+      "current": "{\"brightness\":-0.11795,\"saturation\":-0.26985}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.261,\"observedSaturationDelta\":0.424}",
+      "result": "{\"brightness\":-0.16086499999999998,\"saturation\":-0.061695}"
+    },
+    {
+      "current": "{\"brightness\":0.24779999999999996,\"saturation\":-0.25689999999999996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.215,\"observedSaturationDelta\":0.653}",
+      "result": "{\"brightness\":0.10895999999999997,\"saturation\":0.01607000000000003}"
+    },
+    {
+      "current": "{\"brightness\":0.0448,\"saturation\":0.049699999999999994}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.784,\"observedSaturationDelta\":-0.918}",
+      "result": "{\"brightness\":-0.20384,\"saturation\":-0.24061}"
+    },
+    {
+      "current": "{\"brightness\":-0.24569999999999997,\"saturation\":0.16484999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.131,\"observedSaturationDelta\":0.197}",
+      "result": "{\"brightness\":-0.21128999999999998,\"saturation\":0.17449499999999996}"
+    },
+    {
+      "current": "{\"brightness\":0.1638,\"saturation\":0.2849}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.388,\"observedSaturationDelta\":0.49}",
+      "result": "{\"brightness\":0.23106,\"saturation\":0.34642999999999996}"
+    },
+    {
+      "current": "{\"brightness\":0.1442,\"saturation\":-0.15435}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.234,\"observedSaturationDelta\":0.422}",
+      "result": "{\"brightness\":0.03073999999999999,\"saturation\":0.018555000000000002}"
+    },
+    {
+      "current": "{\"brightness\":-0.2828,\"saturation\":0.20439999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.075,\"observedSaturationDelta\":0.893}",
+      "result": "{\"brightness\":-0.17546,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.0189,\"saturation\":-0.20754999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.814,\"observedSaturationDelta\":-0.031}",
+      "result": "{\"brightness\":-0.25743,\"saturation\":-0.15458499999999997}"
+    },
+    {
+      "current": "{\"brightness\":0.24989999999999998,\"saturation\":-0.1498}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.892,\"observedSaturationDelta\":0.589}",
+      "result": "{\"brightness\":0.35,\"saturation\":0.07184000000000001}"
+    },
+    {
+      "current": "{\"brightness\":0.010849999999999999,\"saturation\":0.10919999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.757,\"observedSaturationDelta\":-0.839}",
+      "result": "{\"brightness\":0.234695,\"saturation\":-0.17525999999999997}"
+    },
+    {
+      "current": "{\"brightness\":-0.09904999999999999,\"saturation\":-0.25479999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.22,\"observedSaturationDelta\":-0.948}",
+      "result": "{\"brightness\":-0.13533499999999998,\"saturation\":-0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.22644999999999998,\"saturation\":0.0791}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.62,\"observedSaturationDelta\":-0.542}",
+      "result": "{\"brightness\":0.344515,\"saturation\":-0.10722999999999999}"
+    },
+    {
+      "current": "{\"brightness\":-0.012599999999999998,\"saturation\":-0.34545}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.261,\"observedSaturationDelta\":-0.373}",
+      "result": "{\"brightness\":-0.08711999999999999,\"saturation\":-0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.29574999999999996,\"saturation\":0.33985}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.01,\"observedSaturationDelta\":-0.683}",
+      "result": "{\"brightness\":-0.21002499999999996,\"saturation\":0.03299499999999997}"
+    },
+    {
+      "current": "{\"brightness\":-0.11374999999999999,\"saturation\":-0.08364999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.958,\"observedSaturationDelta\":0.684}",
+      "result": "{\"brightness\":0.207775,\"saturation\":0.14664500000000003}"
+    },
+    {
+      "current": "{\"brightness\":0.10219999999999999,\"saturation\":-0.1064}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.056,\"observedSaturationDelta\":0.653}",
+      "result": "{\"brightness\":0.08833999999999997,\"saturation\":0.12142}"
+    },
+    {
+      "current": "{\"brightness\":-0.17884999999999998,\"saturation\":0.15435}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.227,\"observedSaturationDelta\":-0.466}",
+      "result": "{\"brightness\":-0.05709499999999998,\"saturation\":-0.03175500000000002}"
+    },
+    {
+      "current": "{\"brightness\":0.04375,\"saturation\":0.05004999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.945,\"observedSaturationDelta\":0.515}",
+      "result": "{\"brightness\":-0.25287499999999996,\"saturation\":0.18953499999999998}"
+    },
+    {
+      "current": "{\"brightness\":0.24499999999999997,\"saturation\":-0.2576}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.967,\"observedSaturationDelta\":-0.671}",
+      "result": "{\"brightness\":-0.11860000000000001,\"saturation\":-0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.1813,\"saturation\":0.010499999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.111,\"observedSaturationDelta\":-0.641}",
+      "result": "{\"brightness\":0.09361,\"saturation\":-0.18495}"
+    },
+    {
+      "current": "{\"brightness\":-0.24534999999999996,\"saturation\":0.24219999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.542,\"observedSaturationDelta\":0.535}",
+      "result": "{\"brightness\":-0.33434499999999995,\"saturation\":0.33004}"
+    },
+    {
+      "current": "{\"brightness\":-0.28909999999999997,\"saturation\":0.12669999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.649,\"observedSaturationDelta\":-0.535}",
+      "result": "{\"brightness\":-0.007669999999999955,\"saturation\":-0.07181000000000003}"
+    },
+    {
+      "current": "{\"brightness\":-0.05179999999999999,\"saturation\":-0.12389999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.453,\"observedSaturationDelta\":0.64}",
+      "result": "{\"brightness\":-0.17215999999999998,\"saturation\":0.10527000000000002}"
+    },
+    {
+      "current": "{\"brightness\":-0.098,\"saturation\":-0.11549999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.549,\"observedSaturationDelta\":0.641}",
+      "result": "{\"brightness\":0.09610000000000002,\"saturation\":0.11145000000000001}"
+    },
+    {
+      "current": "{\"brightness\":0.33285,\"saturation\":0.10709999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.92,\"observedSaturationDelta\":0.53}",
+      "result": "{\"brightness\":-0.04300500000000004,\"saturation\":0.23396999999999998}"
+    },
+    {
+      "current": "{\"brightness\":-0.02625,\"saturation\":0.1407}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.681,\"observedSaturationDelta\":0.763}",
+      "result": "{\"brightness\":-0.222675,\"saturation\":0.32738999999999996}"
+    },
+    {
+      "current": "{\"brightness\":0.13124999999999998,\"saturation\":0.018549999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.015,\"observedSaturationDelta\":-0.457}",
+      "result": "{\"brightness\":0.09637499999999999,\"saturation\":-0.124115}"
+    },
+    {
+      "current": "{\"brightness\":-0.05845,\"saturation\":-0.32515}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.089,\"observedSaturationDelta\":-0.472}",
+      "result": "{\"brightness\":-0.014215000000000002,\"saturation\":-0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.07175,\"saturation\":-0.0119}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.499,\"observedSaturationDelta\":-0.512}",
+      "result": "{\"brightness\":-0.199925,\"saturation\":-0.16193}"
+    },
+    {
+      "current": "{\"brightness\":-0.04025,\"saturation\":-0.05109999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.489,\"observedSaturationDelta\":-0.452}",
+      "result": "{\"brightness\":-0.174875,\"saturation\":-0.17137}"
+    },
+    {
+      "current": "{\"brightness\":0.315,\"saturation\":-0.0322}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.856,\"observedSaturationDelta\":-0.841}",
+      "result": "{\"brightness\":-0.0363,\"saturation\":-0.27484}"
+    },
+    {
+      "current": "{\"brightness\":0.1141,\"saturation\":-0.23555}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.819,\"observedSaturationDelta\":-0.428}",
+      "result": "{\"brightness\":0.32556999999999997,\"saturation\":-0.293285}"
+    },
+    {
+      "current": "{\"brightness\":0.27895,\"saturation\":0.04375}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.859,\"observedSaturationDelta\":0.703}",
+      "result": "{\"brightness\":0.35,\"saturation\":0.24152499999999996}"
+    },
+    {
+      "current": "{\"brightness\":0.26075,\"saturation\":0.0532}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.701,\"observedSaturationDelta\":-0.163}",
+      "result": "{\"brightness\":0.35,\"saturation\":-0.011660000000000004}"
+    },
+    {
+      "current": "{\"brightness\":0.034999999999999996,\"saturation\":-0.28629999999999994}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.291,\"observedSaturationDelta\":-0.342}",
+      "result": "{\"brightness\":-0.0628,\"saturation\":-0.30300999999999995}"
+    },
+    {
+      "current": "{\"brightness\":0.1582,\"saturation\":0.01645}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.017,\"observedSaturationDelta\":-0.549}",
+      "result": "{\"brightness\":0.11584,\"saturation\":-0.15318500000000002}"
+    },
+    {
+      "current": "{\"brightness\":0.20439999999999997,\"saturation\":0.12775}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.494,\"observedSaturationDelta\":-0.544}",
+      "result": "{\"brightness\":-0.005120000000000041,\"saturation\":-0.07377500000000002}"
+    },
+    {
+      "current": "{\"brightness\":0.2527,\"saturation\":-0.2261}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.362,\"observedSaturationDelta\":0.16}",
+      "result": "{\"brightness\":0.28548999999999997,\"saturation\":-0.11026999999999999}"
+    },
+    {
+      "current": "{\"brightness\":-0.16519999999999999,\"saturation\":0.12424999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.345,\"observedSaturationDelta\":0.525}",
+      "result": "{\"brightness\":-0.21913999999999997,\"saturation\":0.244475}"
+    },
+    {
+      "current": "{\"brightness\":0.34475,\"saturation\":-0.031149999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.357,\"observedSaturationDelta\":-0.074}",
+      "result": "{\"brightness\":0.348425,\"saturation\":-0.044004999999999996}"
+    },
+    {
+      "current": "{\"brightness\":0.19984999999999997,\"saturation\":-0.12074999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.733,\"observedSaturationDelta\":0.69}",
+      "result": "{\"brightness\":0.35,\"saturation\":0.122475}"
+    },
+    {
+      "current": "{\"brightness\":0.0847,\"saturation\":0.12915}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.868,\"observedSaturationDelta\":-0.246}",
+      "result": "{\"brightness\":-0.20110999999999996,\"saturation\":0.016604999999999995}"
+    },
+    {
+      "current": "{\"brightness\":-0.34019999999999995,\"saturation\":-0.31079999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.263,\"observedSaturationDelta\":0.512}",
+      "result": "{\"brightness\":-0.31703999999999993,\"saturation\":-0.06395999999999999}"
+    },
+    {
+      "current": "{\"brightness\":0.12249999999999998,\"saturation\":-0.08539999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.478,\"observedSaturationDelta\":-0.101}",
+      "result": "{\"brightness\":0.22914999999999996,\"saturation\":-0.09008}"
+    },
+    {
+      "current": "{\"brightness\":0.11305,\"saturation\":0.2065}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.644,\"observedSaturationDelta\":0.741}",
+      "result": "{\"brightness\":-0.11406500000000001,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.11445,\"saturation\":-0.12284999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.136,\"observedSaturationDelta\":0.581}",
+      "result": "{\"brightness\":-0.03931499999999999,\"saturation\":0.088305}"
+    },
+    {
+      "current": "{\"brightness\":-0.16519999999999999,\"saturation\":-0.2996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.949,\"observedSaturationDelta\":-0.921}",
+      "result": "{\"brightness\":0.16906,\"saturation\":-0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.33704999999999996,\"saturation\":0.1134}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.554,\"observedSaturationDelta\":-0.624}",
+      "result": "{\"brightness\":0.06973499999999994,\"saturation\":-0.10782000000000001}"
+    },
+    {
+      "current": "{\"brightness\":0.30484999999999995,\"saturation\":0.0791}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.804,\"observedSaturationDelta\":0.905}",
+      "result": "{\"brightness\":-0.027805000000000052,\"saturation\":0.32687}"
+    },
+    {
+      "current": "{\"brightness\":-0.05179999999999999,\"saturation\":0.34125}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.057,\"observedSaturationDelta\":0.449}",
+      "result": "{\"brightness\":-0.05335999999999999,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.05495,\"saturation\":-0.34964999999999996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.79,\"observedSaturationDelta\":0.639}",
+      "result": "{\"brightness\":0.198535,\"saturation\":-0.053054999999999936}"
+    },
+    {
+      "current": "{\"brightness\":0.22049999999999997,\"saturation\":0.25479999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.2,\"observedSaturationDelta\":0.653}",
+      "result": "{\"brightness\":0.21434999999999996,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.23485,\"saturation\":0.32969999999999994}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.701,\"observedSaturationDelta\":-0.111}",
+      "result": "{\"brightness\":-0.35,\"saturation\":0.19748999999999994}"
+    },
+    {
+      "current": "{\"brightness\":0.2919,\"saturation\":0.0483}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.762,\"observedSaturationDelta\":-0.39}",
+      "result": "{\"brightness\":-0.024270000000000014,\"saturation\":-0.08318999999999999}"
+    },
+    {
+      "current": "{\"brightness\":-0.0924,\"saturation\":0.1834}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.277,\"observedSaturationDelta\":-0.667}",
+      "result": "{\"brightness\":-0.14778,\"saturation\":-0.07172}"
+    },
+    {
+      "current": "{\"brightness\":-0.05845,\"saturation\":-0.06649999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.843,\"observedSaturationDelta\":0.979}",
+      "result": "{\"brightness\":-0.29381499999999994,\"saturation\":0.24714999999999998}"
+    },
+    {
+      "current": "{\"brightness\":0.05705,\"saturation\":-0.08295}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.509,\"observedSaturationDelta\":0.97}",
+      "result": "{\"brightness\":0.192635,\"saturation\":0.232935}"
+    },
+    {
+      "current": "{\"brightness\":-0.061599999999999995,\"saturation\":0.010499999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.794,\"observedSaturationDelta\":0.791}",
+      "result": "{\"brightness\":0.19508,\"saturation\":0.24465}"
+    },
+    {
+      "current": "{\"brightness\":0.06965,\"saturation\":0.13965}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.548,\"observedSaturationDelta\":0.005}",
+      "result": "{\"brightness\":-0.11564500000000003,\"saturation\":0.099255}"
+    },
+    {
+      "current": "{\"brightness\":0.28035,\"saturation\":0.07454999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.755,\"observedSaturationDelta\":-0.21}",
+      "result": "{\"brightness\":-0.030255000000000004,\"saturation\":-0.010815000000000012}"
+    },
+    {
+      "current": "{\"brightness\":-0.28595,\"saturation\":0.04025}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0,\"observedSaturationDelta\":-0.509}",
+      "result": "{\"brightness\":-0.20016499999999998,\"saturation\":-0.124525}"
+    },
+    {
+      "current": "{\"brightness\":-0.2296,\"saturation\":0.06684999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.962,\"observedSaturationDelta\":0.565}",
+      "result": "{\"brightness\":-0.35,\"saturation\":0.21629499999999996}"
+    },
+    {
+      "current": "{\"brightness\":-0.006299999999999999,\"saturation\":-0.030799999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.168,\"observedSaturationDelta\":0.767}",
+      "result": "{\"brightness\":-0.05481,\"saturation\":0.20854}"
+    },
+    {
+      "current": "{\"brightness\":-0.18865,\"saturation\":0.1442}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.295,\"observedSaturationDelta\":0.147}",
+      "result": "{\"brightness\":-0.04355500000000001,\"saturation\":0.14503999999999997}"
+    },
+    {
+      "current": "{\"brightness\":-0.09345,\"saturation\":-0.04725}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.84,\"observedSaturationDelta\":-0.898}",
+      "result": "{\"brightness\":-0.317415,\"saturation\":-0.302475}"
+    },
+    {
+      "current": "{\"brightness\":0.2219,\"saturation\":0.22435}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.34,\"observedSaturationDelta\":0.372}",
+      "result": "{\"brightness\":0.25732999999999995,\"saturation\":0.26864499999999997}"
+    },
+    {
+      "current": "{\"brightness\":-0.19005,\"saturation\":-0.1953}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.282,\"observedSaturationDelta\":-0.598}",
+      "result": "{\"brightness\":-0.04843499999999999,\"saturation\":-0.31611}"
+    },
+    {
+      "current": "{\"brightness\":-0.10149999999999999,\"saturation\":0.3276}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.958,\"observedSaturationDelta\":-0.951}",
+      "result": "{\"brightness\":0.21635,\"saturation\":-0.05598}"
+    },
+    {
+      "current": "{\"brightness\":0.21839999999999998,\"saturation\":0.02415}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.38,\"observedSaturationDelta\":0.475}",
+      "result": "{\"brightness\":0.26688,\"saturation\":0.159405}"
+    },
+    {
+      "current": "{\"brightness\":0.055999999999999994,\"saturation\":0.0896}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.64,\"observedSaturationDelta\":-0.295}",
+      "result": "{\"brightness\":-0.15280000000000002,\"saturation\":-0.025779999999999997}"
+    },
+    {
+      "current": "{\"brightness\":0.07525,\"saturation\":-0.20194999999999996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.607,\"observedSaturationDelta\":-0.438}",
+      "result": "{\"brightness\":-0.12942499999999998,\"saturation\":-0.2727649999999999}"
+    },
+    {
+      "current": "{\"brightness\":-0.3255,\"saturation\":-0.10114999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.418,\"observedSaturationDelta\":-0.43}",
+      "result": "{\"brightness\":-0.10245000000000001,\"saturation\":-0.199805}"
+    },
+    {
+      "current": "{\"brightness\":0.1498,\"saturation\":0.33809999999999996}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.142,\"observedSaturationDelta\":0.591}",
+      "result": "{\"brightness\":0.06225999999999999,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.1827,\"saturation\":0.3262}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.215,\"observedSaturationDelta\":0.203}",
+      "result": "{\"brightness\":-0.06339,\"saturation\":0.28924}"
+    },
+    {
+      "current": "{\"brightness\":-0.20614999999999997,\"saturation\":0.20159999999999997}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.872,\"observedSaturationDelta\":0.141}",
+      "result": "{\"brightness\":0.11729500000000004,\"saturation\":0.18341999999999997}"
+    },
+    {
+      "current": "{\"brightness\":0.21489999999999998,\"saturation\":0.2268}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.89,\"observedSaturationDelta\":-0.999}",
+      "result": "{\"brightness\":0.35,\"saturation\":-0.14093999999999998}"
+    },
+    {
+      "current": "{\"brightness\":-0.0875,\"saturation\":0.19075}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.512,\"observedSaturationDelta\":-0.898}",
+      "result": "{\"brightness\":-0.21484999999999999,\"saturation\":-0.13587499999999997}"
+    },
+    {
+      "current": "{\"brightness\":0.0147,\"saturation\":0.05915}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.935,\"observedSaturationDelta\":0.642}",
+      "result": "{\"brightness\":-0.27021,\"saturation\":0.234005}"
+    },
+    {
+      "current": "{\"brightness\":-0.18655,\"saturation\":0.23835}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.163,\"observedSaturationDelta\":0.019}",
+      "result": "{\"brightness\":-0.08168499999999998,\"saturation\":0.172545}"
+    },
+    {
+      "current": "{\"brightness\":-0.28454999999999997,\"saturation\":0.03745}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.694,\"observedSaturationDelta\":0.455}",
+      "result": "{\"brightness\":-0.35,\"saturation\":0.162715}"
+    },
+    {
+      "current": "{\"brightness\":0.12775,\"saturation\":0.00105}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.629,\"observedSaturationDelta\":0.056}",
+      "result": "{\"brightness\":0.278125,\"saturation\":0.017535}"
+    },
+    {
+      "current": "{\"brightness\":-0.010499999999999999,\"saturation\":0.1498}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.608,\"observedSaturationDelta\":0.981}",
+      "result": "{\"brightness\":0.17504999999999998,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.0196,\"saturation\":-0.12144999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.477,\"observedSaturationDelta\":0.681}",
+      "result": "{\"brightness\":-0.12937999999999997,\"saturation\":0.11928500000000002}"
+    },
+    {
+      "current": "{\"brightness\":0.182,\"saturation\":-0.2296}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.779,\"observedSaturationDelta\":-0.586}",
+      "result": "{\"brightness\":-0.1063,\"saturation\":-0.33652}"
+    },
+    {
+      "current": "{\"brightness\":0.22119999999999998,\"saturation\":0.3024}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.18,\"observedSaturationDelta\":-0.676}",
+      "result": "{\"brightness\":0.20883999999999997,\"saturation\":0.008879999999999971}"
+    },
+    {
+      "current": "{\"brightness\":0.036399999999999995,\"saturation\":-0.14629999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.178,\"observedSaturationDelta\":0.113}",
+      "result": "{\"brightness\":0.07887999999999999,\"saturation\":-0.06850999999999999}"
+    },
+    {
+      "current": "{\"brightness\":0.07419999999999999,\"saturation\":0.006299999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.506,\"observedSaturationDelta\":-0.906}",
+      "result": "{\"brightness\":0.20373999999999998,\"saturation\":-0.26738999999999996}"
+    },
+    {
+      "current": "{\"brightness\":-0.21175,\"saturation\":0.0147}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.765,\"observedSaturationDelta\":0.463}",
+      "result": "{\"brightness\":-0.35,\"saturation\":0.14919}"
+    },
+    {
+      "current": "{\"brightness\":0.077,\"saturation\":0.31675}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.984,\"observedSaturationDelta\":0.841}",
+      "result": "{\"brightness\":-0.24129999999999996,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":-0.09974999999999999,\"saturation\":-0.2261}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.282,\"observedSaturationDelta\":0.592}",
+      "result": "{\"brightness\":0.01477500000000001,\"saturation\":0.019329999999999986}"
+    },
+    {
+      "current": "{\"brightness\":0.025199999999999997,\"saturation\":0.11549999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.094,\"observedSaturationDelta\":-0.542}",
+      "result": "{\"brightness\":-0.010560000000000003,\"saturation\":-0.08175}"
+    },
+    {
+      "current": "{\"brightness\":-0.2576,\"saturation\":-0.10359999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.37,\"observedSaturationDelta\":-0.795}",
+      "result": "{\"brightness\":-0.06931999999999998,\"saturation\":-0.31101999999999996}"
+    },
+    {
+      "current": "{\"brightness\":0.06545,\"saturation\":-0.26915}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.394,\"observedSaturationDelta\":-0.29}",
+      "result": "{\"brightness\":-0.072385,\"saturation\":-0.275405}"
+    },
+    {
+      "current": "{\"brightness\":-0.25794999999999996,\"saturation\":0.2254}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.48,\"observedSaturationDelta\":-0.803}",
+      "result": "{\"brightness\":-0.32456499999999994,\"saturation\":-0.08312000000000003}"
+    },
+    {
+      "current": "{\"brightness\":0.0567,\"saturation\":0.3388}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.476,\"observedSaturationDelta\":0.627}",
+      "result": "{\"brightness\":0.18248999999999999,\"saturation\":0.35}"
+    },
+    {
+      "current": "{\"brightness\":0.28454999999999997,\"saturation\":-0.12915}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.484,\"observedSaturationDelta\":0.057}",
+      "result": "{\"brightness\":0.34438499999999994,\"saturation\":-0.07330499999999998}"
+    },
+    {
+      "current": "{\"brightness\":0.0294,\"saturation\":-0.12214999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.709,\"observedSaturationDelta\":0.044}",
+      "result": "{\"brightness\":0.23327999999999996,\"saturation\":-0.07230499999999998}"
+    },
+    {
+      "current": "{\"brightness\":-0.00105,\"saturation\":-0.14909999999999998}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.829,\"observedSaturationDelta\":-0.063}",
+      "result": "{\"brightness\":-0.249435,\"saturation\":-0.12326999999999998}"
+    },
+    {
+      "current": "{\"brightness\":0.01645,\"saturation\":-0.1435}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.946,\"observedSaturationDelta\":0.182}",
+      "result": "{\"brightness\":0.295315,\"saturation\":-0.04584999999999999}"
+    },
+    {
+      "current": "{\"brightness\":-0.1358,\"saturation\":-0.12005}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.525,\"observedSaturationDelta\":0.503}",
+      "result": "{\"brightness\":-0.25256,\"saturation\":0.06686500000000001}"
+    },
+    {
+      "current": "{\"brightness\":0.31779999999999997,\"saturation\":-0.2345}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.168,\"observedSaturationDelta\":0.21}",
+      "result": "{\"brightness\":0.27286,\"saturation\":-0.10114999999999999}"
+    },
+    {
+      "current": "{\"brightness\":-0.31325,\"saturation\":0.043399999999999994}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.177,\"observedSaturationDelta\":0.621}",
+      "result": "{\"brightness\":-0.16617499999999996,\"saturation\":0.21667999999999998}"
+    },
+    {
+      "current": "{\"brightness\":-0.1421,\"saturation\":0.09204999999999999}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":0.638,\"observedSaturationDelta\":-0.392}",
+      "result": "{\"brightness\":0.09192999999999998,\"saturation\":-0.053165000000000004}"
+    },
+    {
+      "current": "{\"brightness\":0.01925,\"saturation\":0.27405}",
+      "feedback": "{\"orderId\":\"o\",\"designVersionHash\":\"h\",\"observedBrightnessDelta\":-0.269,\"observedSaturationDelta\":0.352}",
+      "result": "{\"brightness\":-0.06722500000000001,\"saturation\":0.297435}"
+    }
+  ],
+  "feedbackChain": [
+    "{\"brightness\":0.3,\"saturation\":-0.15}",
+    "{\"brightness\":0.35,\"saturation\":-0.255}",
+    "{\"brightness\":0.35,\"saturation\":-0.3285}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}",
+    "{\"brightness\":0.35,\"saturation\":-0.35}"
+  ],
+  "correctedRender": [
+    {
+      "rgb": "[128,128,128]",
+      "cal": "{\"brightness\":0.1,\"saturation\":0}",
+      "result": "[141,141,141]"
+    },
+    {
+      "rgb": "[0,0,0]",
+      "cal": "{\"brightness\":0.35,\"saturation\":0.35}",
+      "result": "[0,0,0]"
+    },
+    {
+      "rgb": "[255,255,255]",
+      "cal": "{\"brightness\":0.35,\"saturation\":0.35}",
+      "result": "[255,255,255]"
+    },
+    {
+      "rgb": "[255,0,0]",
+      "cal": "{\"brightness\":-0.35,\"saturation\":0.35}",
+      "result": "[255,0,0]"
+    },
+    {
+      "rgb": "[0,0,255]",
+      "cal": "{\"brightness\":-0.35,\"saturation\":-0.35}",
+      "result": "[0,0,166]"
+    },
+    {
+      "rgb": "[127.5,0.5,254.5]",
+      "cal": "{\"brightness\":0,\"saturation\":0}",
+      "result": "[128,1,255]"
+    },
+    {
+      "rgb": "[10,200,30]",
+      "cal": "{\"brightness\":0,\"saturation\":0}",
+      "result": "[10,200,30]"
+    },
+    {
+      "rgb": "[151,215,201]",
+      "cal": "{\"brightness\":0.1834,\"saturation\":0.0322}",
+      "result": "[186,252,238]"
+    },
+    {
+      "rgb": "[118,143,59]",
+      "cal": "{\"brightness\":-0.27615,\"saturation\":-0.10219999999999999}",
+      "result": "[83,105,30]"
+    },
+    {
+      "rgb": "[33,182,111]",
+      "cal": "{\"brightness\":-0.1582,\"saturation\":0.00665}",
+      "result": "[9,159,88]"
+    },
+    {
+      "rgb": "[165,157,65]",
+      "cal": "{\"brightness\":-0.0294,\"saturation\":0.30519999999999997}",
+      "result": "[164,154,34]"
+    },
+    {
+      "rgb": "[203,25,62]",
+      "cal": "{\"brightness\":-0.32305,\"saturation\":0.17745}",
+      "result": "[206,0,40]"
+    },
+    {
+      "rgb": "[111,254,95]",
+      "cal": "{\"brightness\":0.1687,\"saturation\":0.06369999999999999}",
+      "result": "[140,255,123]"
+    },
+    {
+      "rgb": "[108,88,219]",
+      "cal": "{\"brightness\":0.20054999999999998,\"saturation\":0.30274999999999996}",
+      "result": "[130,104,255]"
+    },
+    {
+      "rgb": "[7,37,108]",
+      "cal": "{\"brightness\":-0.34404999999999997,\"saturation\":-0.14559999999999998}",
+      "result": "[0,25,85]"
+    },
+    {
+      "rgb": "[40,255,28]",
+      "cal": "{\"brightness\":0.19635,\"saturation\":-0.1281}",
+      "result": "[97,255,87]"
+    },
+    {
+      "rgb": "[144,147,36]",
+      "cal": "{\"brightness\":-0.13019999999999998,\"saturation\":-0.04795}",
+      "result": "[126,129,23]"
+    },
+    {
+      "rgb": "[176,202,176]",
+      "cal": "{\"brightness\":-0.06089999999999999,\"saturation\":-0.024849999999999997}",
+      "result": "[165,190,165]"
+    },
+    {
+      "rgb": "[226,81,250]",
+      "cal": "{\"brightness\":0.15855,\"saturation\":-0.08329999999999999}",
+      "result": "[237,104,255]"
+    },
+    {
+      "rgb": "[133,7,62]",
+      "cal": "{\"brightness\":0.25584999999999997,\"saturation\":0.34369999999999995}",
+      "result": "[175,6,80]"
+    },
+    {
+      "rgb": "[24,47,199]",
+      "cal": "{\"brightness\":-0.07279999999999999,\"saturation\":0.28769999999999996}",
+      "result": "[12,41,237]"
+    },
+    {
+      "rgb": "[62,214,204]",
+      "cal": "{\"brightness\":0.07665,\"saturation\":-0.2961}",
+      "result": "[111,218,211]"
+    },
+    {
+      "rgb": "[210,86,247]",
+      "cal": "{\"brightness\":0.06369999999999999,\"saturation\":0.2772}",
+      "result": "[242,83,255]"
+    },
+    {
+      "rgb": "[233,64,44]",
+      "cal": "{\"brightness\":0.20789999999999997,\"saturation\":-0.054599999999999996}",
+      "result": "[246,86,67]"
+    },
+    {
+      "rgb": "[218,140,192]",
+      "cal": "{\"brightness\":0.27999999999999997,\"saturation\":0.13019999999999998}",
+      "result": "[255,182,241]"
+    },
+    {
+      "rgb": "[168,15,13]",
+      "cal": "{\"brightness\":-0.08714999999999999,\"saturation\":0.24045}",
+      "result": "[193,3,1]"
+    },
+    {
+      "rgb": "[78,250,151]",
+      "cal": "{\"brightness\":0.0231,\"saturation\":-0.06824999999999999}",
+      "result": "[92,252,160]"
+    },
+    {
+      "rgb": "[91,186,79]",
+      "cal": "{\"brightness\":-0.15714999999999998,\"saturation\":0.1113}",
+      "result": "[59,164,45]"
+    },
+    {
+      "rgb": "[20,139,114]",
+      "cal": "{\"brightness\":-0.1687,\"saturation\":0.308}",
+      "result": "[0,128,96]"
+    },
+    {
+      "rgb": "[82,51,5]",
+      "cal": "{\"brightness\":-0.2128,\"saturation\":-0.06895}",
+      "result": "[69,40,0]"
+    },
+    {
+      "rgb": "[1,84,45]",
+      "cal": "{\"brightness\":-0.07629999999999999,\"saturation\":-0.24464999999999998}",
+      "result": "[11,74,45]"
+    },
+    {
+      "rgb": "[128,163,101]",
+      "cal": "{\"brightness\":0.315,\"saturation\":-0.3094}",
+      "result": "[183,207,164]"
+    },
+    {
+      "rgb": "[195,86,85]",
+      "cal": "{\"brightness\":-0.17045,\"saturation\":0.30695}",
+      "result": "[203,60,59]"
+    },
+    {
+      "rgb": "[139,149,252]",
+      "cal": "{\"brightness\":-0.30905,\"saturation\":-0.29295}",
+      "result": "[96,103,176]"
+    },
+    {
+      "rgb": "[189,29,254]",
+      "cal": "{\"brightness\":-0.1953,\"saturation\":-0.14489999999999997}",
+      "result": "[158,21,213]"
+    },
+    {
+      "rgb": "[58,65,207]",
+      "cal": "{\"brightness\":-0.17534999999999998,\"saturation\":-0.154}",
+      "result": "[47,53,174]"
+    },
+    {
+      "rgb": "[187,14,219]",
+      "cal": "{\"brightness\":-0.189,\"saturation\":-0.3493}",
+      "result": "[132,20,153]"
+    },
+    {
+      "rgb": "[35,171,227]",
+      "cal": "{\"brightness\":-0.17429999999999998,\"saturation\":-0.23345}",
+      "result": "[35,140,183]"
+    },
+    {
+      "rgb": "[188,103,68]",
+      "cal": "{\"brightness\":0.1379,\"saturation\":-0.05705}",
+      "result": "[200,120,87]"
+    },
+    {
+      "rgb": "[138,123,56]",
+      "cal": "{\"brightness\":0.3206,\"saturation\":-0.3199}",
+      "result": "[172,161,116]"
+    },
+    {
+      "rgb": "[231,216,91]",
+      "cal": "{\"brightness\":-0.22049999999999997,\"saturation\":-0.2618}",
+      "result": "[179,168,76]"
+    },
+    {
+      "rgb": "[132,139,4]",
+      "cal": "{\"brightness\":0.13965,\"saturation\":-0.21525}",
+      "result": "[149,154,48]"
+    },
+    {
+      "rgb": "[207,31,174]",
+      "cal": "{\"brightness\":0.06369999999999999,\"saturation\":0.20684999999999998}",
+      "result": "[239,26,199]"
+    },
+    {
+      "rgb": "[112,12,172]",
+      "cal": "{\"brightness\":-0.23065,\"saturation\":0.33775}",
+      "result": "[124,0,205]"
+    },
+    {
+      "rgb": "[133,31,22]",
+      "cal": "{\"brightness\":0.09275,\"saturation\":0.0056}",
+      "result": "[138,36,27]"
+    },
+    {
+      "rgb": "[152,8,15]",
+      "cal": "{\"brightness\":-0.02345,\"saturation\":-0.020999999999999998}",
+      "result": "[149,8,15]"
+    },
+    {
+      "rgb": "[15,237,255]",
+      "cal": "{\"brightness\":0.16275,\"saturation\":-0.07805}",
+      "result": "[60,255,255]"
+    },
+    {
+      "rgb": "[62,158,129]",
+      "cal": "{\"brightness\":0.0238,\"saturation\":-0.18725}",
+      "result": "[79,157,133]"
+    },
+    {
+      "rgb": "[139,139,201]",
+      "cal": "{\"brightness\":0.13649999999999998,\"saturation\":-0.0028}",
+      "result": "[159,159,220]"
+    },
+    {
+      "rgb": "[55,20,170]",
+      "cal": "{\"brightness\":0.23205,\"saturation\":-0.25129999999999997}",
+      "result": "[60,33,146]"
+    },
+    {
+      "rgb": "[65,213,219]",
+      "cal": "{\"brightness\":-0.08785,\"saturation\":-0.009099999999999999}",
+      "result": "[50,197,203]"
+    },
+    {
+      "rgb": "[107,196,85]",
+      "cal": "{\"brightness\":0.14175,\"saturation\":-0.0231}",
+      "result": "[132,219,111]"
+    },
+    {
+      "rgb": "[105,160,33]",
+      "cal": "{\"brightness\":0.13615,\"saturation\":-0.32375}",
+      "result": "[135,172,86]"
+    },
+    {
+      "rgb": "[100,156,31]",
+      "cal": "{\"brightness\":0.3094,\"saturation\":-0.32095}",
+      "result": "[153,191,106]"
+    },
+    {
+      "rgb": "[231,131,158]",
+      "cal": "{\"brightness\":0.10289999999999999,\"saturation\":0.0455}",
+      "result": "[250,146,174]"
+    },
+    {
+      "rgb": "[231,25,161]",
+      "cal": "{\"brightness\":-0.2835,\"saturation\":-0.049699999999999994}",
+      "result": "[201,5,135]"
+    },
+    {
+      "rgb": "[168,38,200]",
+      "cal": "{\"brightness\":-0.25129999999999997,\"saturation\":-0.25794999999999996}",
+      "result": "[125,29,149]"
+    },
+    {
+      "rgb": "[245,42,106]",
+      "cal": "{\"brightness\":-0.26285,\"saturation\":-0.2723}",
+      "result": "[179,31,78]"
+    },
+    {
+      "rgb": "[134,1,193]",
+      "cal": "{\"brightness\":0.07769999999999999,\"saturation\":-0.25094999999999995}",
+      "result": "[115,15,159]"
+    },
+    {
+      "rgb": "[111,132,240]",
+      "cal": "{\"brightness\":-0.06089999999999999,\"saturation\":0.2373}",
+      "result": "[97,123,255]"
+    },
+    {
+      "rgb": "[170,21,188]",
+      "cal": "{\"brightness\":0.06019999999999999,\"saturation\":0.21209999999999998}",
+      "result": "[196,16,218]"
+    },
+    {
+      "rgb": "[245,84,107]",
+      "cal": "{\"brightness\":0.1148,\"saturation\":-0.19005}",
+      "result": "[235,105,123]"
+    },
+    {
+      "rgb": "[193,220,139]",
+      "cal": "{\"brightness\":-0.17429999999999998,\"saturation\":0.01015}",
+      "result": "[157,184,102]"
+    },
+    {
+      "rgb": "[251,69,100]",
+      "cal": "{\"brightness\":0.15785,\"saturation\":0.17779999999999999}",
+      "result": "[255,79,116]"
+    },
+    {
+      "rgb": "[165,45,39]",
+      "cal": "{\"brightness\":-0.2758,\"saturation\":0.23695}",
+      "result": "[168,20,12]"
+    },
+    {
+      "rgb": "[95,182,215]",
+      "cal": "{\"brightness\":-0.0532,\"saturation\":0.29645}",
+      "result": "[65,178,221]"
+    },
+    {
+      "rgb": "[251,121,13]",
+      "cal": "{\"brightness\":-0.28734999999999994,\"saturation\":0.14629999999999999}",
+      "result": "[227,78,0]"
+    },
+    {
+      "rgb": "[36,212,177]",
+      "cal": "{\"brightness\":0.20124999999999998,\"saturation\":0.1561}",
+      "result": "[49,253,212]"
+    },
+    {
+      "rgb": "[154,238,131]",
+      "cal": "{\"brightness\":0.0161,\"saturation\":0.1183}",
+      "result": "[151,244,125]"
+    },
+    {
+      "rgb": "[189,205,150]",
+      "cal": "{\"brightness\":0.21664999999999998,\"saturation\":-0.23135}",
+      "result": "[234,246,204]"
+    },
+    {
+      "rgb": "[68,15,42]",
+      "cal": "{\"brightness\":0.24674999999999997,\"saturation\":0.0462}",
+      "result": "[77,21,50]"
+    },
+    {
+      "rgb": "[73,165,75]",
+      "cal": "{\"brightness\":0.0672,\"saturation\":0.1897}",
+      "result": "[70,179,72]"
+    },
+    {
+      "rgb": "[98,22,198]",
+      "cal": "{\"brightness\":0.09974999999999999,\"saturation\":-0.30834999999999996}",
+      "result": "[89,36,158]"
+    },
+    {
+      "rgb": "[227,6,15]",
+      "cal": "{\"brightness\":0.13265,\"saturation\":0.32969999999999994}",
+      "result": "[255,0,9]"
+    },
+    {
+      "rgb": "[98,248,112]",
+      "cal": "{\"brightness\":0.3206,\"saturation\":-0.09345}",
+      "result": "[174,255,187]"
+    },
+    {
+      "rgb": "[203,78,89]",
+      "cal": "{\"brightness\":0.14875,\"saturation\":-0.06755}",
+      "result": "[212,96,106]"
+    },
+    {
+      "rgb": "[150,61,244]",
+      "cal": "{\"brightness\":0.1533,\"saturation\":-0.23695}",
+      "result": "[151,83,223]"
+    },
+    {
+      "rgb": "[133,205,239]",
+      "cal": "{\"brightness\":-0.23065,\"saturation\":0.2366}",
+      "result": "[75,164,206]"
+    },
+    {
+      "rgb": "[84,52,144]",
+      "cal": "{\"brightness\":0.01715,\"saturation\":0.20475}",
+      "result": "[89,50,161]"
+    },
+    {
+      "rgb": "[177,49,137]",
+      "cal": "{\"brightness\":-0.16065,\"saturation\":-0.049699999999999994}",
+      "result": "[159,37,121]"
+    },
+    {
+      "rgb": "[235,223,4]",
+      "cal": "{\"brightness\":-0.08539999999999999,\"saturation\":0.0861}",
+      "result": "[219,206,0]"
+    },
+    {
+      "rgb": "[30,103,0]",
+      "cal": "{\"brightness\":0.1792,\"saturation\":0.26144999999999996}",
+      "result": "[31,123,0]"
+    },
+    {
+      "rgb": "[55,147,187]",
+      "cal": "{\"brightness\":0.1176,\"saturation\":0.14384999999999998}",
+      "result": "[59,165,210]"
+    },
+    {
+      "rgb": "[11,144,36]",
+      "cal": "{\"brightness\":0.17534999999999998,\"saturation\":-0.30029999999999996}",
+      "result": "[59,152,77]"
+    },
+    {
+      "rgb": "[23,91,220]",
+      "cal": "{\"brightness\":0.10219999999999999,\"saturation\":0.1169}",
+      "result": "[24,100,244]"
+    },
+    {
+      "rgb": "[80,137,130]",
+      "cal": "{\"brightness\":-0.0819,\"saturation\":0.1344}",
+      "result": "[64,129,121]"
+    },
+    {
+      "rgb": "[186,155,238]",
+      "cal": "{\"brightness\":0.11199999999999999,\"saturation\":-0.24884999999999996}",
+      "result": "[200,177,239]"
+    },
+    {
+      "rgb": "[156,146,149]",
+      "cal": "{\"brightness\":-0.34264999999999995,\"saturation\":0.2702}",
+      "result": "[107,95,98]"
+    },
+    {
+      "rgb": "[128,125,85]",
+      "cal": "{\"brightness\":-0.21769999999999998,\"saturation\":0.18445}",
+      "result": "[102,99,51]"
+    },
+    {
+      "rgb": "[192,22,185]",
+      "cal": "{\"brightness\":-0.14525,\"saturation\":-0.20369999999999996}",
+      "result": "[157,22,151]"
+    },
+    {
+      "rgb": "[162,30,114]",
+      "cal": "{\"brightness\":-0.24359999999999996,\"saturation\":0.07875}",
+      "result": "[154,12,102]"
+    },
+    {
+      "rgb": "[99,217,5]",
+      "cal": "{\"brightness\":-0.0119,\"saturation\":-0.16554999999999997}",
+      "result": "[110,208,31]"
+    },
+    {
+      "rgb": "[143,177,113]",
+      "cal": "{\"brightness\":-0.1862,\"saturation\":0.26075}",
+      "result": "[106,149,69]"
+    },
+    {
+      "rgb": "[7,176,15]",
+      "cal": "{\"brightness\":-0.13685,\"saturation\":0.09345}",
+      "result": "[0,163,0]"
+    },
+    {
+      "rgb": "[228,183,146]",
+      "cal": "{\"brightness\":0.3423,\"saturation\":0.1498}",
+      "result": "[255,247,204]"
+    },
+    {
+      "rgb": "[108,106,229]",
+      "cal": "{\"brightness\":-0.11515,\"saturation\":0.08539999999999999}",
+      "result": "[94,92,225]"
+    },
+    {
+      "rgb": "[227,207,56]",
+      "cal": "{\"brightness\":-0.20404999999999998,\"saturation\":0.30974999999999997}",
+      "result": "[194,168,0]"
+    },
+    {
+      "rgb": "[58,136,129]",
+      "cal": "{\"brightness\":0.0672,\"saturation\":0.26635}",
+      "result": "[50,149,140]"
+    },
+    {
+      "rgb": "[2,126,140]",
+      "cal": "{\"brightness\":-0.08539999999999999,\"saturation\":-0.08504999999999999}",
+      "result": "[2,115,128]"
+    },
+    {
+      "rgb": "[54,207,249]",
+      "cal": "{\"brightness\":-0.13019999999999998,\"saturation\":-0.2611}",
+      "result": "[63,176,207]"
+    },
+    {
+      "rgb": "[194,167,47]",
+      "cal": "{\"brightness\":-0.2261,\"saturation\":-0.08645}",
+      "result": "[154,130,20]"
+    },
+    {
+      "rgb": "[183,115,227]",
+      "cal": "{\"brightness\":-0.1407,\"saturation\":-0.03395}",
+      "result": "[162,96,205]"
+    },
+    {
+      "rgb": "[138,192,39]",
+      "cal": "{\"brightness\":0.07385,\"saturation\":-0.3353}",
+      "result": "[161,197,95]"
+    },
+    {
+      "rgb": "[23,176,152]",
+      "cal": "{\"brightness\":0.2905,\"saturation\":0.3024}",
+      "result": "[28,228,196]"
+    },
+    {
+      "rgb": "[239,107,3]",
+      "cal": "{\"brightness\":0.13999999999999999,\"saturation\":-0.16205}",
+      "result": "[239,128,41]"
+    },
+    {
+      "rgb": "[101,110,233]",
+      "cal": "{\"brightness\":0.3185,\"saturation\":0.041299999999999996}",
+      "result": "[138,147,255]"
+    },
+    {
+      "rgb": "[116,38,197]",
+      "cal": "{\"brightness\":-0.05915,\"saturation\":-0.28035}",
+      "result": "[98,42,156]"
+    },
+    {
+      "rgb": "[93,148,143]",
+      "cal": "{\"brightness\":-0.15575,\"saturation\":0.07035}",
+      "result": "[69,128,122]"
+    },
+    {
+      "rgb": "[231,125,99]",
+      "cal": "{\"brightness\":0.1085,\"saturation\":-0.08329999999999999}",
+      "result": "[240,143,119]"
+    },
+    {
+      "rgb": "[98,245,60]",
+      "cal": "{\"brightness\":-0.33354999999999996,\"saturation\":0.2324}",
+      "result": "[7,189,0]"
+    },
+    {
+      "rgb": "[69,153,242]",
+      "cal": "{\"brightness\":0.27299999999999996,\"saturation\":0.16659999999999997}",
+      "result": "[96,194,255]"
+    },
+    {
+      "rgb": "[136,17,232]",
+      "cal": "{\"brightness\":-0.28035,\"saturation\":0.2541}",
+      "result": "[140,0,255]"
+    },
+    {
+      "rgb": "[224,90,38]",
+      "cal": "{\"brightness\":-0.1575,\"saturation\":-0.2828}",
+      "result": "[175,79,42]"
+    },
+    {
+      "rgb": "[162,75,131]",
+      "cal": "{\"brightness\":0.23135,\"saturation\":-0.22155}",
+      "result": "[170,103,146]"
+    },
+    {
+      "rgb": "[12,139,205]",
+      "cal": "{\"brightness\":-0.1659,\"saturation\":-0.1911}",
+      "result": "[13,115,169]"
+    },
+    {
+      "rgb": "[107,7,238]",
+      "cal": "{\"brightness\":-0.07314999999999999,\"saturation\":-0.32655}",
+      "result": "[83,16,172]"
+    },
+    {
+      "rgb": "[65,93,211]",
+      "cal": "{\"brightness\":0.10114999999999999,\"saturation\":0.26039999999999996}",
+      "result": "[67,102,251]"
+    },
+    {
+      "rgb": "[187,148,115]",
+      "cal": "{\"brightness\":0.25584999999999997,\"saturation\":0.1568}",
+      "result": "[232,186,148]"
+    },
+    {
+      "rgb": "[171,78,132]",
+      "cal": "{\"brightness\":0.06089999999999999,\"saturation\":-0.34825}",
+      "result": "[153,92,128]"
+    },
+    {
+      "rgb": "[139,245,186]",
+      "cal": "{\"brightness\":-0.13194999999999998,\"saturation\":-0.25025}",
+      "result": "[130,210,165]"
+    },
+    {
+      "rgb": "[247,196,21]",
+      "cal": "{\"brightness\":0.0031499999999999996,\"saturation\":0.2681}",
+      "result": "[255,197,0]"
+    },
+    {
+      "rgb": "[40,60,133]",
+      "cal": "{\"brightness\":0.0315,\"saturation\":-0.2583}",
+      "result": "[47,62,116]"
+    },
+    {
+      "rgb": "[0,223,77]",
+      "cal": "{\"brightness\":-0.31429999999999997,\"saturation\":-0.061599999999999995}",
+      "result": "[0,168,31]"
+    },
+    {
+      "rgb": "[140,208,17]",
+      "cal": "{\"brightness\":-0.19005,\"saturation\":0.0658}",
+      "result": "[103,176,0]"
+    },
+    {
+      "rgb": "[33,88,243]",
+      "cal": "{\"brightness\":0.20334999999999998,\"saturation\":0.012599999999999998}",
+      "result": "[50,106,255]"
+    },
+    {
+      "rgb": "[149,21,9]",
+      "cal": "{\"brightness\":0.16415,\"saturation\":-0.20194999999999996}",
+      "result": "[136,34,25]"
+    },
+    {
+      "rgb": "[251,222,221]",
+      "cal": "{\"brightness\":0.21805,\"saturation\":0.29295}",
+      "result": "[255,255,255]"
+    },
+    {
+      "rgb": "[3,17,147]",
+      "cal": "{\"brightness\":-0.33214999999999995,\"saturation\":0.16974999999999998}",
+      "result": "[0,8,160]"
+    },
+    {
+      "rgb": "[131,174,216]",
+      "cal": "{\"brightness\":0.07139999999999999,\"saturation\":-0.10919999999999999}",
+      "result": "[147,185,223]"
+    },
+    {
+      "rgb": "[57,123,186]",
+      "cal": "{\"brightness\":0.20019999999999996,\"saturation\":0.33039999999999997}",
+      "result": "[61,149,233]"
+    },
+    {
+      "rgb": "[212,217,145]",
+      "cal": "{\"brightness\":-0.252,\"saturation\":0.30029999999999996}",
+      "result": "[159,166,72]"
+    },
+    {
+      "rgb": "[246,49,96]",
+      "cal": "{\"brightness\":-0.1162,\"saturation\":0.08364999999999999}",
+      "result": "[248,34,85]"
+    },
+    {
+      "rgb": "[231,65,105]",
+      "cal": "{\"brightness\":-0.08259999999999999,\"saturation\":-0.10359999999999998}",
+      "result": "[209,60,96]"
+    },
+    {
+      "rgb": "[116,111,161]",
+      "cal": "{\"brightness\":0.2576,\"saturation\":-0.32515}",
+      "result": "[146,142,176]"
+    },
+    {
+      "rgb": "[105,212,36]",
+      "cal": "{\"brightness\":0.20054999999999998,\"saturation\":0.20404999999999998}",
+      "result": "[126,255,43]"
+    },
+    {
+      "rgb": "[94,119,111]",
+      "cal": "{\"brightness\":-0.24149999999999996,\"saturation\":0.2842}",
+      "result": "[61,93,83]"
+    },
+    {
+      "rgb": "[110,94,133]",
+      "cal": "{\"brightness\":-0.052849999999999994,\"saturation\":-0.077}",
+      "result": "[104,89,125]"
+    },
+    {
+      "rgb": "[160,119,193]",
+      "cal": "{\"brightness\":0.24534999999999996,\"saturation\":0.3031}",
+      "result": "[201,147,244]"
+    },
+    {
+      "rgb": "[82,176,211]",
+      "cal": "{\"brightness\":0.3318,\"saturation\":-0.26005}",
+      "result": "[155,224,250]"
+    },
+    {
+      "rgb": "[101,255,48]",
+      "cal": "{\"brightness\":0.033249999999999995,\"saturation\":-0.22294999999999998}",
+      "result": "[132,251,90]"
+    },
+    {
+      "rgb": "[92,194,166]",
+      "cal": "{\"brightness\":0.3409,\"saturation\":-0.12705}",
+      "result": "[160,249,225]"
+    },
+    {
+      "rgb": "[33,117,100]",
+      "cal": "{\"brightness\":0.052849999999999994,\"saturation\":0.08995}",
+      "result": "[32,124,105]"
+    },
+    {
+      "rgb": "[254,145,118]",
+      "cal": "{\"brightness\":0.27335,\"saturation\":0.238}",
+      "result": "[255,185,152]"
+    },
+    {
+      "rgb": "[8,217,236]",
+      "cal": "{\"brightness\":-0.23905,\"saturation\":-0.18655}",
+      "result": "[0,167,183]"
+    },
+    {
+      "rgb": "[18,185,154]",
+      "cal": "{\"brightness\":0.2737,\"saturation\":-0.13545}",
+      "result": "[76,220,193]"
+    },
+    {
+      "rgb": "[251,129,126]",
+      "cal": "{\"brightness\":-0.10394999999999999,\"saturation\":0.2758}",
+      "result": "[255,106,102]"
+    },
+    {
+      "rgb": "[13,14,82]",
+      "cal": "{\"brightness\":-0.0791,\"saturation\":0.10219999999999999}",
+      "result": "[11,12,87]"
+    },
+    {
+      "rgb": "[62,149,94]",
+      "cal": "{\"brightness\":0.31884999999999997,\"saturation\":-0.1687}",
+      "result": "[113,186,140]"
+    },
+    {
+      "rgb": "[185,41,230]",
+      "cal": "{\"brightness\":0.2331,\"saturation\":-0.3339}",
+      "result": "[172,76,202]"
+    },
+    {
+      "rgb": "[177,30,143]",
+      "cal": "{\"brightness\":0.2709,\"saturation\":0.2779}",
+      "result": "[226,38,182]"
+    },
+    {
+      "rgb": "[105,176,99]",
+      "cal": "{\"brightness\":-0.31745,\"saturation\":0.1834}",
+      "result": "[46,130,39]"
+    },
+    {
+      "rgb": "[4,156,47]",
+      "cal": "{\"brightness\":0.05985,\"saturation\":0.1792}",
+      "result": "[0,170,42]"
+    },
+    {
+      "rgb": "[56,188,162]",
+      "cal": "{\"brightness\":0.33459999999999995,\"saturation\":-0.08504999999999999}",
+      "result": "[118,238,215]"
+    },
+    {
+      "rgb": "[231,236,65]",
+      "cal": "{\"brightness\":-0.32445,\"saturation\":-0.34404999999999997}",
+      "result": "[156,159,47]"
+    },
+    {
+      "rgb": "[113,147,69]",
+      "cal": "{\"brightness\":-0.20089999999999997,\"saturation\":0.34195}",
+      "result": "[79,124,20]"
+    },
+    {
+      "rgb": "[81,206,89]",
+      "cal": "{\"brightness\":-0.01715,\"saturation\":-0.05354999999999999}",
+      "result": "[83,201,90]"
+    },
+    {
+      "rgb": "[42,176,238]",
+      "cal": "{\"brightness\":0.1638,\"saturation\":0.1127}",
+      "result": "[54,204,255]"
+    },
+    {
+      "rgb": "[235,52,64]",
+      "cal": "{\"brightness\":-0.34719999999999995,\"saturation\":-0.0931}",
+      "result": "[190,24,35]"
+    },
+    {
+      "rgb": "[38,112,137]",
+      "cal": "{\"brightness\":0.27405,\"saturation\":0.30379999999999996}",
+      "result": "[47,143,176]"
+    },
+    {
+      "rgb": "[47,230,75]",
+      "cal": "{\"brightness\":-0.1834,\"saturation\":0.16695}",
+      "result": "[0,205,24]"
+    },
+    {
+      "rgb": "[233,203,126]",
+      "cal": "{\"brightness\":0.33669999999999994,\"saturation\":-0.3318}",
+      "result": "[255,255,220]"
+    },
+    {
+      "rgb": "[253,15,246]",
+      "cal": "{\"brightness\":-0.09345,\"saturation\":0.2527}",
+      "result": "[255,0,255]"
+    },
+    {
+      "rgb": "[70,151,68]",
+      "cal": "{\"brightness\":0.2688,\"saturation\":0.29645}",
+      "result": "[87,192,85]"
+    },
+    {
+      "rgb": "[134,124,29]",
+      "cal": "{\"brightness\":-0.21244999999999997,\"saturation\":0.21314999999999998}",
+      "result": "[112,100,0]"
+    },
+    {
+      "rgb": "[84,131,124]",
+      "cal": "{\"brightness\":-0.23555,\"saturation\":0.19355}",
+      "result": "[49,105,96]"
+    },
+    {
+      "rgb": "[210,117,244]",
+      "cal": "{\"brightness\":-0.27895,\"saturation\":0.21419999999999997}",
+      "result": "[183,70,224]"
+    },
+    {
+      "rgb": "[73,147,29]",
+      "cal": "{\"brightness\":-0.3045,\"saturation\":0.13474999999999998}",
+      "result": "[29,113,0]"
+    },
+    {
+      "rgb": "[248,46,155]",
+      "cal": "{\"brightness\":0.30415,\"saturation\":-0.32445}",
+      "result": "[228,92,166]"
+    },
+    {
+      "rgb": "[248,154,134]",
+      "cal": "{\"brightness\":-0.2359,\"saturation\":-0.11795}",
+      "result": "[198,115,98]"
+    },
+    {
+      "rgb": "[23,115,169]",
+      "cal": "{\"brightness\":0.3059,\"saturation\":-0.2576}",
+      "result": "[73,141,181]"
+    },
+    {
+      "rgb": "[204,238,173]",
+      "cal": "{\"brightness\":0.07735,\"saturation\":0.2163}",
+      "result": "[217,255,179]"
+    },
+    {
+      "rgb": "[126,245,147]",
+      "cal": "{\"brightness\":0.16415,\"saturation\":0.22049999999999997}",
+      "result": "[142,255,167]"
+    },
+    {
+      "rgb": "[231,176,27]",
+      "cal": "{\"brightness\":-0.006299999999999999,\"saturation\":0.0315}",
+      "result": "[232,175,21]"
+    },
+    {
+      "rgb": "[100,176,83]",
+      "cal": "{\"brightness\":0.23975,\"saturation\":0.33704999999999996}",
+      "result": "[119,220,96]"
+    },
+    {
+      "rgb": "[169,239,12]",
+      "cal": "{\"brightness\":-0.32585,\"saturation\":0.07139999999999999}",
+      "result": "[99,174,0]"
+    },
+    {
+      "rgb": "[104,70,85]",
+      "cal": "{\"brightness\":0.09835,\"saturation\":0.04025}",
+      "result": "[113,77,93]"
+    },
+    {
+      "rgb": "[198,32,47]",
+      "cal": "{\"brightness\":-0.33144999999999997,\"saturation\":-0.294}",
+      "result": "[137,20,31]"
+    },
+    {
+      "rgb": "[219,244,232]",
+      "cal": "{\"brightness\":-0.1946,\"saturation\":0.30555}",
+      "result": "[167,200,184]"
+    },
+    {
+      "rgb": "[29,176,51]",
+      "cal": "{\"brightness\":-0.15259999999999999,\"saturation\":0.19844999999999996}",
+      "result": "[0,163,13]"
+    },
+    {
+      "rgb": "[15,86,109]",
+      "cal": "{\"brightness\":-0.31184999999999996,\"saturation\":0.24359999999999996}",
+      "result": "[0,67,95]"
+    },
+    {
+      "rgb": "[104,83,92]",
+      "cal": "{\"brightness\":-0.1757,\"saturation\":0.0581}",
+      "result": "[89,67,77]"
+    },
+    {
+      "rgb": "[214,102,231]",
+      "cal": "{\"brightness\":-0.3353,\"saturation\":-0.19949999999999998}",
+      "result": "[153,63,167]"
+    },
+    {
+      "rgb": "[253,74,114]",
+      "cal": "{\"brightness\":0.29329999999999995,\"saturation\":0.2842}",
+      "result": "[255,96,147]"
+    },
+    {
+      "rgb": "[47,31,73]",
+      "cal": "{\"brightness\":-0.34054999999999996,\"saturation\":-0.3059}",
+      "result": "[31,20,49]"
+    },
+    {
+      "rgb": "[187,242,122]",
+      "cal": "{\"brightness\":0.20754999999999998,\"saturation\":0.049}",
+      "result": "[231,255,163]"
+    },
+    {
+      "rgb": "[169,46,229]",
+      "cal": "{\"brightness\":0.05004999999999999,\"saturation\":0.1827}",
+      "result": "[189,43,255]"
+    },
+    {
+      "rgb": "[200,204,207]",
+      "cal": "{\"brightness\":0.17815,\"saturation\":-0.3353}",
+      "result": "[237,240,242]"
+    },
+    {
+      "rgb": "[20,202,64]",
+      "cal": "{\"brightness\":0.24045,\"saturation\":0.20684999999999998}",
+      "result": "[29,249,82]"
+    },
+    {
+      "rgb": "[107,10,0]",
+      "cal": "{\"brightness\":-0.21735,\"saturation\":-0.16345}",
+      "result": "[88,7,0]"
+    },
+    {
+      "rgb": "[81,239,119]",
+      "cal": "{\"brightness\":-0.0721,\"saturation\":-0.0168}",
+      "result": "[69,224,106]"
+    },
+    {
+      "rgb": "[116,227,173]",
+      "cal": "{\"brightness\":-0.08155,\"saturation\":0.3066}",
+      "result": "[74,219,149]"
+    },
+    {
+      "rgb": "[106,121,199]",
+      "cal": "{\"brightness\":-0.02835,\"saturation\":-0.06334999999999999}",
+      "result": "[104,118,191]"
+    },
+    {
+      "rgb": "[178,50,173]",
+      "cal": "{\"brightness\":0.27265,\"saturation\":-0.21}",
+      "result": "[182,81,178]"
+    },
+    {
+      "rgb": "[223,1,84]",
+      "cal": "{\"brightness\":0.06824999999999999,\"saturation\":-0.20369999999999996}",
+      "result": "[192,16,82]"
+    },
+    {
+      "rgb": "[254,253,55]",
+      "cal": "{\"brightness\":0.15889999999999999,\"saturation\":0.04655}",
+      "result": "[255,255,84]"
+    },
+    {
+      "rgb": "[96,247,108]",
+      "cal": "{\"brightness\":0.0896,\"saturation\":-0.11935}",
+      "result": "[127,255,138]"
+    },
+    {
+      "rgb": "[179,208,236]",
+      "cal": "{\"brightness\":-0.322,\"saturation\":0.26039999999999996}",
+      "result": "[107,143,179]"
+    },
+    {
+      "rgb": "[175,22,31]",
+      "cal": "{\"brightness\":-0.2331,\"saturation\":0.24849999999999997}",
+      "result": "[192,1,12]"
+    },
+    {
+      "rgb": "[81,128,197]",
+      "cal": "{\"brightness\":0.08329999999999999,\"saturation\":0.26215}",
+      "result": "[80,140,227]"
+    },
+    {
+      "rgb": "[42,208,240]",
+      "cal": "{\"brightness\":-0.3423,\"saturation\":0.33914999999999995}",
+      "result": "[0,159,202]"
+    },
+    {
+      "rgb": "[101,52,224]",
+      "cal": "{\"brightness\":0.02625,\"saturation\":0.1799}",
+      "result": "[108,50,253]"
+    },
+    {
+      "rgb": "[181,72,13]",
+      "cal": "{\"brightness\":-0.17395,\"saturation\":0.14875}",
+      "result": "[179,53,0]"
+    },
+    {
+      "rgb": "[61,117,239]",
+      "cal": "{\"brightness\":-0.11165,\"saturation\":0.32165}",
+      "result": "[31,105,255]"
+    },
+    {
+      "rgb": "[106,164,148]",
+      "cal": "{\"brightness\":-0.26075,\"saturation\":0.04725}",
+      "result": "[65,125,109]"
+    },
+    {
+      "rgb": "[117,79,172]",
+      "cal": "{\"brightness\":-0.3087,\"saturation\":0.32935}",
+      "result": "[96,45,169]"
+    },
+    {
+      "rgb": "[67,168,81]",
+      "cal": "{\"brightness\":-0.20684999999999998,\"saturation\":0.1085}",
+      "result": "[30,142,46]"
+    },
+    {
+      "rgb": "[114,163,94]",
+      "cal": "{\"brightness\":-0.20159999999999997,\"saturation\":-0.07805}",
+      "result": "[87,132,68]"
+    },
+    {
+      "rgb": "[225,93,231]",
+      "cal": "{\"brightness\":-0.08224999999999999,\"saturation\":-0.04375}",
+      "result": "[210,84,216]"
+    },
+    {
+      "rgb": "[41,205,163]",
+      "cal": "{\"brightness\":-0.038849999999999996,\"saturation\":-0.26635}",
+      "result": "[68,188,158]"
+    },
+    {
+      "rgb": "[114,35,93]",
+      "cal": "{\"brightness\":-0.22049999999999997,\"saturation\":0.18725}",
+      "result": "[113,19,88]"
+    },
+    {
+      "rgb": "[55,137,106]",
+      "cal": "{\"brightness\":-0.33039999999999997,\"saturation\":0.23975}",
+      "result": "[1,103,65]"
+    },
+    {
+      "rgb": "[48,30,240]",
+      "cal": "{\"brightness\":0.16834999999999997,\"saturation\":0.027299999999999998}",
+      "result": "[56,38,253]"
+    },
+    {
+      "rgb": "[70,213,207]",
+      "cal": "{\"brightness\":0.1897,\"saturation\":0.0952}",
+      "result": "[94,250,244]"
+    },
+    {
+      "rgb": "[43,134,174]",
+      "cal": "{\"brightness\":0.1638,\"saturation\":-0.0266}",
+      "result": "[64,153,192]"
+    },
+    {
+      "rgb": "[229,83,205]",
+      "cal": "{\"brightness\":0.28629999999999994,\"saturation\":-0.0112}",
+      "result": "[255,119,239]"
+    },
+    {
+      "rgb": "[14,99,253]",
+      "cal": "{\"brightness\":-0.03675,\"saturation\":-0.2163}",
+      "result": "[27,94,215]"
+    },
+    {
+      "rgb": "[207,205,172]",
+      "cal": "{\"brightness\":-0.24779999999999996,\"saturation\":0.1638}",
+      "result": "[157,155,117]"
+    },
+    {
+      "rgb": "[199,81,20]",
+      "cal": "{\"brightness\":-0.24604999999999996,\"saturation\":0.19984999999999997}",
+      "result": "[193,52,0]"
+    },
+    {
+      "rgb": "[91,53,31]",
+      "cal": "{\"brightness\":-0.1505,\"saturation\":-0.238}",
+      "result": "[75,46,29]"
+    },
+    {
+      "rgb": "[17,24,39]",
+      "cal": "{\"brightness\":0.27825,\"saturation\":-0.3129}",
+      "result": "[26,30,41]"
+    },
+    {
+      "rgb": "[195,14,171]",
+      "cal": "{\"brightness\":0.08714999999999999,\"saturation\":0.091}",
+      "result": "[212,15,186]"
+    },
+    {
+      "rgb": "[35,147,40]",
+      "cal": "{\"brightness\":-0.1834,\"saturation\":-0.20124999999999998}",
+      "result": "[30,119,34]"
+    },
+    {
+      "rgb": "[229,154,234]",
+      "cal": "{\"brightness\":0.2331,\"saturation\":-0.2975}",
+      "result": "[254,201,255]"
+    },
+    {
+      "rgb": "[228,112,112]",
+      "cal": "{\"brightness\":-0.0693,\"saturation\":0.030449999999999994}",
+      "result": "[221,102,102]"
+    },
+    {
+      "rgb": "[17,1,167]",
+      "cal": "{\"brightness\":-0.17009999999999997,\"saturation\":0.0378}",
+      "result": "[14,0,170]"
+    },
+    {
+      "rgb": "[122,103,104]",
+      "cal": "{\"brightness\":0.11935,\"saturation\":0.20544999999999997}",
+      "result": "[138,115,116]"
+    },
+    {
+      "rgb": "[226,108,248]",
+      "cal": "{\"brightness\":0.14245,\"saturation\":-0.31745}",
+      "result": "[220,140,235]"
+    },
+    {
+      "rgb": "[145,89,158]",
+      "cal": "{\"brightness\":-0.3192,\"saturation\":-0.07805}",
+      "result": "[108,57,120]"
+    },
+    {
+      "rgb": "[155,106,169]",
+      "cal": "{\"brightness\":-0.23555,\"saturation\":0.0959}",
+      "result": "[130,76,145]"
+    },
+    {
+      "rgb": "[12,170,88]",
+      "cal": "{\"brightness\":0.025199999999999997,\"saturation\":0.10359999999999998}",
+      "result": "[3,177,87]"
+    },
+    {
+      "rgb": "[210,126,125]",
+      "cal": "{\"brightness\":0.18025,\"saturation\":-0.16659999999999997}",
+      "result": "[225,155,154]"
+    },
+    {
+      "rgb": "[132,8,162]",
+      "cal": "{\"brightness\":-0.0707,\"saturation\":-0.06824999999999999}",
+      "result": "[123,7,151]"
+    },
+    {
+      "rgb": "[110,49,53]",
+      "cal": "{\"brightness\":-0.0336,\"saturation\":0.11305}",
+      "result": "[113,45,50]"
+    },
+    {
+      "rgb": "[127,255,51]",
+      "cal": "{\"brightness\":0.31045,\"saturation\":0.2576}",
+      "result": "[171,255,75]"
+    },
+    {
+      "rgb": "[72,46,184]",
+      "cal": "{\"brightness\":0.2352,\"saturation\":-0.1883}",
+      "result": "[84,63,175]"
+    },
+    {
+      "rgb": "[118,46,201]",
+      "cal": "{\"brightness\":0.31079999999999997,\"saturation\":-0.08329999999999999}",
+      "result": "[137,71,213]"
+    },
+    {
+      "rgb": "[183,150,228]",
+      "cal": "{\"brightness\":0.12074999999999998,\"saturation\":0.19774999999999998}",
+      "result": "[207,167,255]"
+    },
+    {
+      "rgb": "[89,249,4]",
+      "cal": "{\"brightness\":0.3241,\"saturation\":0.16345}",
+      "result": "[135,255,36]"
+    },
+    {
+      "rgb": "[90,118,232]",
+      "cal": "{\"brightness\":0.3066,\"saturation\":0.3157}",
+      "result": "[117,154,255]"
+    },
+    {
+      "rgb": "[171,39,17]",
+      "cal": "{\"brightness\":0.14839999999999998,\"saturation\":-0.07139999999999999}",
+      "result": "[173,51,30]"
+    },
+    {
+      "rgb": "[44,127,202]",
+      "cal": "{\"brightness\":-0.18025,\"saturation\":0.009099999999999999}",
+      "result": "[23,106,182]"
+    },
+    {
+      "rgb": "[116,0,46]",
+      "cal": "{\"brightness\":-0.0203,\"saturation\":0.1414}",
+      "result": "[128,0,48]"
+    },
+    {
+      "rgb": "[223,48,218]",
+      "cal": "{\"brightness\":0.20929999999999999,\"saturation\":0.08329999999999999}",
+      "result": "[254,64,248]"
+    },
+    {
+      "rgb": "[253,35,183]",
+      "cal": "{\"brightness\":0.196,\"saturation\":-0.32655}",
+      "result": "[218,72,171]"
+    },
+    {
+      "rgb": "[224,91,21]",
+      "cal": "{\"brightness\":0.31429999999999997,\"saturation\":0.33635}",
+      "result": "[255,119,26]"
+    },
+    {
+      "rgb": "[90,122,218]",
+      "cal": "{\"brightness\":0.2128,\"saturation\":0.17115}",
+      "result": "[110,148,255]"
+    },
+    {
+      "rgb": "[23,244,140]",
+      "cal": "{\"brightness\":0.19145,\"saturation\":0.2793}",
+      "result": "[13,255,162]"
+    },
+    {
+      "rgb": "[246,138,59]",
+      "cal": "{\"brightness\":0.19495,\"saturation\":0.06509999999999999}",
+      "result": "[255,167,83]"
+    },
+    {
+      "rgb": "[185,247,26]",
+      "cal": "{\"brightness\":-0.0973,\"saturation\":0.01575}",
+      "result": "[163,226,2]"
+    },
+    {
+      "rgb": "[218,75,61]",
+      "cal": "{\"brightness\":-0.12005,\"saturation\":-0.30065}",
+      "result": "[171,71,62]"
+    },
+    {
+      "rgb": "[133,2,119]",
+      "cal": "{\"brightness\":0.18025,\"saturation\":0.0034999999999999996}",
+      "result": "[140,9,126]"
+    },
+    {
+      "rgb": "[152,89,245]",
+      "cal": "{\"brightness\":0.0581,\"saturation\":0.09904999999999999}",
+      "result": "[162,93,255]"
+    },
+    {
+      "rgb": "[133,229,21]",
+      "cal": "{\"brightness\":-0.10289999999999999,\"saturation\":-0.26635}",
+      "result": "[129,200,47]"
+    },
+    {
+      "rgb": "[227,43,236]",
+      "cal": "{\"brightness\":-0.32899999999999996,\"saturation\":-0.24534999999999996}",
+      "result": "[163,24,170]"
+    },
+    {
+      "rgb": "[146,152,110]",
+      "cal": "{\"brightness\":0.16695,\"saturation\":0.14035}",
+      "result": "[170,177,129]"
+    },
+    {
+      "rgb": "[169,69,33]",
+      "cal": "{\"brightness\":0.2835,\"saturation\":0.2842}",
+      "result": "[217,89,42]"
+    },
+    {
+      "rgb": "[39,197,89]",
+      "cal": "{\"brightness\":-0.1603,\"saturation\":0.31429999999999997}",
+      "result": "[0,185,43]"
+    },
+    {
+      "rgb": "[216,122,191]",
+      "cal": "{\"brightness\":0.08854999999999999,\"saturation\":0.2961}",
+      "result": "[249,128,217]"
+    },
+    {
+      "rgb": "[188,66,108]",
+      "cal": "{\"brightness\":-0.2555,\"saturation\":-0.02345}",
+      "result": "[162,42,83]"
+    },
+    {
+      "rgb": "[128,107,139]",
+      "cal": "{\"brightness\":-0.1505,\"saturation\":-0.20964999999999998}",
+      "result": "[108,91,117]"
+    },
+    {
+      "rgb": "[4,243,4]",
+      "cal": "{\"brightness\":-0.1722,\"saturation\":-0.1134}",
+      "result": "[0,205,0]"
+    },
+    {
+      "rgb": "[244,236,59]",
+      "cal": "{\"brightness\":0.29295,\"saturation\":0.34475}",
+      "result": "[255,255,68]"
+    },
+    {
+      "rgb": "[0,136,2]",
+      "cal": "{\"brightness\":0.15995,\"saturation\":-0.20614999999999997}",
+      "result": "[36,144,37]"
+    },
+    {
+      "rgb": "[211,203,0]",
+      "cal": "{\"brightness\":0.04865,\"saturation\":0.20579999999999998}",
+      "result": "[225,215,0]"
+    },
+    {
+      "rgb": "[50,119,101]",
+      "cal": "{\"brightness\":0.032549999999999996,\"saturation\":0.16974999999999998}",
+      "result": "[44,125,104]"
+    },
+    {
+      "rgb": "[52,200,97]",
+      "cal": "{\"brightness\":-0.3339,\"saturation\":-0.33004999999999995}",
+      "result": "[34,133,64]"
+    },
+    {
+      "rgb": "[101,158,230]",
+      "cal": "{\"brightness\":-0.27755,\"saturation\":-0.0056}",
+      "result": "[59,116,188]"
+    },
+    {
+      "rgb": "[214,234,178]",
+      "cal": "{\"brightness\":0.006999999999999999,\"saturation\":-0.13194999999999998}",
+      "result": "[217,234,186]"
+    },
+    {
+      "rgb": "[19,160,178]",
+      "cal": "{\"brightness\":0.26215,\"saturation\":0.2975}",
+      "result": "[20,203,226]"
+    },
+    {
+      "rgb": "[66,71,219]",
+      "cal": "{\"brightness\":0.25165,\"saturation\":0.1134}",
+      "result": "[85,90,255]"
+    },
+    {
+      "rgb": "[13,9,16]",
+      "cal": "{\"brightness\":-0.2954,\"saturation\":-0.31255}",
+      "result": "[9,6,11]"
+    },
+    {
+      "rgb": "[13,220,53]",
+      "cal": "{\"brightness\":-0.02345,\"saturation\":0.22119999999999998}",
+      "result": "[0,229,25]"
+    },
+    {
+      "rgb": "[113,233,111]",
+      "cal": "{\"brightness\":-0.025899999999999996,\"saturation\":-0.11165}",
+      "result": "[117,224,116]"
+    },
+    {
+      "rgb": "[24,228,60]",
+      "cal": "{\"brightness\":0.13545,\"saturation\":0.13405}",
+      "result": "[27,255,68]"
+    },
+    {
+      "rgb": "[103,242,131]",
+      "cal": "{\"brightness\":-0.06054999999999999,\"saturation\":0.045149999999999996}",
+      "result": "[86,231,115]"
+    },
+    {
+      "rgb": "[148,146,129]",
+      "cal": "{\"brightness\":0.1638,\"saturation\":0.20684999999999998}",
+      "result": "[172,170,149]"
+    },
+    {
+      "rgb": "[85,168,1]",
+      "cal": "{\"brightness\":-0.21489999999999998,\"saturation\":-0.3059}",
+      "result": "[72,129,13]"
+    },
+    {
+      "rgb": "[19,169,30]",
+      "cal": "{\"brightness\":-0.06999999999999999,\"saturation\":-0.23835}",
+      "result": "[36,150,44]"
+    },
+    {
+      "rgb": "[249,146,37]",
+      "cal": "{\"brightness\":0.13405,\"saturation\":-0.33564999999999995}",
+      "result": "[241,172,100]"
+    },
+    {
+      "rgb": "[93,80,121]",
+      "cal": "{\"brightness\":-0.32864999999999994,\"saturation\":0.038149999999999996}",
+      "result": "[65,52,94]"
+    },
+    {
+      "rgb": "[7,150,146]",
+      "cal": "{\"brightness\":-0.2849,\"saturation\":0.18655}",
+      "result": "[0,122,117]"
+    },
+    {
+      "rgb": "[45,182,19]",
+      "cal": "{\"brightness\":0.0924,\"saturation\":0.32515}",
+      "result": "[27,208,0]"
+    },
+    {
+      "rgb": "[202,103,192]",
+      "cal": "{\"brightness\":0.062299999999999994,\"saturation\":0.07105}",
+      "result": "[215,109,204]"
+    },
+    {
+      "rgb": "[188,101,7]",
+      "cal": "{\"brightness\":0.07175,\"saturation\":0.1659}",
+      "result": "[209,107,0]"
+    },
+    {
+      "rgb": "[145,63,141]",
+      "cal": "{\"brightness\":-0.28454999999999997,\"saturation\":0.05425}",
+      "result": "[124,37,119]"
+    },
+    {
+      "rgb": "[208,202,110]",
+      "cal": "{\"brightness\":-0.30555,\"saturation\":0.16659999999999997}",
+      "result": "[150,143,35]"
+    },
+    {
+      "rgb": "[81,185,233]",
+      "cal": "{\"brightness\":0.22749999999999998,\"saturation\":0.1533}",
+      "result": "[106,226,255]"
+    },
+    {
+      "rgb": "[187,155,229]",
+      "cal": "{\"brightness\":-0.10359999999999998,\"saturation\":-0.21034999999999998}",
+      "result": "[166,140,199]"
+    },
+    {
+      "rgb": "[112,210,52]",
+      "cal": "{\"brightness\":0.06124999999999999,\"saturation\":0.2996}",
+      "result": "[103,231,25]"
+    },
+    {
+      "rgb": "[40,233,248]",
+      "cal": "{\"brightness\":0.17779999999999999,\"saturation\":-0.16554999999999997}",
+      "result": "[100,255,255]"
+    },
+    {
+      "rgb": "[98,215,110]",
+      "cal": "{\"brightness\":-0.1946,\"saturation\":0.04095}",
+      "result": "[59,181,72]"
+    },
+    {
+      "rgb": "[66,105,235]",
+      "cal": "{\"brightness\":0.26249999999999996,\"saturation\":-0.08399999999999999}",
+      "result": "[97,133,252]"
+    },
+    {
+      "rgb": "[188,86,137]",
+      "cal": "{\"brightness\":0.21489999999999998,\"saturation\":-0.24639999999999998}",
+      "result": "[193,116,155]"
+    },
+    {
+      "rgb": "[75,56,39]",
+      "cal": "{\"brightness\":-0.057749999999999996,\"saturation\":0.2961}",
+      "result": "[76,52,30]"
+    },
+    {
+      "rgb": "[219,20,38]",
+      "cal": "{\"brightness\":-0.16624999999999998,\"saturation\":-0.1932}",
+      "result": "[178,18,32]"
+    },
+    {
+      "rgb": "[178,207,132]",
+      "cal": "{\"brightness\":-0.07175,\"saturation\":0.15225}",
+      "result": "[161,195,108]"
+    },
+    {
+      "rgb": "[237,27,172]",
+      "cal": "{\"brightness\":0.15225,\"saturation\":0.32935}",
+      "result": "[255,21,214]"
+    },
+    {
+      "rgb": "[125,92,59]",
+      "cal": "{\"brightness\":0.16345,\"saturation\":-0.10079999999999999}",
+      "result": "[138,108,79]"
+    },
+    {
+      "rgb": "[86,176,154]",
+      "cal": "{\"brightness\":0.17465,\"saturation\":0.259}",
+      "result": "[95,208,181]"
+    },
+    {
+      "rgb": "[83,70,44]",
+      "cal": "{\"brightness\":-0.07594999999999999,\"saturation\":-0.1547}",
+      "result": "[76,65,43]"
+    },
+    {
+      "rgb": "[121,55,140]",
+      "cal": "{\"brightness\":-0.27999999999999997,\"saturation\":-0.17534999999999998}",
+      "result": "[92,37,108]"
+    },
+    {
+      "rgb": "[179,79,93]",
+      "cal": "{\"brightness\":-0.05705,\"saturation\":0.19215000000000002}",
+      "result": "[188,69,86]"
+    },
+    {
+      "rgb": "[158,177,124]",
+      "cal": "{\"brightness\":0.1533,\"saturation\":0.0721}",
+      "result": "[183,203,147]"
+    },
+    {
+      "rgb": "[135,225,141]",
+      "cal": "{\"brightness\":-0.0238,\"saturation\":-0.05845}",
+      "result": "[134,219,140]"
+    },
+    {
+      "rgb": "[70,59,27]",
+      "cal": "{\"brightness\":-0.322,\"saturation\":-0.1869}",
+      "result": "[49,40,14]"
+    },
+    {
+      "rgb": "[138,94,89]",
+      "cal": "{\"brightness\":0.13649999999999998,\"saturation\":0.29574999999999996}",
+      "result": "[162,105,99]"
+    },
+    {
+      "rgb": "[254,228,170]",
+      "cal": "{\"brightness\":-0.0588,\"saturation\":0.13965}",
+      "result": "[244,214,148]"
+    }
+  ]
+}

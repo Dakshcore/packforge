@@ -451,3 +451,209 @@ render responses with `js_stringify`. Not changed here.
 `canonical_hash` takes about 110 ms per megabyte of document text in pure Python
 (Node: about 1 ms). Documents with large inline SVGs make saves slower. If that
 matters, `fnv1a` is the one function to move into a small compiled extension.
+
+## Prompt 4a: collab
+
+`packages/collab` is ported to `app/domain/collab/`, one Python module per TS
+file (`analytics`, `billing`, `color`, `comments`, `reorder`), plus `_js.py`
+for the JavaScript behaviour they need beyond `app/domain/shared/js.py`. Pure
+functions: no database, no HTTP. `color` is ported too although no API route
+uses it (only the CLI demo), so the whole package is available.
+
+### How TypeScript ideas map to the Python code
+
+| TypeScript | Python | Why it is not the obvious Python |
+|---|---|---|
+| `interface Plan`, `LedgerEntry`, `Comment`, `DocDiff`, ... | `TypedDict`s with the TS (camelCase) field names; the values are plain dicts | Most of these are returned as JSON as they are (`GET /plans`, `GET /designs/:id/diff`, ...), so keys must come in the TS order and an optional field must be *absent*, not null. A dict does both; a Pydantic model would be a second copy of every value. TypedDicts check nothing at run time; the routes' request models (prompts 7–9) validate input. |
+| `refId?: string`, `note?: string` | `NotRequired[...]`: the key is left out | JavaScript has `undefined` and `null`; Python has only None. Here a missing key is `undefined` (JSON.stringify and Prisma both skip it) and None is `null`. |
+| `anchor.x === undefined` | `"x" not in anchor` | An anchor with `"x": None` passes, as `null !== undefined` in JavaScript. |
+| `PLANS[code]`, `CREDIT_PACKS[code]`, `CAN_APPROVE[role]` | `js_get(table, key)` | Every JavaScript object also "has" `constructor`, `toString`, `__proto__`, ... (oddity 1). `js_get` returns the own entry, an `InheritedValue` stand-in for those names, or None. |
+| `throw new Error(msg)` | `raise DomainError(msg)` | As in prompt 3; the table below gives the status each one becomes. |
+| `"have " + bal`, `"paid " + amountPaise` | `js_number_to_string(...)` | `str(45.0)` is "45.0" and `str(nan)` is "nan"; JavaScript prints "45" and "NaN". |
+| `"for " + pack.code` (code may be undefined) | `js_string(pack.get("code", UNDEFINED))` | String(undefined) is "undefined", String(null) is "null". |
+| `body.trim()` | `js_trim(body)` | `str.strip()` also removes U+001C–U+001F and U+0085, and keeps U+FEFF; JavaScript does the opposite. A body of "\x1c" is a valid comment in TS. Checked for all 65,536 UTF-16 units. |
+| `a !== b` in diff and reorder | `js_strict_equals(a, b)` | Python says `True == 1`; JavaScript says `true !== 1`. Objects are equal only if identical. 90 and 90.0 are equal in both. |
+| `Object.keys(a.params)` | `js_keys(a_params)` (shared) | Integer-like keys ("2", "10") come first in JavaScript. Matters for documents read back from Postgres. |
+| `arr.find(x => x.id === id)` | `_find(...)` | Same "first match wins" when ids repeat. |
+| `[...new Set(hits)]` | `list(dict.fromkeys(hits))` | Keeps first-seen order, like a Set. |
+| `Math.round(x) / 10` returned as JSON | `js_number(js_math_round(x) / 10)` | Math.round rounds halves up (6.25% → 6.3; Python's round gives 6.2). `js_number` turns a whole float into an int so FastAPI writes `80` like Express, not `80.0`. Used for `pct`, `commission_inr` and the colour values. |
+| `Math.max(a, b)`, `Math.min(a, b)` | `js_max`, `js_min` | Python's `max(0, nan)` is 0; `Math.max(0, NaN)` is NaN. |
+| `{ ...base, mentions, status }` | `{**base, "mentions": ..., "status": "open"}` | Same meaning: a shallow copy; a key already in `base` keeps its position and gets the new value. |
+| `/@[a-zA-Z0-9_-]+/g` with `match` | `re.findall(r"@[a-zA-Z0-9_-]+", ...)` | Identical (ASCII-only class). |
+| `currency.toUpperCase()` | `currency.upper()` | Both use Unicode's full case mapping; the fixture checks "inr", "Inr", "ınr" (dotless i: accepted), "İNR" and fullwidth "ｉｎｒ" (refused). |
+| Arithmetic (`price * qty * pct`, the luminance sum) | The same expression in the same order | Both languages use 64-bit floats, so the same order gives the same result; checked on about 1,000 generated inputs. |
+
+**Scope of "bugs included".** Behaviour is reproduced for every value that can
+reach a function at run time: request bodies, webhook payloads and database
+rows (the TS code only casts these with `as`). Values the TypeScript compiler
+itself rejects at a call site in apps/api (for example
+`spendCredits(..., "purchase", ...)`, or a design text element without `text`)
+are not emulated: Python raises KeyError or TypeError there instead of
+computing with `undefined` or NaN.
+
+### What each error becomes in the API (for prompts 6–9)
+
+| Function | Message | TS caller | Status |
+|---|---|---|---|
+| `spend_credits` | `insufficient credits: have <bal>, need <cost> for <reason>` | `common.ts` `spend()` catches it | 402 shape B |
+| `grant_credits` | `grant must be positive` | `common.ts` `grant()` via `invalid()` | 422 shape A (unreachable: every caller passes a positive amount) |
+| `commission_inr` | `commission pct outside 0-20 guardrail` | marketplace award, no wrapper | would be 500; unreachable (pct is always the default 5) |
+| `checkout_item` | `choose exactly one of packCode or planCode`, `unknown credit pack: <code>`, `not a paid plan: <code>` | `POST /billing/checkout` via `invalid()` | 422 shape A |
+| `apply_payment` | `credit packs are sold in INR, got <currency>`, `paid <n> paise for <code>, price is <price>`, plus the `checkout_item` messages | webhook route catches it | **200**, recorded as `rejected`: `{received, eventId, outcome: "rejected", reason: <message>}` |
+| `post_comment` | `comment body required`, `2D pin needs panelId + position`, `3D anchor needs a point` | `invalid()` | 422 shape A |
+| `resolve_comment` | `already resolved` | `transition()` | 409 shape A |
+| `record_approval` | `Viewers cannot approve designs` | caught, `HttpException(msg, 403)` | 403 shape B |
+| `reorder_from_snapshot` | `version hash mismatch: pinned <pin> but snapshot is <hash>` | `transition()` | 409 shape A |
+
+`jobs.controller.ts` `canPay()` builds the same "insufficient credits" text
+itself (from `balance()`, not through collab). Build it with
+`js_number_to_string` too, so both 402s read the same.
+
+### Signatures the routes will call
+
+```python
+PLANS: dict[str, Plan]               # GET /plans, GET /billing (PLANS.get(code)), project limit, export watermark
+COST_PER_ACTION: dict[str, int]      # GET /plans, GET /billing, canPay()
+CREDIT_PACKS: dict[str, CreditPack]  # GET /billing: list(CREDIT_PACKS.values())
+balance_of(entries, org_id) -> int
+spend_credits(entries, org_id, reason, ref_id, next_id) -> list[LedgerEntry]   # the API takes [-1]
+grant_credits(entries, org_id, reason, amount, next_id, ref_id=None) -> list[LedgerEntry]
+commission_inr(unit_price_inr, qty, pct=5) -> int | float
+checkout_item(pack_code=None, plan_code=None) -> {"kind": "pack", "pack": ...} | {"kind": "plan", "plan": ...}
+apply_payment(org={"planCode", "subscriptionRef"}, ev=PaymentEvent) -> BillingEffect
+conversion_rates(counts) -> [{"stage", "pct"}] * 5
+diff_documents(a_doc, b_doc) -> DocDiff
+reorder_from_snapshot(snapshot_doc, {"pinnedVersionHash": ...}) -> the new document (dict)
+post_comment({"id", "designVersionHash", "authorId", "body", "anchor", "createdAtIso"}) -> Comment
+resolve_comment(comment, user_id) -> Comment
+record_approval(trail, event) -> list[ApprovalEvent]   # the API calls record_approval([], ev) for the role check only
+latest_decision(trail, version_hash) -> str | None
+```
+
+Do not modify `PLANS`, `CREDIT_PACKS` or `COST_PER_ACTION`; they are shared
+plain dicts. Pass None where the TS code passes `undefined` (a request field
+that was not sent). Pass the comment anchor with only the keys the request had
+(`model_dump(exclude_unset=True)`), because the check is `"x" not in anchor`.
+
+**Key order of returned objects** (all as in the TS source):
+- plan: `code, name, monthlyInr, monthlyCredits, maxProjects, seats, whiteLabel,
+  watermarkExports`; `PLANS`: `FREE, PRO, BUSINESS`; `COST_PER_ACTION`:
+  `generation, render, export`; credit pack: `code, name, credits, inr`
+  (`CREDITS_100`, then `CREDITS_500`).
+- ledger entry: `id, orgId, reason, debit, credit, balanceAfter, refId` (`refId`
+  always present after a spend, only when non-empty after a grant).
+- billing effect: `planCode, subscriptionRef`, then `grant {reason, amount, refId}`
+  or `ignored`.
+- conversion rates: five `{stage, pct}`, in funnel order.
+- diff: `materialChanged, paramsChanged, textChanges [{panelId, textId, field, from, to}]`.
+- comment: the input's keys in their order, then `mentions, status`.
+- reorder: the snapshot's keys in their order (prompt 3: the hash depends on it).
+
+### Oddities kept as-is
+
+1. **Names every JavaScript object inherits count as existing packs and plans.**
+   In JavaScript, `CREDIT_PACKS["constructor"]` is the `Object` function, which
+   is truthy, so `checkoutItem("constructor")` does not throw. The same goes for
+   `toString`, `valueOf`, `hasOwnProperty`, `__proto__` and the other
+   Object.prototype names (the fixture lists all twelve). Any field read off it
+   is `undefined`, except `.name` (`"Object"`, `"toString"`, ...).
+   - So in TS, `POST /billing/checkout` with `{"provider": "stripe", "packCode":
+     "constructor"}` reaches the gateway: 501 if it is not configured; otherwise
+     Stripe gets `unit_amount=NaN`, product name `PackForge Object` and metadata
+     `packCode=undefined`, and refuses (502). Razorpay gets `"amount": null`
+     (502), or for a plan, 501 `Razorpay plan for undefined
+     (RAZORPAY_PLAN_undefined) is not configured; no payment was started`.
+   - In Python, `checkout_item` returns an `InheritedValue`: a dict that holds
+     only `name`; every other field is missing, i.e. undefined. **Prompt 9**
+     must reproduce the rest: `undefined * 100` is NaN, `String(NaN)` is "NaN",
+     `String(undefined)` is "undefined", JSON.stringify writes NaN as `null` and
+     drops undefined fields, and URLSearchParams writes undefined as "undefined".
+   - A signed webhook naming such a pack is rejected with
+     `paid 49900 paise for undefined, price is NaN`. One naming such a plan gives
+     an effect without `planCode` and a grant without `amount`; TS then computes
+     a NaN balance, Prisma refuses the ledger insert and the webhook answers 500
+     (rolled back). The Python route will fail on the missing key: also 500,
+     also rolled back. Our own checkout never produces such metadata.
+   - `record_approval` would let a role named `constructor` approve. Roles come
+     from `authenticate()` and are always Owner, Editor or Viewer.
+2. **An empty `packCode` or `planCode` in a webhook event** gets the checkout
+   message `choose exactly one of packCode or planCode`, not `unknown credit
+   pack: `. (`payments.ts` turns a missing value into `""`.)
+3. **Any event kind other than `credit_pack` and `plan_paid` is handled as
+   `plan_ended`.** The webhook parsers only produce the three kinds.
+4. **The currency check upper-cases first**: `inr`, `Inr` and `ınr` (Turkish
+   dotless i) all count as INR; `INR ` (trailing space) does not.
+5. **The amount must equal the price as a number**: `49900.0` equals `49900`. A
+   missing amount (NaN from `num()`) is rejected with `paid NaN paise ...`.
+6. **A `plan_ended` for another subscription is "ignored" even on a FREE org**
+   (its `subscriptionRef` is null, which never equals the event's string).
+7. **Ledger details.** `balance_of` takes the last entry *in list order*, not by
+   `seq` (the API passes one row, so it makes no difference). A spend always
+   stores `refId`, even `""`; a grant drops an empty `refId`. `grant_credits`
+   accepts fractional amounts (0.5); the admin route only allows integers and
+   the column is an Int.
+8. **Commission** is rounded to the paisa with Math.round: halves round up
+   (`commission_inr(0.5, 1, 1)` is 0.01) and -0.5 rounds to 0. The guardrail
+   can't fire through the API (pct is always the default 5). Huge values become
+   Infinity in both languages.
+9. **Comments.** A 2D pin needs `panelId` and `x`, but `y` is never checked. An
+   empty `point3d` list would pass (arrays are truthy), but the request schema
+   requires three numbers. Mentions are ASCII only (`@josé` mentions `jos`) and
+   are not checked against real users. `resolve_comment` ignores who resolved
+   the comment and resolves any status other than exactly `"resolved"`.
+10. **Approvals.** Any role other than Owner and Editor gets the message
+    "Viewers cannot approve designs".
+11. **Diff.** Params that only the newer document has are not reported;
+    graphics, finishes and a text's role, font, size and colour are not
+    compared; only `substrate` and `gsm` count for `materialChanged`. Panels and
+    texts are matched by id, first match wins. A text moved to another panel
+    shows as `deleted` plus `added`. A panel without texts produces nothing.
+12. **Reorder's hash check practically never fails through the API.** The route
+    loads the snapshot *by* the pinned hash, so a wrong pin is a 404 (`design
+    version not found`) first. The 409 needs a stored document whose own
+    `versionHash` field differs from its row's `versionHash` column. `qty` and
+    `note` are not used by `reorder_from_snapshot` (the route audits `qty`).
+13. **Funnel percentages can exceed 100** (several quotes per RFQ, several
+    exports per design), and a stage after an empty one is 0, not null.
+
+### Fixtures from the TypeScript code
+
+- `tools/dump_collab_fixtures.mjs` runs `packages/collab` (and, through it,
+  `packages/shared`) under Node and writes `tests/fixtures/collab_*.json`:
+  - `collab_js.json`: the Object.prototype names, every UTF-16 unit `trim()`
+    removes, `String()`, `===`, `Math.max`/`Math.min`, JSON.stringify of numbers;
+  - `collab_billing.json`: the constants (JSON text, so key order is checked),
+    a 21-step ledger run over three orgs, spends from a single row, 321
+    commissions (300 generated), 40 checkout cases (every inherited name
+    included) and 42 payment events;
+  - `collab_comments.json`: 22 mention bodies, 31 comment/anchor cases
+    (whitespace characters included), resolve, approvals for every role and
+    inherited name, latest decision;
+  - `collab_reorder.json`: reorder of created and database-ordered (jsonb)
+    snapshots, and 144 diffs (24 written by hand, 120 generated);
+  - `collab_analytics.json` (307 funnels) and `collab_color.json` (about 480
+    colour cases); most are generated.
+- Generated inputs use a fixed-seed generator, so the files are reproducible.
+  Results are stored as JSON.stringify text and compared with `js_stringify`
+  and, for values that reach responses, with `json.dumps` too.
+- Re-run after any change to `packages/collab` or `packages/shared`:
+  `node backend/tools/dump_collab_fixtures.mjs`. `tests/test_collab_fixtures.py`
+  re-runs it and fails if the committed files are out of date (skipped when
+  Node is older than 22.18).
+- Checked that the fixtures catch the JavaScript differences: replacing
+  `js_trim` with `str.strip`, `js_keys` with plain dict order, or
+  `js_math_round` with `round` each makes fixture tests fail.
+
+### Unsure
+
+- **`toUpperCase` vs `str.upper`**: both follow Unicode's full case mapping, but
+  Node's ICU and Python 3.12 may ship different Unicode versions. It only
+  matters for exotic characters compared against "INR".
+- **`InheritedValue` is a dict holding `name`.** Right for every field the TS
+  API reads, but if a route ever wrote one into JSON, JavaScript would leave the
+  key out (functions are skipped) where Python writes `{"name": ...}`. No route
+  does today.
+- **Very small numbers in responses**: `js_number` makes FastAPI's output match
+  Express for whole numbers and ordinary decimals, but below 0.0001 Python
+  writes `1e-05` where JavaScript writes `0.00001` (same value). No collab value
+  that reaches a response gets that small.

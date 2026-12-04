@@ -1,0 +1,1120 @@
+{
+  "prototypeNames": [
+    {
+      "name": "constructor",
+      "type": "function",
+      "functionName": "Object"
+    },
+    {
+      "name": "__defineGetter__",
+      "type": "function",
+      "functionName": "__defineGetter__"
+    },
+    {
+      "name": "__defineSetter__",
+      "type": "function",
+      "functionName": "__defineSetter__"
+    },
+    {
+      "name": "hasOwnProperty",
+      "type": "function",
+      "functionName": "hasOwnProperty"
+    },
+    {
+      "name": "__lookupGetter__",
+      "type": "function",
+      "functionName": "__lookupGetter__"
+    },
+    {
+      "name": "__lookupSetter__",
+      "type": "function",
+      "functionName": "__lookupSetter__"
+    },
+    {
+      "name": "isPrototypeOf",
+      "type": "function",
+      "functionName": "isPrototypeOf"
+    },
+    {
+      "name": "propertyIsEnumerable",
+      "type": "function",
+      "functionName": "propertyIsEnumerable"
+    },
+    {
+      "name": "toString",
+      "type": "function",
+      "functionName": "toString"
+    },
+    {
+      "name": "valueOf",
+      "type": "function",
+      "functionName": "valueOf"
+    },
+    {
+      "name": "__proto__",
+      "type": "object",
+      "functionName": null
+    },
+    {
+      "name": "toLocaleString",
+      "type": "function",
+      "functionName": "toLocaleString"
+    }
+  ],
+  "trimmedCodeUnits": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    32,
+    160,
+    5760,
+    8192,
+    8193,
+    8194,
+    8195,
+    8196,
+    8197,
+    8198,
+    8199,
+    8200,
+    8201,
+    8202,
+    8232,
+    8233,
+    8239,
+    8287,
+    12288,
+    65279
+  ],
+  "trim": [
+    {
+      "input": "  a b  ",
+      "result": "a b"
+    },
+    {
+      "input": " x　",
+      "result": "x"
+    },
+    {
+      "input": "﻿x﻿",
+      "result": "x"
+    },
+    {
+      "input": "\u001cx\u001f",
+      "result": "\u001cx\u001f"
+    },
+    {
+      "input": "x",
+      "result": "x"
+    },
+    {
+      "input": "​x​",
+      "result": "​x​"
+    },
+    {
+      "input": "᠎x",
+      "result": "᠎x"
+    },
+    {
+      "input": "a\n",
+      "result": "a"
+    },
+    {
+      "input": "😀 ",
+      "result": "😀"
+    },
+    {
+      "input": " \ud800 ",
+      "result": "\ud800"
+    },
+    {
+      "input": "\t\u000b\f\r\n  x",
+      "result": "x"
+    },
+    {
+      "input": "",
+      "result": ""
+    },
+    {
+      "input": "   ",
+      "result": ""
+    }
+  ],
+  "string": [
+    {
+      "json": "null",
+      "result": "null"
+    },
+    {
+      "json": "true",
+      "result": "true"
+    },
+    {
+      "json": "false",
+      "result": "false"
+    },
+    {
+      "json": "0",
+      "result": "0"
+    },
+    {
+      "json": "-0",
+      "result": "0"
+    },
+    {
+      "json": "1.5",
+      "result": "1.5"
+    },
+    {
+      "json": "1e21",
+      "result": "1e+21"
+    },
+    {
+      "json": "1e20",
+      "result": "100000000000000000000"
+    },
+    {
+      "json": "45.0",
+      "result": "45"
+    },
+    {
+      "json": "0.1",
+      "result": "0.1"
+    },
+    {
+      "json": "\"s\"",
+      "result": "s"
+    },
+    {
+      "json": "\"\"",
+      "result": ""
+    },
+    {
+      "json": "[]",
+      "result": ""
+    },
+    {
+      "json": "[1,[2,3]]",
+      "result": "1,2,3"
+    },
+    {
+      "json": "[null]",
+      "result": ""
+    },
+    {
+      "json": "[1,null,\"a\",[null,true]]",
+      "result": "1,,a,,true"
+    },
+    {
+      "json": "{}",
+      "result": "[object Object]"
+    },
+    {
+      "json": "{\"a\":1}",
+      "result": "[object Object]"
+    },
+    {
+      "json": "[{}]",
+      "result": "[object Object]"
+    },
+    {
+      "json": "[[]]",
+      "result": ""
+    }
+  ],
+  "strictEquals": [
+    {
+      "a": "1",
+      "b": "1.0",
+      "result": true
+    },
+    {
+      "a": "true",
+      "b": "1",
+      "result": false
+    },
+    {
+      "a": "false",
+      "b": "0",
+      "result": false
+    },
+    {
+      "a": "\"1\"",
+      "b": "1",
+      "result": false
+    },
+    {
+      "a": "null",
+      "b": "null",
+      "result": true
+    },
+    {
+      "a": "null",
+      "b": "false",
+      "result": false
+    },
+    {
+      "a": "null",
+      "b": "0",
+      "result": false
+    },
+    {
+      "a": "{}",
+      "b": "{}",
+      "result": false
+    },
+    {
+      "a": "[]",
+      "b": "[]",
+      "result": false
+    },
+    {
+      "a": "-0",
+      "b": "0",
+      "result": true
+    },
+    {
+      "a": "\"a\"",
+      "b": "\"a\"",
+      "result": true
+    },
+    {
+      "a": "\"a\"",
+      "b": "\"A\"",
+      "result": false
+    },
+    {
+      "a": "0",
+      "b": "false",
+      "result": false
+    },
+    {
+      "a": "\"\"",
+      "b": "false",
+      "result": false
+    },
+    {
+      "a": "350",
+      "b": "350.0",
+      "result": true
+    },
+    {
+      "a": "1e21",
+      "b": "1000000000000000000000",
+      "result": true
+    },
+    {
+      "a": "0.30000000000000004",
+      "b": "0.3",
+      "result": false
+    }
+  ],
+  "minMax": [
+    {
+      "a": "0",
+      "b": "0",
+      "max": "0",
+      "min": "0"
+    },
+    {
+      "a": "0",
+      "b": "-0",
+      "max": "0",
+      "min": "-0"
+    },
+    {
+      "a": "0",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "0",
+      "b": "1",
+      "max": "1",
+      "min": "0"
+    },
+    {
+      "a": "0",
+      "b": "-1",
+      "max": "0",
+      "min": "-1"
+    },
+    {
+      "a": "0",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "0"
+    },
+    {
+      "a": "0",
+      "b": "-Infinity",
+      "max": "0",
+      "min": "-Infinity"
+    },
+    {
+      "a": "0",
+      "b": "0.35",
+      "max": "0.35",
+      "min": "0"
+    },
+    {
+      "a": "0",
+      "b": "-0.35",
+      "max": "0",
+      "min": "-0.35"
+    },
+    {
+      "a": "0",
+      "b": "255",
+      "max": "255",
+      "min": "0"
+    },
+    {
+      "a": "0",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "0"
+    },
+    {
+      "a": "-0",
+      "b": "0",
+      "max": "0",
+      "min": "-0"
+    },
+    {
+      "a": "-0",
+      "b": "-0",
+      "max": "-0",
+      "min": "-0"
+    },
+    {
+      "a": "-0",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "-0",
+      "b": "1",
+      "max": "1",
+      "min": "-0"
+    },
+    {
+      "a": "-0",
+      "b": "-1",
+      "max": "-0",
+      "min": "-1"
+    },
+    {
+      "a": "-0",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "-0"
+    },
+    {
+      "a": "-0",
+      "b": "-Infinity",
+      "max": "-0",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-0",
+      "b": "0.35",
+      "max": "0.35",
+      "min": "-0"
+    },
+    {
+      "a": "-0",
+      "b": "-0.35",
+      "max": "-0",
+      "min": "-0.35"
+    },
+    {
+      "a": "-0",
+      "b": "255",
+      "max": "255",
+      "min": "-0"
+    },
+    {
+      "a": "-0",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "-0"
+    },
+    {
+      "a": "NaN",
+      "b": "0",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "-0",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "1",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "-1",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "Infinity",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "-Infinity",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "0.35",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "-0.35",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "255",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "NaN",
+      "b": "255.5",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "1",
+      "b": "0",
+      "max": "1",
+      "min": "0"
+    },
+    {
+      "a": "1",
+      "b": "-0",
+      "max": "1",
+      "min": "-0"
+    },
+    {
+      "a": "1",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "1",
+      "b": "1",
+      "max": "1",
+      "min": "1"
+    },
+    {
+      "a": "1",
+      "b": "-1",
+      "max": "1",
+      "min": "-1"
+    },
+    {
+      "a": "1",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "1"
+    },
+    {
+      "a": "1",
+      "b": "-Infinity",
+      "max": "1",
+      "min": "-Infinity"
+    },
+    {
+      "a": "1",
+      "b": "0.35",
+      "max": "1",
+      "min": "0.35"
+    },
+    {
+      "a": "1",
+      "b": "-0.35",
+      "max": "1",
+      "min": "-0.35"
+    },
+    {
+      "a": "1",
+      "b": "255",
+      "max": "255",
+      "min": "1"
+    },
+    {
+      "a": "1",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "1"
+    },
+    {
+      "a": "-1",
+      "b": "0",
+      "max": "0",
+      "min": "-1"
+    },
+    {
+      "a": "-1",
+      "b": "-0",
+      "max": "-0",
+      "min": "-1"
+    },
+    {
+      "a": "-1",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "-1",
+      "b": "1",
+      "max": "1",
+      "min": "-1"
+    },
+    {
+      "a": "-1",
+      "b": "-1",
+      "max": "-1",
+      "min": "-1"
+    },
+    {
+      "a": "-1",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "-1"
+    },
+    {
+      "a": "-1",
+      "b": "-Infinity",
+      "max": "-1",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-1",
+      "b": "0.35",
+      "max": "0.35",
+      "min": "-1"
+    },
+    {
+      "a": "-1",
+      "b": "-0.35",
+      "max": "-0.35",
+      "min": "-1"
+    },
+    {
+      "a": "-1",
+      "b": "255",
+      "max": "255",
+      "min": "-1"
+    },
+    {
+      "a": "-1",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "-1"
+    },
+    {
+      "a": "Infinity",
+      "b": "0",
+      "max": "Infinity",
+      "min": "0"
+    },
+    {
+      "a": "Infinity",
+      "b": "-0",
+      "max": "Infinity",
+      "min": "-0"
+    },
+    {
+      "a": "Infinity",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "Infinity",
+      "b": "1",
+      "max": "Infinity",
+      "min": "1"
+    },
+    {
+      "a": "Infinity",
+      "b": "-1",
+      "max": "Infinity",
+      "min": "-1"
+    },
+    {
+      "a": "Infinity",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "Infinity"
+    },
+    {
+      "a": "Infinity",
+      "b": "-Infinity",
+      "max": "Infinity",
+      "min": "-Infinity"
+    },
+    {
+      "a": "Infinity",
+      "b": "0.35",
+      "max": "Infinity",
+      "min": "0.35"
+    },
+    {
+      "a": "Infinity",
+      "b": "-0.35",
+      "max": "Infinity",
+      "min": "-0.35"
+    },
+    {
+      "a": "Infinity",
+      "b": "255",
+      "max": "Infinity",
+      "min": "255"
+    },
+    {
+      "a": "Infinity",
+      "b": "255.5",
+      "max": "Infinity",
+      "min": "255.5"
+    },
+    {
+      "a": "-Infinity",
+      "b": "0",
+      "max": "0",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "-0",
+      "max": "-0",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "-Infinity",
+      "b": "1",
+      "max": "1",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "-1",
+      "max": "-1",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "-Infinity",
+      "max": "-Infinity",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "0.35",
+      "max": "0.35",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "-0.35",
+      "max": "-0.35",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "255",
+      "max": "255",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-Infinity",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "-Infinity"
+    },
+    {
+      "a": "0.35",
+      "b": "0",
+      "max": "0.35",
+      "min": "0"
+    },
+    {
+      "a": "0.35",
+      "b": "-0",
+      "max": "0.35",
+      "min": "-0"
+    },
+    {
+      "a": "0.35",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "0.35",
+      "b": "1",
+      "max": "1",
+      "min": "0.35"
+    },
+    {
+      "a": "0.35",
+      "b": "-1",
+      "max": "0.35",
+      "min": "-1"
+    },
+    {
+      "a": "0.35",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "0.35"
+    },
+    {
+      "a": "0.35",
+      "b": "-Infinity",
+      "max": "0.35",
+      "min": "-Infinity"
+    },
+    {
+      "a": "0.35",
+      "b": "0.35",
+      "max": "0.35",
+      "min": "0.35"
+    },
+    {
+      "a": "0.35",
+      "b": "-0.35",
+      "max": "0.35",
+      "min": "-0.35"
+    },
+    {
+      "a": "0.35",
+      "b": "255",
+      "max": "255",
+      "min": "0.35"
+    },
+    {
+      "a": "0.35",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "0.35"
+    },
+    {
+      "a": "-0.35",
+      "b": "0",
+      "max": "0",
+      "min": "-0.35"
+    },
+    {
+      "a": "-0.35",
+      "b": "-0",
+      "max": "-0",
+      "min": "-0.35"
+    },
+    {
+      "a": "-0.35",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "-0.35",
+      "b": "1",
+      "max": "1",
+      "min": "-0.35"
+    },
+    {
+      "a": "-0.35",
+      "b": "-1",
+      "max": "-0.35",
+      "min": "-1"
+    },
+    {
+      "a": "-0.35",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "-0.35"
+    },
+    {
+      "a": "-0.35",
+      "b": "-Infinity",
+      "max": "-0.35",
+      "min": "-Infinity"
+    },
+    {
+      "a": "-0.35",
+      "b": "0.35",
+      "max": "0.35",
+      "min": "-0.35"
+    },
+    {
+      "a": "-0.35",
+      "b": "-0.35",
+      "max": "-0.35",
+      "min": "-0.35"
+    },
+    {
+      "a": "-0.35",
+      "b": "255",
+      "max": "255",
+      "min": "-0.35"
+    },
+    {
+      "a": "-0.35",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "-0.35"
+    },
+    {
+      "a": "255",
+      "b": "0",
+      "max": "255",
+      "min": "0"
+    },
+    {
+      "a": "255",
+      "b": "-0",
+      "max": "255",
+      "min": "-0"
+    },
+    {
+      "a": "255",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "255",
+      "b": "1",
+      "max": "255",
+      "min": "1"
+    },
+    {
+      "a": "255",
+      "b": "-1",
+      "max": "255",
+      "min": "-1"
+    },
+    {
+      "a": "255",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "255"
+    },
+    {
+      "a": "255",
+      "b": "-Infinity",
+      "max": "255",
+      "min": "-Infinity"
+    },
+    {
+      "a": "255",
+      "b": "0.35",
+      "max": "255",
+      "min": "0.35"
+    },
+    {
+      "a": "255",
+      "b": "-0.35",
+      "max": "255",
+      "min": "-0.35"
+    },
+    {
+      "a": "255",
+      "b": "255",
+      "max": "255",
+      "min": "255"
+    },
+    {
+      "a": "255",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "255"
+    },
+    {
+      "a": "255.5",
+      "b": "0",
+      "max": "255.5",
+      "min": "0"
+    },
+    {
+      "a": "255.5",
+      "b": "-0",
+      "max": "255.5",
+      "min": "-0"
+    },
+    {
+      "a": "255.5",
+      "b": "NaN",
+      "max": "NaN",
+      "min": "NaN"
+    },
+    {
+      "a": "255.5",
+      "b": "1",
+      "max": "255.5",
+      "min": "1"
+    },
+    {
+      "a": "255.5",
+      "b": "-1",
+      "max": "255.5",
+      "min": "-1"
+    },
+    {
+      "a": "255.5",
+      "b": "Infinity",
+      "max": "Infinity",
+      "min": "255.5"
+    },
+    {
+      "a": "255.5",
+      "b": "-Infinity",
+      "max": "255.5",
+      "min": "-Infinity"
+    },
+    {
+      "a": "255.5",
+      "b": "0.35",
+      "max": "255.5",
+      "min": "0.35"
+    },
+    {
+      "a": "255.5",
+      "b": "-0.35",
+      "max": "255.5",
+      "min": "-0.35"
+    },
+    {
+      "a": "255.5",
+      "b": "255",
+      "max": "255.5",
+      "min": "255"
+    },
+    {
+      "a": "255.5",
+      "b": "255.5",
+      "max": "255.5",
+      "min": "255.5"
+    }
+  ],
+  "responseNumbers": [
+    {
+      "spelling": "80",
+      "json": "80"
+    },
+    {
+      "spelling": "80.5",
+      "json": "80.5"
+    },
+    {
+      "spelling": "-0",
+      "json": "0"
+    },
+    {
+      "spelling": "0",
+      "json": "0"
+    },
+    {
+      "spelling": "6.3",
+      "json": "6.3"
+    },
+    {
+      "spelling": "1e21",
+      "json": "1e+21"
+    },
+    {
+      "spelling": "1e20",
+      "json": "100000000000000000000"
+    },
+    {
+      "spelling": "123456789012345680000",
+      "json": "123456789012345680000"
+    },
+    {
+      "spelling": "9007199254740993",
+      "json": "9007199254740992"
+    },
+    {
+      "spelling": "1152921504606846976",
+      "json": "1152921504606847000"
+    },
+    {
+      "spelling": "0.1",
+      "json": "0.1"
+    },
+    {
+      "spelling": "3625",
+      "json": "3625"
+    },
+    {
+      "spelling": "1.5e300",
+      "json": "1.5e+300"
+    },
+    {
+      "spelling": "5e-324",
+      "json": "5e-324"
+    },
+    {
+      "spelling": "1e-7",
+      "json": "1e-7"
+    },
+    {
+      "spelling": "0.00001",
+      "json": "0.00001"
+    },
+    {
+      "spelling": "0.0001",
+      "json": "0.0001"
+    },
+    {
+      "spelling": "-2.5",
+      "json": "-2.5"
+    },
+    {
+      "spelling": "100.0",
+      "json": "100"
+    }
+  ]
+}

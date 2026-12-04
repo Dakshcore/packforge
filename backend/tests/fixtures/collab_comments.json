@@ -1,0 +1,354 @@
+{
+  "extractMentions": [
+    {
+      "body": "hey @priya and @design-lead, cc @priya",
+      "result": "[\"priya\",\"design-lead\"]"
+    },
+    {
+      "body": "@a@b",
+      "result": "[\"a\",\"b\"]"
+    },
+    {
+      "body": "mail x@y.com",
+      "result": "[\"y\"]"
+    },
+    {
+      "body": "@",
+      "result": "[]"
+    },
+    {
+      "body": "@@x",
+      "result": "[\"x\"]"
+    },
+    {
+      "body": "@_-",
+      "result": "[\"_-\"]"
+    },
+    {
+      "body": "@josé",
+      "result": "[\"jos\"]"
+    },
+    {
+      "body": "@abc😀def",
+      "result": "[\"abc\"]"
+    },
+    {
+      "body": "(@x)",
+      "result": "[\"x\"]"
+    },
+    {
+      "body": "@X @x",
+      "result": "[\"X\",\"x\"]"
+    },
+    {
+      "body": "a\n@b\t@c",
+      "result": "[\"b\",\"c\"]"
+    },
+    {
+      "body": "",
+      "result": "[]"
+    },
+    {
+      "body": "@1 @01 @1",
+      "result": "[\"1\",\"01\"]"
+    },
+    {
+      "body": "@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "result": "[\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]"
+    },
+    {
+      "body": "@ü @ok",
+      "result": "[\"ok\"]"
+    },
+    {
+      "body": "@İx",
+      "result": "[]"
+    },
+    {
+      "body": "@ab_cd-ef.gh",
+      "result": "[\"ab_cd-ef\"]"
+    },
+    {
+      "body": "@a.b",
+      "result": "[\"a\"]"
+    },
+    {
+      "body": "@ＡＢ",
+      "result": "[]"
+    },
+    {
+      "body": "email@@twice",
+      "result": "[\"twice\"]"
+    },
+    {
+      "body": "@-",
+      "result": "[\"-\"]"
+    },
+    {
+      "body": "@_",
+      "result": "[\"_\"]"
+    }
+  ],
+  "postComment": [
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"priya\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "comment body required"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"   \",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "comment body required"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\" 　\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "comment body required"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"﻿\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "comment body required"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\\u001c\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\\u001c\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\\u001f\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\\u001f\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"​\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"​\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"᠎\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"᠎\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\" x \",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\" x \",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\\n\\t@a\\n\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"\\n\\t@a\\n\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"a\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\" \",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "comment body required"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"😀\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"😀\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"\",\"x\":1,\"y\":2},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "2D pin needs panelId + position"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"x\":1,\"y\":2},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "2D pin needs panelId + position"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"y\":2},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "2D pin needs panelId + position"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":null,\"y\":2},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":null,\"y\":2},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"priya\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":0,\"y\":0},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":0,\"y\":0},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"priya\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":5},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":5},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"priya\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":null,\"x\":5},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "2D pin needs panelId + position"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"panel2d\"},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "2D pin needs panelId + position"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"y\":2,\"x\":1,\"kind\":\"panel2d\",\"panelId\":\"p\"},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"y\":2,\"x\":1,\"kind\":\"panel2d\",\"panelId\":\"p\"},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"priya\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"point3d\",\"point3d\":[1,2,3]},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"point3d\",\"point3d\":[1,2,3]},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"priya\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"point3d\"},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "3D anchor needs a point"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"point3d\",\"point3d\":null},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "3D anchor needs a point"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"point3d\",\"point3d\":[]},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"point3d\",\"point3d\":[]},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"priya\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"point3d\",\"panelId\":\"front\",\"x\":1},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "3D anchor needs a point"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"other\"},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"Foil looks thin @priya\",\"anchor\":{\"kind\":\"other\"},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"priya\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"x @new\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"old\"],\"status\":\"resolved\"}",
+      "result": "{\"id\":\"c1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"x @new\",\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":10,\"y\":20},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"mentions\":[\"new\"],\"status\":\"open\"}"
+    },
+    {
+      "base": "{\"id\":\"c2\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"x\",\"anchor\":{\"kind\":\"panel2d\"},\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"status\":\"resolved\"}",
+      "throws": "2D pin needs panelId + position"
+    }
+  ],
+  "resolveComment": [
+    {
+      "comment": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"status\":\"open\",\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"status\":\"resolved\",\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}"
+    },
+    {
+      "comment": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"status\":\"resolved\",\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "already resolved"
+    },
+    {
+      "comment": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"status\":\"weird\",\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"status\":\"resolved\",\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}"
+    },
+    {
+      "comment": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"status\":\"Resolved\",\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"status\":\"resolved\",\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}"
+    },
+    {
+      "comment": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "{\"id\":\"cm1\",\"designId\":\"d1\",\"orgId\":\"o1\",\"designVersionHash\":\"h\",\"authorId\":\"u1\",\"body\":\"b\",\"mentions\":[\"priya\"],\"anchor\":{\"kind\":\"panel2d\",\"panelId\":\"front\",\"x\":1,\"y\":2},\"createdAt\":\"2026-12-05T09:30:12.345Z\",\"createdAtIso\":\"2026-12-05T09:30:12.345Z\",\"status\":\"resolved\"}"
+    }
+  ],
+  "recordApproval": [
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Owner\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Owner\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Viewer\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "Viewers cannot approve designs"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "Viewers cannot approve designs"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Admin\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "Viewers cannot approve designs"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"owner\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "throws": "Viewers cannot approve designs"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"constructor\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"constructor\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__defineGetter__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__defineGetter__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__defineSetter__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__defineSetter__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"hasOwnProperty\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"hasOwnProperty\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__lookupGetter__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__lookupGetter__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__lookupSetter__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__lookupSetter__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"isPrototypeOf\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"isPrototypeOf\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"propertyIsEnumerable\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"propertyIsEnumerable\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"toString\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"toString\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"valueOf\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"valueOf\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__proto__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"__proto__\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"}]",
+      "event": "{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"toLocaleString\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}",
+      "result": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"Editor\",\"atIso\":\"2026-12-05T09:30:12.345Z\",\"note\":\"fix kerning\"},{\"decision\":\"approved\",\"designVersionHash\":\"h\",\"actorId\":\"u\",\"actorRole\":\"toLocaleString\",\"atIso\":\"2026-12-05T09:30:12.345Z\"}]"
+    }
+  ],
+  "latestDecision": [
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h1\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t1\"},{\"decision\":\"approved\",\"designVersionHash\":\"h1\",\"actorId\":\"b\",\"actorRole\":\"Owner\",\"atIso\":\"t2\"},{\"decision\":\"approved\",\"designVersionHash\":\"h2\",\"actorId\":\"b\",\"actorRole\":\"Owner\",\"atIso\":\"t3\"},{\"decision\":\"changes-requested\",\"designVersionHash\":\"h2\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t4\",\"note\":\"n\"},{\"decision\":\"approved\",\"designVersionHash\":\"\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t5\"}]",
+      "hash": "h1",
+      "result": "\"approved\""
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h1\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t1\"},{\"decision\":\"approved\",\"designVersionHash\":\"h1\",\"actorId\":\"b\",\"actorRole\":\"Owner\",\"atIso\":\"t2\"},{\"decision\":\"approved\",\"designVersionHash\":\"h2\",\"actorId\":\"b\",\"actorRole\":\"Owner\",\"atIso\":\"t3\"},{\"decision\":\"changes-requested\",\"designVersionHash\":\"h2\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t4\",\"note\":\"n\"},{\"decision\":\"approved\",\"designVersionHash\":\"\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t5\"}]",
+      "hash": "h2",
+      "result": "\"changes-requested\""
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h1\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t1\"},{\"decision\":\"approved\",\"designVersionHash\":\"h1\",\"actorId\":\"b\",\"actorRole\":\"Owner\",\"atIso\":\"t2\"},{\"decision\":\"approved\",\"designVersionHash\":\"h2\",\"actorId\":\"b\",\"actorRole\":\"Owner\",\"atIso\":\"t3\"},{\"decision\":\"changes-requested\",\"designVersionHash\":\"h2\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t4\",\"note\":\"n\"},{\"decision\":\"approved\",\"designVersionHash\":\"\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t5\"}]",
+      "hash": "h3",
+      "result": "null"
+    },
+    {
+      "trail": "[{\"decision\":\"changes-requested\",\"designVersionHash\":\"h1\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t1\"},{\"decision\":\"approved\",\"designVersionHash\":\"h1\",\"actorId\":\"b\",\"actorRole\":\"Owner\",\"atIso\":\"t2\"},{\"decision\":\"approved\",\"designVersionHash\":\"h2\",\"actorId\":\"b\",\"actorRole\":\"Owner\",\"atIso\":\"t3\"},{\"decision\":\"changes-requested\",\"designVersionHash\":\"h2\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t4\",\"note\":\"n\"},{\"decision\":\"approved\",\"designVersionHash\":\"\",\"actorId\":\"a\",\"actorRole\":\"Editor\",\"atIso\":\"t5\"}]",
+      "hash": "",
+      "result": "\"approved\""
+    }
+  ]
+}

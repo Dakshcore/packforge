@@ -1,0 +1,1946 @@
+{
+  "score": [
+    {
+      "substrate": "SBS",
+      "colors": 0,
+      "result": "{\"score\":72,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 1,
+      "result": "{\"score\":72,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 4,
+      "result": "{\"score\":72,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 5,
+      "result": "{\"score\":69,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":3},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 6,
+      "result": "{\"score\":66,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":6},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 12,
+      "result": "{\"score\":48,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":24},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 13,
+      "result": "{\"score\":45,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":27},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 40,
+      "result": "{\"score\":0,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":108},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": -1,
+      "result": "{\"score\":72,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 4.5,
+      "result": "{\"score\":70.5,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":1.5},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "SBS",
+      "colors": 5.25,
+      "result": "{\"score\":68.25,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":2,\"plasticFreeBonus\":10,\"inkPenalty\":3.75},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 0,
+      "result": "{\"score\":82,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 1,
+      "result": "{\"score\":82,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 4,
+      "result": "{\"score\":82,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 5,
+      "result": "{\"score\":79,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":3},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 6,
+      "result": "{\"score\":76,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":6},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 12,
+      "result": "{\"score\":58,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":24},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 13,
+      "result": "{\"score\":55,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":27},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 40,
+      "result": "{\"score\":0,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":108},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": -1,
+      "result": "{\"score\":82,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 4.5,
+      "result": "{\"score\":80.5,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":1.5},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "KRAFT",
+      "colors": 5.25,
+      "result": "{\"score\":78.25,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":9,\"plasticFreeBonus\":10,\"inkPenalty\":3.75},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 0,
+      "result": "{\"score\":84,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 1,
+      "result": "{\"score\":84,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 4,
+      "result": "{\"score\":84,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 5,
+      "result": "{\"score\":81,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":3},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 6,
+      "result": "{\"score\":78,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":6},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 12,
+      "result": "{\"score\":60,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":24},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 13,
+      "result": "{\"score\":57,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":27},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 40,
+      "result": "{\"score\":0,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":108},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": -1,
+      "result": "{\"score\":84,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 4.5,
+      "result": "{\"score\":82.5,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":1.5},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "RECYCLED_BOARD",
+      "colors": 5.25,
+      "result": "{\"score\":80.25,\"parts\":{\"recyclability\":45,\"monoBonus\":15,\"recycledBonus\":14,\"plasticFreeBonus\":10,\"inkPenalty\":3.75},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 0,
+      "result": "{\"score\":84,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 1,
+      "result": "{\"score\":84,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 4,
+      "result": "{\"score\":84,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 5,
+      "result": "{\"score\":81,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":3},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 6,
+      "result": "{\"score\":78,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":6},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 12,
+      "result": "{\"score\":60,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":24},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 13,
+      "result": "{\"score\":57,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":27},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 40,
+      "result": "{\"score\":0,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":108},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": -1,
+      "result": "{\"score\":84,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":0},\"suggestions\":[]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 4.5,
+      "result": "{\"score\":82.5,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":1.5},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "CORRUGATED",
+      "colors": 5.25,
+      "result": "{\"score\":80.25,\"parts\":{\"recyclability\":48,\"monoBonus\":15,\"recycledBonus\":11,\"plasticFreeBonus\":10,\"inkPenalty\":3.75},\"suggestions\":[\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 0,
+      "result": "{\"score\":45,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 1,
+      "result": "{\"score\":45,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 4,
+      "result": "{\"score\":45,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 5,
+      "result": "{\"score\":42,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":3},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 6,
+      "result": "{\"score\":39,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":6},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 12,
+      "result": "{\"score\":21,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":24},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 13,
+      "result": "{\"score\":18,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":27},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 40,
+      "result": "{\"score\":0,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":108},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": -1,
+      "result": "{\"score\":45,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 4.5,
+      "result": "{\"score\":43.5,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":1.5},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MONO_PE",
+      "colors": 5.25,
+      "result": "{\"score\":41.25,\"parts\":{\"recyclability\":30,\"monoBonus\":15,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":3.75},\"suggestions\":[\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 0,
+      "result": "{\"score\":13,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 1,
+      "result": "{\"score\":13,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 4,
+      "result": "{\"score\":13,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 5,
+      "result": "{\"score\":10,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":3},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 6,
+      "result": "{\"score\":7,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":6},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 12,
+      "result": "{\"score\":0,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":24},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 13,
+      "result": "{\"score\":0,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":27},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 40,
+      "result": "{\"score\":0,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":108},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": -1,
+      "result": "{\"score\":13,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 4.5,
+      "result": "{\"score\":11.5,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":1.5},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "MET_PET",
+      "colors": 5.25,
+      "result": "{\"score\":9.25,\"parts\":{\"recyclability\":13,\"monoBonus\":0,\"recycledBonus\":0,\"plasticFreeBonus\":0,\"inkPenalty\":3.75},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\",\"Specify >=30% recycled content for EPR credit\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 0,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 1,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 4,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 5,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":3},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 6,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":6},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 12,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":24},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 13,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":27},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 40,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":108},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": -1,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 4.5,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":1.5},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "constructor",
+      "colors": 5.25,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":3.75},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 0,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 1,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 4,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 5,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":3},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 6,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":6},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 12,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":24},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 13,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":27},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 40,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":108},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": -1,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 4.5,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":1.5},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "__proto__",
+      "colors": 5.25,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":3.75},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 0,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 1,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 4,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 5,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":3},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 6,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":6},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 12,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":24},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 13,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":27},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 40,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":108},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": -1,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":0},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 4.5,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":1.5},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "toString",
+      "colors": 5.25,
+      "result": "{\"score\":{\"$num\":\"NaN\"},\"parts\":{\"recyclability\":{\"$num\":\"NaN\"},\"monoBonus\":0,\"recycledBonus\":{\"$num\":\"NaN\"},\"plasticFreeBonus\":0,\"inkPenalty\":3.75},\"suggestions\":[\"Switch to a mono-material substrate for kerbside recyclability\",\"Paper/board alternative removes plastic EPR category\",\"Reduce to 4 colours (or use CMYK process) to cut ink penalty\"]}"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 0,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 1,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 4,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 5,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 6,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 12,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 13,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 40,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": -1,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 4.5,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "UNOBTAINIUM",
+      "colors": 5.25,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 0,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 1,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 4,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 5,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 6,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 12,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 13,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 40,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": -1,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 4.5,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "sbs",
+      "colors": 5.25,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "substrate": "",
+      "colors": 0,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 1,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 4,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 5,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 6,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 12,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 13,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 40,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": -1,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 4.5,
+      "throws": "unknown substrate: "
+    },
+    {
+      "substrate": "",
+      "colors": 5.25,
+      "throws": "unknown substrate: "
+    }
+  ],
+  "swap": [
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":12.34,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":1234567.89,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":7.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":10.21,\"deltaInr\":-2.13,\"deltaScore\":10}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":10}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":1021711.36,\"deltaInr\":-212856.53,\"deltaScore\":10}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":5.8,\"deltaInr\":-1.21,\"deltaScore\":10}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":9.36,\"deltaInr\":-2.98,\"deltaScore\":12}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":12}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":936568.74,\"deltaInr\":-297999.15,\"deltaScore\":12}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":5.31,\"deltaInr\":-1.69,\"deltaScore\":12}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":8.08,\"deltaInr\":-4.26,\"deltaScore\":12}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":12}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":808854.83,\"deltaInr\":-425713.07,\"deltaScore\":12}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":4.59,\"deltaInr\":-2.42,\"deltaScore\":12}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":14.04,\"deltaInr\":1.7,\"deltaScore\":-27}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":-27}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":1404853.12,\"deltaInr\":170285.23,\"deltaScore\":-27}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":7.97,\"deltaInr\":0.97,\"deltaScore\":-27}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":17.87,\"deltaInr\":5.53,\"deltaScore\":-59}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":-59}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":1787994.88,\"deltaInr\":553426.99,\"deltaScore\":-48}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":10.15,\"deltaInr\":3.14,\"deltaScore\":-59}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"SBS\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":14.91,\"deltaInr\":2.57,\"deltaScore\":-10}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":-10}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":1491769.53,\"deltaInr\":257201.64,\"deltaScore\":-10}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":8.46,\"deltaInr\":1.46,\"deltaScore\":-10}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":12.34,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":1234567.89,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":7.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":11.31,\"deltaInr\":-1.03,\"deltaScore\":2}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":2}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":1131687.23,\"deltaInr\":-102880.66,\"deltaScore\":2}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":6.42,\"deltaInr\":-0.58,\"deltaScore\":2}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":9.77,\"deltaInr\":-2.57,\"deltaScore\":2}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":2}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":977366.25,\"deltaInr\":-257201.64,\"deltaScore\":2}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":5.55,\"deltaInr\":-1.46,\"deltaScore\":2}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":16.97,\"deltaInr\":4.63,\"deltaScore\":-37}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":-37}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":1697530.85,\"deltaInr\":462962.96,\"deltaScore\":-37}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":9.63,\"deltaInr\":2.63,\"deltaScore\":-37}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":21.6,\"deltaInr\":9.25,\"deltaScore\":-69}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":0.02,\"deltaInr\":0.01,\"deltaScore\":-69}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":2160493.81,\"deltaInr\":925925.92,\"deltaScore\":-58}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":12.26,\"deltaInr\":5.25,\"deltaScore\":-69}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"KRAFT\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":16.27,\"deltaInr\":3.93,\"deltaScore\":-12}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":-12}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":1627384.95,\"deltaInr\":392817.06,\"deltaScore\":-12}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":9.23,\"deltaInr\":2.23,\"deltaScore\":-12}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":13.46,\"deltaInr\":1.12,\"deltaScore\":-2}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":-2}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":1346801.34,\"deltaInr\":112233.44,\"deltaScore\":-2}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":7.64,\"deltaInr\":0.64,\"deltaScore\":-2}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":12.34,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":1234567.89,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":7.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":10.66,\"deltaInr\":-1.68,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":1066217.72,\"deltaInr\":-168350.17,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":6.05,\"deltaInr\":-0.96,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":18.51,\"deltaInr\":6.17,\"deltaScore\":-39}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":0.02,\"deltaInr\":0,\"deltaScore\":-39}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":1851851.84,\"deltaInr\":617283.95,\"deltaScore\":-39}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":10.51,\"deltaInr\":3.5,\"deltaScore\":-39}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":23.56,\"deltaInr\":11.22,\"deltaScore\":-71}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":0.02,\"deltaInr\":0.01,\"deltaScore\":-71}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":2356902.34,\"deltaInr\":1122334.45,\"deltaScore\":-60}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":13.37,\"deltaInr\":6.37,\"deltaScore\":-71}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"RECYCLED_BOARD\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":18.83,\"deltaInr\":6.49,\"deltaScore\":-12}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":0.02,\"deltaInr\":0.01,\"deltaScore\":-12}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":1884340.47,\"deltaInr\":649772.57,\"deltaScore\":-12}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":10.69,\"deltaInr\":3.69,\"deltaScore\":-12}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":15.59,\"deltaInr\":3.25,\"deltaScore\":-2}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":-2}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":1559454.18,\"deltaInr\":324886.29,\"deltaScore\":-2}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":8.85,\"deltaInr\":1.84,\"deltaScore\":-2}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":14.29,\"deltaInr\":1.95,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":1429499.66,\"deltaInr\":194931.77,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":8.11,\"deltaInr\":1.11,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":12.34,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":1234567.89,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":7.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":21.43,\"deltaInr\":9.09,\"deltaScore\":-39}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":0.02,\"deltaInr\":0.01,\"deltaScore\":-39}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":2144249.49,\"deltaInr\":909681.6,\"deltaScore\":-39}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":12.17,\"deltaInr\":5.16,\"deltaScore\":-39}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":27.28,\"deltaInr\":14.94,\"deltaScore\":-71}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":0.02,\"deltaInr\":0.01,\"deltaScore\":-71}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":2729044.81,\"deltaInr\":1494476.92,\"deltaScore\":-60}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":15.48,\"deltaInr\":8.48,\"deltaScore\":-71}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"CORRUGATED\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":10.84,\"deltaInr\":-1.5,\"deltaScore\":27}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":27}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":1084923.3,\"deltaInr\":-149644.59,\"deltaScore\":27}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":6.16,\"deltaInr\":-0.85,\"deltaScore\":27}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":8.97,\"deltaInr\":-3.37,\"deltaScore\":37}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":37}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":897867.56,\"deltaInr\":-336700.33,\"deltaScore\":37}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":5.09,\"deltaInr\":-1.91,\"deltaScore\":37}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":8.23,\"deltaInr\":-4.11,\"deltaScore\":39}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":39}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":823045.26,\"deltaInr\":-411522.63,\"deltaScore\":39}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":4.67,\"deltaInr\":-2.33,\"deltaScore\":39}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":7.1,\"deltaInr\":-5.24,\"deltaScore\":39}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":39}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":710811.82,\"deltaInr\":-523756.07,\"deltaScore\":39}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":4.03,\"deltaInr\":-2.97,\"deltaScore\":39}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":12.34,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":1234567.89,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":7.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":15.71,\"deltaInr\":3.37,\"deltaScore\":-32}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":-32}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":1571268.22,\"deltaInr\":336700.33,\"deltaScore\":-21}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":8.92,\"deltaInr\":1.91,\"deltaScore\":-32}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"MONO_PE\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":8.52,\"deltaInr\":-3.82,\"deltaScore\":59}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":59}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":852439.73,\"deltaInr\":-382128.16,\"deltaScore\":48}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":4.84,\"deltaInr\":-2.17,\"deltaScore\":59}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":7.05,\"deltaInr\":-5.29,\"deltaScore\":69}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":69}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":705467.37,\"deltaInr\":-529100.52,\"deltaScore\":58}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":4,\"deltaInr\":-3,\"deltaScore\":69}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":6.46,\"deltaInr\":-5.88,\"deltaScore\":71}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":71}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":646678.42,\"deltaInr\":-587889.47,\"deltaScore\":60}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":3.67,\"deltaInr\":-3.34,\"deltaScore\":71}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":5.58,\"deltaInr\":-6.76,\"deltaScore\":71}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":0,\"deltaInr\":-0.01,\"deltaScore\":71}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":558495,\"deltaInr\":-676072.89,\"deltaScore\":60}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":3.17,\"deltaInr\":-3.84,\"deltaScore\":71}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":9.7,\"deltaInr\":-2.64,\"deltaScore\":32}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":0.01,\"deltaInr\":{\"$num\":\"-0\"},\"deltaScore\":32}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":970017.63,\"deltaInr\":-264550.26,\"deltaScore\":21}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":5.5,\"deltaInr\":-1.5,\"deltaScore\":32}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":12.34,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":0.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":1234567.89,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":7.01,\"deltaInr\":0,\"deltaScore\":0}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"MET_PET\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "SBS",
+      "result": "{\"substrate\":\"SBS\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "KRAFT",
+      "result": "{\"substrate\":\"KRAFT\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "RECYCLED_BOARD",
+      "result": "{\"substrate\":\"RECYCLED_BOARD\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "CORRUGATED",
+      "result": "{\"substrate\":\"CORRUGATED\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MONO_PE",
+      "result": "{\"substrate\":\"MONO_PE\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MET_PET",
+      "result": "{\"substrate\":\"MET_PET\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "constructor",
+      "result": "{\"substrate\":\"constructor\",\"estUnitPriceInr\":{\"$num\":\"NaN\"},\"deltaInr\":{\"$num\":\"NaN\"},\"deltaScore\":{\"$num\":\"NaN\"}}"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"constructor\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "SBS",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "SBS",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "SBS",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "SBS",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "KRAFT",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "KRAFT",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "KRAFT",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "KRAFT",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "RECYCLED_BOARD",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "RECYCLED_BOARD",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "RECYCLED_BOARD",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "RECYCLED_BOARD",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "CORRUGATED",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "CORRUGATED",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "CORRUGATED",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "CORRUGATED",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MONO_PE",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MONO_PE",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MONO_PE",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MONO_PE",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "MET_PET",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "MET_PET",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "MET_PET",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "MET_PET",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "constructor",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "constructor",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "constructor",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "constructor",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":12.34,\"colors\":4}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":0.01,\"colors\":6}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":1234567.891,\"colors\":12}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "base": "{\"substrate\":\"UNOBTAINIUM\",\"unitPriceInr\":7.005,\"colors\":5}",
+      "candidate": "UNOBTAINIUM",
+      "throws": "unknown substrate: UNOBTAINIUM"
+    }
+  ]
+}

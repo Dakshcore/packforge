@@ -1,0 +1,1302 @@
+{
+  "printedArea": [
+    {
+      "name": "STE {\"L\":90,\"W\":40,\"H\":150}",
+      "graph": "{\"panels\":[{\"id\":\"glue-tab\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":16,\"y\":150},{\"x\":0,\"y\":144},{\"x\":0,\"y\":6}]},{\"id\":\"side-left\",\"role\":\"body\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":56,\"y\":0},{\"x\":56,\"y\":150},{\"x\":16,\"y\":150}]},{\"id\":\"front\",\"role\":\"body\",\"polygon\":[{\"x\":56,\"y\":0},{\"x\":146,\"y\":0},{\"x\":146,\"y\":150},{\"x\":56,\"y\":150}]},{\"id\":\"side-right\",\"role\":\"body\",\"polygon\":[{\"x\":146,\"y\":0},{\"x\":186,\"y\":0},{\"x\":186,\"y\":150},{\"x\":146,\"y\":150}]},{\"id\":\"back\",\"role\":\"body\",\"polygon\":[{\"x\":186,\"y\":0},{\"x\":276,\"y\":0},{\"x\":276,\"y\":150},{\"x\":186,\"y\":150}]},{\"id\":\"tuck-top-front\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":56,\"y\":150},{\"x\":146,\"y\":150},{\"x\":144,\"y\":188.5},{\"x\":58,\"y\":188.5}]},{\"id\":\"tuck-top-back\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":186,\"y\":150},{\"x\":276,\"y\":150},{\"x\":274,\"y\":188.5},{\"x\":188,\"y\":188.5}]},{\"id\":\"dust-top-left\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":16,\"y\":150},{\"x\":56,\"y\":150},{\"x\":53,\"y\":180},{\"x\":19,\"y\":180}]},{\"id\":\"dust-top-right\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":146,\"y\":150},{\"x\":186,\"y\":150},{\"x\":183,\"y\":180},{\"x\":149,\"y\":180}]},{\"id\":\"tuck-bottom-front\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":56,\"y\":0},{\"x\":58,\"y\":-38.5},{\"x\":144,\"y\":-38.5},{\"x\":146,\"y\":0}]},{\"id\":\"tuck-bottom-back\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":186,\"y\":0},{\"x\":188,\"y\":-38.5},{\"x\":274,\"y\":-38.5},{\"x\":276,\"y\":0}]},{\"id\":\"dust-bottom-left\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":19,\"y\":-30},{\"x\":53,\"y\":-30},{\"x\":56,\"y\":0}]},{\"id\":\"dust-bottom-right\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":146,\"y\":0},{\"x\":149,\"y\":-30},{\"x\":183,\"y\":-30},{\"x\":186,\"y\":0}]}]}",
+      "area": "39000"
+    },
+    {
+      "name": "STE {\"L\":62.5,\"W\":31.25,\"H\":180.75,\"boardThickness\":0.4,\"glueTabWidth\":14}",
+      "graph": "{\"panels\":[{\"id\":\"glue-tab\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":14,\"y\":0},{\"x\":14,\"y\":180.75},{\"x\":0,\"y\":174.75},{\"x\":0,\"y\":6}]},{\"id\":\"side-left\",\"role\":\"body\",\"polygon\":[{\"x\":14,\"y\":0},{\"x\":45.25,\"y\":0},{\"x\":45.25,\"y\":180.75},{\"x\":14,\"y\":180.75}]},{\"id\":\"front\",\"role\":\"body\",\"polygon\":[{\"x\":45.25,\"y\":0},{\"x\":107.75,\"y\":0},{\"x\":107.75,\"y\":180.75},{\"x\":45.25,\"y\":180.75}]},{\"id\":\"side-right\",\"role\":\"body\",\"polygon\":[{\"x\":107.75,\"y\":0},{\"x\":139,\"y\":0},{\"x\":139,\"y\":180.75},{\"x\":107.75,\"y\":180.75}]},{\"id\":\"back\",\"role\":\"body\",\"polygon\":[{\"x\":139,\"y\":0},{\"x\":201.5,\"y\":0},{\"x\":201.5,\"y\":180.75},{\"x\":139,\"y\":180.75}]},{\"id\":\"tuck-top-front\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":45.25,\"y\":180.75},{\"x\":107.75,\"y\":180.75},{\"x\":105.75,\"y\":210.6},{\"x\":47.25,\"y\":210.6}]},{\"id\":\"tuck-top-back\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":139,\"y\":180.75},{\"x\":201.5,\"y\":180.75},{\"x\":199.5,\"y\":210.6},{\"x\":141,\"y\":210.6}]},{\"id\":\"dust-top-left\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":14,\"y\":180.75},{\"x\":45.25,\"y\":180.75},{\"x\":42.25,\"y\":204.19},{\"x\":17,\"y\":204.19}]},{\"id\":\"dust-top-right\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":107.75,\"y\":180.75},{\"x\":139,\"y\":180.75},{\"x\":136,\"y\":204.19},{\"x\":110.75,\"y\":204.19}]},{\"id\":\"tuck-bottom-front\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":45.25,\"y\":0},{\"x\":47.25,\"y\":-29.85},{\"x\":105.75,\"y\":-29.85},{\"x\":107.75,\"y\":0}]},{\"id\":\"tuck-bottom-back\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":139,\"y\":0},{\"x\":141,\"y\":-29.85},{\"x\":199.5,\"y\":-29.85},{\"x\":201.5,\"y\":0}]},{\"id\":\"dust-bottom-left\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":14,\"y\":0},{\"x\":17,\"y\":-23.44},{\"x\":42.25,\"y\":-23.44},{\"x\":45.25,\"y\":0}]},{\"id\":\"dust-bottom-right\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":107.75,\"y\":0},{\"x\":110.75,\"y\":-23.44},{\"x\":136,\"y\":-23.44},{\"x\":139,\"y\":0}]}]}",
+      "area": "33890.625"
+    },
+    {
+      "name": "RTE {\"L\":120,\"W\":60,\"H\":200}",
+      "graph": "{\"panels\":[{\"id\":\"glue-tab\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":16,\"y\":200},{\"x\":0,\"y\":194},{\"x\":0,\"y\":6}]},{\"id\":\"side-left\",\"role\":\"body\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":76,\"y\":0},{\"x\":76,\"y\":200},{\"x\":16,\"y\":200}]},{\"id\":\"front\",\"role\":\"body\",\"polygon\":[{\"x\":76,\"y\":0},{\"x\":196,\"y\":0},{\"x\":196,\"y\":200},{\"x\":76,\"y\":200}]},{\"id\":\"side-right\",\"role\":\"body\",\"polygon\":[{\"x\":196,\"y\":0},{\"x\":256,\"y\":0},{\"x\":256,\"y\":200},{\"x\":196,\"y\":200}]},{\"id\":\"back\",\"role\":\"body\",\"polygon\":[{\"x\":256,\"y\":0},{\"x\":376,\"y\":0},{\"x\":376,\"y\":200},{\"x\":256,\"y\":200}]},{\"id\":\"dust-top-left\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":16,\"y\":200},{\"x\":76,\"y\":200},{\"x\":73,\"y\":245},{\"x\":19,\"y\":245}]},{\"id\":\"tuck-top-front\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":76,\"y\":200},{\"x\":196,\"y\":200},{\"x\":194,\"y\":258.5},{\"x\":78,\"y\":258.5}]},{\"id\":\"dust-top-right\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":196,\"y\":200},{\"x\":256,\"y\":200},{\"x\":253,\"y\":245},{\"x\":199,\"y\":245}]},{\"id\":\"tuck-bottom-back\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":256,\"y\":0},{\"x\":258,\"y\":-58.5},{\"x\":374,\"y\":-58.5},{\"x\":376,\"y\":0}]},{\"id\":\"dust-bottom-right\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":196,\"y\":0},{\"x\":199,\"y\":-45},{\"x\":253,\"y\":-45},{\"x\":256,\"y\":0}]},{\"id\":\"dust-bottom-left\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":19,\"y\":-45},{\"x\":73,\"y\":-45},{\"x\":76,\"y\":0}]}]}",
+      "area": "72000"
+    },
+    {
+      "name": "AUTO_BOTTOM {\"L\":100,\"W\":70,\"H\":160}",
+      "graph": "{\"panels\":[{\"id\":\"glue-tab\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":16,\"y\":160},{\"x\":0,\"y\":154},{\"x\":0,\"y\":6}]},{\"id\":\"side-left\",\"role\":\"body\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":86,\"y\":0},{\"x\":86,\"y\":160},{\"x\":16,\"y\":160}]},{\"id\":\"front\",\"role\":\"body\",\"polygon\":[{\"x\":86,\"y\":0},{\"x\":186,\"y\":0},{\"x\":186,\"y\":160},{\"x\":86,\"y\":160}]},{\"id\":\"side-right\",\"role\":\"body\",\"polygon\":[{\"x\":186,\"y\":0},{\"x\":256,\"y\":0},{\"x\":256,\"y\":160},{\"x\":186,\"y\":160}]},{\"id\":\"back\",\"role\":\"body\",\"polygon\":[{\"x\":256,\"y\":0},{\"x\":356,\"y\":0},{\"x\":356,\"y\":160},{\"x\":256,\"y\":160}]},{\"id\":\"dust-top-left\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":16,\"y\":160},{\"x\":86,\"y\":160},{\"x\":83,\"y\":212.5},{\"x\":19,\"y\":212.5}]},{\"id\":\"tuck-top-front\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":86,\"y\":160},{\"x\":186,\"y\":160},{\"x\":184,\"y\":228.5},{\"x\":88,\"y\":228.5}]},{\"id\":\"dust-top-right\",\"role\":\"dust-flap\",\"polygon\":[{\"x\":186,\"y\":160},{\"x\":256,\"y\":160},{\"x\":253,\"y\":212.5},{\"x\":189,\"y\":212.5}]},{\"id\":\"major-front\",\"role\":\"bottom-flap\",\"polygon\":[{\"x\":86,\"y\":-35},{\"x\":186,\"y\":-35},{\"x\":186,\"y\":0},{\"x\":86,\"y\":0}]},{\"id\":\"major-back\",\"role\":\"bottom-flap\",\"polygon\":[{\"x\":256,\"y\":-35},{\"x\":356,\"y\":-35},{\"x\":356,\"y\":0},{\"x\":256,\"y\":0}]},{\"id\":\"wing-left\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":16,\"y\":0},{\"x\":17.5,\"y\":-32.2},{\"x\":84.5,\"y\":-32.2},{\"x\":86,\"y\":0}]},{\"id\":\"wing-right\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":186,\"y\":0},{\"x\":187.5,\"y\":-32.2},{\"x\":254.5,\"y\":-32.2},{\"x\":256,\"y\":0}]}]}",
+      "area": "54400"
+    },
+    {
+      "name": "MAILER {\"L\":250,\"W\":180,\"H\":80}",
+      "graph": "{\"panels\":[{\"id\":\"front-wall\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":-80},{\"x\":250,\"y\":-80},{\"x\":250,\"y\":0},{\"x\":0,\"y\":0}]},{\"id\":\"base\",\"role\":\"base\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":250,\"y\":0},{\"x\":250,\"y\":180},{\"x\":0,\"y\":180}]},{\"id\":\"rear-wall\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":180},{\"x\":250,\"y\":180},{\"x\":250,\"y\":260},{\"x\":0,\"y\":260}]},{\"id\":\"lid\",\"role\":\"lid\",\"polygon\":[{\"x\":0,\"y\":260},{\"x\":250,\"y\":260},{\"x\":250,\"y\":442},{\"x\":0,\"y\":442}]},{\"id\":\"tuck-flap\",\"role\":\"tuck-flap\",\"polygon\":[{\"x\":0,\"y\":442},{\"x\":250,\"y\":442},{\"x\":250,\"y\":490},{\"x\":0,\"y\":490}]},{\"id\":\"wing-left\",\"role\":\"wing\",\"polygon\":[{\"x\":-80,\"y\":0},{\"x\":0,\"y\":0},{\"x\":0,\"y\":180},{\"x\":-80,\"y\":180}]},{\"id\":\"wing-right\",\"role\":\"wing\",\"polygon\":[{\"x\":250,\"y\":0},{\"x\":330,\"y\":0},{\"x\":330,\"y\":180},{\"x\":250,\"y\":180}]}]}",
+      "area": "130500"
+    },
+    {
+      "name": "RSC {\"L\":400,\"W\":300,\"H\":250}",
+      "graph": "{\"panels\":[{\"id\":\"joint-tab\",\"role\":\"joint-tab\",\"polygon\":[{\"x\":35,\"y\":0},{\"x\":35,\"y\":250},{\"x\":0,\"y\":244},{\"x\":0,\"y\":6}]},{\"id\":\"p1\",\"role\":\"body\",\"polygon\":[{\"x\":35,\"y\":0},{\"x\":335,\"y\":0},{\"x\":335,\"y\":250},{\"x\":35,\"y\":250}]},{\"id\":\"flap-top-p1\",\"role\":\"top-flap\",\"polygon\":[{\"x\":35,\"y\":250},{\"x\":335,\"y\":250},{\"x\":335,\"y\":400},{\"x\":35,\"y\":400}]},{\"id\":\"flap-bot-p1\",\"role\":\"bottom-flap\",\"polygon\":[{\"x\":35,\"y\":-150},{\"x\":335,\"y\":-150},{\"x\":335,\"y\":0},{\"x\":35,\"y\":0}]},{\"id\":\"p2\",\"role\":\"body\",\"polygon\":[{\"x\":335,\"y\":0},{\"x\":735,\"y\":0},{\"x\":735,\"y\":250},{\"x\":335,\"y\":250}]},{\"id\":\"flap-top-p2\",\"role\":\"top-flap\",\"polygon\":[{\"x\":335,\"y\":250},{\"x\":735,\"y\":250},{\"x\":735,\"y\":400},{\"x\":335,\"y\":400}]},{\"id\":\"flap-bot-p2\",\"role\":\"bottom-flap\",\"polygon\":[{\"x\":335,\"y\":-150},{\"x\":735,\"y\":-150},{\"x\":735,\"y\":0},{\"x\":335,\"y\":0}]},{\"id\":\"p3\",\"role\":\"body\",\"polygon\":[{\"x\":735,\"y\":0},{\"x\":1035,\"y\":0},{\"x\":1035,\"y\":250},{\"x\":735,\"y\":250}]},{\"id\":\"flap-top-p3\",\"role\":\"top-flap\",\"polygon\":[{\"x\":735,\"y\":250},{\"x\":1035,\"y\":250},{\"x\":1035,\"y\":400},{\"x\":735,\"y\":400}]},{\"id\":\"flap-bot-p3\",\"role\":\"bottom-flap\",\"polygon\":[{\"x\":735,\"y\":-150},{\"x\":1035,\"y\":-150},{\"x\":1035,\"y\":0},{\"x\":735,\"y\":0}]},{\"id\":\"p4\",\"role\":\"body\",\"polygon\":[{\"x\":1035,\"y\":0},{\"x\":1435,\"y\":0},{\"x\":1435,\"y\":250},{\"x\":1035,\"y\":250}]},{\"id\":\"flap-top-p4\",\"role\":\"top-flap\",\"polygon\":[{\"x\":1035,\"y\":250},{\"x\":1435,\"y\":250},{\"x\":1435,\"y\":400},{\"x\":1035,\"y\":400}]},{\"id\":\"flap-bot-p4\",\"role\":\"bottom-flap\",\"polygon\":[{\"x\":1035,\"y\":-150},{\"x\":1435,\"y\":-150},{\"x\":1435,\"y\":0},{\"x\":1035,\"y\":0}]}]}",
+      "area": "350000"
+    },
+    {
+      "name": "TRAY {\"L\":300,\"W\":200,\"H\":60}",
+      "graph": "{\"panels\":[{\"id\":\"base\",\"role\":\"base\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":300,\"y\":0},{\"x\":300,\"y\":200},{\"x\":0,\"y\":200}]},{\"id\":\"wall-front\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":-60},{\"x\":300,\"y\":-60},{\"x\":300,\"y\":0},{\"x\":0,\"y\":0}]},{\"id\":\"wall-back\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":200},{\"x\":300,\"y\":200},{\"x\":300,\"y\":260},{\"x\":0,\"y\":260}]},{\"id\":\"wall-left\",\"role\":\"body\",\"polygon\":[{\"x\":-60,\"y\":0},{\"x\":0,\"y\":0},{\"x\":0,\"y\":200},{\"x\":-60,\"y\":200}]},{\"id\":\"wall-right\",\"role\":\"body\",\"polygon\":[{\"x\":300,\"y\":0},{\"x\":360,\"y\":0},{\"x\":360,\"y\":200},{\"x\":300,\"y\":200}]}]}",
+      "area": "120000"
+    },
+    {
+      "name": "TWO_PIECE {\"L\":150,\"W\":150,\"H\":90}",
+      "graph": "{\"panels\":[{\"id\":\"base\",\"role\":\"base\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":150,\"y\":0},{\"x\":150,\"y\":150},{\"x\":0,\"y\":150}]},{\"id\":\"b-front\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":-90},{\"x\":150,\"y\":-90},{\"x\":150,\"y\":0},{\"x\":0,\"y\":0}]},{\"id\":\"b-back\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":150},{\"x\":150,\"y\":150},{\"x\":150,\"y\":240},{\"x\":0,\"y\":240}]},{\"id\":\"b-left\",\"role\":\"body\",\"polygon\":[{\"x\":-90,\"y\":0},{\"x\":0,\"y\":0},{\"x\":0,\"y\":150},{\"x\":-90,\"y\":150}]},{\"id\":\"b-right\",\"role\":\"body\",\"polygon\":[{\"x\":150,\"y\":0},{\"x\":240,\"y\":0},{\"x\":240,\"y\":150},{\"x\":150,\"y\":150}]},{\"id\":\"lid\",\"role\":\"lid\",\"polygon\":[{\"x\":260,\"y\":0},{\"x\":413,\"y\":0},{\"x\":413,\"y\":153},{\"x\":260,\"y\":153}]},{\"id\":\"l-front\",\"role\":\"body\",\"polygon\":[{\"x\":260,\"y\":-49.5},{\"x\":413,\"y\":-49.5},{\"x\":413,\"y\":0},{\"x\":260,\"y\":0}]},{\"id\":\"l-back\",\"role\":\"body\",\"polygon\":[{\"x\":260,\"y\":153},{\"x\":413,\"y\":153},{\"x\":413,\"y\":202.5},{\"x\":260,\"y\":202.5}]},{\"id\":\"l-left\",\"role\":\"body\",\"polygon\":[{\"x\":210.5,\"y\":0},{\"x\":260,\"y\":0},{\"x\":260,\"y\":153},{\"x\":210.5,\"y\":153}]},{\"id\":\"l-right\",\"role\":\"body\",\"polygon\":[{\"x\":413,\"y\":0},{\"x\":462.5,\"y\":0},{\"x\":462.5,\"y\":153},{\"x\":413,\"y\":153}]}]}",
+      "area": "130203"
+    },
+    {
+      "name": "SLEEVE {\"L\":180,\"W\":120,\"bandHeight\":60}",
+      "graph": "{\"panels\":[{\"id\":\"lap\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":18,\"y\":0},{\"x\":18,\"y\":60},{\"x\":0,\"y\":60}]},{\"id\":\"side-1\",\"role\":\"body\",\"polygon\":[{\"x\":18,\"y\":0},{\"x\":138,\"y\":0},{\"x\":138,\"y\":60},{\"x\":18,\"y\":60}]},{\"id\":\"front\",\"role\":\"body\",\"polygon\":[{\"x\":138,\"y\":0},{\"x\":318,\"y\":0},{\"x\":318,\"y\":60},{\"x\":138,\"y\":60}]},{\"id\":\"side-2\",\"role\":\"body\",\"polygon\":[{\"x\":318,\"y\":0},{\"x\":438,\"y\":0},{\"x\":438,\"y\":60},{\"x\":318,\"y\":60}]},{\"id\":\"back\",\"role\":\"body\",\"polygon\":[{\"x\":438,\"y\":0},{\"x\":618,\"y\":0},{\"x\":618,\"y\":60},{\"x\":438,\"y\":60}]}]}",
+      "area": "36000"
+    },
+    {
+      "name": "POUCH {\"width\":140,\"height\":220}",
+      "graph": "{\"panels\":[{\"id\":\"front\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":140,\"y\":0},{\"x\":140,\"y\":220},{\"x\":0,\"y\":220}]},{\"id\":\"seal\",\"role\":\"joint-tab\",\"polygon\":[{\"x\":0,\"y\":220},{\"x\":140,\"y\":220},{\"x\":140,\"y\":230},{\"x\":0,\"y\":230}]},{\"id\":\"back\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":230},{\"x\":140,\"y\":230},{\"x\":140,\"y\":450},{\"x\":0,\"y\":450}]}]}",
+      "area": "61600"
+    },
+    {
+      "name": "LABEL {\"height\":80,\"diameter\":66}",
+      "graph": "{\"panels\":[{\"id\":\"body\",\"role\":\"body\",\"polygon\":[{\"x\":15,\"y\":0},{\"x\":222.35,\"y\":0},{\"x\":222.35,\"y\":80},{\"x\":15,\"y\":80}]},{\"id\":\"lap\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":15,\"y\":0},{\"x\":15,\"y\":80},{\"x\":0,\"y\":80}]}]}",
+      "area": "16588"
+    },
+    {
+      "name": "LABEL {\"height\":50,\"wrapWidth\":210}",
+      "graph": "{\"panels\":[{\"id\":\"body\",\"role\":\"body\",\"polygon\":[{\"x\":15,\"y\":0},{\"x\":225,\"y\":0},{\"x\":225,\"y\":50},{\"x\":15,\"y\":50}]},{\"id\":\"lap\",\"role\":\"glue-tab\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":15,\"y\":0},{\"x\":15,\"y\":50},{\"x\":0,\"y\":50}]}]}",
+      "area": "10500"
+    },
+    {
+      "name": "no panels",
+      "graph": "{\"panels\":[]}",
+      "area": "0"
+    },
+    {
+      "name": "clockwise polygon counts positive",
+      "graph": "{\"panels\":[{\"id\":\"a\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":10},{\"x\":10,\"y\":10},{\"x\":10,\"y\":0},{\"x\":0,\"y\":0}]}]}",
+      "area": "100"
+    },
+    {
+      "name": "only body, base and lid count",
+      "graph": "{\"panels\":[{\"id\":\"p0\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":10},{\"x\":0,\"y\":10}]},{\"id\":\"p1\",\"role\":\"base\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":10},{\"x\":0,\"y\":10}]},{\"id\":\"p2\",\"role\":\"lid\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":10},{\"x\":0,\"y\":10}]},{\"id\":\"p3\",\"role\":\"flap\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":10},{\"x\":0,\"y\":10}]},{\"id\":\"p4\",\"role\":\"glue\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":10},{\"x\":0,\"y\":10}]},{\"id\":\"p5\",\"role\":\"tuck\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":10},{\"x\":0,\"y\":10}]},{\"id\":\"p6\",\"role\":\"dust\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":10},{\"x\":0,\"y\":10}]},{\"id\":\"p7\",\"role\":\"BODY\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":10},{\"x\":0,\"y\":10}]}]}",
+      "area": "300"
+    },
+    {
+      "name": "degenerate and tiny polygons",
+      "graph": "{\"panels\":[{\"id\":\"a\",\"role\":\"body\",\"polygon\":[]},{\"id\":\"b\",\"role\":\"body\",\"polygon\":[{\"x\":1,\"y\":1}]},{\"id\":\"c\",\"role\":\"lid\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":0.1,\"y\":0},{\"x\":0.1,\"y\":0.2}]},{\"id\":\"d\",\"role\":\"base\",\"polygon\":[{\"x\":1e-200,\"y\":0},{\"x\":0,\"y\":1e-200},{\"x\":-1e-200,\"y\":0}]}]}",
+      "area": "0.010000000000000002"
+    },
+    {
+      "name": "self-intersecting polygon",
+      "graph": "{\"panels\":[{\"id\":\"a\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":10},{\"x\":10,\"y\":0},{\"x\":0,\"y\":10}]}]}",
+      "area": "0"
+    },
+    {
+      "name": "huge coordinates overflow",
+      "graph": "{\"panels\":[{\"id\":\"a\",\"role\":\"body\",\"polygon\":[{\"x\":0,\"y\":0},{\"x\":1e+200,\"y\":0},{\"x\":1e+200,\"y\":1e+200}]}]}",
+      "area": "Infinity"
+    }
+  ],
+  "areas": [
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":90,\"W\":40,\"H\":150}",
+      "area": "39000"
+    },
+    {
+      "templateCode": "NOPE",
+      "params": "{\"L\":90,\"W\":40,\"H\":150}",
+      "throws": "Unknown dieline template: NOPE"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":90,\"W\":40}",
+      "throws": "Param H must be a positive number"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":90,\"W\":0,\"H\":150}",
+      "throws": "Param W must be a positive number"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":80}",
+      "throws": "LABEL requires wrapWidth or diameter"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"2\":1,\"10\":3,\"H\":150,\"W\":40,\"L\":90}",
+      "area": "39000"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":1e+150,\"W\":1e+150,\"H\":1e+150}",
+      "area": "3.999999999999999e+300"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":62.5,\"W\":31.25,\"H\":180.75,\"boardThickness\":0.4,\"glueTabWidth\":14}",
+      "area": "33890.625"
+    },
+    {
+      "templateCode": "RTE",
+      "params": "{\"L\":120,\"W\":60,\"H\":200}",
+      "area": "72000"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":100,\"W\":70,\"H\":160}",
+      "area": "54400"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":250,\"W\":180,\"H\":80}",
+      "area": "130500"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":400,\"W\":300,\"H\":250}",
+      "area": "350000"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":300,\"W\":200,\"H\":60}",
+      "area": "120000"
+    },
+    {
+      "templateCode": "TWO_PIECE",
+      "params": "{\"L\":150,\"W\":150,\"H\":90}",
+      "area": "130203"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":180,\"W\":120,\"bandHeight\":60}",
+      "area": "36000"
+    },
+    {
+      "templateCode": "POUCH",
+      "params": "{\"width\":140,\"height\":220}",
+      "area": "61600"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":80,\"diameter\":66}",
+      "area": "16588"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":50,\"wrapWidth\":210}",
+      "area": "10500"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":730,\"W\":181.07,\"H\":30.24}",
+      "area": "187282.61359999995"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":489.73,\"W\":422,\"H\":78.9}",
+      "area": "491590.97400000005"
+    },
+    {
+      "templateCode": "TWO_PIECE",
+      "params": "{\"L\":68.8,\"W\":350.36,\"H\":98.49}",
+      "area": "178103.98719999997"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":778.83,\"W\":355.23,\"H\":513.6}",
+      "area": "1164906.432"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":318.84,\"W\":251.5,\"H\":128.44}",
+      "area": "226697.19919999997"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":745.4,\"W\":329.2,\"H\":139}",
+      "area": "544124.48"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":217,\"W\":31,\"H\":340}",
+      "area": "168640"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":231.08,\"W\":125.65,\"bandHeight\":113.6}",
+      "area": "81049.056"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":173,\"W\":303.15,\"H\":125.5}",
+      "area": "119513.65"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":860,\"W\":279.21,\"H\":414.54}",
+      "area": "944496.2268000001"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":528.8,\"W\":554.03,\"H\":543}",
+      "area": "1175953.38"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":209.54,\"W\":63,\"H\":114}",
+      "area": "62139.119999999995"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":184,\"W\":292.78,\"H\":88}",
+      "area": "140495.03999999998"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":419,\"W\":339.83,\"H\":106.6}",
+      "area": "374946.33999999997"
+    },
+    {
+      "templateCode": "RTE",
+      "params": "{\"L\":296.9,\"W\":115,\"H\":144}",
+      "area": "118627.19999999998"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":66.81,\"W\":55.6,\"H\":206}",
+      "area": "50432.92"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":555.62,\"W\":195.44,\"H\":39}",
+      "area": "261630.3456"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":213.72,\"W\":164,\"bandHeight\":107}",
+      "area": "80832.08"
+    },
+    {
+      "templateCode": "POUCH",
+      "params": "{\"width\":276.17,\"height\":544}",
+      "area": "300472.96"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":30.43,\"W\":25,\"H\":136,\"boardThickness\":5,\"glueTabWidth\":9}",
+      "area": "15076.96"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":301.2,\"W\":246,\"bandHeight\":74}",
+      "area": "80985.6"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":236.73,\"W\":22,\"H\":323.8}",
+      "area": "167553.54800000007"
+    },
+    {
+      "templateCode": "RTE",
+      "params": "{\"L\":171.61,\"W\":32,\"H\":484.96}",
+      "area": "197485.41120000003"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":267.1,\"W\":216.03,\"H\":146.59}",
+      "area": "194245.804"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":107.2,\"wrapWidth\":90}",
+      "area": "9648"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":49.1,\"wrapWidth\":108}",
+      "area": "5302.8"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":94,\"W\":64.77,\"H\":228.3,\"boardThickness\":5,\"glueTabWidth\":24.55}",
+      "area": "72494.382"
+    },
+    {
+      "templateCode": "TWO_PIECE",
+      "params": "{\"L\":279.25,\"W\":310.33,\"H\":70.86}",
+      "area": "305071.8278000001"
+    },
+    {
+      "templateCode": "RTE",
+      "params": "{\"L\":181.1,\"W\":106.95,\"H\":349.9}",
+      "area": "201577.39"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":200,\"W\":237,\"bandHeight\":104}",
+      "area": "90896"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":33.9,\"wrapWidth\":279}",
+      "area": "9458.1"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":702,\"W\":139.7,\"H\":59.9}",
+      "area": "198905.05999999997"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":186.34,\"W\":160.41,\"bandHeight\":139.9}",
+      "area": "97020.65000000002"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":316,\"W\":391,\"H\":140.91}",
+      "area": "336799.12"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":300.9,\"W\":124.74,\"bandHeight\":44.3}",
+      "area": "37711.704"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":149,\"W\":57.1,\"H\":181.5,\"boardThickness\":5,\"glueTabWidth\":22.89}",
+      "area": "74814.29999999999"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":198,\"W\":133.7,\"H\":252}",
+      "area": "167176.8"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":621,\"W\":206.5,\"H\":83}",
+      "area": "360801"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":300.3,\"W\":286.3,\"H\":513}",
+      "area": "601851.6"
+    },
+    {
+      "templateCode": "RTE",
+      "params": "{\"L\":255.5,\"W\":132.9,\"H\":342.4}",
+      "area": "265976.31999999995"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":18.37,\"wrapWidth\":329}",
+      "area": "6043.730000000001"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":89.6,\"W\":54.7,\"H\":233.8}",
+      "area": "67474.68000000001"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":109.5,\"W\":48.4,\"H\":207.8,\"boardThickness\":5,\"glueTabWidth\":18}",
+      "area": "65623.24"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":180,\"W\":89,\"H\":290}",
+      "area": "156020"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":108,\"W\":469,\"H\":89.8}",
+      "area": "154281.2"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":496.64,\"W\":424.8,\"H\":290.3}",
+      "area": "534988.064"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":121.9,\"W\":112,\"H\":236.59}",
+      "area": "110676.802"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":150.88,\"W\":306.7,\"H\":501.21}",
+      "area": "458687.34359999996"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":39,\"wrapWidth\":469}",
+      "area": "18291"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":137.8,\"W\":558.2,\"H\":156}",
+      "area": "217152"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":587,\"W\":186,\"H\":91}",
+      "area": "249868"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":34,\"W\":48.54,\"H\":146.9,\"boardThickness\":5,\"glueTabWidth\":26.25}",
+      "area": "24250.252000000004"
+    },
+    {
+      "templateCode": "MAILER",
+      "params": "{\"L\":254.23,\"W\":282.24,\"H\":131.76}",
+      "area": "211010.9"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":74.32,\"W\":45.3,\"H\":182.7}",
+      "area": "43709.148"
+    },
+    {
+      "templateCode": "TWO_PIECE",
+      "params": "{\"L\":352.6,\"W\":141,\"H\":156}",
+      "area": "340657.56000000006"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":64.85,\"W\":88,\"bandHeight\":95.47}",
+      "area": "29185.179"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":24.7,\"W\":51.26,\"H\":79,\"boardThickness\":5,\"glueTabWidth\":9.35}",
+      "area": "12001.68"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":434.3,\"W\":683.88,\"H\":310}",
+      "area": "693271.6000000001"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":422,\"W\":251,\"bandHeight\":106.5}",
+      "area": "143349"
+    },
+    {
+      "templateCode": "POUCH",
+      "params": "{\"width\":295,\"height\":497}",
+      "area": "293230"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":330.6,\"W\":494.6,\"H\":540.55}",
+      "area": "892123.72"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":57.7,\"W\":79.6,\"H\":57.47}",
+      "area": "15781.261999999999"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":221.1,\"W\":303.31,\"H\":66}",
+      "area": "136283.961"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":49.23,\"wrapWidth\":135.1}",
+      "area": "6650.972999999998"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":76.92,\"W\":39.9,\"H\":199.04,\"boardThickness\":5,\"glueTabWidth\":12}",
+      "area": "46503.7056"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":83.77,\"wrapWidth\":163.27}",
+      "area": "13677.127900000001"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":234,\"W\":66.9,\"H\":344.7}",
+      "area": "207440.45999999996"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":15,\"wrapWidth\":450}",
+      "area": "6750"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":27.1,\"W\":54.8,\"H\":96.7,\"boardThickness\":5,\"glueTabWidth\":22}",
+      "area": "15839.46"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":39.25,\"W\":38.9,\"H\":325.62}",
+      "area": "50894.406"
+    },
+    {
+      "templateCode": "TRAY",
+      "params": "{\"L\":678.8,\"W\":246.2,\"H\":31}",
+      "area": "224470.56"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":167.3,\"W\":51,\"H\":283}",
+      "area": "123557.80000000002"
+    },
+    {
+      "templateCode": "AUTO_BOTTOM",
+      "params": "{\"L\":72,\"W\":103.6,\"H\":263}",
+      "area": "92365.59999999999"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":54.57,\"diameter\":135}",
+      "area": "23144.2284"
+    },
+    {
+      "templateCode": "RSC",
+      "params": "{\"L\":332.77,\"W\":451.2,\"H\":335}",
+      "area": "525259.9"
+    },
+    {
+      "templateCode": "RTE",
+      "params": "{\"L\":61,\"W\":125.6,\"H\":201}",
+      "area": "75013.2"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":174,\"diameter\":129}",
+      "area": "70516.98"
+    },
+    {
+      "templateCode": "STE",
+      "params": "{\"L\":194.35,\"W\":32.3,\"H\":373.87}",
+      "area": "169475.271"
+    },
+    {
+      "templateCode": "LABEL",
+      "params": "{\"height\":107,\"wrapWidth\":145.49}",
+      "area": "15567.43"
+    },
+    {
+      "templateCode": "SLEEVE",
+      "params": "{\"L\":407.9,\"W\":194,\"bandHeight\":138.22}",
+      "area": "166389.236"
+    }
+  ],
+  "estimate": [
+    {
+      "name": "TS test input",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":129.31,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":30.91,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":18.61,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":8.77,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":6.81,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "no target",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":129.31,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":30.91,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":18.61,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":8.77,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":6.81,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "no finishes, no colours",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":0,\"finishes\":[],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":53.71,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":0,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":13.71,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":0,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":8.71,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":0,\"finishingInr\":0,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":4.71,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":0,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":3.91,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":0,\"finishingInr\":0,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "every finish, 12 colours, zero waste and freight, full margin",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":12,\"finishes\":[\"foil\",\"emboss\",\"spot-uv\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18,\"wastePct\":0,\"freightPerKgInr\":0,\"marginPct\":100}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":564.74,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.67,\"printingInr\":148.2,\"finishingInr\":81.5,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0,\"freightInr\":0,\"marginInr\":282.37}},{\"qty\":500,\"unitPriceInr\":129.54,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.67,\"printingInr\":33,\"finishingInr\":19.1,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0,\"freightInr\":0,\"marginInr\":64.77}},{\"qty\":1000,\"unitPriceInr\":75.14,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.67,\"printingInr\":18.6,\"finishingInr\":11.3,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0,\"freightInr\":0,\"marginInr\":37.57}},{\"qty\":5000,\"unitPriceInr\":31.62,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.67,\"printingInr\":7.08,\"finishingInr\":5.06,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0,\"freightInr\":0,\"marginInr\":15.81}},{\"qty\":25000,\"unitPriceInr\":22.92,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.67,\"printingInr\":4.78,\"finishingInr\":3.81,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0,\"freightInr\":0,\"marginInr\":11.46}}]"
+    },
+    {
+      "name": "fractional options",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":297.5,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":2.5,\"wastePct\":33.3,\"freightPerKgInr\":0.5,\"marginPct\":12.5}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":144.71,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.03,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":1.01,\"freightInr\":0.01,\"marginInr\":16.08}},{\"qty\":500,\"unitPriceInr\":34.01,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.03,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":1.01,\"freightInr\":0.01,\"marginInr\":3.78}},{\"qty\":1000,\"unitPriceInr\":20.18,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.03,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":1.01,\"freightInr\":0.01,\"marginInr\":2.24}},{\"qty\":5000,\"unitPriceInr\":9.11,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.03,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":1.01,\"freightInr\":0.01,\"marginInr\":1.01}},{\"qty\":25000,\"unitPriceInr\":6.89,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.03,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":1.01,\"freightInr\":0.01,\"marginInr\":0.77}}]"
+    },
+    {
+      "name": "unknown finishes cost nothing",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"varnish\",\"FOIL\",\"spot_uv\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":103.11,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":24.71,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":14.91,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":0,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":7.07,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":5.51,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":0,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "duplicate finishes count twice",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\",\"foil\",\"emboss\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":192.01,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":88.9,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":45.61,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":20.9,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":27.31,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":12.4,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":12.67,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":5.6,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":9.75,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":4.24,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "inherited finish name: constructor",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"constructor\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":500,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":1000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":5000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":25000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}}]"
+    },
+    {
+      "name": "inherited finish name after a real one",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\",\"toString\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":500,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":1000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":5000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":25000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}}]"
+    },
+    {
+      "name": "inherited finish name: __proto__",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"__proto__\",\"emboss\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18,\"marginPct\":10}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":500,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":1000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":5000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":25000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}}]"
+    },
+    {
+      "name": "inherited substrate name: constructor",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"constructor\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":500,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":1000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":5000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":25000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}}]"
+    },
+    {
+      "name": "inherited substrate name: __proto__",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"__proto__\",\"gsm\":350,\"colors\":4,\"finishes\":[],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":49.4,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":500,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":11,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":1000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":6.2,\"finishingInr\":0,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":5000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":2.36,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":25000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":1.59,\"finishingInr\":0,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}}]"
+    },
+    {
+      "name": "inherited substrate name: valueOf",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"valueOf\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18,\"marginPct\":5}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":500,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":1000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":5000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}},{\"qty\":25000,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":{\"$num\":\"NaN\"},\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":{\"$num\":\"NaN\"},\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}}]"
+    },
+    {
+      "name": "unknown substrate",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"UNOBTAINIUM\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": false,
+      "throws": "unknown substrate: UNOBTAINIUM"
+    },
+    {
+      "name": "unknown substrate is reported before an unknown template",
+      "input": "{\"templateCode\":\"NOPE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"sbs\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": false,
+      "throws": "unknown substrate: sbs"
+    },
+    {
+      "name": "unknown template",
+      "input": "{\"templateCode\":\"NOPE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "throws": "Unknown dieline template: NOPE"
+    },
+    {
+      "name": "missing parameter",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "throws": "Param H must be a positive number"
+    },
+    {
+      "name": "zero parameter",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":0,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "throws": "Param W must be a positive number"
+    },
+    {
+      "name": "label without wrap width or diameter",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":80},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "throws": "LABEL requires wrapWidth or diameter"
+    },
+    {
+      "name": "quantity zero divides by zero",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[0],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":0,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":{\"$num\":\"Infinity\"},\"finishingInr\":{\"$num\":\"Infinity\"},\"dieToolingInr\":{\"$num\":\"Infinity\"},\"setupAmortizedInr\":{\"$num\":\"Infinity\"},\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}}]"
+    },
+    {
+      "name": "quantity zero with no colours and no finishes",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":0,\"finishes\":[],\"qtyTiers\":[0],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":0,\"unitPriceInr\":{\"$num\":\"NaN\"},\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":{\"$num\":\"NaN\"},\"finishingInr\":{\"$num\":\"NaN\"},\"dieToolingInr\":{\"$num\":\"Infinity\"},\"setupAmortizedInr\":{\"$num\":\"Infinity\"},\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"NaN\"}}}]"
+    },
+    {
+      "name": "negative and fractional quantities",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[-100,2.5,0.001],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":-100,\"unitPriceInr\":-116.69,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":-46.6,\"finishingInr\":-23.8,\"dieToolingInr\":-45,\"setupAmortizedInr\":-5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":{\"$num\":\"-0\"}}},{\"qty\":2.5,\"unitPriceInr\":4926.31,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1921.4,\"finishingInr\":1001.2,\"dieToolingInr\":1800,\"setupAmortizedInr\":200,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":0.001,\"unitPriceInr\":12300006.31,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":4800001.4,\"finishingInr\":2500001.2,\"dieToolingInr\":4500000,\"setupAmortizedInr\":500000,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "huge quantities",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[1000000000000000,1e+300,9007199254740992],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1000000000000000,\"unitPriceInr\":6.31,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.4,\"finishingInr\":1.2,\"dieToolingInr\":0,\"setupAmortizedInr\":0,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1e+300,\"unitPriceInr\":6.31,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.4,\"finishingInr\":1.2,\"dieToolingInr\":0,\"setupAmortizedInr\":0,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":9007199254740992,\"unitPriceInr\":6.31,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.4,\"finishingInr\":1.2,\"dieToolingInr\":0,\"setupAmortizedInr\":0,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "quantities whose amortised costs end in a half cent",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100000,900000,40000,200000,8000,9000,3600,1800],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":6.44,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.45,\"finishingInr\":1.22,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":900000,\"unitPriceInr\":6.33,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.41,\"finishingInr\":1.2,\"dieToolingInr\":0.01,\"setupAmortizedInr\":0,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":40000,\"unitPriceInr\":6.62,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.52,\"finishingInr\":1.26,\"dieToolingInr\":0.11,\"setupAmortizedInr\":0.01,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":200000,\"unitPriceInr\":6.38,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.42,\"finishingInr\":1.21,\"dieToolingInr\":0.02,\"setupAmortizedInr\":0,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":8000,\"unitPriceInr\":7.85,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2,\"finishingInr\":1.51,\"dieToolingInr\":0.56,\"setupAmortizedInr\":0.06,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":9000,\"unitPriceInr\":7.68,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.93,\"finishingInr\":1.48,\"dieToolingInr\":0.5,\"setupAmortizedInr\":0.06,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":3600,\"unitPriceInr\":9.73,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.73,\"finishingInr\":1.89,\"dieToolingInr\":1.25,\"setupAmortizedInr\":0.14,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1800,\"unitPriceInr\":13.15,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":4.07,\"finishingInr\":2.59,\"dieToolingInr\":2.5,\"setupAmortizedInr\":0.28,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "tiers in any order, repeated",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[5000,100,5000,1],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":8.77,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":129.31,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":8.77,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":12306.31,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":4801.4,\"finishingInr\":2501.2,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "integer-like parameter keys",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"2\":1,\"10\":3,\"H\":150,\"W\":40,\"L\":90},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":129.31,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":30.91,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":18.61,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":8.77,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":6.81,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "huge dimensions",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":1e+150,\"W\":1e+150,\"H\":1e+150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":3.810239999999999e+296,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.9597399999999992e+296,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":2.3677919999999995e+295,\"freightInr\":8.504999999999998e+295,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":3.810239999999999e+296,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.9597399999999992e+296,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":2.3677919999999995e+295,\"freightInr\":8.504999999999998e+295,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":3.810239999999999e+296,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.9597399999999992e+296,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":2.3677919999999995e+295,\"freightInr\":8.504999999999998e+295,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":3.810239999999999e+296,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.9597399999999992e+296,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":2.3677919999999995e+295,\"freightInr\":8.504999999999998e+295,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":3.810239999999999e+296,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.9597399999999992e+296,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":2.3677919999999995e+295,\"freightInr\":8.504999999999998e+295,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template STE {\"L\":90,\"W\":40,\"H\":150}",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":90,\"W\":40,\"H\":150},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":129.31,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":30.91,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":18.61,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":8.77,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":6.81,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.89,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.23,\"freightInr\":0.83,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template STE {\"L\":62.5,\"W\":31.25,\"H\":180.75,\"boardThickness\":0.4,\"glueTabWidth\":14}",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":62.5,\"W\":31.25,\"H\":180.75,\"boardThickness\":0.4,\"glueTabWidth\":14},\"substrate\":\"KRAFT\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":128.4,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.08,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.17,\"freightInr\":0.72,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":30,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.08,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.17,\"freightInr\":0.72,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":17.7,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.08,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.17,\"freightInr\":0.72,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":7.86,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.08,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.17,\"freightInr\":0.72,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":5.89,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.08,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.17,\"freightInr\":0.72,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template RTE {\"L\":120,\"W\":60,\"H\":200}",
+      "input": "{\"templateCode\":\"RTE\",\"params\":{\"L\":120,\"W\":60,\"H\":200},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":131.17,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.04,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.32,\"freightInr\":1.53,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":32.77,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.04,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.32,\"freightInr\":1.53,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":20.47,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.04,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.32,\"freightInr\":1.53,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":10.63,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.04,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.32,\"freightInr\":1.53,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":8.66,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.04,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.32,\"freightInr\":1.53,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template AUTO_BOTTOM {\"L\":100,\"W\":70,\"H\":160}",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":100,\"W\":70,\"H\":160},\"substrate\":\"CORRUGATED\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":129.39,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.64,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.21,\"freightInr\":1.16,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":30.99,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.64,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.21,\"freightInr\":1.16,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":18.69,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.64,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.21,\"freightInr\":1.16,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":8.85,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.64,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.21,\"freightInr\":1.16,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":6.89,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.64,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.21,\"freightInr\":1.16,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template MAILER {\"L\":250,\"W\":180,\"H\":80}",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":250,\"W\":180,\"H\":80},\"substrate\":\"MONO_PE\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":139.36,\"overTarget\":true,\"breakdown\":{\"substrateInr\":10.99,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.88,\"freightInr\":2.77,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":40.96,\"overTarget\":true,\"breakdown\":{\"substrateInr\":10.99,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.88,\"freightInr\":2.77,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":28.66,\"overTarget\":true,\"breakdown\":{\"substrateInr\":10.99,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.88,\"freightInr\":2.77,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":18.82,\"overTarget\":true,\"breakdown\":{\"substrateInr\":10.99,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.88,\"freightInr\":2.77,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":16.85,\"overTarget\":false,\"breakdown\":{\"substrateInr\":10.99,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.88,\"freightInr\":2.77,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template RSC {\"L\":400,\"W\":300,\"H\":250}",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":400,\"W\":300,\"H\":250},\"substrate\":\"MET_PET\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":170.55,\"overTarget\":true,\"breakdown\":{\"substrateInr\":37.51,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":3,\"freightInr\":7.44,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":72.15,\"overTarget\":true,\"breakdown\":{\"substrateInr\":37.51,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":3,\"freightInr\":7.44,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":59.85,\"overTarget\":true,\"breakdown\":{\"substrateInr\":37.51,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":3,\"freightInr\":7.44,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":50.01,\"overTarget\":true,\"breakdown\":{\"substrateInr\":37.51,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":3,\"freightInr\":7.44,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":48.04,\"overTarget\":true,\"breakdown\":{\"substrateInr\":37.51,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":3,\"freightInr\":7.44,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template TRAY {\"L\":300,\"W\":200,\"H\":60}",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":300,\"W\":200,\"H\":60},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":137.03,\"overTarget\":true,\"breakdown\":{\"substrateInr\":8.88,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.71,\"freightInr\":2.55,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":38.63,\"overTarget\":true,\"breakdown\":{\"substrateInr\":8.88,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.71,\"freightInr\":2.55,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":26.33,\"overTarget\":true,\"breakdown\":{\"substrateInr\":8.88,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.71,\"freightInr\":2.55,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":16.49,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.88,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.71,\"freightInr\":2.55,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":14.52,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.88,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.71,\"freightInr\":2.55,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template TWO_PIECE {\"L\":150,\"W\":150,\"H\":90}",
+      "input": "{\"templateCode\":\"TWO_PIECE\",\"params\":{\"L\":150,\"W\":150,\"H\":90},\"substrate\":\"KRAFT\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":136.34,\"overTarget\":true,\"breakdown\":{\"substrateInr\":7.97,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.64,\"freightInr\":2.77,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":37.94,\"overTarget\":true,\"breakdown\":{\"substrateInr\":7.97,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.64,\"freightInr\":2.77,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":25.64,\"overTarget\":true,\"breakdown\":{\"substrateInr\":7.97,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.64,\"freightInr\":2.77,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":15.8,\"overTarget\":false,\"breakdown\":{\"substrateInr\":7.97,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.64,\"freightInr\":2.77,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":13.83,\"overTarget\":false,\"breakdown\":{\"substrateInr\":7.97,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.64,\"freightInr\":2.77,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template SLEEVE {\"L\":180,\"W\":120,\"bandHeight\":60}",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":180,\"W\":120,\"bandHeight\":60},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":128.39,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.02,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.16,\"freightInr\":0.77,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":29.99,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.02,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.16,\"freightInr\":0.77,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":17.69,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.02,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.16,\"freightInr\":0.77,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":7.85,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.02,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.16,\"freightInr\":0.77,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":5.88,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.02,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.16,\"freightInr\":0.77,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template POUCH {\"width\":140,\"height\":220}",
+      "input": "{\"templateCode\":\"POUCH\",\"params\":{\"width\":140,\"height\":220},\"substrate\":\"CORRUGATED\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":129.9,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.99,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.24,\"freightInr\":1.31,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":31.5,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.99,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.24,\"freightInr\":1.31,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":19.2,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.99,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.24,\"freightInr\":1.31,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":9.36,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.99,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.24,\"freightInr\":1.31,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":7.39,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.99,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.24,\"freightInr\":1.31,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template LABEL {\"height\":80,\"diameter\":66}",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":80,\"diameter\":66},\"substrate\":\"MONO_PE\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":127.35,\"overTarget\":true,\"breakdown\":{\"substrateInr\":1.4,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.11,\"freightInr\":0.35,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":28.95,\"overTarget\":true,\"breakdown\":{\"substrateInr\":1.4,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.11,\"freightInr\":0.35,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":16.65,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.4,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.11,\"freightInr\":0.35,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":6.81,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.4,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.11,\"freightInr\":0.35,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":4.84,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.4,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.11,\"freightInr\":0.35,\"marginInr\":0}}]"
+    },
+    {
+      "name": "template LABEL {\"height\":50,\"wrapWidth\":210}",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":50,\"wrapWidth\":210},\"substrate\":\"MET_PET\",\"gsm\":350,\"colors\":4,\"finishes\":[\"foil\"],\"qtyTiers\":[100,500,1000,5000,25000],\"targetUnitCostInr\":18}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":126.95,\"overTarget\":true,\"breakdown\":{\"substrateInr\":1.13,\"printingInr\":49.4,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.09,\"freightInr\":0.22,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":28.55,\"overTarget\":true,\"breakdown\":{\"substrateInr\":1.13,\"printingInr\":11,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.09,\"freightInr\":0.22,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":16.25,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.13,\"printingInr\":6.2,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.09,\"freightInr\":0.22,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":6.41,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.13,\"printingInr\":2.36,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.09,\"freightInr\":0.22,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":4.44,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.13,\"printingInr\":1.59,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.09,\"freightInr\":0.22,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 0",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":730,\"W\":181.07,\"H\":30.24},\"substrate\":\"MONO_PE\",\"gsm\":250,\"colors\":1,\"finishes\":[\"varnish\"],\"qtyTiers\":[5000],\"wastePct\":50,\"freightPerKgInr\":109}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":24.12,\"overTarget\":false,\"breakdown\":{\"substrateInr\":15.64,\"printingInr\":0.59,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":7.82,\"freightInr\":6.89,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 1",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":489.73,\"W\":422,\"H\":78.9},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":300,\"colors\":12,\"finishes\":[\"emboss\",\"spot-uv\",\"varnish\"],\"qtyTiers\":[10000,5000,1000,100000,25000],\"targetUnitCostInr\":160.77,\"freightPerKgInr\":150.91}",
+      "engineCalled": true,
+      "result": "[{\"qty\":10000,\"unitPriceInr\":62.67,\"overTarget\":false,\"breakdown\":{\"substrateInr\":23.65,\"printingInr\":5.64,\"finishingInr\":2.83,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":1.89,\"freightInr\":30.05,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":65.14,\"overTarget\":false,\"breakdown\":{\"substrateInr\":23.65,\"printingInr\":7.08,\"finishingInr\":3.36,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":1.89,\"freightInr\":30.05,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":84.9,\"overTarget\":false,\"breakdown\":{\"substrateInr\":23.65,\"printingInr\":18.6,\"finishingInr\":7.6,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":1.89,\"freightInr\":30.05,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":60.44,\"overTarget\":false,\"breakdown\":{\"substrateInr\":23.65,\"printingInr\":4.34,\"finishingInr\":2.35,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":1.89,\"freightInr\":30.05,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":61.19,\"overTarget\":false,\"breakdown\":{\"substrateInr\":23.65,\"printingInr\":4.78,\"finishingInr\":2.51,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":1.89,\"freightInr\":30.05,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 2",
+      "input": "{\"templateCode\":\"TWO_PIECE\",\"params\":{\"L\":68.8,\"W\":350.36,\"H\":98.49},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":80,\"colors\":3,\"finishes\":[\"emboss\",\"spot-uv\"],\"qtyTiers\":[100,100000],\"targetUnitCostInr\":140.3,\"marginPct\":34}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":194.97,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.29,\"printingInr\":37.05,\"finishingInr\":55.3,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.18,\"freightInr\":0.87,\"marginInr\":49.47}},{\"qty\":100000,\"unitPriceInr\":8.9,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.29,\"printingInr\":1.09,\"finishingInr\":2.35,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.18,\"freightInr\":0.87,\"marginInr\":2.26}}]"
+    },
+    {
+      "name": "random 3",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":778.83,\"W\":355.23,\"H\":513.6},\"substrate\":\"CORRUGATED\",\"gsm\":200,\"colors\":3,\"finishes\":[\"foil\"],\"qtyTiers\":[92828]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":92828,\"unitPriceInr\":48.79,\"overTarget\":false,\"breakdown\":{\"substrateInr\":32.27,\"printingInr\":1.09,\"finishingInr\":1.23,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":2.58,\"freightInr\":14.15,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 4",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":318.84,\"W\":251.5,\"H\":128.44},\"substrate\":\"MONO_PE\",\"gsm\":401.3,\"colors\":2,\"finishes\":[\"foil\"],\"qtyTiers\":[100000,1000,2500,2500,100000],\"targetUnitCostInr\":25.81}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":29.41,\"overTarget\":true,\"breakdown\":{\"substrateInr\":21.89,\"printingInr\":0.72,\"finishingInr\":1.22,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":1.75,\"freightInr\":5.53,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":39.21,\"overTarget\":true,\"breakdown\":{\"substrateInr\":21.89,\"printingInr\":3.1,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":1.75,\"freightInr\":5.53,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":33.27,\"overTarget\":true,\"breakdown\":{\"substrateInr\":21.89,\"printingInr\":1.66,\"finishingInr\":2.2,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":1.75,\"freightInr\":5.53,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":33.27,\"overTarget\":true,\"breakdown\":{\"substrateInr\":21.89,\"printingInr\":1.66,\"finishingInr\":2.2,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":1.75,\"freightInr\":5.53,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":29.41,\"overTarget\":true,\"breakdown\":{\"substrateInr\":21.89,\"printingInr\":0.72,\"finishingInr\":1.22,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":1.75,\"freightInr\":5.53,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 5",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":745.4,\"W\":329.2,\"H\":139},\"substrate\":\"MONO_PE\",\"gsm\":300,\"colors\":11,\"finishes\":[\"foil\",\"spot-uv\",\"varnish\"],\"qtyTiers\":[250,100]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":250,\"unitPriceInr\":145.04,\"overTarget\":false,\"breakdown\":{\"substrateInr\":39.27,\"printingInr\":56.65,\"finishingInr\":19.2,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":3.14,\"freightInr\":9.92,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":280.04,\"overTarget\":false,\"breakdown\":{\"substrateInr\":39.27,\"printingInr\":135.85,\"finishingInr\":45,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":3.14,\"freightInr\":9.92,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 6",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":217,\"W\":31,\"H\":340},\"substrate\":\"MET_PET\",\"gsm\":61.7,\"colors\":12,\"finishes\":[\"foil\",\"emboss\",\"spot-uv\",\"varnish\"],\"qtyTiers\":[2500,250,250,1000,1000],\"targetUnitCostInr\":108.46}",
+      "engineCalled": true,
+      "result": "[{\"qty\":2500,\"unitPriceInr\":22.4,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.19,\"printingInr\":9.96,\"finishingInr\":6.62,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":0.25,\"freightInr\":0.63,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":120.32,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.19,\"printingInr\":61.8,\"finishingInr\":34.7,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.25,\"freightInr\":0.63,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":120.32,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.19,\"printingInr\":61.8,\"finishingInr\":34.7,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.25,\"freightInr\":0.63,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":38.72,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.19,\"printingInr\":18.6,\"finishingInr\":11.3,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.25,\"freightInr\":0.63,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":38.72,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.19,\"printingInr\":18.6,\"finishingInr\":11.3,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.25,\"freightInr\":0.63,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 7",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":231.08,\"W\":125.65,\"bandHeight\":113.6},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":400,\"colors\":6,\"finishes\":[],\"qtyTiers\":[250,25000,500],\"targetUnitCostInr\":4.69,\"wastePct\":92}",
+      "engineCalled": true,
+      "result": "[{\"qty\":250,\"unitPriceInr\":62.11,\"overTarget\":true,\"breakdown\":{\"substrateInr\":9.24,\"printingInr\":30.9,\"finishingInr\":0,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":8.5,\"freightInr\":1.97,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":13.8,\"overTarget\":true,\"breakdown\":{\"substrateInr\":9.24,\"printingInr\":2.39,\"finishingInr\":0,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":8.5,\"freightInr\":1.97,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":37.71,\"overTarget\":true,\"breakdown\":{\"substrateInr\":9.24,\"printingInr\":16.5,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":8.5,\"freightInr\":1.97,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 8",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":173,\"W\":303.15,\"H\":125.5},\"substrate\":\"SBS\",\"gsm\":80,\"colors\":2,\"finishes\":[\"spot-uv\",\"varnish\"],\"qtyTiers\":[5000,10000],\"targetUnitCostInr\":33.7,\"wastePct\":63}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":6.97,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.05,\"printingInr\":1.18,\"finishingInr\":1.16,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":1.92,\"freightInr\":0.58,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":6.05,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.05,\"printingInr\":0.94,\"finishingInr\":0.98,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":1.92,\"freightInr\":0.58,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 9",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":860,\"W\":279.21,\"H\":414.54},\"substrate\":\"SBS\",\"gsm\":250,\"colors\":10,\"finishes\":[\"varnish\"],\"qtyTiers\":[1,250,50],\"targetUnitCostInr\":37.14}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1,\"unitPriceInr\":17067.76,\"overTarget\":true,\"breakdown\":{\"substrateInr\":49.92,\"printingInr\":12003.5,\"finishingInr\":0,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":3.99,\"freightInr\":14.34,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":135.76,\"overTarget\":true,\"breakdown\":{\"substrateInr\":49.92,\"printingInr\":51.5,\"finishingInr\":0,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":3.99,\"freightInr\":14.34,\"marginInr\":0}},{\"qty\":50,\"unitPriceInr\":407.76,\"overTarget\":true,\"breakdown\":{\"substrateInr\":49.92,\"printingInr\":243.5,\"finishingInr\":0,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":3.99,\"freightInr\":14.34,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 10",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":528.8,\"W\":554.03,\"H\":543},\"substrate\":\"MET_PET\",\"gsm\":250,\"colors\":12,\"finishes\":[\"foil\"],\"qtyTiers\":[50,250,2500,177373,12447]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":50,\"unitPriceInr\":551.27,\"overTarget\":false,\"breakdown\":{\"substrateInr\":90.01,\"printingInr\":292.2,\"finishingInr\":51.2,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":7.2,\"freightInr\":17.86,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":200.87,\"overTarget\":false,\"breakdown\":{\"substrateInr\":90.01,\"printingInr\":61.8,\"finishingInr\":11.2,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":7.2,\"freightInr\":17.86,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":122.03,\"overTarget\":false,\"breakdown\":{\"substrateInr\":90.01,\"printingInr\":9.96,\"finishingInr\":2.2,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":7.2,\"freightInr\":17.86,\"marginInr\":0}},{\"qty\":177373,\"unitPriceInr\":113.4,\"overTarget\":false,\"breakdown\":{\"substrateInr\":90.01,\"printingInr\":4.28,\"finishingInr\":1.21,\"dieToolingInr\":0.03,\"setupAmortizedInr\":0,\"wastageInr\":7.2,\"freightInr\":17.86,\"marginInr\":0}},{\"qty\":12447,\"unitPriceInr\":115.03,\"overTarget\":false,\"breakdown\":{\"substrateInr\":90.01,\"printingInr\":5.36,\"finishingInr\":1.4,\"dieToolingInr\":0.36,\"setupAmortizedInr\":0.04,\"wastageInr\":7.2,\"freightInr\":17.86,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 11",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":209.54,\"W\":63,\"H\":114},\"substrate\":\"CORRUGATED\",\"gsm\":350,\"colors\":12,\"finishes\":[\"emboss\",\"spot-uv\"],\"qtyTiers\":[50,1000,50],\"targetUnitCostInr\":149.57}",
+      "engineCalled": true,
+      "result": "[{\"qty\":50,\"unitPriceInr\":504.83,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.01,\"printingInr\":292.2,\"finishingInr\":108.3,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.24,\"freightInr\":1.32,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":35.53,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.01,\"printingInr\":18.6,\"finishingInr\":7.6,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.24,\"freightInr\":1.32,\"marginInr\":0}},{\"qty\":50,\"unitPriceInr\":504.83,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.01,\"printingInr\":292.2,\"finishingInr\":108.3,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.24,\"freightInr\":1.32,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 12",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":184,\"W\":292.78,\"H\":88},\"substrate\":\"KRAFT\",\"gsm\":400,\"colors\":7,\"finishes\":[\"foil\"],\"qtyTiers\":[500,100],\"targetUnitCostInr\":21.6,\"marginPct\":66.45}",
+      "engineCalled": true,
+      "result": "[{\"qty\":500,\"unitPriceInr\":81.06,\"overTarget\":true,\"breakdown\":{\"substrateInr\":9.83,\"printingInr\":19.25,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.79,\"freightInr\":3.41,\"marginInr\":32.36}},{\"qty\":100,\"unitPriceInr\":292.78,\"overTarget\":true,\"breakdown\":{\"substrateInr\":9.83,\"printingInr\":86.45,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.79,\"freightInr\":3.41,\"marginInr\":116.88}}]"
+    },
+    {
+      "name": "random 13",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":419,\"W\":339.83,\"H\":106.6},\"substrate\":\"MONO_PE\",\"gsm\":250,\"colors\":9,\"finishes\":[\"varnish\"],\"qtyTiers\":[1000,10000,94183,500],\"targetUnitCostInr\":15.54,\"wastePct\":84,\"marginPct\":52}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1000,\"unitPriceInr\":95.86,\"overTarget\":true,\"breakdown\":{\"substrateInr\":38.42,\"printingInr\":13.95,\"finishingInr\":0,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":32.27,\"freightInr\":5.69,\"marginInr\":32.79}},{\"qty\":10000,\"unitPriceInr\":74.24,\"overTarget\":true,\"breakdown\":{\"substrateInr\":38.42,\"printingInr\":4.23,\"finishingInr\":0,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":32.27,\"freightInr\":5.69,\"marginInr\":25.4}},{\"qty\":94183,\"unitPriceInr\":72.1,\"overTarget\":true,\"breakdown\":{\"substrateInr\":38.42,\"printingInr\":3.26,\"finishingInr\":0,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":32.27,\"freightInr\":5.69,\"marginInr\":24.66}},{\"qty\":500,\"unitPriceInr\":119.87,\"overTarget\":true,\"breakdown\":{\"substrateInr\":38.42,\"printingInr\":24.75,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":32.27,\"freightInr\":5.69,\"marginInr\":41.01}}]"
+    },
+    {
+      "name": "random 14",
+      "input": "{\"templateCode\":\"RTE\",\"params\":{\"L\":296.9,\"W\":115,\"H\":144},\"substrate\":\"KRAFT\",\"gsm\":400,\"colors\":7,\"finishes\":[\"spot-uv\"],\"qtyTiers\":[2500,2500],\"wastePct\":98.2,\"freightPerKgInr\":116.56,\"marginPct\":24}",
+      "engineCalled": true,
+      "result": "[{\"qty\":2500,\"unitPriceInr\":39.72,\"overTarget\":false,\"breakdown\":{\"substrateInr\":15.24,\"printingInr\":5.81,\"finishingInr\":1.52,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":14.96,\"freightInr\":7.47,\"marginInr\":7.69}},{\"qty\":2500,\"unitPriceInr\":39.72,\"overTarget\":false,\"breakdown\":{\"substrateInr\":15.24,\"printingInr\":5.81,\"finishingInr\":1.52,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":14.96,\"freightInr\":7.47,\"marginInr\":7.69}}]"
+    },
+    {
+      "name": "random 15",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":66.81,\"W\":55.6,\"H\":206},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":80,\"colors\":4,\"finishes\":[\"emboss\",\"spot-uv\"],\"qtyTiers\":[100000,100,100000,100],\"wastePct\":55,\"freightPerKgInr\":78.05}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":5.2,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.93,\"printingInr\":1.45,\"finishingInr\":2.35,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.51,\"freightInr\":0.43,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":156.05,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.93,\"printingInr\":49.4,\"finishingInr\":55.3,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.51,\"freightInr\":0.43,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":5.2,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.93,\"printingInr\":1.45,\"finishingInr\":2.35,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.51,\"freightInr\":0.43,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":156.05,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.93,\"printingInr\":49.4,\"finishingInr\":55.3,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.51,\"freightInr\":0.43,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 16",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":555.62,\"W\":195.44,\"H\":39},\"substrate\":\"SBS\",\"gsm\":300,\"colors\":12,\"finishes\":[\"emboss\"],\"qtyTiers\":[45077,25000,5000,25000],\"wastePct\":67.15}",
+      "engineCalled": true,
+      "result": "[{\"qty\":45077,\"unitPriceInr\":36.66,\"overTarget\":false,\"breakdown\":{\"substrateInr\":25.68,\"printingInr\":4.52,\"finishingInr\":1.58,\"dieToolingInr\":0.1,\"setupAmortizedInr\":0.01,\"wastageInr\":17.25,\"freightInr\":4.77,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":37.07,\"overTarget\":false,\"breakdown\":{\"substrateInr\":25.68,\"printingInr\":4.78,\"finishingInr\":1.64,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":17.25,\"freightInr\":4.77,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":40.73,\"overTarget\":false,\"breakdown\":{\"substrateInr\":25.68,\"printingInr\":7.08,\"finishingInr\":2.2,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":17.25,\"freightInr\":4.77,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":37.07,\"overTarget\":false,\"breakdown\":{\"substrateInr\":25.68,\"printingInr\":4.78,\"finishingInr\":1.64,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":17.25,\"freightInr\":4.77,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 17",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":213.72,\"W\":164,\"bandHeight\":107},\"substrate\":\"MET_PET\",\"gsm\":200,\"colors\":11,\"finishes\":[\"varnish\"],\"qtyTiers\":[104342,10000,500,25000],\"freightPerKgInr\":190.5}",
+      "engineCalled": true,
+      "result": "[{\"qty\":104342,\"unitPriceInr\":13.13,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.95,\"printingInr\":3.98,\"finishingInr\":0,\"dieToolingInr\":0.04,\"setupAmortizedInr\":0,\"wastageInr\":0.4,\"freightInr\":4.16,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":14.78,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.95,\"printingInr\":5.17,\"finishingInr\":0,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.4,\"freightInr\":4.16,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":49.36,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.95,\"printingInr\":30.25,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.4,\"freightInr\":4.16,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":13.69,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.95,\"printingInr\":4.38,\"finishingInr\":0,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.4,\"freightInr\":4.16,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 18",
+      "input": "{\"templateCode\":\"POUCH\",\"params\":{\"width\":276.17,\"height\":544},\"substrate\":\"SBS\",\"gsm\":400,\"colors\":5,\"finishes\":[\"foil\"],\"qtyTiers\":[25000,1000,1,250],\"targetUnitCostInr\":66.39,\"freightPerKgInr\":5,\"marginPct\":30}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":38.62,\"overTarget\":false,\"breakdown\":{\"substrateInr\":25.41,\"printingInr\":1.99,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":2.03,\"freightInr\":0.81,\"marginInr\":8.91}},{\"qty\":1000,\"unitPriceInr\":55.47,\"overTarget\":false,\"breakdown\":{\"substrateInr\":25.41,\"printingInr\":7.75,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":2.03,\"freightInr\":0.81,\"marginInr\":12.8}},{\"qty\":1,\"unitPriceInr\":17587.92,\"overTarget\":true,\"breakdown\":{\"substrateInr\":25.41,\"printingInr\":6001.75,\"finishingInr\":2501.2,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":2.03,\"freightInr\":0.81,\"marginInr\":4058.75}},{\"qty\":250,\"unitPriceInr\":108.12,\"overTarget\":true,\"breakdown\":{\"substrateInr\":25.41,\"printingInr\":25.75,\"finishingInr\":11.2,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":2.03,\"freightInr\":0.81,\"marginInr\":24.95}}]"
+    },
+    {
+      "name": "random 19",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":30.43,\"W\":25,\"H\":136,\"boardThickness\":5,\"glueTabWidth\":9},\"substrate\":\"SBS\",\"gsm\":250,\"colors\":9,\"finishes\":[\"foil\",\"emboss\",\"varnish\"],\"qtyTiers\":[195487,250,25000],\"targetUnitCostInr\":184.14,\"freightPerKgInr\":35,\"marginPct\":35.5}",
+      "engineCalled": true,
+      "result": "[{\"qty\":195487,\"unitPriceInr\":9.4,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.8,\"printingInr\":3.21,\"finishingInr\":2.73,\"dieToolingInr\":0.02,\"setupAmortizedInr\":0,\"wastageInr\":0.06,\"freightInr\":0.18,\"marginInr\":2.46}},{\"qty\":250,\"unitPriceInr\":127.4,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.8,\"printingInr\":46.35,\"finishingInr\":26.7,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.06,\"freightInr\":0.18,\"marginInr\":33.38}},{\"qty\":25000,\"unitPriceInr\":10.43,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.8,\"printingInr\":3.58,\"finishingInr\":2.94,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.06,\"freightInr\":0.18,\"marginInr\":2.73}}]"
+    },
+    {
+      "name": "random 20",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":301.2,\"W\":246,\"bandHeight\":74},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":300,\"colors\":4,\"finishes\":[\"foil\",\"emboss\",\"varnish\"],\"qtyTiers\":[5000]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":12.63,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.9,\"printingInr\":2.36,\"finishingInr\":3.9,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.31,\"freightInr\":1.48,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 21",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":236.73,\"W\":22,\"H\":323.8},\"substrate\":\"CORRUGATED\",\"gsm\":350,\"colors\":12,\"finishes\":[\"foil\",\"spot-uv\"],\"qtyTiers\":[25000],\"marginPct\":44.75}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":27.26,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.12,\"printingInr\":4.78,\"finishingInr\":2.17,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.65,\"freightInr\":3.56,\"marginInr\":8.43}}]"
+    },
+    {
+      "name": "random 22",
+      "input": "{\"templateCode\":\"RTE\",\"params\":{\"L\":171.61,\"W\":32,\"H\":484.96},\"substrate\":\"KRAFT\",\"gsm\":400,\"colors\":9,\"finishes\":[\"varnish\"],\"qtyTiers\":[25000],\"targetUnitCostInr\":32.51}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":22.4,\"overTarget\":false,\"breakdown\":{\"substrateInr\":13.82,\"printingInr\":3.58,\"finishingInr\":0,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":1.11,\"freightInr\":4.8,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 23",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":267.1,\"W\":216.03,\"H\":146.59},\"substrate\":\"MONO_PE\",\"gsm\":200,\"colors\":11,\"finishes\":[],\"qtyTiers\":[100,500,1000]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":197.56,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.35,\"printingInr\":135.85,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.75,\"freightInr\":2.36,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":51.96,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.35,\"printingInr\":30.25,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.75,\"freightInr\":2.36,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":33.76,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.35,\"printingInr\":17.05,\"finishingInr\":0,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.75,\"freightInr\":2.36,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 24",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":107.2,\"wrapWidth\":90},\"substrate\":\"MONO_PE\",\"gsm\":200,\"colors\":0,\"finishes\":[\"emboss\",\"spot-uv\"],\"qtyTiers\":[100000,50,25000],\"targetUnitCostInr\":58.52,\"wastePct\":46.46,\"marginPct\":87.85}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":5.92,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.63,\"printingInr\":0,\"finishingInr\":2.35,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.29,\"freightInr\":0.12,\"marginInr\":2.77}},{\"qty\":50,\"unitPriceInr\":392.69,\"overTarget\":true,\"breakdown\":{\"substrateInr\":0.63,\"printingInr\":0,\"finishingInr\":108.3,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.29,\"freightInr\":0.12,\"marginInr\":183.65}},{\"qty\":25000,\"unitPriceInr\":6.5,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.63,\"printingInr\":0,\"finishingInr\":2.51,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.29,\"freightInr\":0.12,\"marginInr\":3.04}}]"
+    },
+    {
+      "name": "random 25",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":49.1,\"wrapWidth\":108},\"substrate\":\"MONO_PE\",\"gsm\":400,\"colors\":8,\"finishes\":[],\"qtyTiers\":[10000,10000,5000,100],\"wastePct\":31,\"freightPerKgInr\":185.4}",
+      "engineCalled": true,
+      "result": "[{\"qty\":10000,\"unitPriceInr\":5.41,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.62,\"printingInr\":3.76,\"finishingInr\":0,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.19,\"freightInr\":0.53,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":5.41,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.62,\"printingInr\":3.76,\"finishingInr\":0,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.19,\"freightInr\":0.53,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":6.87,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.62,\"printingInr\":4.72,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.19,\"freightInr\":0.53,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":149.95,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.62,\"printingInr\":98.8,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.19,\"freightInr\":0.53,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 26",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":94,\"W\":64.77,\"H\":228.3,\"boardThickness\":5,\"glueTabWidth\":24.55},\"substrate\":\"SBS\",\"gsm\":300,\"colors\":7,\"finishes\":[\"emboss\"],\"qtyTiers\":[100000]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":10.04,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.6,\"printingInr\":2.53,\"finishingInr\":1.54,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.37,\"freightInr\":1.32,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 27",
+      "input": "{\"templateCode\":\"TWO_PIECE\",\"params\":{\"L\":279.25,\"W\":310.33,\"H\":70.86},\"substrate\":\"KRAFT\",\"gsm\":200,\"colors\":2,\"finishes\":[\"varnish\"],\"qtyTiers\":[5000],\"targetUnitCostInr\":32.48}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":16.56,\"overTarget\":false,\"breakdown\":{\"substrateInr\":10.68,\"printingInr\":1.18,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.85,\"freightInr\":3.71,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 28",
+      "input": "{\"templateCode\":\"RTE\",\"params\":{\"L\":181.1,\"W\":106.95,\"H\":349.9},\"substrate\":\"MONO_PE\",\"gsm\":297.5,\"colors\":9,\"finishes\":[],\"qtyTiers\":[2500,500,100000,1,5000],\"wastePct\":38.1,\"freightPerKgInr\":159.7}",
+      "engineCalled": true,
+      "result": "[{\"qty\":2500,\"unitPriceInr\":40.85,\"overTarget\":false,\"breakdown\":{\"substrateInr\":18.45,\"printingInr\":7.47,\"finishingInr\":0,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":7.03,\"freightInr\":12.93,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":66.13,\"overTarget\":false,\"breakdown\":{\"substrateInr\":18.45,\"printingInr\":24.75,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":7.03,\"freightInr\":12.93,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":34.68,\"overTarget\":false,\"breakdown\":{\"substrateInr\":18.45,\"printingInr\":3.26,\"finishingInr\":0,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":7.03,\"freightInr\":12.93,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":15834.53,\"overTarget\":false,\"breakdown\":{\"substrateInr\":18.45,\"printingInr\":10803.15,\"finishingInr\":0,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":7.03,\"freightInr\":12.93,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":37.69,\"overTarget\":false,\"breakdown\":{\"substrateInr\":18.45,\"printingInr\":5.31,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":7.03,\"freightInr\":12.93,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 29",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":200,\"W\":237,\"bandHeight\":104},\"substrate\":\"MONO_PE\",\"gsm\":297.5,\"colors\":12,\"finishes\":[\"spot-uv\"],\"qtyTiers\":[250,100],\"freightPerKgInr\":84}",
+      "engineCalled": true,
+      "result": "[{\"qty\":250,\"unitPriceInr\":99.37,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.51,\"printingInr\":61.8,\"finishingInr\":8,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.52,\"freightInr\":3.07,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":226.57,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.51,\"printingInr\":148.2,\"finishingInr\":18.8,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.52,\"freightInr\":3.07,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 30",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":33.9,\"wrapWidth\":279},\"substrate\":\"MET_PET\",\"gsm\":400,\"colors\":4,\"finishes\":[\"emboss\",\"spot-uv\",\"varnish\"],\"qtyTiers\":[1000,2500,1]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1000,\"unitPriceInr\":20.19,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.16,\"printingInr\":6.2,\"finishingInr\":7.6,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.09,\"freightInr\":0.23,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":11.13,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.16,\"printingInr\":3.32,\"finishingInr\":4.42,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":0.09,\"freightInr\":0.23,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":15105.09,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.16,\"printingInr\":4801.4,\"finishingInr\":5302.3,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.09,\"freightInr\":0.23,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 31",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":702,\"W\":139.7,\"H\":59.9},\"substrate\":\"MONO_PE\",\"gsm\":297.5,\"colors\":3,\"finishes\":[],\"qtyTiers\":[500,2500],\"targetUnitCostInr\":124.67,\"freightPerKgInr\":197}",
+      "engineCalled": true,
+      "result": "[{\"qty\":500,\"unitPriceInr\":48.22,\"overTarget\":false,\"breakdown\":{\"substrateInr\":14.24,\"printingInr\":8.25,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":1.14,\"freightInr\":15.74,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":34.46,\"overTarget\":false,\"breakdown\":{\"substrateInr\":14.24,\"printingInr\":2.49,\"finishingInr\":0,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":1.14,\"freightInr\":15.74,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 32",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":186.34,\"W\":160.41,\"bandHeight\":139.9},\"substrate\":\"MET_PET\",\"gsm\":208,\"colors\":10,\"finishes\":[\"spot-uv\",\"varnish\"],\"qtyTiers\":[25000],\"targetUnitCostInr\":157.13}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":12.46,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.18,\"printingInr\":3.98,\"finishingInr\":0.87,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.49,\"freightInr\":1.23,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 33",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":316,\"W\":391,\"H\":140.91},\"substrate\":\"MONO_PE\",\"gsm\":80,\"colors\":11,\"finishes\":[\"foil\"],\"qtyTiers\":[2500,100000,2500,25000,100],\"freightPerKgInr\":63.53}",
+      "engineCalled": true,
+      "result": "[{\"qty\":2500,\"unitPriceInr\":22.12,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.48,\"printingInr\":9.13,\"finishingInr\":2.2,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":0.52,\"freightInr\":2.31,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":14.05,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.48,\"printingInr\":3.98,\"finishingInr\":1.22,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.52,\"freightInr\":2.31,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":22.12,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.48,\"printingInr\":9.13,\"finishingInr\":2.2,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":0.52,\"freightInr\":2.31,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":14.67,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.48,\"printingInr\":4.38,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.52,\"freightInr\":2.31,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":220.84,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.48,\"printingInr\":135.85,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.52,\"freightInr\":2.31,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 34",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":300.9,\"W\":124.74,\"bandHeight\":44.3},\"substrate\":\"MET_PET\",\"gsm\":400,\"colors\":9,\"finishes\":[\"foil\",\"spot-uv\"],\"qtyTiers\":[105152,5000,50,2500],\"targetUnitCostInr\":117.53,\"marginPct\":53.7}",
+      "engineCalled": true,
+      "result": "[{\"qty\":105152,\"unitPriceInr\":16.72,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.62,\"printingInr\":3.25,\"finishingInr\":2.04,\"dieToolingInr\":0.04,\"setupAmortizedInr\":0,\"wastageInr\":0.37,\"freightInr\":0.92,\"marginInr\":5.84}},{\"qty\":5000,\"unitPriceInr\":22.6,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.62,\"printingInr\":5.31,\"finishingInr\":2.86,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.37,\"freightInr\":0.92,\"marginInr\":7.9}},{\"qty\":50,\"unitPriceInr\":634.3,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.62,\"printingInr\":219.15,\"finishingInr\":88,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.37,\"freightInr\":0.92,\"marginInr\":221.61}},{\"qty\":2500,\"unitPriceInr\":28.78,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.62,\"printingInr\":7.47,\"finishingInr\":3.72,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":0.37,\"freightInr\":0.92,\"marginInr\":10.06}}]"
+    },
+    {
+      "name": "random 35",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":149,\"W\":57.1,\"H\":181.5,\"boardThickness\":5,\"glueTabWidth\":22.89},\"substrate\":\"CORRUGATED\",\"gsm\":400,\"colors\":12,\"finishes\":[\"emboss\",\"spot-uv\"],\"qtyTiers\":[100],\"targetUnitCostInr\":140.17}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":259.46,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.15,\"printingInr\":148.2,\"finishingInr\":55.3,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.33,\"freightInr\":1.82,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 36",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":198,\"W\":133.7,\"H\":252},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":200,\"colors\":8,\"finishes\":[\"foil\",\"emboss\",\"varnish\"],\"qtyTiers\":[10000],\"wastePct\":8}",
+      "engineCalled": true,
+      "result": "[{\"qty\":10000,\"unitPriceInr\":14.95,\"overTarget\":false,\"breakdown\":{\"substrateInr\":5.36,\"printingInr\":3.76,\"finishingInr\":3.3,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.43,\"freightInr\":2.03,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 37",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":621,\"W\":206.5,\"H\":83},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":454,\"colors\":11,\"finishes\":[\"foil\",\"spot-uv\",\"varnish\"],\"qtyTiers\":[10000],\"targetUnitCostInr\":167.61,\"freightPerKgInr\":25.2}",
+      "engineCalled": true,
+      "result": "[{\"qty\":10000,\"unitPriceInr\":39.94,\"overTarget\":false,\"breakdown\":{\"substrateInr\":26.27,\"printingInr\":5.17,\"finishingInr\":2.43,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":2.1,\"freightInr\":5.57,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 38",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":300.3,\"W\":286.3,\"H\":513},\"substrate\":\"MET_PET\",\"gsm\":350,\"colors\":6,\"finishes\":[\"foil\"],\"qtyTiers\":[100000,100,5000,25000,250],\"targetUnitCostInr\":91.65,\"freightPerKgInr\":146.96}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":109.73,\"overTarget\":true,\"breakdown\":{\"substrateInr\":64.5,\"printingInr\":2.17,\"finishingInr\":1.22,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":5.16,\"freightInr\":41.79,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":256.59,\"overTarget\":true,\"breakdown\":{\"substrateInr\":64.5,\"printingInr\":74.1,\"finishingInr\":26.2,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":5.16,\"freightInr\":41.79,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":112.53,\"overTarget\":true,\"breakdown\":{\"substrateInr\":64.5,\"printingInr\":3.54,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":5.16,\"freightInr\":41.79,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":110.18,\"overTarget\":true,\"breakdown\":{\"substrateInr\":64.5,\"printingInr\":2.39,\"finishingInr\":1.3,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":5.16,\"freightInr\":41.79,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":168.39,\"overTarget\":true,\"breakdown\":{\"substrateInr\":64.5,\"printingInr\":30.9,\"finishingInr\":11.2,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":5.16,\"freightInr\":41.79,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 39",
+      "input": "{\"templateCode\":\"RTE\",\"params\":{\"L\":255.5,\"W\":132.9,\"H\":342.4},\"substrate\":\"CORRUGATED\",\"gsm\":250,\"colors\":6,\"finishes\":[],\"qtyTiers\":[5000],\"targetUnitCostInr\":102.6}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":17.79,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.21,\"printingInr\":3.54,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.74,\"freightInr\":4.04,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 40",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":18.37,\"wrapWidth\":329},\"substrate\":\"MONO_PE\",\"gsm\":400,\"colors\":6,\"finishes\":[\"spot-uv\",\"varnish\"],\"qtyTiers\":[1]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1,\"unitPriceInr\":14003.63,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.58,\"printingInr\":7202.1,\"finishingInr\":1800.8,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.05,\"freightInr\":0.15,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 41",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":89.6,\"W\":54.7,\"H\":233.8},\"substrate\":\"KRAFT\",\"gsm\":153.3,\"colors\":0,\"finishes\":[],\"qtyTiers\":[5000,500],\"marginPct\":62}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":5.57,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.81,\"printingInr\":0,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.14,\"freightInr\":0.63,\"marginInr\":2.13}},{\"qty\":500,\"unitPriceInr\":20.15,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.81,\"printingInr\":0,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.14,\"freightInr\":0.63,\"marginInr\":7.71}}]"
+    },
+    {
+      "name": "random 42",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":109.5,\"W\":48.4,\"H\":207.8,\"boardThickness\":5,\"glueTabWidth\":18},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":9,\"finishes\":[\"spot-uv\"],\"qtyTiers\":[1,50],\"marginPct\":80}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1,\"unitPriceInr\":31698.36,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.86,\"printingInr\":10803.15,\"finishingInr\":1800.8,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.39,\"freightInr\":1.4,\"marginInr\":14088.16}},{\"qty\":50,\"unitPriceInr\":651.96,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.86,\"printingInr\":219.15,\"finishingInr\":36.8,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.39,\"freightInr\":1.4,\"marginInr\":289.76}}]"
+    },
+    {
+      "name": "random 43",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":180,\"W\":89,\"H\":290},\"substrate\":\"KRAFT\",\"gsm\":300,\"colors\":8,\"finishes\":[\"foil\",\"emboss\",\"spot-uv\"],\"qtyTiers\":[25000],\"targetUnitCostInr\":181.34,\"marginPct\":79}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":32.63,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.19,\"printingInr\":3.18,\"finishingInr\":3.81,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.66,\"freightInr\":2.84,\"marginInr\":14.4}}]"
+    },
+    {
+      "name": "random 44",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":108,\"W\":469,\"H\":89.8},\"substrate\":\"MET_PET\",\"gsm\":383.7,\"colors\":12,\"finishes\":[\"emboss\",\"varnish\"],\"qtyTiers\":[1000,1000,100000],\"targetUnitCostInr\":43.79}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1000,\"unitPriceInr\":50.32,\"overTarget\":true,\"breakdown\":{\"substrateInr\":18.13,\"printingInr\":18.6,\"finishingInr\":5,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":1.45,\"freightInr\":3.6,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":50.32,\"overTarget\":true,\"breakdown\":{\"substrateInr\":18.13,\"printingInr\":18.6,\"finishingInr\":5,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":1.45,\"freightInr\":3.6,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":27.65,\"overTarget\":false,\"breakdown\":{\"substrateInr\":18.13,\"printingInr\":4.34,\"finishingInr\":1.54,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":1.45,\"freightInr\":3.6,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 45",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":496.64,\"W\":424.8,\"H\":290.3},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":297.5,\"colors\":12,\"finishes\":[\"foil\"],\"qtyTiers\":[1000,1,500,1000],\"wastePct\":2}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1000,\"unitPriceInr\":61.08,\"overTarget\":false,\"breakdown\":{\"substrateInr\":24.11,\"printingInr\":18.6,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.48,\"freightInr\":9.67,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":21939.18,\"overTarget\":false,\"breakdown\":{\"substrateInr\":24.11,\"printingInr\":14404.2,\"finishingInr\":2501.2,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.48,\"freightInr\":9.67,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":82.98,\"overTarget\":false,\"breakdown\":{\"substrateInr\":24.11,\"printingInr\":33,\"finishingInr\":6.2,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.48,\"freightInr\":9.67,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":61.08,\"overTarget\":false,\"breakdown\":{\"substrateInr\":24.11,\"printingInr\":18.6,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.48,\"freightInr\":9.67,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 46",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":121.9,\"W\":112,\"H\":236.59},\"substrate\":\"KRAFT\",\"gsm\":106.1,\"colors\":12,\"finishes\":[\"foil\",\"emboss\"],\"qtyTiers\":[250,2500],\"targetUnitCostInr\":195.84,\"marginPct\":55}",
+      "engineCalled": true,
+      "result": "[{\"qty\":250,\"unitPriceInr\":172.47,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.05,\"printingInr\":61.8,\"finishingInr\":26.7,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.16,\"freightInr\":0.71,\"marginInr\":61.2}},{\"qty\":2500,\"unitPriceInr\":30.73,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.05,\"printingInr\":9.96,\"finishingInr\":5.1,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":0.16,\"freightInr\":0.71,\"marginInr\":10.91}}]"
+    },
+    {
+      "name": "random 47",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":150.88,\"W\":306.7,\"H\":501.21},\"substrate\":\"SBS\",\"gsm\":80,\"colors\":1,\"finishes\":[\"foil\",\"emboss\",\"spot-uv\"],\"qtyTiers\":[100000,25000,500,2500,5000],\"wastePct\":35.71,\"freightPerKgInr\":186}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":22.95,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.75,\"printingInr\":0.36,\"finishingInr\":3.58,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":3.48,\"freightInr\":9.21,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":23.37,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.75,\"printingInr\":0.4,\"finishingInr\":3.81,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":3.48,\"freightInr\":9.21,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":50.81,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.75,\"printingInr\":2.75,\"finishingInr\":19.1,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":3.48,\"freightInr\":9.21,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":28.41,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.75,\"printingInr\":0.83,\"finishingInr\":6.62,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":3.48,\"freightInr\":9.21,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":25.61,\"overTarget\":false,\"breakdown\":{\"substrateInr\":9.75,\"printingInr\":0.59,\"finishingInr\":5.06,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":3.48,\"freightInr\":9.21,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 48",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":39,\"wrapWidth\":469},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":350,\"colors\":5,\"finishes\":[\"foil\"],\"qtyTiers\":[5000],\"targetUnitCostInr\":76.32,\"marginPct\":29.02}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":9.12,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.03,\"printingInr\":2.95,\"finishingInr\":1.7,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.08,\"freightInr\":0.39,\"marginInr\":2.05}}]"
+    },
+    {
+      "name": "random 49",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":137.8,\"W\":558.2,\"H\":156},\"substrate\":\"MONO_PE\",\"gsm\":80,\"colors\":8,\"finishes\":[\"varnish\"],\"qtyTiers\":[100,115159,100000,1000,113799],\"targetUnitCostInr\":112.05,\"marginPct\":7}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":164.82,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.18,\"printingInr\":98.8,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.33,\"freightInr\":1.06,\"marginInr\":10.78}},{\"qty\":115159,\"unitPriceInr\":8.73,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.18,\"printingInr\":2.88,\"finishingInr\":0,\"dieToolingInr\":0.04,\"setupAmortizedInr\":0,\"wastageInr\":0.33,\"freightInr\":1.06,\"marginInr\":0.57}},{\"qty\":100000,\"unitPriceInr\":8.75,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.18,\"printingInr\":2.9,\"finishingInr\":0,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.33,\"freightInr\":1.06,\"marginInr\":0.57}},{\"qty\":1000,\"unitPriceInr\":24.22,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.18,\"printingInr\":12.4,\"finishingInr\":0,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.33,\"freightInr\":1.06,\"marginInr\":1.58}},{\"qty\":113799,\"unitPriceInr\":8.73,\"overTarget\":false,\"breakdown\":{\"substrateInr\":4.18,\"printingInr\":2.88,\"finishingInr\":0,\"dieToolingInr\":0.04,\"setupAmortizedInr\":0,\"wastageInr\":0.33,\"freightInr\":1.06,\"marginInr\":0.57}}]"
+    },
+    {
+      "name": "random 50",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":587,\"W\":186,\"H\":91},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":297.5,\"colors\":3,\"finishes\":[],\"qtyTiers\":[1,100,250],\"targetUnitCostInr\":93.13,\"marginPct\":48.53}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1,\"unitPriceInr\":12799.55,\"overTarget\":true,\"breakdown\":{\"substrateInr\":11.92,\"printingInr\":3601.05,\"finishingInr\":0,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.95,\"freightInr\":4.52,\"marginInr\":4182.07}},{\"qty\":100,\"unitPriceInr\":153.71,\"overTarget\":true,\"breakdown\":{\"substrateInr\":11.92,\"printingInr\":37.05,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.95,\"freightInr\":4.52,\"marginInr\":50.22}},{\"qty\":250,\"unitPriceInr\":77.07,\"overTarget\":false,\"breakdown\":{\"substrateInr\":11.92,\"printingInr\":15.45,\"finishingInr\":0,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.95,\"freightInr\":4.52,\"marginInr\":25.18}}]"
+    },
+    {
+      "name": "random 51",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":34,\"W\":48.54,\"H\":146.9,\"boardThickness\":5,\"glueTabWidth\":26.25},\"substrate\":\"SBS\",\"gsm\":80,\"colors\":12,\"finishes\":[\"foil\"],\"qtyTiers\":[10000,100000],\"targetUnitCostInr\":135.18,\"freightPerKgInr\":153}",
+      "engineCalled": true,
+      "result": "[{\"qty\":10000,\"unitPriceInr\":8.4,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.41,\"printingInr\":5.64,\"finishingInr\":1.45,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.03,\"freightInr\":0.4,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":6.43,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.41,\"printingInr\":4.34,\"finishingInr\":1.22,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.03,\"freightInr\":0.4,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 52",
+      "input": "{\"templateCode\":\"MAILER\",\"params\":{\"L\":254.23,\"W\":282.24,\"H\":131.76},\"substrate\":\"CORRUGATED\",\"gsm\":297.5,\"colors\":3,\"finishes\":[],\"qtyTiers\":[1,500,100,10000,1],\"targetUnitCostInr\":105.82}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1,\"unitPriceInr\":8613.56,\"overTarget\":true,\"breakdown\":{\"substrateInr\":8.7,\"printingInr\":3601.05,\"finishingInr\":0,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.7,\"freightInr\":3.81,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":30.76,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.7,\"printingInr\":8.25,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.7,\"freightInr\":3.81,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":99.56,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.7,\"printingInr\":37.05,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.7,\"freightInr\":3.81,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":14.42,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.7,\"printingInr\":1.41,\"finishingInr\":0,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.7,\"freightInr\":3.81,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":8613.56,\"overTarget\":true,\"breakdown\":{\"substrateInr\":8.7,\"printingInr\":3601.05,\"finishingInr\":0,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.7,\"freightInr\":3.81,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 53",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":74.32,\"W\":45.3,\"H\":182.7},\"substrate\":\"CORRUGATED\",\"gsm\":300,\"colors\":12,\"finishes\":[\"foil\",\"spot-uv\"],\"qtyTiers\":[2500,5000,25000,1000,1],\"targetUnitCostInr\":40.83}",
+      "engineCalled": true,
+      "result": "[{\"qty\":2500,\"unitPriceInr\":18.29,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.82,\"printingInr\":9.96,\"finishingInr\":3.72,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":0.15,\"freightInr\":0.8,\"marginInr\":0}},{\"qty\":5000,\"unitPriceInr\":13.55,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.82,\"printingInr\":7.08,\"finishingInr\":2.86,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.15,\"freightInr\":0.8,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":9.76,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.82,\"printingInr\":4.78,\"finishingInr\":2.17,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.15,\"freightInr\":0.8,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":32.51,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.82,\"printingInr\":18.6,\"finishingInr\":6.3,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.15,\"freightInr\":0.8,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":23708.81,\"overTarget\":true,\"breakdown\":{\"substrateInr\":1.82,\"printingInr\":14404.2,\"finishingInr\":4302,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.15,\"freightInr\":0.8,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 54",
+      "input": "{\"templateCode\":\"TWO_PIECE\",\"params\":{\"L\":352.6,\"W\":141,\"H\":156},\"substrate\":\"MET_PET\",\"gsm\":300,\"colors\":7,\"finishes\":[\"emboss\"],\"qtyTiers\":[10000,10000,50],\"freightPerKgInr\":48}",
+      "engineCalled": true,
+      "result": "[{\"qty\":10000,\"unitPriceInr\":43.55,\"overTarget\":false,\"breakdown\":{\"substrateInr\":31.29,\"printingInr\":3.29,\"finishingInr\":1.85,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":2.5,\"freightInr\":6.62,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":43.55,\"overTarget\":false,\"breakdown\":{\"substrateInr\":31.29,\"printingInr\":3.29,\"finishingInr\":1.85,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":2.5,\"freightInr\":6.62,\"marginInr\":0}},{\"qty\":50,\"unitPriceInr\":379.86,\"overTarget\":false,\"breakdown\":{\"substrateInr\":31.29,\"printingInr\":170.45,\"finishingInr\":71.5,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":2.5,\"freightInr\":6.62,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 55",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":64.85,\"W\":88,\"bandHeight\":95.47},\"substrate\":\"KRAFT\",\"gsm\":400,\"colors\":5,\"finishes\":[\"emboss\"],\"qtyTiers\":[100000,134767,2500],\"wastePct\":80}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":7.51,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.4,\"printingInr\":1.81,\"finishingInr\":1.54,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":2.72,\"freightInr\":0.71,\"marginInr\":0}},{\"qty\":134767,\"unitPriceInr\":7.47,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.4,\"printingInr\":1.79,\"finishingInr\":1.53,\"dieToolingInr\":0.03,\"setupAmortizedInr\":0,\"wastageInr\":2.72,\"freightInr\":0.71,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":13.16,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.4,\"printingInr\":4.15,\"finishingInr\":2.9,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":2.72,\"freightInr\":0.71,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 56",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":24.7,\"W\":51.26,\"H\":79,\"boardThickness\":5,\"glueTabWidth\":9.35},\"substrate\":\"MET_PET\",\"gsm\":200,\"colors\":11,\"finishes\":[\"foil\",\"emboss\",\"spot-uv\"],\"qtyTiers\":[500,10000,50,500],\"targetUnitCostInr\":60.57,\"marginPct\":60.2}",
+      "engineCalled": true,
+      "result": "[{\"qty\":500,\"unitPriceInr\":96.49,\"overTarget\":true,\"breakdown\":{\"substrateInr\":0.73,\"printingInr\":30.25,\"finishingInr\":19.1,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.06,\"freightInr\":0.15,\"marginInr\":36.26}},{\"qty\":10000,\"unitPriceInr\":17.35,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.73,\"printingInr\":5.17,\"finishingInr\":4.28,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.06,\"freightInr\":0.15,\"marginInr\":6.52}},{\"qty\":50,\"unitPriceInr\":846.23,\"overTarget\":true,\"breakdown\":{\"substrateInr\":0.73,\"printingInr\":267.85,\"finishingInr\":159.5,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.06,\"freightInr\":0.15,\"marginInr\":317.99}},{\"qty\":500,\"unitPriceInr\":96.49,\"overTarget\":true,\"breakdown\":{\"substrateInr\":0.73,\"printingInr\":30.25,\"finishingInr\":19.1,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.06,\"freightInr\":0.15,\"marginInr\":36.26}}]"
+    },
+    {
+      "name": "random 57",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":434.3,\"W\":683.88,\"H\":310},\"substrate\":\"CORRUGATED\",\"gsm\":400,\"colors\":1,\"finishes\":[\"foil\",\"spot-uv\"],\"qtyTiers\":[100000,10000,32459],\"targetUnitCostInr\":152.45}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":57.71,\"overTarget\":false,\"breakdown\":{\"substrateInr\":38.41,\"printingInr\":0.36,\"finishingInr\":2.04,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":3.07,\"freightInr\":16.85,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":58.66,\"overTarget\":false,\"breakdown\":{\"substrateInr\":38.41,\"printingInr\":0.47,\"finishingInr\":2.43,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":3.07,\"freightInr\":16.85,\"marginInr\":0}},{\"qty\":32459,\"unitPriceInr\":57.93,\"overTarget\":false,\"breakdown\":{\"substrateInr\":38.41,\"printingInr\":0.39,\"finishingInr\":2.13,\"dieToolingInr\":0.14,\"setupAmortizedInr\":0.02,\"wastageInr\":3.07,\"freightInr\":16.85,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 58",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":422,\"W\":251,\"bandHeight\":106.5},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":400,\"colors\":11,\"finishes\":[\"spot-uv\"],\"qtyTiers\":[25000],\"wastePct\":90.8}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":25.18,\"overTarget\":false,\"breakdown\":{\"substrateInr\":16.25,\"printingInr\":4.38,\"finishingInr\":0.87,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":14.75,\"freightInr\":3.48,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 59",
+      "input": "{\"templateCode\":\"POUCH\",\"params\":{\"width\":295,\"height\":497},\"substrate\":\"SBS\",\"gsm\":297.5,\"colors\":7,\"finishes\":[\"foil\"],\"qtyTiers\":[1000],\"targetUnitCostInr\":97.15,\"freightPerKgInr\":137.3}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1000,\"unitPriceInr\":54.16,\"overTarget\":false,\"breakdown\":{\"substrateInr\":18.44,\"printingInr\":10.85,\"finishingInr\":3.7,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":1.48,\"freightInr\":16.17,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 60",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":330.6,\"W\":494.6,\"H\":540.55},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":200,\"colors\":10,\"finishes\":[\"foil\",\"emboss\",\"spot-uv\"],\"qtyTiers\":[100,25000],\"targetUnitCostInr\":197.55,\"freightPerKgInr\":42.5,\"marginPct\":79}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":526,\"overTarget\":true,\"breakdown\":{\"substrateInr\":28.62,\"printingInr\":123.5,\"finishingInr\":81.5,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":2.29,\"freightInr\":10.24,\"marginInr\":232.14}},{\"qty\":25000,\"unitPriceInr\":83.85,\"overTarget\":false,\"breakdown\":{\"substrateInr\":28.62,\"printingInr\":3.98,\"finishingInr\":3.81,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":2.29,\"freightInr\":10.24,\"marginInr\":37.01}}]"
+    },
+    {
+      "name": "random 61",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":57.7,\"W\":79.6,\"H\":57.47},\"substrate\":\"MET_PET\",\"gsm\":297.5,\"colors\":4,\"finishes\":[\"spot-uv\",\"varnish\"],\"qtyTiers\":[5000,100000,1],\"targetUnitCostInr\":164.5,\"marginPct\":48.8}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":9.29,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.44,\"printingInr\":2.36,\"finishingInr\":1.16,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.11,\"freightInr\":0.29,\"marginInr\":3.05}},{\"qty\":100000,\"unitPriceInr\":6.01,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.44,\"printingInr\":1.45,\"finishingInr\":0.82,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.11,\"freightInr\":0.29,\"marginInr\":1.97}},{\"qty\":1,\"unitPriceInr\":17266.64,\"overTarget\":true,\"breakdown\":{\"substrateInr\":1.44,\"printingInr\":4801.4,\"finishingInr\":1800.8,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.11,\"freightInr\":0.29,\"marginInr\":5662.71}}]"
+    },
+    {
+      "name": "random 62",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":221.1,\"W\":303.31,\"H\":66},\"substrate\":\"SBS\",\"gsm\":80,\"colors\":11,\"finishes\":[\"spot-uv\"],\"qtyTiers\":[147504,10000,250,176097,199823],\"targetUnitCostInr\":82.9}",
+      "engineCalled": true,
+      "result": "[{\"qty\":147504,\"unitPriceInr\":7.75,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.3,\"printingInr\":3.94,\"finishingInr\":0.81,\"dieToolingInr\":0.03,\"setupAmortizedInr\":0,\"wastageInr\":0.18,\"freightInr\":0.66,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":9.62,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.3,\"printingInr\":5.17,\"finishingInr\":0.98,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.18,\"freightInr\":0.66,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":87.62,\"overTarget\":true,\"breakdown\":{\"substrateInr\":2.3,\"printingInr\":56.65,\"finishingInr\":8,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.18,\"freightInr\":0.66,\"marginInr\":0}},{\"qty\":176097,\"unitPriceInr\":7.73,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.3,\"printingInr\":3.92,\"finishingInr\":0.81,\"dieToolingInr\":0.03,\"setupAmortizedInr\":0,\"wastageInr\":0.18,\"freightInr\":0.66,\"marginInr\":0}},{\"qty\":199823,\"unitPriceInr\":7.72,\"overTarget\":false,\"breakdown\":{\"substrateInr\":2.3,\"printingInr\":3.92,\"finishingInr\":0.81,\"dieToolingInr\":0.02,\"setupAmortizedInr\":0,\"wastageInr\":0.18,\"freightInr\":0.66,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 63",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":49.23,\"wrapWidth\":135.1},\"substrate\":\"MONO_PE\",\"gsm\":400,\"colors\":1,\"finishes\":[\"emboss\"],\"qtyTiers\":[50,1],\"targetUnitCostInr\":6.72,\"freightPerKgInr\":61.36}",
+      "engineCalled": true,
+      "result": "[{\"qty\":50,\"unitPriceInr\":196.71,\"overTarget\":true,\"breakdown\":{\"substrateInr\":0.64,\"printingInr\":24.35,\"finishingInr\":71.5,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.05,\"freightInr\":0.22,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":9702.71,\"overTarget\":true,\"breakdown\":{\"substrateInr\":0.64,\"printingInr\":1200.35,\"finishingInr\":3501.5,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":0.05,\"freightInr\":0.22,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 64",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":76.92,\"W\":39.9,\"H\":199.04,\"boardThickness\":5,\"glueTabWidth\":12},\"substrate\":\"KRAFT\",\"gsm\":300,\"colors\":5,\"finishes\":[\"emboss\",\"spot-uv\"],\"qtyTiers\":[100,100000],\"targetUnitCostInr\":2.01,\"wastePct\":74.58,\"freightPerKgInr\":164.7}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100,\"unitPriceInr\":174.1,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.95,\"printingInr\":61.75,\"finishingInr\":55.3,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":2.94,\"freightInr\":3.1,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":11.26,\"overTarget\":true,\"breakdown\":{\"substrateInr\":3.95,\"printingInr\":1.81,\"finishingInr\":2.35,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":2.94,\"freightInr\":3.1,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 65",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":83.77,\"wrapWidth\":163.27},\"substrate\":\"MONO_PE\",\"gsm\":204.7,\"colors\":11,\"finishes\":[\"varnish\"],\"qtyTiers\":[25000,62857,100,2500,500],\"targetUnitCostInr\":13.44,\"wastePct\":77,\"freightPerKgInr\":156.37}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":6.27,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.1,\"printingInr\":4.38,\"finishingInr\":0,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.85,\"freightInr\":0.59,\"marginInr\":0}},{\"qty\":62857,\"unitPriceInr\":5.83,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.1,\"printingInr\":4.06,\"finishingInr\":0,\"dieToolingInr\":0.07,\"setupAmortizedInr\":0.01,\"wastageInr\":0.85,\"freightInr\":0.59,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":187.54,\"overTarget\":true,\"breakdown\":{\"substrateInr\":1.1,\"printingInr\":135.85,\"finishingInr\":0,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.85,\"freightInr\":0.59,\"marginInr\":0}},{\"qty\":2500,\"unitPriceInr\":12.82,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.1,\"printingInr\":9.13,\"finishingInr\":0,\"dieToolingInr\":1.8,\"setupAmortizedInr\":0.2,\"wastageInr\":0.85,\"freightInr\":0.59,\"marginInr\":0}},{\"qty\":500,\"unitPriceInr\":41.94,\"overTarget\":true,\"breakdown\":{\"substrateInr\":1.1,\"printingInr\":30.25,\"finishingInr\":0,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.85,\"freightInr\":0.59,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 66",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":234,\"W\":66.9,\"H\":344.7},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":250,\"colors\":12,\"finishes\":[\"foil\",\"varnish\"],\"qtyTiers\":[10000,10000],\"freightPerKgInr\":128.2}",
+      "engineCalled": true,
+      "result": "[{\"qty\":10000,\"unitPriceInr\":24.88,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.32,\"printingInr\":5.64,\"finishingInr\":1.45,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.67,\"freightInr\":8.98,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":24.88,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.32,\"printingInr\":5.64,\"finishingInr\":1.45,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.67,\"freightInr\":8.98,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 67",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":15,\"wrapWidth\":450},\"substrate\":\"SBS\",\"gsm\":350,\"colors\":5,\"finishes\":[\"spot-uv\"],\"qtyTiers\":[25000,100,1000],\"freightPerKgInr\":15.87}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":3.61,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.5,\"printingInr\":1.99,\"finishingInr\":0.87,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":0.04,\"freightInr\":0.05,\"marginInr\":0}},{\"qty\":100,\"unitPriceInr\":131.1,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.5,\"printingInr\":61.75,\"finishingInr\":18.8,\"dieToolingInr\":45,\"setupAmortizedInr\":5,\"wastageInr\":0.04,\"freightInr\":0.05,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":15.9,\"overTarget\":false,\"breakdown\":{\"substrateInr\":0.5,\"printingInr\":7.75,\"finishingInr\":2.6,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.04,\"freightInr\":0.05,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 68",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":27.1,\"W\":54.8,\"H\":96.7,\"boardThickness\":5,\"glueTabWidth\":22},\"substrate\":\"KRAFT\",\"gsm\":300,\"colors\":3,\"finishes\":[],\"qtyTiers\":[50],\"targetUnitCostInr\":25.89,\"freightPerKgInr\":28.87}",
+      "engineCalled": true,
+      "result": "[{\"qty\":50,\"unitPriceInr\":174.07,\"overTarget\":true,\"breakdown\":{\"substrateInr\":0.83,\"printingInr\":73.05,\"finishingInr\":0,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.07,\"freightInr\":0.19,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 69",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":39.25,\"W\":38.9,\"H\":325.62},\"substrate\":\"KRAFT\",\"gsm\":400,\"colors\":8,\"finishes\":[\"emboss\",\"spot-uv\"],\"qtyTiers\":[1,1,1],\"targetUnitCostInr\":88.17,\"wastePct\":49.33}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1,\"unitPriceInr\":19911.26,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.92,\"printingInr\":9602.8,\"finishingInr\":5302.3,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":2.43,\"freightInr\":1.24,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":19911.26,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.92,\"printingInr\":9602.8,\"finishingInr\":5302.3,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":2.43,\"freightInr\":1.24,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":19911.26,\"overTarget\":true,\"breakdown\":{\"substrateInr\":4.92,\"printingInr\":9602.8,\"finishingInr\":5302.3,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":2.43,\"freightInr\":1.24,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 70",
+      "input": "{\"templateCode\":\"TRAY\",\"params\":{\"L\":678.8,\"W\":246.2,\"H\":31},\"substrate\":\"MET_PET\",\"gsm\":250,\"colors\":6,\"finishes\":[\"varnish\"],\"qtyTiers\":[5000,17018]}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":25.13,\"overTarget\":false,\"breakdown\":{\"substrateInr\":17.18,\"printingInr\":3.54,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":1.37,\"freightInr\":3.41,\"marginInr\":0}},{\"qty\":17018,\"unitPriceInr\":23.41,\"overTarget\":false,\"breakdown\":{\"substrateInr\":17.18,\"printingInr\":2.52,\"finishingInr\":0,\"dieToolingInr\":0.26,\"setupAmortizedInr\":0.03,\"wastageInr\":1.37,\"freightInr\":3.41,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 71",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":167.3,\"W\":51,\"H\":283},\"substrate\":\"MET_PET\",\"gsm\":297.5,\"colors\":5,\"finishes\":[\"foil\",\"emboss\",\"varnish\"],\"qtyTiers\":[1,5000],\"wastePct\":30.47,\"marginPct\":89}",
+      "engineCalled": true,
+      "result": "[{\"qty\":1,\"unitPriceInr\":32168.33,\"overTarget\":false,\"breakdown\":{\"substrateInr\":13.6,\"printingInr\":6001.75,\"finishingInr\":6002.7,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":4.14,\"freightInr\":2.23,\"marginInr\":15148.05}},{\"qty\":5000,\"unitPriceInr\":44.75,\"overTarget\":false,\"breakdown\":{\"substrateInr\":13.6,\"printingInr\":2.95,\"finishingInr\":3.9,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":4.14,\"freightInr\":2.23,\"marginInr\":21.07}}]"
+    },
+    {
+      "name": "random 72",
+      "input": "{\"templateCode\":\"AUTO_BOTTOM\",\"params\":{\"L\":72,\"W\":103.6,\"H\":263},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":297.5,\"colors\":6,\"finishes\":[\"emboss\",\"spot-uv\"],\"qtyTiers\":[25000,100000],\"targetUnitCostInr\":30.37,\"wastePct\":51.5,\"freightPerKgInr\":181.92}",
+      "engineCalled": true,
+      "result": "[{\"qty\":25000,\"unitPriceInr\":18.03,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.18,\"printingInr\":2.39,\"finishingInr\":2.51,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":3.18,\"freightInr\":6.75,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":17.51,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.18,\"printingInr\":2.17,\"finishingInr\":2.35,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":3.18,\"freightInr\":6.75,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 73",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":54.57,\"diameter\":135},\"substrate\":\"KRAFT\",\"gsm\":250,\"colors\":11,\"finishes\":[\"foil\",\"spot-uv\"],\"qtyTiers\":[10000],\"targetUnitCostInr\":125.94,\"wastePct\":86.9}",
+      "engineCalled": true,
+      "result": "[{\"qty\":10000,\"unitPriceInr\":10.2,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.75,\"printingInr\":5.17,\"finishingInr\":2.43,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":1.52,\"freightInr\":0.35,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 74",
+      "input": "{\"templateCode\":\"RSC\",\"params\":{\"L\":332.77,\"W\":451.2,\"H\":335},\"substrate\":\"SBS\",\"gsm\":297.5,\"colors\":4,\"finishes\":[\"foil\",\"emboss\",\"spot-uv\"],\"qtyTiers\":[100000,25000,250,1],\"targetUnitCostInr\":15.78}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":47.61,\"overTarget\":true,\"breakdown\":{\"substrateInr\":33.04,\"printingInr\":1.45,\"finishingInr\":3.58,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":2.64,\"freightInr\":9.49,\"marginInr\":0}},{\"qty\":25000,\"unitPriceInr\":48.13,\"overTarget\":true,\"breakdown\":{\"substrateInr\":33.04,\"printingInr\":1.59,\"finishingInr\":3.81,\"dieToolingInr\":0.18,\"setupAmortizedInr\":0.02,\"wastageInr\":2.64,\"freightInr\":9.49,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":117.83,\"overTarget\":true,\"breakdown\":{\"substrateInr\":33.04,\"printingInr\":20.6,\"finishingInr\":34.7,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":2.64,\"freightInr\":9.49,\"marginInr\":0}},{\"qty\":1,\"unitPriceInr\":17647.43,\"overTarget\":true,\"breakdown\":{\"substrateInr\":33.04,\"printingInr\":4801.4,\"finishingInr\":7803.5,\"dieToolingInr\":4500,\"setupAmortizedInr\":500,\"wastageInr\":2.64,\"freightInr\":9.49,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 75",
+      "input": "{\"templateCode\":\"RTE\",\"params\":{\"L\":61,\"W\":125.6,\"H\":201},\"substrate\":\"MET_PET\",\"gsm\":300,\"colors\":9,\"finishes\":[\"foil\",\"emboss\",\"varnish\"],\"qtyTiers\":[100000,250,50],\"targetUnitCostInr\":16.29,\"freightPerKgInr\":47.59}",
+      "engineCalled": true,
+      "result": "[{\"qty\":100000,\"unitPriceInr\":14.4,\"overTarget\":false,\"breakdown\":{\"substrateInr\":6.89,\"printingInr\":3.26,\"finishingInr\":2.76,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.55,\"freightInr\":1.45,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":101.39,\"overTarget\":true,\"breakdown\":{\"substrateInr\":6.89,\"printingInr\":46.35,\"finishingInr\":26.7,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.55,\"freightInr\":1.45,\"marginInr\":0}},{\"qty\":50,\"unitPriceInr\":450.19,\"overTarget\":true,\"breakdown\":{\"substrateInr\":6.89,\"printingInr\":219.15,\"finishingInr\":122.7,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.55,\"freightInr\":1.45,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 76",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":174,\"diameter\":129},\"substrate\":\"KRAFT\",\"gsm\":300,\"colors\":3,\"finishes\":[],\"qtyTiers\":[5000,1000,10971,10000],\"freightPerKgInr\":110.46}",
+      "engineCalled": true,
+      "result": "[{\"qty\":5000,\"unitPriceInr\":9.63,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.7,\"printingInr\":1.77,\"finishingInr\":0,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.3,\"freightInr\":3.15,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":16.51,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.7,\"printingInr\":4.65,\"finishingInr\":0,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.3,\"freightInr\":3.15,\"marginInr\":0}},{\"qty\":10971,\"unitPriceInr\":8.69,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.7,\"printingInr\":1.38,\"finishingInr\":0,\"dieToolingInr\":0.41,\"setupAmortizedInr\":0.05,\"wastageInr\":0.3,\"freightInr\":3.15,\"marginInr\":0}},{\"qty\":10000,\"unitPriceInr\":8.77,\"overTarget\":false,\"breakdown\":{\"substrateInr\":3.7,\"printingInr\":1.41,\"finishingInr\":0,\"dieToolingInr\":0.45,\"setupAmortizedInr\":0.05,\"wastageInr\":0.3,\"freightInr\":3.15,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 77",
+      "input": "{\"templateCode\":\"STE\",\"params\":{\"L\":194.35,\"W\":32.3,\"H\":373.87},\"substrate\":\"KRAFT\",\"gsm\":300,\"colors\":3,\"finishes\":[\"spot-uv\"],\"qtyTiers\":[500,100000],\"targetUnitCostInr\":139.18,\"wastePct\":6}",
+      "engineCalled": true,
+      "result": "[{\"qty\":500,\"unitPriceInr\":34.47,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.73,\"printingInr\":8.25,\"finishingInr\":4.4,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.52,\"freightInr\":3.09,\"marginInr\":0}},{\"qty\":100000,\"unitPriceInr\":13.77,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.73,\"printingInr\":1.09,\"finishingInr\":0.82,\"dieToolingInr\":0.05,\"setupAmortizedInr\":0.01,\"wastageInr\":0.52,\"freightInr\":3.09,\"marginInr\":0}}]"
+    },
+    {
+      "name": "random 78",
+      "input": "{\"templateCode\":\"LABEL\",\"params\":{\"height\":107,\"wrapWidth\":145.49},\"substrate\":\"SBS\",\"gsm\":400,\"colors\":4,\"finishes\":[\"spot-uv\",\"varnish\"],\"qtyTiers\":[250,500,5000],\"targetUnitCostInr\":97.2,\"freightPerKgInr\":117,\"marginPct\":10.8}",
+      "engineCalled": true,
+      "result": "[{\"qty\":250,\"unitPriceInr\":56.4,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.32,\"printingInr\":20.6,\"finishingInr\":8,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.11,\"freightInr\":0.98,\"marginInr\":5.5}},{\"qty\":500,\"unitPriceInr\":30.69,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.32,\"printingInr\":11,\"finishingInr\":4.4,\"dieToolingInr\":9,\"setupAmortizedInr\":1,\"wastageInr\":0.11,\"freightInr\":0.98,\"marginInr\":2.99}},{\"qty\":5000,\"unitPriceInr\":7.56,\"overTarget\":false,\"breakdown\":{\"substrateInr\":1.32,\"printingInr\":2.36,\"finishingInr\":1.16,\"dieToolingInr\":0.9,\"setupAmortizedInr\":0.1,\"wastageInr\":0.11,\"freightInr\":0.98,\"marginInr\":0.74}}]"
+    },
+    {
+      "name": "random 79",
+      "input": "{\"templateCode\":\"SLEEVE\",\"params\":{\"L\":407.9,\"W\":194,\"bandHeight\":138.22},\"substrate\":\"RECYCLED_BOARD\",\"gsm\":300,\"colors\":10,\"finishes\":[],\"qtyTiers\":[50,250,50,1000],\"targetUnitCostInr\":49.92}",
+      "engineCalled": true,
+      "result": "[{\"qty\":50,\"unitPriceInr\":354.54,\"overTarget\":true,\"breakdown\":{\"substrateInr\":8.01,\"printingInr\":243.5,\"finishingInr\":0,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.64,\"freightInr\":3.03,\"marginInr\":0}},{\"qty\":250,\"unitPriceInr\":82.54,\"overTarget\":true,\"breakdown\":{\"substrateInr\":8.01,\"printingInr\":51.5,\"finishingInr\":0,\"dieToolingInr\":18,\"setupAmortizedInr\":2,\"wastageInr\":0.64,\"freightInr\":3.03,\"marginInr\":0}},{\"qty\":50,\"unitPriceInr\":354.54,\"overTarget\":true,\"breakdown\":{\"substrateInr\":8.01,\"printingInr\":243.5,\"finishingInr\":0,\"dieToolingInr\":90,\"setupAmortizedInr\":10,\"wastageInr\":0.64,\"freightInr\":3.03,\"marginInr\":0}},{\"qty\":1000,\"unitPriceInr\":31.54,\"overTarget\":false,\"breakdown\":{\"substrateInr\":8.01,\"printingInr\":15.5,\"finishingInr\":0,\"dieToolingInr\":4.5,\"setupAmortizedInr\":0.5,\"wastageInr\":0.64,\"freightInr\":3.03,\"marginInr\":0}}]"
+    }
+  ]
+}

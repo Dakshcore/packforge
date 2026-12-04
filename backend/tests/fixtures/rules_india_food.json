@@ -1,0 +1,542 @@
+{
+  "fssai": [
+    {
+      "name": "compliant base pack",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "category \"food\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_MISSING\",\"severity\":\"BLOCKER\",\"message\":\"FSSAI license number required on food packs\"},{\"rule\":\"FSSAI_VEG_MARK\",\"severity\":\"BLOCKER\",\"message\":\"Veg/non-veg symbol required\"},{\"rule\":\"FSSAI_INGREDIENTS\",\"severity\":\"BLOCKER\",\"message\":\"Ingredient list required (descending order by weight)\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"},{\"rule\":\"FSSAI_NUTRITION\",\"severity\":\"WARN\",\"message\":\"Nutrition information panel required per 100g/serving\"}],\"drafted\":[{\"role\":\"ecomm-display\",\"text\":\"Display veg mark + FSSAI + MRP on e-commerce listing images\"}]}"
+    },
+    {
+      "name": "category \"beverage\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"beverage\",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_MISSING\",\"severity\":\"BLOCKER\",\"message\":\"FSSAI license number required on food packs\"},{\"rule\":\"FSSAI_VEG_MARK\",\"severity\":\"BLOCKER\",\"message\":\"Veg/non-veg symbol required\"},{\"rule\":\"FSSAI_INGREDIENTS\",\"severity\":\"BLOCKER\",\"message\":\"Ingredient list required (descending order by weight)\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"},{\"rule\":\"FSSAI_NUTRITION\",\"severity\":\"WARN\",\"message\":\"Nutrition information panel required per 100g/serving\"}],\"drafted\":[{\"role\":\"ecomm-display\",\"text\":\"Display veg mark + FSSAI + MRP on e-commerce listing images\"}]}"
+    },
+    {
+      "name": "category \"supplement\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"supplement\",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_MISSING\",\"severity\":\"BLOCKER\",\"message\":\"FSSAI license number required on food packs\"},{\"rule\":\"FSSAI_VEG_MARK\",\"severity\":\"BLOCKER\",\"message\":\"Veg/non-veg symbol required\"},{\"rule\":\"FSSAI_INGREDIENTS\",\"severity\":\"BLOCKER\",\"message\":\"Ingredient list required (descending order by weight)\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"},{\"rule\":\"FSSAI_NUTRITION\",\"severity\":\"WARN\",\"message\":\"Nutrition information panel required per 100g/serving\"}],\"drafted\":[{\"role\":\"ecomm-display\",\"text\":\"Display veg mark + FSSAI + MRP on e-commerce listing images\"}]}"
+    },
+    {
+      "name": "category \"cosmetic\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"cosmetic\",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "category \"electronics\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"electronics\",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "category \"Food\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"Food\",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "category \"food \"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food \",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "category \"\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"\",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "license missing",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_MISSING\",\"severity\":\"BLOCKER\",\"message\":\"FSSAI license number required on food packs\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"FSSAI Lic. No. 10012345678901\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"1001234567890\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"1001234567890\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_FORMAT\",\"severity\":\"BLOCKER\",\"elementId\":\"t6\",\"message\":\"License number must be 14 digits\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"10012345678901\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"100123456789012345\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"100123456789012345\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"1001 2345 6789 01\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"1001 2345 6789 01\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_FORMAT\",\"severity\":\"BLOCKER\",\"elementId\":\"t6\",\"message\":\"License number must be 14 digits\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"Lic10012345678901x\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"Lic10012345678901x\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"1001234567\\n8901\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"1001234567\\n8901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_FORMAT\",\"severity\":\"BLOCKER\",\"elementId\":\"t6\",\"message\":\"License number must be 14 digits\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"१००१२३४५६७८९०१\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"१००१२३४५६७८९०१\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_FORMAT\",\"severity\":\"BLOCKER\",\"elementId\":\"t6\",\"message\":\"License number must be 14 digits\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"１００１２３４５６７８９０１\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"１００１２３４５６７８９０１\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_FORMAT\",\"severity\":\"BLOCKER\",\"elementId\":\"t6\",\"message\":\"License number must be 14 digits\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"١٠٠١٢٣٤٥٦٧٨٩٠١\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"١٠٠١٢٣٤٥٦٧٨٩٠١\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_FORMAT\",\"severity\":\"BLOCKER\",\"elementId\":\"t6\",\"message\":\"License number must be 14 digits\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "license text \"\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_FORMAT\",\"severity\":\"BLOCKER\",\"elementId\":\"t6\",\"message\":\"License number must be 14 digits\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "only the first license text is checked",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"l0\",\"role\":\"fssai-license\",\"text\":\"pending\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_FORMAT\",\"severity\":\"BLOCKER\",\"elementId\":\"l0\",\"message\":\"License number must be 14 digits\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "non-veg mark counts",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"nonveg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "veg mark missing",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_VEG_MARK\",\"severity\":\"BLOCKER\",\"message\":\"Veg/non-veg symbol required\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "ingredients missing",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_INGREDIENTS\",\"severity\":\"BLOCKER\",\"message\":\"Ingredient list required (descending order by weight)\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "allergens present",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"a1\",\"role\":\"allergens\",\"text\":\"Contains: milk\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "nutrition panel false",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"},{\"rule\":\"FSSAI_NUTRITION\",\"severity\":\"WARN\",\"message\":\"Nutrition information panel required per 100g/serving\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "nutrition panel not given",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"},{\"rule\":\"FSSAI_NUTRITION\",\"severity\":\"WARN\",\"message\":\"Nutrition information panel required per 100g/serving\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "channel \"ecomm_courier\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"ecomm_courier\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[{\"role\":\"ecomm-display\",\"text\":\"Display veg mark + FSSAI + MRP on e-commerce listing images\"}]}"
+    },
+    {
+      "name": "channel \"quick_commerce\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"quick_commerce\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[{\"role\":\"ecomm-display\",\"text\":\"Display veg mark + FSSAI + MRP on e-commerce listing images\"}]}"
+    },
+    {
+      "name": "channel \"retail_shelf\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "channel \"export\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"export\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "channel \"ECOMM_COURIER\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"ECOMM_COURIER\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "channel \"\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"\",\"texts\":[{\"id\":\"t1\",\"role\":\"net-quantity\",\"text\":\"Net Qty: 100 g\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t2\",\"role\":\"mrp\",\"text\":\"MRP Rs. 299 incl. of all taxes\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t3\",\"role\":\"manufacturer\",\"text\":\"Mfd by ACME Foods\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t4\",\"role\":\"consumer-care\",\"text\":\"care@acme.in\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t5\",\"role\":\"country-of-origin\",\"text\":\"Country of Origin: India\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t6\",\"role\":\"fssai-license\",\"text\":\"FSSAI Lic. No. 10012345678901\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t7\",\"role\":\"veg-mark\",\"text\":\"[Veg]\",\"fontSizeMm\":2,\"panelAreaMm2\":13500},{\"id\":\"t8\",\"role\":\"ingredients\",\"text\":\"Ingredients: ...\",\"fontSizeMm\":2,\"panelAreaMm2\":13500}],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":true}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "everything missing",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"quick_commerce\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\",\"hasNutritionPanel\":false}",
+      "result": "{\"findings\":[{\"rule\":\"FSSAI_LICENSE_MISSING\",\"severity\":\"BLOCKER\",\"message\":\"FSSAI license number required on food packs\"},{\"rule\":\"FSSAI_VEG_MARK\",\"severity\":\"BLOCKER\",\"message\":\"Veg/non-veg symbol required\"},{\"rule\":\"FSSAI_INGREDIENTS\",\"severity\":\"BLOCKER\",\"message\":\"Ingredient list required (descending order by weight)\"},{\"rule\":\"FSSAI_ALLERGENS\",\"severity\":\"WARN\",\"message\":\"Allergen declaration recommended (contain/gluten-free statement)\"},{\"rule\":\"FSSAI_NUTRITION\",\"severity\":\"WARN\",\"message\":\"Nutrition information panel required per 100g/serving\"}],\"drafted\":[{\"role\":\"ecomm-display\",\"text\":\"Display veg mark + FSSAI + MRP on e-commerce listing images\"}]}"
+    }
+  ],
+  "epr": [
+    {
+      "name": "substrate \"SBS\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"KRAFT\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"KRAFT\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"RECYCLED_BOARD\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"RECYCLED_BOARD\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"CORRUGATED\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"CORRUGATED\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"MONO_PE\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"MONO_PE\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"MET_PET\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"MET_PET\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"Paper\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Paper\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"kraft paper\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"kraft paper\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"PET bottle\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"PET bottle\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"HDPE jar\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"HDPE jar\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"Rigid tub\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Rigid tub\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category I - Rigid plastic\"}]}"
+    },
+    {
+      "name": "substrate \"Glass bottle\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Glass bottle\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category I - Rigid plastic\"}]}"
+    },
+    {
+      "name": "substrate \"Metallised film\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Metallised film\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"metallized PET\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"metallized PET\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"METALLISZED\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"METALLISZED\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"Met-Alu\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Met-Alu\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"MET_\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"MET_\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"MET\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"MET\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"met-\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"met-\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"UNMET_X\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"UNMET_X\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"x met_y\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"x met_y\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"x\\nmet-y\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"x\\nmet-y\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"1met-\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"1met-\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"émet_\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"émet_\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"Emet_\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Emet_\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"_met_\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"_met_\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"😀met_\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"😀met_\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"laminate\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"laminate\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"LAMINATED board\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"LAMINATED board\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"multilayer\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"multilayer\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"multi-layer\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"multi-layer\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"pouch\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"pouch\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"Polypropylene\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Polypropylene\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"PP woven\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"PP woven\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"film\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"film\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"plastic\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"plastic\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"Jar\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Jar\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category I - Rigid plastic\"}]}"
+    },
+    {
+      "name": "substrate \"BOTTLE\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"BOTTLE\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category I - Rigid plastic\"}]}"
+    },
+    {
+      "name": "substrate \"rigid\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"rigid\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category I - Rigid plastic\"}]}"
+    },
+    {
+      "name": "substrate \"\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"constructor\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"constructor\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"hasOwnProperty\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"hasOwnProperty\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"isPrototypeOf\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"isPrototypeOf\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"__proto__\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"__proto__\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"toString\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"toString\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"ΜΕΤ_PET\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"ΜΕΤ_PET\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"PİPE\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"PİPE\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"PLASTİC\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"PLASTİC\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"Kraft\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"Kraft\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"MÉT_x\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"MÉT_x\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: paper (EPR not applicable as plastic)\"}]}"
+    },
+    {
+      "name": "substrate \"İmet_\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"İmet_\"}",
+      "result": "{\"findings\":[{\"rule\":\"EPR_MLAYER\",\"severity\":\"WARN\",\"message\":\"Multilayer plastic carries highest EPR fees; consider mono-material alternative\"}],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category III - Multilayer plastic\"},{\"role\":\"recycling-alt\",\"text\":\"Alternative: mono-PE or paper barrier laminate\"}]}"
+    },
+    {
+      "name": "substrate \"ΣPE\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"ΣPE\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    },
+    {
+      "name": "substrate \"pė\"",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"pė\"}",
+      "result": "{\"findings\":[],\"drafted\":[{\"role\":\"recycling\",\"text\":\"EPR: Category II - Flexible plastic\"}]}"
+    }
+  ],
+  "barcode": [
+    {
+      "name": "no barcode",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"GS1_MISSING\",\"severity\":\"WARN\",\"message\":\"No barcode on pack; retail channels require GTIN\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"EAN13\",\"value\":\"8901234567891\",\"heightMm\":8,\"magnification\":0.5}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567891\",\"heightMm\":8,\"magnification\":0.5},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: magnification outside GS1 range 0.8-2.0\"},{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: bar height below 10mm GS1 minimum\"},{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: checksum invalid for EAN13\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":9.99,\"magnification\":2.01}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":9.99,\"magnification\":2.01},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: magnification outside GS1 range 0.8-2.0\"},{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: bar height below 10mm GS1 minimum\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":10,\"magnification\":0.8}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":10,\"magnification\":0.8},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":10,\"magnification\":2}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":10,\"magnification\":2},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":10,\"magnification\":0.79}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\",\"heightMm\":10,\"magnification\":0.79},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: magnification outside GS1 range 0.8-2.0\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"EAN13\",\"value\":\"8901234567890\\n\",\"heightMm\":12,\"magnification\":1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"8901234567890\\n\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: checksum invalid for EAN13\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"EAN13\",\"value\":\"\",\"heightMm\":12,\"magnification\":1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"EAN13\",\"value\":\"\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: checksum invalid for EAN13\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"UPCA\",\"value\":\"036000291452\",\"heightMm\":12,\"magnification\":1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"UPCA\",\"value\":\"036000291452\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"UPCA\",\"value\":\"036000291453\",\"heightMm\":12,\"magnification\":1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"UPCA\",\"value\":\"036000291453\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: checksum invalid for UPCA\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"UPCA\",\"value\":\"12345\",\"heightMm\":12,\"magnification\":1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"UPCA\",\"value\":\"12345\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "throws": "UPC-A must be 12 digits"
+    },
+    {
+      "name": "barcode {\"symbology\":\"UPCA\",\"value\":\"03600029145\\n\",\"heightMm\":12,\"magnification\":1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"UPCA\",\"value\":\"03600029145\\n\",\"heightMm\":12,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "throws": "UPC-A must be 12 digits"
+    },
+    {
+      "name": "barcode {\"symbology\":\"UPCA\",\"value\":\"abc\",\"heightMm\":5,\"magnification\":3}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"UPCA\",\"value\":\"abc\",\"heightMm\":5,\"magnification\":3},\"substrate\":\"SBS\"}",
+      "throws": "UPC-A must be 12 digits"
+    },
+    {
+      "name": "barcode {\"symbology\":\"QR\",\"value\":\"https://example.com\",\"heightMm\":9,\"magnification\":1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"QR\",\"value\":\"https://example.com\",\"heightMm\":9,\"magnification\":1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[{\"rule\":\"GS1_SPEC\",\"severity\":\"BLOCKER\",\"message\":\"Barcode: QR below 10mm minimum scan size\"}],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"QR\",\"value\":\"x\",\"heightMm\":10,\"magnification\":0.1}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"QR\",\"value\":\"x\",\"heightMm\":10,\"magnification\":0.1},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"GS128\",\"value\":\"anything\",\"heightMm\":1,\"magnification\":9}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"GS128\",\"value\":\"anything\",\"heightMm\":1,\"magnification\":9},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    },
+    {
+      "name": "barcode {\"symbology\":\"ean13\",\"value\":\"bad\",\"heightMm\":1,\"magnification\":9}",
+      "input": "{\"jurisdiction\":\"IN\",\"category\":\"food\",\"channel\":\"retail_shelf\",\"texts\":[],\"barcode\":{\"symbology\":\"ean13\",\"value\":\"bad\",\"heightMm\":1,\"magnification\":9},\"substrate\":\"SBS\"}",
+      "result": "{\"findings\":[],\"drafted\":[]}"
+    }
+  ],
+  "lowercaseToAscii": {
+    "130": "i̇",
+    "212a": "k"
+  }
+}

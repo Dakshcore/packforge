@@ -854,3 +854,215 @@ Python 3.12 with glibc 2.44 on x86-64.
   keys `factory, score, eligible, reasons, disqualifications, explanation`.
   Scores can be NaN and commissions Infinity; render them as `null` like
   Express does.
+
+## Prompt 4c: rules and cost
+
+`packages/rules` is ported to `app/domain/rules/` and `packages/cost` to
+`app/domain/cost/`, one Python module per TS file (`legal-metrology.ts` →
+`legal_metrology.py`, `india-food.ts` → `india_food.py`). Each package also has
+a small `_js.py` with the JavaScript behaviour it needs that `shared/js.py` does
+not have yet.
+
+### How TypeScript ideas map to the Python code
+
+| TypeScript | Python | Why it is not the obvious Python |
+|---|---|---|
+| `ComplianceInput`, `CostInput`, materialSwap's `base` | Pydantic models `ComplianceInput`, `CostInput`, `SwapBaseline` | only read, so field order does not matter; numbers are `JsNumber` (no bools, ints stay ints) |
+| returned objects (`ComplianceReport`, `Finding`, `CostTier`, `SustainabilityResult`, ...) | plain dicts, described by TypedDicts with camelCase keys | key order is part of the JSON response; see "Key order" below |
+| `{ ...r, approvedByUserId, approvedAt }` | `{**report, "approvedByUserId": ..., "approvedAt": ...}` | same rule in both: a key `r` already has keeps its position and gets the new value |
+| `if (r.approvedAt)` | `js_truthy(report.get("approvedAt"))` | `""`, `0`, `false`, `null` are not approved; `"0"`, `{}`, `[]` are |
+| `SUBSTRATES[code]` (and `if (!SUBSTRATES[code])`) | `lookup_substrate(code)` (and `is None`) | a JavaScript object also finds inherited names such as `"constructor"`; oddity 4 |
+| `FINISH_SETUP_INR[f] ?? 0` in a `reduce` | `_finish_price(table, f)` in a loop | inherited names again; oddity 5 |
+| `instantiate(code, params).graph` + `printedAreaMm2(graph)` | `await engine.printed_area_mm2(code, params)` | the dieline engine is its own component (prompt 5), so `estimate_cost` is `async` and takes the engine; see below |
+| `x ?? 8` | `8 if x is None else x` | `x or 8` would also replace 0 |
+| every number | `js_double(x)` (a float) before any arithmetic | JavaScript has only 64-bit floats; Python ints are exact at any size. With floats every step rounds as in JavaScript |
+| `a / qty` | `js_div(a, qty)` | Python raises ZeroDivisionError; JavaScript gives Infinity or NaN |
+| `Math.max(0, Math.min(100, x))` | `js_math_max(0, js_math_min(100, x))` | Python's `min(100, nan)` is 100; JavaScript's is NaN |
+| `Math.round(x * 100) / 100` | `js_math_round(x * 100) / 100` | halves round up: 0.005 → 0.01, where Python's `round` gives 0.0 |
+| `"Font " + t.fontSizeMm + "mm"` | `js_number_to_string(...)` | 1.0 must print as `1` |
+| `s.trim()` | `js_trim(s)` (rules `_js.py`) | Python's `strip()` also removes characters 0x1C-0x1F and 0x85, and keeps the byte order mark 0xFEFF; JavaScript does the opposite |
+| `/\d/`, `/\d{14}/` | `re.search(r"[0-9]")`, `r"[0-9]{14}"` | Python's `\d` also matches Devanagari, Arabic-Indic and fullwidth digits |
+| `/^MRP/i.test(...)` | `re.match(r"[Mm][Rr][Pp]", ...)` | JavaScript's `/i` without the `u` flag pairs exactly these letters; spelling them out avoids Python's different case folding |
+| `/metalli[sz]ed\|(^\|[^a-z])met[_-]\|.../.test(s)` (EPR) | the same patterns with `re.search` | ASCII-only patterns without flags or `$`, none is a `/g` regex (so `.test()` keeps no state): they accept exactly the same strings |
+| `s.toLowerCase()` (EPR) | `s.lower()` | they agree on every character whose lowercase contains a-z, `_` or `-`, which is all the EPR patterns can see (a test checks every code point against Node) |
+| `texts.find(t => t.role === r)` | `next((t for t in texts if t.role == r), None)` | first match only, as in TS |
+| `parts.flatMap(p => p.findings)` | `[f for p in parts for f in p["findings"]]` | same order |
+
+### The dieline engine interface
+
+`app/domain/cost/model.py` defines the one method the cost model needs:
+
+    class CostEngine(Protocol):
+        async def printed_area_mm2(self, template_code: str, params: dict[str, float]) -> float: ...
+
+It must return packages/cost's `printedAreaMm2(instantiate(templateCode, params).graph)`:
+the summed absolute polygon area of the panels whose role is `body`, `base` or
+`lid`. Where `instantiate` throws (`"Unknown dieline template: NOPE"`, `"Param H
+must be a positive number"`, `"LABEL requires wrapWidth or diameter"`), it must
+raise `DomainError` with the same message. Prompt 5's `EngineClient` provides it;
+nothing in `app/engine/` was written here. Sanity value: STE with
+`{L: 90, W: 40, H: 150}` is 39000.
+
+`estimate_cost(cost_input, engine)` keeps the TS order of checks: an unknown
+substrate is reported before the engine is called. The pure TS function
+`printedAreaMm2(graph)` is also ported (`printed_area_mm2(graph)`, on the graph's
+JSON), in case the engine side wants it; it is tested on every template's real
+panels.
+
+### For the routes (prompts 7 and 8)
+
+- **Errors.** The TS routes wrap these calls in `invalid()` (DomainError → 422
+  shape A, same message) or `transition()` (→ 409):
+  - `POST /cost/estimate`: `invalid(estimate_cost)`: `"unknown substrate: X"` and
+    the engine's messages → 422.
+  - `POST /cost/sustainability`: `invalid(sustainability_score)` → 422
+    `"unknown substrate: X"`.
+  - `POST /cost/material-swap`: the route itself raises `"unknown substrate"` (no
+    code) when `lookup_substrate` returns None for either code, then calls
+    `material_swap`; all inside `invalid()` → 422.
+  - Design create/save (`checkMaterials`): `lookup_substrate(code) is None` →
+    `DomainError("unknown substrate: " + code)` inside `invalid()` → 422.
+  - `POST /designs/:id/compliance`: `invalid(evaluate_compliance)` → 422. The only
+    message it can raise is `"UPC-A must be 12 digits"` (oddity 3). The
+    dieline-area step runs inside the same `invalid()` in TS.
+  - `POST /compliance/:id/approve`: `transition(approve_compliance)` → 409
+    `"compliance report already approved (immutable)"` or `"cannot approve: <n>
+    BLOCKER finding(s) unresolved"`. Build its input like the TS route:
+    `{**stored_report, **({"approvedAt": iso_ms(row.approved_at), "approvedByUserId":
+    "" if row.approved_by_user_id is None else row.approved_by_user_id} if
+    row.approved_at else {})}`, and pass `iso_ms(now)` as `at_iso`.
+- **Signatures.** `evaluate_compliance(ComplianceInput) -> dict`,
+  `approve_compliance(dict, user_id, at_iso) -> dict`,
+  `await estimate_cost(CostInput, engine) -> list[dict]`,
+  `sustainability_score(substrate, colors) -> dict`,
+  `material_swap(SwapBaseline(substrate=..., unit_price_inr=..., colors=...), candidate) -> dict`,
+  `substrates_json()` for `GET /substrates`.
+- **Key order.** Returned dicts are built in the TS literal order:
+  - report `{jurisdiction, category, rulesetVersion, findings, drafted}`;
+  - finding `{rule, severity, elementId?, message}` (elementId before message);
+  - tier `{qty, unitPriceInr, overTarget, breakdown}` (overTarget before breakdown);
+  - sustainability `{score, parts: {recyclability, monoBonus, recycledBonus, plasticFreeBonus, inkPenalty}, suggestions}`;
+  - swap `{substrate, estUnitPriceInr, deltaInr, deltaScore}`.
+
+  `approve_compliance` keeps whatever order the stored report has. Read back from
+  jsonb that is `{drafted, category, findings, jurisdiction, rulesetVersion}`, with
+  findings as `{rule, message, severity, elementId}`; the TS approve route answers
+  in that order too.
+- **NaN, Infinity and -0 in results** (oddities 4-6). JavaScript writes NaN and
+  Infinity as `null` and -0 as `0`; FastAPI's default JSON response refuses NaN
+  (a 500) and writes -0.0. Render these responses with
+  `app.domain.shared.js.js_stringify`, which does all three as JavaScript does
+  (and writes 45.0 as 45).
+
+### Oddities kept as-is
+
+1. **EPR classifier (known bug).** `/pe|pp|pet|plastic|film|pouch/` matches
+   substrings, so "paper" counts as flexible plastic ("pe"), and so do "PET
+   bottle" and "HDPE jar" (the rigid pattern is only tried after the flexible
+   one). Other results of the same design: "Glass bottle" is "Category I - Rigid
+   plastic", "Polypropylene", "multi-layer" and "METALLISZED" are "paper". Through
+   the API the substrate is always a `SUBSTRATES` code (design routes check it), so
+   today only `MONO_PE` (Category II) and `MET_PET` (Category III) are plastic and
+   the bug is latent until free-text substrate names appear. Pinned by
+   `test_known_bug_epr_classes_paper_as_flexible_plastic`.
+2. **FSSAI nutrition panel and allergens (known bug).** Both are `WARN`, so a food
+   pack without them can be approved, although the nutrition message says
+   "required". Pinned by `test_known_bug_fssai_nutrition_and_allergens_do_not_block_approval`.
+3. **A bad UPC-A value aborts the whole evaluation.** `validateBarcodeSpec` throws
+   `"UPC-A must be 12 digits"` (prompt 3, oddity 4) instead of reporting it, and
+   nothing in packages/rules catches it. The compliance route runs
+   `evaluateCompliance` inside `invalid()`, so the client gets 422 shape A with
+   that message, and no report is stored. Other barcode problems are BLOCKER
+   findings (`"Barcode: checksum invalid for UPCA"`, ...).
+4. **Inherited JavaScript names are valid substrate codes.** `SUBSTRATES[code]` on
+   a JavaScript object also finds the 12 names every object inherits
+   (`constructor`, `toString`, `valueOf`, `hasOwnProperty`, `__proto__`, ...). So
+   `checkMaterials("constructor")` passes (a design can be created with that
+   substrate), and the cost routes answer 200 with nulls instead of 422:
+   `POST /cost/sustainability {"substrate": "constructor", "colors": 4}` gives
+   `{"score": null, "parts": {"recyclability": null, "monoBonus": 0, ...}, ...}`;
+   `POST /cost/estimate` gives `unitPriceInr`, `substrateInr`, `wastageInr` and
+   `marginInr` null and `overTarget` false; material swap gives nulls.
+   `lookup_substrate` returns `INHERITED_SUBSTRATE` (NaN numbers, False flags) for
+   these names, which reproduces every TS result exactly.
+5. **Inherited names as finishes.** `FINISH_SETUP_INR["constructor"]` is a
+   function; adding it to the running total turns the total into text
+   (`"0function Object() { [native code] }"`). The tier then has `finishingInr`,
+   `marginInr` and `unitPriceInr` null and `overTarget` false. `_finish_price`
+   returns NaN for these names, which gives the same results.
+6. **Division by zero.** A quantity of 0 gives Infinity (or NaN for 0/0) in the TS
+   code. Not reachable through the API (zod requires positive integers);
+   `js_div` keeps the TS results for direct callers.
+7. **`setupAmortizedInr = (finishSetup > 0 ? 0 : 0) + 500 / qty`.** Both branches
+   are 0, so finishes never change the setup cost.
+8. **The breakdown does not add up to the unit price.** `wastageInr` is reported
+   but not added (substrateInr already includes the waste), and every item is
+   rounded on its own while `unitPriceInr` is rounded from the unrounded total.
+9. **FSSAI licence check:** 14 ASCII digits in a row anywhere in the text. 15 or
+   more digits pass, `"1001 2345 6789 01"` fails, Devanagari digits fail.
+10. **MRP check:** only the first `mrp` text, only its first three letters after
+    trimming, any case. `"MRPx"` passes, `"M.R.P. 10"` and `"Rs. 299 MRP"` fail.
+11. **Net quantity check:** only the first `net-quantity` text; any ASCII digit
+    passes (`"0"` passes, `"hundred grams"` fails).
+12. **Letter height:** a text on a panel id that is not in the dieline gets area 0
+    and so the smallest floor (1 mm). A NaN area gets the largest (4 mm).
+13. **`jurisdiction` is only copied into the report**; the Indian rules always
+    run. `netQuantityG` and `fillVolumeMl` are accepted and never read. The drafted
+    declarations are fixed texts (`"MRP Rs. ___ (incl. of all taxes)"`), drafted
+    even when the pack already has them.
+14. **Approval counts only `severity === "BLOCKER"`** exactly, and treats a falsy
+    `approvedAt` (`""`, `0`, `false`, `null`) as not approved. Only reachable if
+    the stored report is edited by hand.
+15. **The material swap scales the price by the price-per-kg ratio only** (weight,
+    freight and finishes are ignored). The route's own check says `"unknown
+    substrate"`; the function itself says `"unknown substrate: X"` (base code first).
+
+### Differences from the TS code
+
+1. **A stored report without `findings`** (or with a finding that is not an
+   object) makes the TS approve route fail with V8's TypeError message inside
+   `transition()`, so 409 `"Cannot read properties of undefined (reading
+   'filter')"`. Python raises KeyError/AttributeError → 500. Only possible if the
+   database is edited by hand.
+2. **The input models refuse what TypeScript's types would refuse** (a string or
+   a bool for a number). The TS functions would compute with them. Routes validate
+   the body first, so nothing reaches the functions that way.
+
+### Fixtures from the TypeScript code
+
+- `tools/dump_rules_fixtures.mjs` writes `tests/fixtures/rules_*.json`;
+  `tools/dump_cost_fixtures.mjs` writes `tests/fixtures/cost_*.json`. Both start
+  with `import "./packforge_modules.mjs"` so `@packforge/*` imports resolve
+  without node_modules. Re-run them after any change to packages/rules,
+  packages/cost, packages/dielines or packages/shared's barcode code;
+  `tests/test_rules_fixtures.py` and `tests/test_cost_fixtures.py` fail if the
+  committed files are out of date (skipped without Node 22.18+).
+- Inputs and results are stored as JSON text and compared character for
+  character after `js_stringify`, so key order, number spelling, messages and
+  finding order are all checked. JSON cannot hold NaN, Infinity or -0, so both
+  sides write them as `{"$num": "NaN"}` (and so on) first.
+- For the cost model, the script records the TS printed area (or the
+  instantiate error) for every template/params pair the cases use, plus whether
+  the engine would be called. The tests' `FakeEngine` answers from that table and
+  records its calls, so the cost maths is compared with the TS code end to end,
+  including "unknown substrate before the engine". 80 seeded random inputs within
+  the API's limits cover the arithmetic broadly; hand-written cases cover the
+  edges (half cents, inherited names, division by zero, huge numbers).
+- Tricky regex inputs are in the fixtures: BOM / NEL / no-break / ideographic
+  spaces around `MRP`, fullwidth `ＭＲＰ`, a lone surrogate, Devanagari, Arabic-Indic
+  and fullwidth digits, dotted capital I and the Kelvin sign in substrates. Also
+  recorded from Node: the full list of characters `trim()` removes, the list of
+  names on `Object.prototype`, and every character whose lowercase contains a-z,
+  `_` or `-` (today only U+0130 and U+212A).
+
+### Unsure
+
+- **Unicode versions.** `js_trim` and the EPR lowercasing were checked against
+  Node 26 (its ICU) and Python 3.12's Unicode 15 tables. They agree today; the
+  fixture tests will fail if a later Node or Python changes either.
+- **How prompt 7 renders responses.** If the routes use FastAPI's default JSON,
+  the inherited-name cases (oddities 4-5) become 500s instead of 200 with nulls.
+  `js_stringify` avoids that.
+- **Engine parameters.** `CostInput.params` keeps ints as ints (`{"L": 90}`), so
+  the engine receives ints where the Protocol says float. The fake engine keys
+  its answers on `js_stringify(params)`, which prints both alike.

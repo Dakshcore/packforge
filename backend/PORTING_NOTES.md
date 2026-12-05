@@ -2378,4 +2378,193 @@ route to a router was confirmed to fail the test.
   duplicate, so a paying org would not be upgraded. Whether Razorpay ever
   sends `subscription.charged` without a payment entity decides how urgent
   this is.
+- **The job queue tests need Redis** (prompt 10): `tests/test_jobs_redis.py`
+  has not run, because this machine has no Redis.
 
+
+---
+
+## Prompt 10: job queue, progress socket, S3, Sentry
+
+Ported `work.ts` (runRender), `jobs.ts`, `worker.ts`, `jobs.socket.ts`,
+`jobs.controller.ts`, `storage.ts` and `sentry.ts`. `prepress.ts` and
+`registry.ts` were already ported in prompt 8 (`app/services/`).
+
+### Where it went
+
+| TS | Python |
+|---|---|
+| `jobs.ts` (`Jobs`) | `app/jobs/queue.py` (`Jobs`) |
+| `jobs.socket.ts` | `app/jobs/socket.py`; the 404 for other upgrade paths is in `app/middleware.py` |
+| `jobs.controller.ts` | `app/routers/jobs.py` (routes 38-40); `respond` is in `app/jobs/__init__.py` |
+| `work.ts` `runRender` | `app/work/render.py` |
+| `worker.ts` | `app/worker.py` (`python -m app.worker`) |
+| `storage.ts` | `app/services/storage.py` |
+| `sentry.ts` `initSentry` | `app/sentry.py`; the 5xx filter was already `report_server_error` (prompt 1) |
+
+`POST /ai/directions` and `POST /designs/:id/exports` now go through
+`Jobs.run` too, and answer 202 when queued.
+
+### How TypeScript ideas map to the Python code
+
+**BullMQ → arq.** Nothing in arq matches BullMQ one-to-one:
+
+| BullMQ | here |
+|---|---|
+| queue `packforge-jobs` under prefix `QUEUE_PREFIX` | arq queue `<QUEUE_PREFIX>:packforge-jobs:queue` (a Redis sorted set) |
+| `attempts: 1` | `max_tries=1`, `retry_jobs=False` |
+| `removeOnComplete: 24 h`, `removeOnFail: 7 days` | `keep_result` 24 h; after a crash the result is given 7 days (`Jobs._job_ended`) |
+| `job.updateProgress(p)` | a key `<prefix>:packforge-jobs:progress:<id>` plus a pub/sub message |
+| `QueueEvents` (a Redis stream every process reads) | the pub/sub channel `<prefix>:packforge-jobs:job-events`; every API process listens |
+| `job.waitUntilFinished(events, ms)` | a future that the listener resolves; `asyncio.wait` with QUEUE_WAIT_MS |
+| `job.getState()` | arq's status in BullMQ's words: queued → `waiting`, in progress → `active`, deferred → `delayed`, done → `completed` / `failed` |
+| the processor's return value | the job function's return value (the `{ok, ...}` outcome) |
+| `worker.on("failed")` → Sentry | the job function reports the crash, then re-raises so arq records it |
+
+**What crosses Redis is JavaScript JSON.** Job data and results are written
+with `js_stringify` and read with `js_json_parse`, so they change exactly as
+BullMQ's `JSON.stringify`/`JSON.parse` changes them: `Infinity` arrives as
+`null`, `45.0` as `45`. arq's default would be pickle, which runs code from
+Redis while reading. The caller's `RequestCtx` travels as its camelCase dict.
+
+**Telling completed from failed.** arq calls `after_job_end` once the result is
+saved, but does not say how the job ended. The job function sets a flag in
+arq's per-job `ctx` when it returns; no flag means it crashed. Jobs that end
+without running (expired, or claimed again after a worker died) go through
+`finish_failed_job`, which `_Worker` overrides to send their "failed" event.
+
+**The socket.** Node's `ws` calls back per message and the TS code chains
+promises to keep them in order. Here one task reads messages and handles them
+one at a time. All sends go through a queue per client, drained by one writer
+task, so messages leave in the order they were made (reader, job events and
+the auth timer all send). `ws.readyState !== OPEN` became a `closing` flag:
+after a close is queued, later sends are dropped, as in Node.
+
+**Upgrades on other paths.** Node gets the raw upgrade request and writes
+`404 Not Found` itself. An ASGI app can answer an upgrade with an HTTP response
+only through the `websocket.http.response` extension, which uvicorn has.
+Starlette alone would answer 403.
+
+**Frame limit and pings are server settings.** `ws` takes `maxPayload` and the
+TS code pings every 30 s. Here both belong to uvicorn: `ws_max_size=16384`,
+`ws_ping_interval=30`, `ws_ping_timeout=30` (`SOCKET_OPTIONS` in
+`app/__main__.py`). **Run the API with `python -m app`**, or pass those
+options. Started any other way, the socket has no 16 KB limit and no pings.
+
+**S3.** The AWS SDK v3 client becomes a boto3 client. boto3 blocks, so every
+call runs in a worker thread (`asyncio.to_thread`). Presigned links use
+Signature Version 4, as the AWS SDK does.
+
+### Differences from the TS code
+
+1. **Job ids are 32-character hex (uuid4)**, not `"1"`, `"2"`, …
+   CONTRACT.md section 6 allows any id matching the socket's pattern.
+2. **Events use Redis pub/sub, not a stream.** A stream can be read again
+   after a dropped connection; pub/sub messages sent while an API process is
+   disconnected are lost. Then a waiting request answers 202 after
+   QUEUE_WAIT_MS instead of the result, and a socket subscriber misses its
+   final message (GET /jobs/:id still has the answer).
+3. **Jobs time out after 1 hour.** BullMQ has no limit: a running job renews a
+   lock. arq has no lock to renew. It marks a job "in progress" for its timeout
+   plus 10 s, and after that another worker could take it again. A job still
+   running after an hour is cancelled and fails.
+4. **A job whose worker died fails; BullMQ would run it again once.** BullMQ
+   notices the stalled job after about 30 s and runs it once more. arq notices
+   only when the in-progress mark expires (about an hour), then fails the job
+   with `max 1 retries exceeded`. This matches "each attempted once" in the
+   prompt.
+5. **A queued job no worker takes within a day expires** (arq's
+   `expires_extra_ms`); BullMQ keeps it waiting forever.
+6. **No limit of 1000 kept results.** BullMQ also drops completed jobs beyond
+   the newest 1000; arq keeps each result for its 24 hours.
+7. **Workers poll every 0.1 s.** BullMQ blocks on Redis until a job arrives.
+   arq asks Redis for jobs ten times a second per worker, which adds up to
+   0.1 s before a job starts.
+8. **`QUEUE_PREFIX` covers our keys, not arq's.** arq names its own keys
+   `arq:job:<id>`, `arq:result:<id>`, `arq:in-progress:<id>` and
+   `arq:retry:<id>`, without a prefix. Ids are random, so stacks never collide,
+   and `GET /jobs/:id` checks that a job belongs to this queue. **Python and TS
+   never take each other's jobs**, even on the same Redis with the same prefix.
+   Jobs still queued on the TS API at cut-over are not run by the Python
+   workers (prompt 12).
+9. **`failedReason` is Python's `str(exception)`**, so crash messages read
+   differently: a `KeyError` says `'x'` where Node would say something else.
+10. **Redis down at boot: the API refuses to start** after arq's 5 tries,
+    about 5 s. With ioredis, the TS API waits until Redis is reachable.
+11. **The socket's final messages for different clients go out in parallel**,
+    not one client after another. Each client still gets its messages in order.
+12. **Dead socket clients are closed by uvicorn**: 30 s after a ping goes
+    unanswered, with 1011 "keepalive ping timeout". TS terminates them at the
+    next 30 s tick. Both close them within 30-60 s.
+13. **Sentry's FastAPI integration is off.** It would report 5xx a second
+    time. One consequence: `SENTRY_TRACES_SAMPLE_RATE` traces no HTTP requests
+    here, while `@sentry/node` traces them automatically. arq's own log of a
+    crashed job is not sent to Sentry, because the job already reported it.
+14. **Failures that arq decides on its own** (expired, max retries) send a
+    "failed" event but no Sentry report. BullMQ's `failed` event reported
+    stalled jobs too.
+
+### Oddities kept as-is (each pinned by a test)
+
+- A message that is the JSON text `null` crashes the TS handler
+  (`null.type`), which closes the socket with 1011 "internal error". Same here
+  (`test_null_crashes_the_handler_and_closes_with_1011`).
+- The credit check before queueing takes no lock. A FREE org can queue four
+  direction sets (10 credits each) with 30 credits; the fourth fails in the
+  worker with 402 (`test_job_progress_over_websocket_with_a_separate_worker`).
+- `POST /ai/artwork` does not check the AI provider settings before queueing,
+  while `/ai/directions` does. A misconfigured provider fails inside the job.
+- A job whose outcome was an HTTP error is "completed" for the queue (kept
+  24 hours, its event is `completed`), but GET /jobs/:id and the socket report
+  it as `failed` with that status.
+- An HTTP error raised inside a job comes back in shape B, even when it was
+  shape A where it was raised (CONTRACT.md section 6).
+- `GET /exports/:id/download` names the file after the last part of the
+  storage key, and returns the id from the URL.
+
+### Other changes
+
+- `js_json_parse` and `JsonSyntaxError` moved from `app/services/payments.py`
+  to `app/domain/shared/js.py`, for the socket and the queue. It reads
+  integers as JavaScript does at parse time (`js_json_integer`, which the body
+  middleware now shares). Before, the payments copy kept big integers exact
+  and left the conversion to its readers. All payment tests, including the
+  Node-recorded fixtures, pass unchanged.
+- The test helper `fake_engine_app` (test_api_catalog.py) also swaps the
+  engine client inside `Jobs`, which keeps its own reference.
+- `test_route_auth.py` now also checks `jobs.controller.ts`: no TS controller
+  is left unported.
+
+### Tests
+
+- `tests/test_api_jobs.py`: routes 38-40 without Redis. It has the TS test
+  "without REDIS_URL renders run inline and /jobs is not available", plus the
+  artwork answer, charge and audit, the check order, body rules, provider
+  failure (502), the download errors and a download link through the S3 stub.
+- `tests/test_job_socket.py`: the socket on a real uvicorn server. It has the
+  TS test "job socket: auth is required and inline mode has no jobs to
+  follow", plus a test for each rule in CONTRACT.md section 7: 404 paths, the
+  16 KB limit, the auth timeout, 4401 and 1011 closes, header picking,
+  non-object messages, channel names, snapshot/progress/final, a job that ends
+  during the org check, 50 subscriptions and errors reported to Sentry.
+- `tests/test_jobs_redis.py`: the two TS queue tests ("job queue (BullMQ) and
+  S3 storage…", "job progress over WebSocket, with the work done by a separate
+  worker process"; the worker is `app.worker.run`), plus a crash (500, kept 7
+  days), retention and `QUEUE_PREFIX` isolation, and an HTTP error inside a job.
+  **They need Redis and were skipped here: this machine has no Redis.** They
+  have not run yet.
+- `tests/test_storage.py` (S3 against `tests/s3stub.py`) and `tests/test_sentry.py`.
+- `tests/server.py` runs the app under uvicorn inside the test's event loop.
+  The in-process httpx client can neither open WebSockets nor run the
+  lifespan, where Redis connects.
+
+### Unsure
+
+- **The queue has not run against Redis.** All of `app/jobs/queue.py` that
+  talks to Redis is unverified until `tests/test_jobs_redis.py` runs.
+- Whether pub/sub (difference 2) is good enough, or the events should move to
+  a Redis stream as BullMQ uses.
+- Whether a 1-hour job limit (difference 3) suits the slowest real exports
+  (PDF/X-4 through prepress) and AI renders.
+- S3 was tested against a stub that checks no signatures. The signed requests
+  have the right form, but no real S3 (or S3Mock) has accepted them yet.

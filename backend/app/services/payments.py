@@ -43,7 +43,6 @@ import asyncio
 import base64
 import hashlib
 import hmac
-import json
 import math
 import re
 import time
@@ -57,6 +56,8 @@ from app.config import Settings
 from app.domain.collab import CheckoutItem, PaymentEvent
 from app.domain.shared.js import (
     UNDEFINED,
+    JsonSyntaxError,
+    js_json_parse,
     js_number_to_string,
     js_string,
     js_stringify,
@@ -138,33 +139,6 @@ def js_number(text: str) -> float:
 def js_is_integer(value: float) -> bool:
     """Number.isInteger: finite and whole. 5.0 and 1e21 count; NaN and Infinity do not."""
     return math.isfinite(value) and value == math.floor(value)
-
-
-class JsonSyntaxError(ValueError):
-    """The text is not JSON that JavaScript's JSON.parse accepts."""
-
-
-def _refuse_constant(name: str) -> Any:
-    raise JsonSyntaxError(f"{name} is not JSON")
-
-
-def _parse_int(text: str) -> int | float:
-    # Python 3.12 refuses to turn more than 4,300 digits into an int; JavaScript
-    # reads such a number as Infinity. float() has no such limit.
-    return int(text) if len(text) <= 4000 else float(text)
-
-
-def js_json_parse(text: str) -> Any:
-    """JSON.parse(text). Raises JsonSyntaxError where JavaScript throws a SyntaxError.
-
-    json.loads alone also accepts NaN, Infinity and -Infinity, which JSON.parse
-    refuses. A leading byte-order mark is refused by both. Big numbers become
-    Python ints; the readers below turn them into JavaScript numbers.
-    """
-    try:
-        return json.loads(text, parse_constant=_refuse_constant, parse_int=_parse_int)
-    except (ValueError, RecursionError) as exc:  # json.JSONDecodeError is a ValueError
-        raise JsonSyntaxError(str(exc)) from None
 
 
 # --- reading untrusted JSON, as payments.ts does (`obj`, `str`, `num`) ---

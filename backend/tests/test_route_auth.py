@@ -42,7 +42,7 @@ PUBLIC = {
 TS_CONTROLLERS = Path(__file__).resolve().parents[2] / "apps" / "api" / "src"
 # jobs.controller.ts (POST /ai/artwork, GET /jobs/:id, GET /exports/:id/download) comes with
 # the queue (prompt 10).
-NOT_YET_PORTED = {"jobs.controller.ts"}
+NOT_YET_PORTED: set[str] = set()
 DECORATORS = re.compile(
     r"((?:@\w+\([^)]*\)\s*)+)"
 )  # a run of decorators, e.g. `@Public() @Post("x") @HttpCode(200)`

@@ -40,8 +40,20 @@ root with Node 22.18+, no `npm install` needed:
 node --experimental-strip-types services/engine-bridge/server.mts
 ```
 
-No route uses it yet (prompt 7 adds them); `services/engine-bridge/README.md`
-lists its endpoints.
+`services/engine-bridge/README.md` lists its endpoints.
+
+With `REDIS_URL` set, exports, artwork renders and direction sets run as jobs
+on Redis (`app/jobs`). Each API process also runs a worker unless
+`QUEUE_WORKER=off`; a separate worker process takes the same environment:
+
+```sh
+docker compose up -d redis                                   # from the repo root; Redis on port 6380
+uv run --env-file ../.env python -m app.worker               # needs REDIS_URL
+```
+
+Start the API with `python -m app` (or pass the options in `SOCKET_OPTIONS`,
+`app/__main__.py`): the job socket's 16 KB message limit and 30-second pings
+are uvicorn settings.
 
 ## Test and lint
 
@@ -49,6 +61,7 @@ lists its endpoints.
 uv run pytest                # database tests are skipped without TEST_DATABASE_URL
 TEST_DATABASE_URL=postgresql://packforge:packforge@localhost:5432/packforge_test uv run pytest
 TEST_POOLER_DATABASE_URL=<Supabase pooler URL, port 6543> uv run pytest -k pooler   # read-only check
+TEST_REDIS_URL=redis://localhost:6380 uv run pytest tests/test_jobs_redis.py   # the job queue (that URL is the default)
 uv run ruff check .          # lint
 uv run ruff format .         # auto-format
 ```
@@ -59,6 +72,10 @@ create the test database once with
 each work in their own throwaway schema inside that database and drop it after.
 
 CI runs both commands against Postgres 16 (`.github/workflows/ci.yml`, job `backend`).
+
+The job queue tests (`tests/test_jobs_redis.py`) need Redis and skip when
+nothing answers at `TEST_REDIS_URL` (`docker compose up -d redis`, or any local
+Redis 6.2+ / Valkey). They bring their own S3 stand-in (`tests/s3stub.py`).
 
 Tests that need Node 22.18+ skip without it: the engine bridge tests (they
 start `services/engine-bridge` themselves) and the checks that the recorded
@@ -89,7 +106,7 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/routers/` | one module per TS controller |
 | `app/routers/support.py` | helpers the routers share: `transaction()`, `invalid_async()`, `FiniteRecord` |
 | `app/design_store.py` | loading a design and its versions, `append_version`; used by the design, production and marketplace routes |
-| `app/work/` | the paid work that can run as a job: `directions.py` (AI directions), `exports.py` (build, record and charge an export), renders later; `run_inline` runs it inside the request until the queue arrives |
+| `app/work/` | the paid work that can run as a job: `directions.py` (AI directions), `exports.py` (build, record and charge an export), `render.py` (AI panel artwork); `run_inline` runs it inside the request when there is no queue |
 | `app/domain/` | business rules ported from `packages/*` (no database, no HTTP) |
 | `app/domain/shared/` | design documents, the version hash, barcode maths, brief schema; `js.py` copies JavaScript behaviour |
 | `app/domain/collab/` | plans, credit packs and the ledger, payments, comments, approvals, diff and reorder, analytics, marketplace commission |
@@ -98,8 +115,11 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/domain/cost/` | substrates, the cost model, sustainability score, material swap |
 | `app/db/` | connection pool, sessions, the 18 table models, ids, advisory locks |
 | `app/db/migrations/` | Alembic: one revision per Prisma migration, running Prisma's own SQL (`prisma_sql/`) |
-| `app/jobs/` | background jobs (prompt 10) |
-| `app/services/` | clients for outside services: Stripe and Razorpay (`payments.py`: checkout, webhook signatures, reading gateway events), S3, prepress (`prepress.py`), and `registry.py`, the GSTIN/Udyam lookup for factory verification |
+| `app/jobs/` | the job queue on Redis with arq (`queue.py`: `Jobs.run`, `Jobs.status`, job events) and the `/ws` progress socket (`socket.py`); `respond` gives a route's result or 202 |
+| `app/worker.py` | the standalone job worker, `python -m app.worker` |
+| `app/sentry.py` | `init_sentry`: error reporting when `SENTRY_DSN` is set |
+| `app/__main__.py` | `python -m app`: uvicorn with the socket's limits (`SOCKET_OPTIONS`) |
+| `app/services/` | clients for outside services: Stripe and Razorpay (`payments.py`: checkout, webhook signatures, reading gateway events), S3 for export files (`storage.py`), prepress (`prepress.py`), and `registry.py`, the GSTIN/Udyam lookup for factory verification |
 | `app/engine/` | `EngineClient`: dielines, exports, preflight and AI, for now through the TS engine bridge |
 | `tests/` | pytest suite |
 | `tests/fixtures/` | expected results recorded from the TS code |

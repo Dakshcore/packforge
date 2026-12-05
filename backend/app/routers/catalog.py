@@ -11,7 +11,7 @@ in `invalid()` this file uses `invalid_async` (routers/support.py).
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import Field
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
@@ -32,10 +32,10 @@ from app.domain.cost import (
 from app.domain.shared import DomainError
 from app.engine import EngineClient, get_engine_client
 from app.errors import invalid
+from app.jobs import JobsDep, respond
 from app.routers.support import FiniteRecord, invalid_async
 from app.schema import ApiIn
-from app.work import run_inline
-from app.work.directions import DirectionsJob, run_directions
+from app.work.directions import DirectionsJob
 from app.zod import ZBool, ZInt, ZNumber, ZStr, zstr
 
 router = APIRouter()
@@ -197,7 +197,9 @@ async def swap(ctx: CurrentCtx, body: MaterialSwapIn) -> Any:
 
 
 @router.post("/ai/directions", status_code=200)
-async def directions(ctx: CurrentCtx, body: DirectionsIn, request: Request, engine: Engine) -> Any:
+async def directions(
+    ctx: CurrentCtx, body: DirectionsIn, request: Request, response: Response, engine: Engine, jobs: JobsDep
+) -> Any:
     """10. Editor+. A set of 6-10 design directions; costs `generation` credits (10).
 
     Checks, in the TS order: body (400), role (403), AI provider settings
@@ -206,7 +208,8 @@ async def directions(ctx: CurrentCtx, body: DirectionsIn, request: Request, engi
 
     Without a job queue (REDIS_URL unset) the work runs inside the request and
     the answer is its result with status 200; `async: true` is ignored, as in
-    TS (`Jobs.run` without a queue). Prompt 10 adds the queue and the 202 answer.
+    TS. With REDIS_URL: 202 {jobId, state, statusUrl} for `async: true`, or
+    when the job is still running after QUEUE_WAIT_MS (app/jobs).
     """
     require_editor(ctx)
     await engine.ai_provider_name()  # a misconfigured provider fails before anything is queued
@@ -216,4 +219,4 @@ async def directions(ctx: CurrentCtx, body: DirectionsIn, request: Request, engi
     async with sessions() as session:
         await ledger.can_pay(session, ctx.org_id, "generation")
     job: DirectionsJob = {"ctx": ctx, "request": body.model_dump(by_alias=True, exclude={"run_async"})}  # type: ignore[typeddict-item]
-    return await run_inline(run_directions(sessions, engine, job))
+    return respond(response, await jobs.run("directions", job, not body.run_async))

@@ -1,8 +1,9 @@
 """The slow parts of paid work (apps/api/src/work.ts): exports, AI artwork renders, AI direction sets.
 
-For now they run inline, inside the request. Prompt 10 puts them on the arq
-queue when REDIS_URL is set; their inputs are plain JSON so they can travel
-through Redis, and each step reports progress so the job socket can forward it.
+app/jobs decides where they run: inside the request without REDIS_URL, on
+the arq queue with it. Their inputs are plain JSON (plus the caller's
+RequestCtx) so they can travel through Redis, and each step reports progress
+so the job socket can forward it.
 
     directions.py  run_directions (POST /ai/directions)          prompt 7
     exports.py     run_export, EXPORT_KINDS (POST /designs/:id/exports)  prompt 8
@@ -38,8 +39,9 @@ async def run_inline(work: Awaitable[Any]) -> Any:
     `new HttpException(message, status)`: shape B ({statusCode, message}),
     whatever shape the error had. So "org not found" from inside an export is
     404 shape B, although it is shape A elsewhere (CONTRACT.md section 6).
-    Any other exception is a crash (500). Prompt 10 sends the work to the arq
-    queue instead when REDIS_URL is set.
+    Any other exception is a crash (500). Used by `Jobs.run` (app/jobs) when
+    REDIS_URL is not set; with it, the worker records the same error as the
+    job's outcome and the route raises it again the same way.
     """
     try:
         return await work

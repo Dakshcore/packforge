@@ -32,14 +32,15 @@ Known differences from Express are listed in PORTING_NOTES.md (prompt 1).
 
 import codecs
 import json
-import math
 from typing import Any
 from urllib.parse import quote
 
 from starlette.datastructures import Headers
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.domain.shared.js import js_json_integer
 from app.errors import ApiError, HttpError, JsonResponse, PlainHttpError
+from app.jobs.socket import SOCKET_PATH
 
 # JSON's whitespace characters, the ones Express skips before checking the first character.
 _JSON_WHITESPACE = " \t\n\r"
@@ -59,7 +60,7 @@ def parse_json_body(text: str) -> Any:
     if stripped[0] not in "{[":
         raise JsonBodyError(f"Unexpected token '{stripped[0]}', the body must be a JSON object or array")
     try:
-        return json.loads(text, parse_constant=_reject_constant, parse_int=_js_integer)
+        return json.loads(text, parse_constant=_reject_constant, parse_int=js_json_integer)
     except json.JSONDecodeError as exc:
         raise JsonBodyError(
             f"{exc.msg} in JSON at position {exc.pos} (line {exc.lineno} column {exc.colno})"
@@ -67,16 +68,6 @@ def parse_json_body(text: str) -> Any:
     except RecursionError:
         # Python's parser has a nesting limit that JavaScript's does not.
         raise JsonBodyError("JSON is nested too deeply") from None
-
-
-def _js_integer(digits: str) -> int | float:
-    """A JSON integer as JSON.parse reads it: the nearest double, kept as a Python int when finite."""
-    if digits == "-0":
-        return -0.0  # JavaScript has a negative zero; Python's ints do not
-    if len(digits) <= 15:  # up to 15 digits every integer is exact in a double
-        return int(digits)
-    nearest = float(digits)  # correctly rounded, like JavaScript; no digit limit; too big: inf
-    return int(nearest) if math.isfinite(nearest) else nearest
 
 
 def _reject_constant(name: str) -> Any:
@@ -89,7 +80,10 @@ class ExpressCompatMiddleware:
         self.json_limit_bytes = json_limit_bytes
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] != "http":  # WebSocket connections pass straight through.
+        if scope["type"] == "websocket" and _websocket_path(scope) != SOCKET_PATH:
+            await _refuse_upgrade(scope, send)
+            return
+        if scope["type"] != "http":  # the job socket (/ws) and lifespan events pass straight through
             await self.app(scope, receive, send)
             return
 
@@ -212,3 +206,30 @@ def _decode(raw: bytes, content_type: str) -> str:
     codec = "utf-8-sig" if codecs.lookup(charset).name == "utf-8" else charset
     # Invalid bytes become U+FFFD instead of failing, as in Express.
     return raw.decode(codec, errors="replace")
+
+
+# --- WebSocket upgrades ---
+
+
+def _websocket_path(scope: Scope) -> str:
+    """The path as sent, still percent-encoded.
+
+    Node compares `new URL(req.url).pathname`, so /w%73 is not /ws there either.
+    """
+    raw = scope.get("raw_path")
+    return raw.decode("latin-1") if raw else scope["path"]
+
+
+async def _refuse_upgrade(scope: Scope, send: Send) -> None:
+    """Answer an upgrade on any path but /ws with a plain 404, as the TS server does.
+
+    Starlette would refuse it with 403 instead. The 404 needs the ASGI
+    "websocket.http.response" extension, which uvicorn has; a server without
+    it can only refuse the upgrade (it then answers 403).
+    """
+    if "websocket.http.response" in scope.get("extensions", {}):
+        headers = [(b"connection", b"close"), (b"content-length", b"0")]
+        await send({"type": "websocket.http.response.start", "status": 404, "headers": headers})
+        await send({"type": "websocket.http.response.body", "body": b""})
+    else:
+        await send({"type": "websocket.close", "code": 1000, "reason": ""})

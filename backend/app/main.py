@@ -19,8 +19,13 @@ from app.db.engine import create_engine
 from app.db.session import create_sessionmaker
 from app.engine import HttpEngineClient
 from app.errors import JsonResponse, install_error_handlers
+from app.jobs import Jobs
+from app.jobs import socket as job_socket_routes
+from app.jobs.socket import JobSocket
 from app.middleware import ExpressCompatMiddleware
-from app.routers import billing, catalog, designs, marketplace, payments, production
+from app.routers import billing, catalog, designs, jobs, marketplace, payments, production
+from app.sentry import init_sentry
+from app.services.storage import Storage
 
 
 @asynccontextmanager
@@ -35,6 +40,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # Db.onModuleInit), so it will not start without a reachable database.
     async with app.state.engine.connect() as connection:
         await connection.execute(text("SELECT 1"))
+    # main.ts calls initSentry("api") first thing; it does nothing without SENTRY_DSN.
+    init_sentry(settings, "api")
+    # With REDIS_URL: connect, listen for job events, and start the in-process
+    # worker unless QUEUE_WORKER=off. Fails when Redis cannot be reached.
+    await app.state.jobs.start()
     print(
         f"PackForge API listening on http://localhost:{settings.port}"
         f" (auth: {settings.auth_mode or 'none'}, ai: {settings.ai_provider},"
@@ -43,6 +53,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         flush=True,
     )
     yield
+    app.state.job_socket.close()
+    await app.state.jobs.close()  # lets running jobs finish first
+    app.state.storage.close()
     await app.state.engine.dispose()
     await app.state.engine_client.aclose()
 
@@ -77,6 +90,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Checks Clerk session tokens (AUTH_MODE=clerk). Opens no connection until
     # it has to fetch Clerk's public keys.
     app.state.token_verifier = make_token_verifier(settings)
+    # Export files on S3 when S3_BUCKET is set (opens no connection until used).
+    app.state.storage = Storage(settings)
+    # The job queue: runs work inline without REDIS_URL; connects in the lifespan.
+    app.state.jobs = Jobs(settings, app.state.sessionmaker, app.state.engine_client, app.state.storage)
+    # The /ws socket's clients and its feed of job events.
+    app.state.job_socket = JobSocket(app.state.jobs)
 
     install_error_handlers(app)
     app.add_middleware(ExpressCompatMiddleware, json_limit_bytes=settings.json_body_limit_bytes)
@@ -87,4 +106,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(production.router)
     app.include_router(marketplace.router)
     app.include_router(payments.router)
+    app.include_router(jobs.router)
+    app.include_router(job_socket_routes.router)
     return app

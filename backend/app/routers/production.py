@@ -20,7 +20,7 @@ section 5.4 lists them; each route's docstring repeats the important ones.
 from collections.abc import Awaitable
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import Field
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -36,11 +36,11 @@ from app.domain.shared import DomainError
 from app.domain.shared.js import js_clone
 from app.engine import EngineClient, get_engine_client
 from app.errors import HttpError, PlainHttpError, invalid, must, transition
+from app.jobs import JobsDep, respond
 from app.ledger import can_pay
 from app.schema import ApiIn, iso_ms
 from app.services.prepress import prepress_url
-from app.work import run_inline
-from app.work.exports import ExportJob, ExportKind, run_export
+from app.work.exports import ExportJob, ExportKind
 from app.zod import ZBool, ZNumber, ZStr, zstr
 
 router = APIRouter()
@@ -79,8 +79,8 @@ class VersionRefIn(ApiIn):
 class ExportIn(VersionRefIn):
     kind: ExportKind
     # `async` is a Python keyword, hence the field name. Without a job queue
-    # (prompt 10) the work always runs inline and this flag changes nothing,
-    # exactly as in the TS API without REDIS_URL.
+    # (REDIS_URL) the work always runs inline and this flag changes nothing,
+    # exactly as in the TS API.
     run_async: ZBool = Field(default=False, alias="async")
 
 
@@ -274,7 +274,13 @@ async def preflight_reports(design_id: str, ctx: CurrentCtx, session: Session) -
 
 @router.post("/designs/{design_id}/exports", status_code=201)
 async def export(
-    design_id: str, body: ExportIn, ctx: CurrentCtx, session: Session, engine: Engine, request: Request
+    design_id: str,
+    body: ExportIn,
+    ctx: CurrentCtx,
+    session: Session,
+    request: Request,
+    response: Response,
+    jobs: JobsDep,
 ) -> dict[str, Any]:
     """Export a version (default: the head) as SVG, DXF, CF2, PROOF_PDF or PDF_X4, once the gate is open.
 
@@ -286,7 +292,7 @@ async def export(
       409 "export locked: preflight has not been run for version <hash>";
       409 "export locked: latest preflight has failed BLOCKER checks";
       402 not enough credits (checked again, under the ledger lock, when spending);
-      then whatever the export itself raises, always in shape B (see run_inline).
+      then whatever the export itself raises, always in shape B (app.work.run_inline).
     """
     require_editor(ctx)
     settings = request.app.state.settings
@@ -331,6 +337,6 @@ async def export(
     # so the reads above are finished here.
     await session.commit()
     job: ExportJob = {"ctx": ctx, "designId": design_id, "designVersionHash": version_hash, "kind": body.kind}
-    # Prompt 10: with REDIS_URL set this goes on the queue and answers 202
-    # {jobId, state, statusUrl} when body.run_async is true or the job is slow.
-    return await run_inline(run_export(request.app.state.sessionmaker, engine, settings, job))
+    # With REDIS_URL set this goes on the queue, and answers 202
+    # {jobId, state, statusUrl} when `async` is true or the job is slow (app/jobs).
+    return respond(response, await jobs.run("export", job, not body.run_async))

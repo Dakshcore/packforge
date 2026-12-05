@@ -10,6 +10,8 @@ messages, so the ported code uses the helpers here instead:
                                                              keeps lone surrogates raw, ignores JS key order
     String(n), "x" + n             js_number_to_string(n)    str(45.0) == "45.0", str(1e16) == "1e+16"
     JSON.parse(JSON.stringify(v))  js_clone(v)               copy.deepcopy keeps -0.0, big ints, 45.0 floats
+    JSON.parse(text)               js_json_parse(text)       json.loads accepts NaN and Infinity and keeps
+                                                             big integers exact (or refuses 4,300+ digits)
     s.length                       js_length(s)              len("😀") == 1, but JavaScript says 2
     s.trim()                       js_trim(s)                str.strip() removes a different set of characters
     Math.round(x)                  js_math_round(x)          round(2.5) == 2 in Python, Math.round(2.5) == 3
@@ -410,3 +412,44 @@ def js_truthy(value: Any) -> bool:
     if isinstance(value, str):
         return value != ""
     return True  # objects and arrays, even empty ones
+
+
+# --- JSON.parse ---
+
+
+class JsonSyntaxError(ValueError):
+    """The text is not JSON that JavaScript's JSON.parse accepts (JavaScript throws a SyntaxError)."""
+
+
+def js_json_integer(digits: str) -> int | float:
+    """A JSON integer as JSON.parse reads it: the nearest double, kept as a Python int when finite.
+
+    Up to 15 digits every integer is exact in a double. Past that JavaScript
+    rounds (9007199254740993 becomes 9007199254740992), and an integer too big
+    for a double is Infinity. Python's int() would keep it exact, and refuses
+    more than 4,300 digits. "-0" is JavaScript's negative zero.
+    """
+    if digits == "-0":
+        return -0.0
+    if len(digits) <= 15:
+        return int(digits)
+    nearest = float(digits)  # correctly rounded, as in JavaScript; no digit limit; too big: inf
+    return int(nearest) if math.isfinite(nearest) else nearest
+
+
+def _refuse_constant(name: str) -> Any:
+    raise JsonSyntaxError(f"{name} is not valid JSON")
+
+
+def js_json_parse(text: str) -> Any:
+    """JSON.parse(text): any JSON value (not only objects), numbers read as JavaScript reads them.
+
+    Raises JsonSyntaxError where JavaScript throws. json.loads alone would
+    also accept NaN, Infinity and -Infinity.
+    """
+    try:
+        return json.loads(text, parse_constant=_refuse_constant, parse_int=js_json_integer)
+    except JsonSyntaxError:
+        raise
+    except (ValueError, RecursionError) as exc:  # json.JSONDecodeError is a ValueError
+        raise JsonSyntaxError(str(exc)) from None

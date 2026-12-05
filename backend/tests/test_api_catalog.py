@@ -418,6 +418,8 @@ async def fake_engine_app(
         return await app.state.generate(request)
 
     app.state.engine_client = FakeEngine(app.state.engine_client, generate)
+    # The job runner holds its own reference to the engine client (app/jobs).
+    app.state.jobs.engine = app.state.engine_client
     async with client_for(app) as client:
         yield client, app
 

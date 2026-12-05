@@ -12,7 +12,7 @@ import httpx
 import pytest
 from fastapi import Response
 
-from app import ledger
+from app import ledger, worker
 from app.db.models import Export
 from app.engine import AiProviderError, GeneratedArtwork
 from app.jobs import respond
@@ -259,3 +259,29 @@ def test_is_progress() -> None:
     assert is_progress({"stage": "x", "percent": 1.5, "extra": True})
     for value in (0, None, {"stage": "x"}, {"stage": 1, "percent": 1}, {"stage": "x", "percent": True}, []):
         assert not is_progress(value), value
+
+
+# --- the standalone worker's start-up checks (app/worker.py, apps/api/src/worker.ts) ---
+
+
+@pytest.mark.parametrize(
+    ("settings", "message"),
+    [
+        ({}, "the worker needs REDIS_URL"),
+        (
+            {"redis_url": "redis://localhost:6380", "queue_worker": "off"},
+            "QUEUE_WORKER=off disables the worker",
+        ),
+    ],
+)
+def test_the_worker_refuses_to_start_without_a_queue_or_when_turned_off(
+    settings: dict[str, str], message: str
+) -> None:
+    with pytest.raises(SystemExit, match=message):
+        worker.check_settings(make_settings(**settings))
+
+
+def test_the_worker_compares_queue_worker_exactly_as_the_ts_worker_does() -> None:
+    # worker.ts: process.env.QUEUE_WORKER === "off". Anything else, even "off " or "OFF", runs.
+    for value in ("off ", "OFF", "on", None):
+        worker.check_settings(make_settings(redis_url="redis://localhost:6380", queue_worker=value))

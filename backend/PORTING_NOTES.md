@@ -2379,7 +2379,8 @@ route to a router was confirmed to fail the test.
   sends `subscription.charged` without a payment entity decides how urgent
   this is.
 - **The job queue tests need Redis** (prompt 10): `tests/test_jobs_redis.py`
-  has not run, because this machine has no Redis.
+  and the two queue tests in `tests/test_e2e.py` have not run, because this
+  machine has no Redis.
 
 
 ---
@@ -2547,12 +2548,13 @@ Signature Version 4, as the AWS SDK does.
   16 KB limit, the auth timeout, 4401 and 1011 closes, header picking,
   non-object messages, channel names, snapshot/progress/final, a job that ends
   during the org check, 50 subscriptions and errors reported to Sentry.
-- `tests/test_jobs_redis.py`: the two TS queue tests ("job queue (BullMQ) and
-  S3 storage…", "job progress over WebSocket, with the work done by a separate
-  worker process"; the worker is `app.worker.run`), plus a crash (500, kept 7
-  days), retention and `QUEUE_PREFIX` isolation, and an HTTP error inside a job.
-  **They need Redis and were skipped here: this machine has no Redis.** They
-  have not run yet.
+- `tests/test_jobs_redis.py`: a crash (500, kept 7 days), retention and
+  `QUEUE_PREFIX` isolation, and an HTTP error inside a job. The two TS queue
+  tests ("job queue (BullMQ) and S3 storage…", "job progress over WebSocket,
+  with the work done by a separate worker process"; the worker is
+  `app.worker.run`) were here at first and moved to `tests/test_e2e.py` in
+  prompt 11. **They all need Redis and were skipped here: this machine has no
+  Redis.** They have not run yet.
 - `tests/test_storage.py` (S3 against `tests/s3stub.py`) and `tests/test_sentry.py`.
 - `tests/server.py` runs the app under uvicorn inside the test's event loop.
   The in-process httpx client can neither open WebSockets nor run the
@@ -2561,10 +2563,172 @@ Signature Version 4, as the AWS SDK does.
 ### Unsure
 
 - **The queue has not run against Redis.** All of `app/jobs/queue.py` that
-  talks to Redis is unverified until `tests/test_jobs_redis.py` runs.
+  talks to Redis is unverified until `tests/test_jobs_redis.py` and the queue
+  tests in `tests/test_e2e.py` run.
 - Whether pub/sub (difference 2) is good enough, or the events should move to
   a Redis stream as BullMQ uses.
 - Whether a 1-hour job limit (difference 3) suits the slowest real exports
   (PDF/X-4 through prepress) and AI renders.
 - S3 was tested against a stub that checks no signatures. The signed requests
   have the right form, but no real S3 (or S3Mock) has accepted them yet.
+
+## Prompt 11: the TS end-to-end tests, and Playwright against FastAPI
+
+### The e2e port (`tests/test_e2e.py`)
+
+`apps/api/test/e2e.test.mjs` has **19 tests, not 21**. The prompt's count
+matches searching the file for the text `test(`, which also finds two regex
+calls (`/^(STRIPE_|…)/.test(k)` and `/JSON/.test(m.message)`). All 19 are in
+`tests/test_e2e.py`, in the same order, with the same steps and assertions.
+17 pass here; the 2 queue tests skip because this machine has no Redis.
+
+It runs the way the TS file does, unlike the per-area ports from earlier
+prompts:
+
+- **One API on a real port for the whole file** (the `main` fixture), started
+  with its lifespan, called over real HTTP and real WebSockets. The earlier
+  ports call the app in-process and get a fresh schema per test.
+- **One database schema for the whole file**, `api_test_py`, dropped and
+  rebuilt at the start of each run and left in place afterwards so a failed
+  run can be inspected (the TS file does the same with `api_test`). The
+  tests share it the way the TS tests do: each uses its own user and org ids,
+  and they rely on file order (the marketplace test expects to make the only
+  factory).
+- **The schema is built with `alembic upgrade head`**, the command production
+  runs from prompt 12, where the TS file runs `prisma migrate deploy`.
+
+| TS test | `tests/test_e2e.py` | earlier, deeper port |
+|---|---|---|
+| health is public; everything else needs auth | `test_health_is_public_everything_else_needs_auth` | test_api_catalog.py |
+| dev-header auth is refused when not enabled and in production | `test_dev_header_auth_is_refused_when_not_enabled_and_in_production` | test_api_catalog.py |
+| catalog, dieline and cost endpoints wrap the packages | `test_catalog_dieline_and_cost_endpoints_wrap_the_packages` | test_api_catalog.py |
+| AI directions spend credits and stop at zero with 402 | `test_ai_directions_spend_credits_and_stop_at_zero_with_402` | test_api_catalog.py |
+| design versions are append-only and guarded against stale parents | `test_design_versions_are_append_only_and_guarded_against_stale_parents` | test_api_designs.py |
+| export gate: compliance approval + preflight, and PDF/X-4 via the prepress service | `test_export_gate_compliance_approval_preflight_and_pdfx4_via_prepress` | test_api_production.py |
+| review trail: comments, approvals, Viewer cannot approve | `test_review_trail_comments_approvals_viewer_cannot_approve` | test_api_designs.py |
+| reorder forks a new head from a pinned version | `test_reorder_forks_a_new_head_from_a_pinned_version` | test_api_designs.py |
+| FREE plan allows 3 projects, then 402 | `test_free_plan_allows_3_projects_then_402` | test_api_designs.py |
+| marketplace: verify needs both gates, then RFQ -> quote -> sample -> order -> escrow | `test_marketplace_verify_needs_both_gates_then_rfq_quote_sample_order_escrow` | test_api_marketplace.py |
+| only a platform admin can grant credits | `test_only_a_platform_admin_can_grant_credits` | test_api_billing.py |
+| AUTH_MODE=clerk verifies session tokens and maps org and role | `test_auth_mode_clerk_verifies_session_tokens_and_maps_org_and_role` | test_auth.py |
+| Stripe webhooks: signature checked, replays idempotent, credits and plan updated | `test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_plan_updated` | test_api_payments.py |
+| Razorpay webhooks: signature checked, replays idempotent even under a new event id | `test_razorpay_webhooks_signature_checked_replays_idempotent_even_under_a_new_event_id` | test_api_payments.py |
+| checkout: Owner only, validated, 501 without gateway keys | `test_checkout_owner_only_validated_501_without_gateway_keys` | test_api_payments.py |
+| job queue (BullMQ) and S3 storage for exports and renders | `test_job_queue_and_s3_storage_for_exports_and_renders` (needs Redis) | — (moved here from test_jobs_redis.py) |
+| without REDIS_URL renders run inline and /jobs is not available | `test_without_redis_url_renders_run_inline_and_jobs_is_not_available` | test_api_jobs.py |
+| job socket: auth is required and inline mode has no jobs to follow | `test_job_socket_auth_is_required_and_inline_mode_has_no_jobs_to_follow` | test_job_socket.py |
+| job progress over WebSocket, with the work done by a separate worker process | `test_job_progress_over_websocket_with_the_work_done_by_a_separate_worker` (needs Redis) | — (moved here from test_jobs_redis.py) |
+
+The earlier ports stay: they carry checks the TS file does not make. The two
+queue tests moved instead of being copied, because both copies would have
+been the same code and neither has run.
+
+### Where it differs from the TS file
+
+1. **Changed settings start a second API.** The TS test sets `process.env`
+   mid-test, and the TS API reads it on every request. The Python API reads
+   its settings once at startup (prompt 1, difference 11), so for AUTH_MODE,
+   NODE_ENV, PREPRESS_URL, REGISTRY_LOOKUP, CLERK_JWT_KEY and the webhook
+   secrets the test starts another API with those settings on the same
+   database (`stack.server(...)`) and sends those requests there.
+2. **`AUTH_MODE=""` is `auth_mode=None`.** An empty variable counts as unset
+   here, so None is what the API would get from `AUTH_MODE=`.
+3. **The registry check outside an API.** The TS test imports
+   `registryLookup()` and calls it with the request body. The Python
+   `registry_lookup(settings).lookup()` takes something with the Factory row's
+   attributes (`gstin`, `udyam_reg`, `legal_name`), so the test passes a
+   `SimpleNamespace` built from the same values.
+4. **Sentry is reset after the Stripe test.** `Sentry.close()` in Node leaves
+   the SDK off; in Python a closed client still counts as set up, so the test
+   also clears it (`stop_sentry`), or every later `init_sentry` in the run
+   would refuse to start. Python's SDK compresses what it sends; the Sentry
+   stand-in (`tests/stubs.py`) decompresses before looking for the message.
+5. **The upgrade-header socket check waits for the error, then compares.**
+   The TS test polls for up to 2 s until two messages arrived. The result is
+   the same assertion on the same two messages.
+6. **The worker is `app.worker.run` in the test's process**, as the TS test
+   runs `NestFactory.createApplicationContext` in its own process.
+7. **S3 is the stand-in from `tests/s3stub.py`.** The TS queue tests also
+   need S3Mock from docker-compose and skip without it. Here only Redis is
+   required.
+
+### Test helpers that moved
+
+- The prepress stand-in moved from `test_api_production.py` to
+  `tests/stubs.py`, next to the new Sentry stand-in.
+- `redis_url` and `s3` are now fixtures in `conftest.py`, and `s3_settings`
+  is in `tests/s3stub.py`, so both queue test files share them.
+- `test_db_migrate.py` listed tables from every schema in the database. It
+  failed as soon as another schema (here `api_test_py`) had an
+  `alembic_version` table. It now looks only at its own schema.
+
+### A prompt 10 slip fixed
+
+`app/worker.py` trimmed spaces before comparing REDIS_URL and QUEUE_WORKER;
+worker.ts compares the raw values (`!REDIS_URL`, `QUEUE_WORKER === "off"`),
+and so does the API's own in-process worker check. With `QUEUE_WORKER="off "`
+the Python worker refused to start where the TS one runs. It now compares
+exactly as worker.ts does. The start-up checks had no test; they have two now
+(test_api_jobs.py).
+
+### Playwright (apps/web/e2e) against FastAPI
+
+**How it ran.** FastAPI from `python -m app` on port 4400 (AUTH_MODE=
+dev-headers, the engine bridge, a fresh `playwright` schema built with
+Alembic, no Redis); the web app from the Playwright config's own `pnpm dev`
+with `API_URL=http://127.0.0.1:4400` and no Clerk keys, so it sends dev
+headers. The web app's locked dependencies were installed with
+`pnpm install --filter @packforge/web...`; apps/web itself is unchanged.
+
+**Result: all 20 tests pass (37 s, Chromium). No failures to report.**
+
+**But none of them reached the API.** FastAPI's access log shows no request
+at all during the run. Every spec either answers `/api/*` and `/api/ws` in the
+browser (`page.route`, `page.routeWebSocket`), or visits pages that call no
+API (the landing page, the offline editor at `/design/edit`, the 3D viewer).
+So the suite passes against any backend, or none, and says nothing about
+whether the web app works with FastAPI.
+
+**A live check instead: `tools/web_live_check.mjs`.** The same Chromium and
+dev server with no mocks, every call going through the `/api` rewrite to
+FastAPI: create a project and a design with sample copy, run preflight, run
+and approve the compliance check, export an SVG, post and resolve a comment,
+approve the version, look for factories, open billing and factories, generate
+AI directions from the brief, generate one panel's artwork in the editor, and
+open the job socket through `/api/ws`. **14 of 14 steps passed: 80 API calls,
+none with a 4xx or 5xx, no browser errors.** Credits went 30 → 25 (SVG
+export) → 15 (directions) → 13 (artwork), as in the TS API. Each run uses a
+new dev user and org, so it can be repeated on the same database.
+
+Not covered yet: the queued path. Without Redis every job runs inline, so the
+web app's 202 + socket progress + polling code has run against FastAPI only
+up to "the socket answers `ready`". Run the live check again with REDIS_URL
+set once Redis is installed.
+
+### For Daksh (frontend; nothing here blocks the switch)
+
+1. **The Playwright suite never calls the API** (above). It tests the web
+   app's own logic well, but a broken or missing backend would not fail it.
+   Worth adding a live spec, gated by an environment variable and run in CI
+   against a real API. `backend/tools/web_live_check.mjs` is a starting point:
+   its steps and selectors are taken from the pages as they are now.
+2. **`PF_E2E_LIVE` does nothing.** `e2e/north-star.spec.ts` says
+   "Route-mocked; PF_E2E_LIVE=1 for full-stack", but no code reads that
+   variable, so there is no full-stack mode. Either implement it (item 1) or
+   drop the comment.
+3. **Not checked: WebSockets through Vercel.** The job socket connects to
+   `/api/ws` on the web app's own origin and relies on the `/api` rewrite to
+   pass the upgrade on. `next dev` does (checked above). Whether Vercel's
+   rewrite to an external API_URL does could not be tested here. If it does
+   not, the web app falls back to polling `/jobs/:id` (`ai-generation.spec.ts`
+   covers that fallback), so progress is coarser but jobs still finish. This
+   is the same with the TS API, so it is not a porting difference; prompt 12,
+   which documents the API_URL change, should confirm it.
+
+### Unsure
+
+- The two queue tests in `tests/test_e2e.py` have not run (no Redis), like
+  the rest of the Redis-backed code from prompt 10.
+- The e2e test builds its schema with Alembic, not Prisma's SQL. The two are
+  shown equal by test_db_schema.py, so this should not matter, but it is a
+  change from what the TS file does.

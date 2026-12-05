@@ -11,6 +11,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
 
@@ -102,3 +103,15 @@ def s3_stub() -> Iterator[S3Stub]:
     finally:
         server.shutdown()
         server.server_close()
+
+
+def s3_settings(stub: S3Stub) -> dict[str, Any]:
+    """The S3_* settings that point the API at `stub`, as the TS queue test sets them."""
+    return {
+        "s3_bucket": "packforge-exports",
+        "s3_endpoint": stub.url,
+        "s3_force_path_style": "true",
+        "s3_region": "us-east-1",
+        "s3_access_key_id": "test",
+        "s3_secret_access_key": "test",
+    }

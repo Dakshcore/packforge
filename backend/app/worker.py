@@ -23,10 +23,15 @@ from app.services.storage import Storage
 
 
 def check_settings(settings: Settings) -> None:
-    """Refuse to start without a queue to work on, or when told not to work (the TS messages)."""
-    if not (settings.redis_url or "").strip():
+    """Refuse to start without a queue to work on, or when told not to work (the TS messages).
+
+    The values are compared as worker.ts compares them, without trimming: an
+    empty REDIS_URL is unset (Settings drops empty values), and only exactly
+    "off" turns the worker off, as it does for the API's in-process worker.
+    """
+    if not settings.redis_url:
         raise SystemExit("the worker needs REDIS_URL")
-    if (settings.queue_worker or "").strip() == "off":
+    if settings.queue_worker == "off":
         raise SystemExit("QUEUE_WORKER=off disables the worker; unset it for this process")
 
 

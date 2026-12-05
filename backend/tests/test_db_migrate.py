@@ -86,7 +86,10 @@ async def test_half_finished_prisma_migration_is_refused(new_schema) -> None:
     await build_like_prisma_deploy(url, PRISMA_MIRRORED[:1], unfinished=PRISMA_MIRRORED[1])
     with pytest.raises(MigrationError, match="failed half-way"):
         await run_migrate(url)
-    assert "alembic_version" not in {row[0] for row in await fetch(url, "SELECT tablename FROM pg_tables")}
+    # Only this test's schema: other schemas in the test database (test_e2e.py leaves
+    # api_test_py behind on purpose) may well have an alembic_version table.
+    tables = await fetch(url, "SELECT tablename FROM pg_tables WHERE schemaname = current_schema()")
+    assert "alembic_version" not in {row[0] for row in tables}
 
 
 async def test_prisma_migration_without_an_alembic_copy_is_refused(new_schema) -> None:

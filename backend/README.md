@@ -62,6 +62,7 @@ uv run pytest                # database tests are skipped without TEST_DATABASE_
 TEST_DATABASE_URL=postgresql://packforge:packforge@localhost:5432/packforge_test uv run pytest
 TEST_POOLER_DATABASE_URL=<Supabase pooler URL, port 6543> uv run pytest -k pooler   # read-only check
 TEST_REDIS_URL=redis://localhost:6380 uv run pytest tests/test_jobs_redis.py   # the job queue (that URL is the default)
+uv run pytest tests/test_e2e.py   # apps/api/test/e2e.test.mjs, ported: the whole API on a real port
 uv run ruff check .          # lint
 uv run ruff format .         # auto-format
 ```
@@ -69,12 +70,15 @@ uv run ruff format .         # auto-format
 `docker compose up -d db` (from the repo root) starts a Postgres on port 5432;
 create the test database once with
 `docker compose exec db createdb -U packforge packforge_test`. Database tests
-each work in their own throwaway schema inside that database and drop it after.
+each work in their own throwaway schema inside that database and drop it after,
+except `tests/test_e2e.py`: like the TS e2e test it shares one schema,
+`api_test_py`, across its tests, rebuilds it at the start of a run and leaves
+it afterwards for inspection.
 
 CI runs both commands against Postgres 16 (`.github/workflows/ci.yml`, job `backend`).
 
-The job queue tests (`tests/test_jobs_redis.py`) need Redis and skip when
-nothing answers at `TEST_REDIS_URL` (`docker compose up -d redis`, or any local
+The job queue tests (`tests/test_jobs_redis.py`, and two in `tests/test_e2e.py`)
+need Redis and skip when nothing answers at `TEST_REDIS_URL` (`docker compose up -d redis`, or any local
 Redis 6.2+ / Valkey). They bring their own S3 stand-in (`tests/s3stub.py`).
 
 Tests that need Node 22.18+ skip without it: the engine bridge tests (they
@@ -123,5 +127,5 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/engine/` | `EngineClient`: dielines, exports, preflight and AI, for now through the TS engine bridge |
 | `tests/` | pytest suite |
 | `tests/fixtures/` | expected results recorded from the TS code |
-| `tools/` | scripts that record those fixtures (`node tools/dump_<package>_fixtures.mjs`; `dump_clerk_fixtures.mjs` records `@clerk/backend`) |
+| `tools/` | scripts that record those fixtures (`node tools/dump_<package>_fixtures.mjs`; `dump_clerk_fixtures.mjs` records `@clerk/backend`), and `web_live_check.mjs`, a walk through the web app against a running API with no mocks (see its header) |
 | `../services/engine-bridge/` | temporary Node server that runs the TS engine (dielines, preflight, AI) for `app/engine` |

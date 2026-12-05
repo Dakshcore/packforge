@@ -8,9 +8,11 @@ a database.
 
 import os
 import secrets
+import socket
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 import pytest
@@ -21,6 +23,7 @@ from app.main import create_app
 from tests.bridge import start_bridge
 from tests.dbtools import REPO_ROOT, prisma_sql, run_script, with_schema
 from tests.helpers import UNREACHABLE_ENGINE_URL, client_for, make_settings
+from tests.s3stub import S3Stub, s3_stub
 from tests.test_shared_fixtures import node_runs_typescript
 
 
@@ -143,3 +146,37 @@ async def engine_api(api_factory: ApiFactory, engine_bridge_url: str) -> AsyncIt
     """Like `api`, with the engine bridge running (dielines, preflight, exports, AI mock)."""
     async with api_factory(engine_bridge_url=engine_bridge_url) as client:
         yield client
+
+
+# --- Redis and S3, for the job queue tests (test_e2e.py, test_jobs_redis.py) ---
+
+TEST_REDIS_URL = os.environ.get("TEST_REDIS_URL", "redis://localhost:6380")
+
+
+def _reachable(url: str) -> bool:
+    parts = urlsplit(url)
+    try:
+        socket.create_connection((parts.hostname or "localhost", parts.port or 6379), timeout=1).close()
+    except OSError:
+        return False
+    return True
+
+
+@pytest.fixture
+def redis_url() -> str:
+    """TEST_REDIS_URL (default redis://localhost:6380, docker-compose.yml's port).
+
+    Skips the test when nothing answers there.
+    """
+    if not _reachable(TEST_REDIS_URL):
+        pytest.skip(
+            f"redis not running at {TEST_REDIS_URL} (set TEST_REDIS_URL, or docker compose up -d redis)"
+        )
+    return TEST_REDIS_URL
+
+
+@pytest.fixture
+def s3() -> Iterator[S3Stub]:
+    """The S3 stand-in from tests/s3stub.py (the TS test uses S3Mock in Docker)."""
+    with s3_stub() as stub:
+        yield stub

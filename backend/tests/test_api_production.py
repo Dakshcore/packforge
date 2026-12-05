@@ -13,10 +13,8 @@ settings are read once, at startup.
 import asyncio
 import base64
 import re
-import threading
-from collections.abc import AsyncIterator, Iterator
-from contextlib import asynccontextmanager, contextmanager
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Any
 
 import httpx
@@ -48,74 +46,7 @@ from tests.design_setup import (
     sessions_for,
 )
 from tests.helpers import who
-
-# --- a stand-in for services/prepress ---
-
-
-class PrepressStub:
-    """An HTTP server on 127.0.0.1 playing services/prepress, as the TS test's `http.createServer` does.
-
-    mode "ok": a converted PDF with the PDF/X-4 marker; "unmarked": the same
-    without the marker; "down": 503 "ICC profile missing".
-    """
-
-    def __init__(self) -> None:
-        self.mode = "ok"
-        self.received: dict[str, Any] | None = None
-        stub = self
-
-        class Handler(BaseHTTPRequestHandler):
-            def do_POST(self) -> None:  # noqa: N802 (http.server's name)
-                body = self.rfile.read(int(self.headers.get("content-length") or 0))
-                stub.received = {
-                    "url": self.path,
-                    "body": body.decode("latin-1"),
-                    "headers": dict(self.headers),
-                }
-                if stub.mode == "down":
-                    self._answer(503, {}, b"ICC profile missing")
-                    return
-                headers = {
-                    "content-type": "application/pdf",
-                    "x-output-intent": "FOGRA39",
-                    "x-press-standard": "true",
-                }
-                if stub.mode == "ok":
-                    headers["x-pdfx-version"] = "PDF/X-4"
-                self._answer(200, headers, b"%PDF-1.6 converted")
-
-            def _answer(self, status: int, headers: dict[str, str], body: bytes) -> None:
-                self.send_response(status)
-                for name, value in headers.items():
-                    self.send_header(name, value)
-                self.send_header("content-length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-
-            def log_message(self, format: str, *args: Any) -> None:
-                pass  # keep the test output quiet
-
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
-        self.thread.start()
-
-    @property
-    def url(self) -> str:
-        host, port = self.server.server_address[:2]
-        return f"http://{host}:{port}"
-
-    def close(self) -> None:
-        self.server.shutdown()
-        self.server.server_close()
-
-
-@contextmanager
-def prepress_stub() -> Iterator[PrepressStub]:
-    stub = PrepressStub()
-    try:
-        yield stub
-    finally:
-        stub.close()
+from tests.stubs import prepress_stub
 
 
 def export(

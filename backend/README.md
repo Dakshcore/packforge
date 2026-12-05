@@ -99,7 +99,7 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/db/` | connection pool, sessions, the 18 table models, ids, advisory locks |
 | `app/db/migrations/` | Alembic: one revision per Prisma migration, running Prisma's own SQL (`prisma_sql/`) |
 | `app/jobs/` | background jobs (prompt 10) |
-| `app/services/` | Stripe, Razorpay, S3, prepress clients; `registry.py`, the GSTIN/Udyam lookup for factory verification |
+| `app/services/` | clients for outside services: Stripe and Razorpay (`payments.py`: checkout, webhook signatures, reading gateway events), S3, prepress (`prepress.py`), and `registry.py`, the GSTIN/Udyam lookup for factory verification |
 | `app/engine/` | `EngineClient`: dielines, exports, preflight and AI, for now through the TS engine bridge |
 | `tests/` | pytest suite |
 | `tests/fixtures/` | expected results recorded from the TS code |

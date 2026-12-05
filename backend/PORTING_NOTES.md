@@ -1987,3 +1987,292 @@ Each one has a test that pins it.
   check that no code builds models by field name.
 - **`EngineUnavailable` is a 500.** The TS API has no engine bridge to lose.
   A 503 might help the frontend, but it would be a new status.
+
+## Prompt 9: payments
+
+### Where it went
+
+| TS | Python |
+|---|---|
+| `payments.ts`: `webhookSecret`, `verifyStripe`, `verifyRazorpay`, `sameHex`, `parseStripe`, `parseRazorpay`, `stripeCheckout`, `razorpayCheckout`, `gateway` | `app/services/payments.py` |
+| `payments.controller.ts`: `POST /webhooks/stripe`, `POST /webhooks/razorpay`, `POST /billing/checkout`, `receive`, `apply` | `app/routers/payments.py` |
+
+What a payment buys (`applyPayment`, `checkoutItem`) was already ported in
+prompt 4a (`app/domain/collab`).
+
+### How TypeScript ideas map to the Python code
+
+- **`req.rawBody` → `request.state.raw_body`.** `ExpressCompatMiddleware`
+  keeps the exact bytes before it parses them. They are None for any content
+  type other than `application/json`, and the route then answers 400
+  `"empty webhook body"`. For form-encoded bodies this differs from TS; see the
+  security section, item 1.
+- **The signature is checked over those bytes, then the body is parsed again
+  from them** with `js_json_parse(js_buffer_to_string(raw))`, which is
+  `JSON.parse(raw.toString("utf8"))`. The middleware's own parse is not used:
+  it drops a byte-order mark, and `JSON.parse` does not. A signed body that
+  starts with a BOM answers `"webhook body is not JSON"`, as in TS.
+- **`timingSafeEqual` → `hmac.compare_digest`.** Both are constant-time on
+  equal-length bytes. `same_hex` checks the length first, as `sameHex` does,
+  because `timingSafeEqual` throws on different lengths. That reveals only the
+  length, and a hex SHA-256 is always 64 characters. Both sides compare UTF-8
+  bytes, so `"é"` counts as 2 bytes. Case matters.
+- **JavaScript built-ins copied exactly** (in `app/services/payments.py`; its
+  docstring has the table):
+  - `Number(text)` → `js_number`;
+  - `Number.isInteger` → `js_is_integer`;
+  - `buffer.toString("utf8")` → `js_buffer_to_string`;
+  - `Buffer.from(text)` → `js_utf8` (a lone surrogate becomes U+FFFD);
+  - `JSON.parse` → `js_json_parse` (refuses NaN and Infinity; more than 4,000
+    digits reads as Infinity);
+  - `new URLSearchParams(...).toString()` → `url_search_params`;
+  - `s.slice(0, 40)` → `_js_slice`, which counts UTF-16 units.
+
+  They matter because `Number()` decides which `t=` values are accepted.
+  Python's `float()` accepts `"1_000"`, `"nan"` and `"infinity"`. `Number()`
+  accepts `""` (as 0) and `"0x6553f100"`, which `float()` refuses.
+- **`fetch` + `AbortSignal.timeout(20000)` → httpx.** Each checkout opens an
+  `httpx.AsyncClient` with `follow_redirects=True`, because fetch follows
+  redirects. One deadline covers both sending and reading the body, as the TS
+  abort signal does:
+  - a timeout while sending answers 502 `"<Name> unreachable: The operation was
+    aborted due to timeout"`;
+  - any other send failure answers 502 `"<Name> unreachable: fetch failed"`
+    (these are Node's messages, which the TS body repeats; httpx's own differ);
+  - a body that fails to arrive, or is not JSON, reads as `{}`, like
+    `res.json().catch(() => ({}))`. `Response.json()` strips a BOM; Python
+    decodes with `utf-8-sig`.
+- **Tests never reach the gateways.** The transport comes from the `Gateways`
+  dataclass, which the route gets from the `get_gateways` dependency. Tests
+  override it with an `httpx.MockTransport`. Both payments test modules also
+  patch `httpx.AsyncHTTPTransport` so any real connection attempt fails the
+  test. Every key and secret in the tests is fake.
+- **`$transaction(tx => ...)` + `catch P2002` → `async with sessions() as
+  session, session.begin():` + `except IntegrityError` with SQLSTATE `23505`.**
+  `record()` flushes, so its INSERT runs at the same point in the transaction
+  as Prisma's `create`. A unique violation anywhere in the transaction (event
+  id or payment ref) rolls everything back, ledger grant included, and
+  answers 200 `{"received": true, "duplicate": true, "eventId"}`. Any other
+  integrity error is re-raised (500), as TS rethrows non-P2002 errors.
+- **`Sentry.captureMessage(msg, "error")` →
+  `sentry_sdk.capture_message(msg, level="error")`**, called before the
+  rejected row is written, as in TS. The 503 and 502 answers reach Sentry
+  through the 5xx reporting in `errors.py`. Until prompt 10 initialises
+  `sentry_sdk`, these calls do nothing. The tests check them with
+  monkeypatch.
+- **`process.env.X` → Settings.** Every value goes through `_env()`, which is
+  `(process.env[name] ?? "").trim()`, so a value of only spaces counts as
+  unset. `env("RAZORPAY_PLAN_" + code)` maps to the two settings
+  `razorpay_plan_pro` and `razorpay_plan_business`; see security item 8.
+- **`undefined` from inherited names.** For a code like `"constructor"`, the
+  item from `checkout_item` lacks fields, so the code reads them with `.get()`
+  and `UNDEFINED`. That reproduces `"NaN"`, `"PackForge Object"`,
+  `"undefined"` and a missing `packCode` in the Razorpay notes.
+- **Prisma skipping `undefined` in an update.** If an effect has no
+  `planCode` (an inherited plan name), the org's plan is left as it is, as
+  Prisma does.
+
+### Oddities kept as-is (each pinned by a test)
+
+1. **An empty payment ref is stored as `""`, not null.** A Razorpay
+   `subscription.charged` without a payment entity has `paymentRef` `""`.
+   `effect.grant?.refId ?? null` keeps `""`, so the row's
+   `(provider, paymentRef)` key is `("razorpay", "")`. Every later such
+   event, for any org, then collides and is answered as a duplicate: the org
+   paid but is not upgraded. Razorpay normally sends the payment entity with
+   this event. Test:
+   `test_bug_an_empty_payment_ref_makes_later_unrelated_events_duplicates`.
+2. **An inherited plan name in a signed invoice answers 500.** With
+   `planCode` `"toString"`, the effect has no amount. TS fails on the ledger
+   insert, answers 500 and rolls back, so the gateway retries forever. Python
+   does the same; it fails with a KeyError instead of a Prisma error. Test:
+   `test_bug_an_inherited_plan_name_answers_500_and_keeps_nothing`.
+3. **An inherited pack name reaches the gateway at checkout.** Stripe gets
+   `unit_amount=NaN`, product `"PackForge Object"` and `packCode`
+   `undefined`. Razorpay gets `"amount":null`. The gateways refuse both. In a
+   signed webhook, the same codes are rejected with
+   `"paid 49900 paise for undefined, price is NaN"`. Tests:
+   `test_bug_an_inherited_pack_name_reaches_the_gateway`,
+   `test_inherited_or_empty_codes_in_signed_events_are_rejected`, and the
+   checkout fixture.
+4. **A subscription without an id** sets `subscriptionRef` to `""` and
+   `subscriptionProvider` to null, because `""` is falsy. Test:
+   `test_bug_a_subscription_without_an_id_is_stored_as_an_empty_ref`.
+5. **A replayed rejected event is reported to Sentry again.** The report
+   comes before the row that turns the replay into a duplicate. Test:
+   `test_every_outcome_is_recorded_and_its_replay_is_a_duplicate`.
+6. **Stripe's HMAC is over the body decoded as UTF-8, not the raw bytes.**
+   For a body with invalid UTF-8, a signature over the raw bytes is refused,
+   and one over the text with U+FFFD replacements is accepted. Stripe sends
+   valid UTF-8, and only the secret's holder can sign. Test:
+   `test_stripe_signs_over_the_body_decoded_as_utf8`.
+7. **`t` goes through `Number()`.**
+   - `t=` is 0, so it is refused as too old.
+   - Hex, binary, octal and exponent forms are accepted.
+   - The HMAC is over the number printed back, not the header's spelling:
+     `t=0x...` is signed as decimal.
+   - Only the first `t` part counts; any non-empty `v1` part may match.
+
+   Tests: `test_stripe_signs_over_the_number_not_the_header_spelling`,
+   `test_stripe_signature_header_parsing`, and about 520 fixture headers.
+8. **A Razorpay signature of only spaces** answers `"signature does not
+   match"`, not `"missing ..."`. Test: `test_razorpay_signature`.
+9. **Repeated headers are joined with `", "`, as Node does.**
+   - Two `Stripe-Signature` headers become one list, and any `v1` in either may
+     match.
+   - Two `X-Razorpay-Signature` headers never match.
+   - Two `X-Razorpay-Event-Id` headers give the event id `"evt_a, evt_b"`,
+     used untrimmed.
+
+   Test: `test_signature_headers_are_read_as_node_reads_them`.
+10. **Small reading quirks**, all in the parse and checkout fixtures:
+    - An expanded `payment_intent` (an object) reads as `""`, so the session
+      id becomes the payment ref.
+    - The `??` fallback for `parent.subscription_details` applies only to
+      null or missing, not `false` or `""`.
+    - A gateway error whose `message` is a truthy non-string gives `""` in
+      the 502 text.
+
+### Security-relevant differences from the TS code
+
+Everything here was checked against Node; none of it lets an unsigned or
+replayed payment through. Items 1 to 3 and 8 refuse something TS accepts.
+Items 4 to 7 concern messages, outgoing headers, settings and time limits.
+
+1. **Form-encoded webhooks are refused.** NestJS's `rawBody: true` also keeps
+   the raw body of `application/x-www-form-urlencoded` requests, so TS
+   verifies and applies a correctly signed JSON event sent with that content
+   type. Python answers 400 `"empty webhook body"` (prompt 1, difference 1).
+   Stripe and Razorpay send `application/json`. Test:
+   `test_webhook_request_checks_in_order`.
+2. **A JSON number with more than 4,300 digits answers 500 (shared
+   middleware, not fixed here).** Python refuses to convert such a number to
+   an int. `parse_json_body` in `app/middleware.py` catches only
+   `JSONDecodeError` and `RecursionError`, so this ValueError gets through.
+   The API answers 500 and reports it to Sentry before any route runs. TS
+   reads the number as Infinity.
+   - For webhooks only a gateway-signed body could do this, and gateways send
+     no such numbers.
+   - **But it affects every JSON route, with or without credentials:** a body
+     like `{"a":111...}` (5 KB) gives a 500 and a Sentry event. I did not
+     change `middleware.py` (it is outside my files and does not block
+     payments). Suggested fix: pass `parse_int` to `json.loads`, as
+     `js_json_parse` here does, or turn the ValueError into a 400.
+
+   Test: `test_difference_a_number_over_4300_digits_is_a_500`.
+3. **Deep nesting.** Python's parser stops at about 10,000 levels; the
+   middleware then answers 400. TS has no such limit (prompt 1, difference
+   6). A signed, deeply nested event would be refused.
+4. **Gateway keys that cannot go in an HTTP header.**
+   - TS: a Latin-1 character (`sk_tést`) is sent, and the gateway answers
+     401, giving 502 `"... refused the checkout (HTTP 401) ..."`.
+   - TS: a character above U+00FF, or a newline, fails before sending, with
+     undici's message (`"Cannot convert argument to a ByteString ..."`,
+     `"Headers.append: ... is an invalid header value."`).
+   - Python: none of these is sent. All answer 502 `"<Name> unreachable:
+     fetch failed"` (httpx encodes header values as ASCII; h11 refuses
+     CR, LF and NUL).
+
+   Neither side allows header injection. This needs a misconfigured key.
+5. **Outgoing request headers differ.**
+   - httpx sends `User-Agent: python-httpx/0.29.0`, `Accept: */*` and
+     `Accept-Encoding: gzip, deflate`.
+   - Node sends `user-agent: node`, `accept-language: *` and
+     `sec-fetch-mode: cors`.
+
+   The method, URL, `authorization`, `content-type` and body are byte for
+   byte the same; the checkout fixture checks them. Both follow redirects.
+6. **Settings are read once at startup** (prompt 1, difference 11). Rotating
+   `STRIPE_WEBHOOK_SECRET` or a gateway key needs a restart. A running Node
+   process does not see environment changes either, so the effect is the
+   same in production.
+7. **Prisma's 5 s transaction limit is not copied** (prompt 6, "The rest of
+   authentication", item 1). A delivery waiting on a busy `billing:<orgId>`
+   lock answers 500 after 5 s in TS, and the gateway retries. Python waits.
+   Test: `test_webhooks_wait_for_the_per_org_billing_lock` (it holds the
+   lock for 0.3 s).
+8. **`RAZORPAY_PLAN_<code>` exists only for PRO and BUSINESS.** TS reads any
+   variable of that name. An inherited plan name such as `"valueOf"` looks up
+   `RAZORPAY_PLAN_undefined`. Python answers the same 501 unless an operator
+   had set that variable, in which case TS would start a subscription without
+   a `planCode` note. Fixture case "razorpay, inherited plan name valueOf".
+
+**Matched exactly, checked against payments.ts with fixtures:**
+- signature verdicts for 521 Stripe headers (named edge cases, 64 invalid-UTF-8
+  bodies, 400 generated headers) and 47 Razorpay cases;
+- secret trimming;
+- `Number()` on 74 inputs;
+- UTF-8 decoding of 332 byte strings;
+- `JSON.parse` acceptance;
+- parsing of 99 gateway events;
+- 47 checkouts, each with the exact request sent and the answer or error.
+
+**Mutation check.** Each of these breakages makes the payments tests fail:
+- no timestamp tolerance;
+- comparing lengths only;
+- an unchecked Razorpay signature;
+- `t` left out of the signed text;
+- the payment ref not stored;
+- no advisory lock;
+- duplicates not caught;
+- rejections not stored;
+- checkout open to non-Owners.
+
+### AFTER-MERGE(prompt 7)
+
+`GET /billing`, `GET /billing/ledger`, `GET /audit` and `GET /projects` are
+prompt 7's. Until they are merged, `tests/test_api_payments.py` reads the
+same facts from the database:
+- `first_sight()`: `ensure_user` in place of the TS test's first
+  `GET /billing`;
+- `credits()`: `GET /billing` → `credits`;
+- `billing()`: `GET /billing` → `planCode`, `subscriptionProvider`,
+  `credits`;
+- `ledger_rows()`: `GET /billing/ledger`;
+- `audit_rows()`: `GET /audit`;
+- in the Stripe e2e test, the "4xx is not reported to Sentry" check uses
+  `POST /billing/checkout` without credentials instead of `GET /projects`;
+- in the checkout e2e test, the pack codes come from `CREDIT_PACKS` instead
+  of `GET /billing` → `creditPacks`.
+
+### Tests and fixtures
+
+- `tests/test_payments.py` (869 tests, no database): fixture replay plus the
+  rules one by one. It covers:
+  - tampered body, wrong secret, ±300 s edges, several `v1` values, odd
+    spacing, missing or non-numeric `t`;
+  - Razorpay case, length and `sha256=` variants;
+  - constant-time compare and its length short-cut;
+  - form encoding, redirects, and the time limit covering the whole call.
+- `tests/test_api_payments.py` (25 tests, database):
+  - the three e2e tests, ported;
+  - tampered body, wrong secret, expired and future timestamps over HTTP;
+  - replay under a new event id (both gateways);
+  - 8 concurrent deliveries of one event, half of them under a forged
+    Razorpay event id, with exactly one applied;
+  - 6 concurrent payments for one org, giving one consistent ledger chain;
+  - the per-org lock;
+  - what is recorded and audited for each outcome;
+  - the order of checks, header handling, the oddities and the differences
+    above;
+  - checkout through a mock gateway.
+- `tests/test_payments_fixtures.py` regenerates the fixture and compares it
+  byte for byte. It is skipped without Node 22.18+.
+- `tools/dump_payments_fixtures.mjs` runs `apps/api/src/payments.ts` itself.
+  `@nestjs/common` is replaced by a stand-in `HttpException`. Regenerate
+  from the repository root with
+  `node backend/tools/dump_payments_fixtures.mjs`. Its network cases use
+  localhost only: a refused port, a server that never answers (with
+  `AbortSignal.timeout` shortened to 200 ms), and one that stalls the body.
+
+### Unsure
+
+- **Authorization on a cross-origin redirect.** I believe both fetch (Fetch
+  standard) and httpx drop the `Authorization` header there. I did not check
+  it against the Node version used in production. The gateway URLs are fixed,
+  so only Stripe or Razorpay could redirect.
+- **The real 20 s limit is not exercised.** The fixture and the tests use a
+  short limit to check the message and that the limit covers the body read.
+- **Whether Razorpay ever sends `subscription.charged` without a payment
+  entity.** If it does, oddity 1 matters and should be fixed: store null for
+  an empty ref.

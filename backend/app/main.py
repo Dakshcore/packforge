@@ -20,7 +20,7 @@ from app.db.session import create_sessionmaker
 from app.engine import HttpEngineClient
 from app.errors import JsonResponse, install_error_handlers
 from app.middleware import ExpressCompatMiddleware
-from app.routers import billing, catalog, designs, marketplace, production
+from app.routers import billing, catalog, designs, marketplace, payments, production
 
 
 @asynccontextmanager
@@ -86,4 +86,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(designs.router)
     app.include_router(production.router)
     app.include_router(marketplace.router)
+    app.include_router(payments.router)
     return app

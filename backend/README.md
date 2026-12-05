@@ -53,7 +53,16 @@ uv run --env-file ../.env python -m app.worker               # needs REDIS_URL
 
 Start the API with `python -m app` (or pass the options in `SOCKET_OPTIONS`,
 `app/__main__.py`): the job socket's 16 KB message limit and 30-second pings
-are uvicorn settings.
+are uvicorn settings. `WEB_CONCURRENCY` (default 1) sets how many API
+processes it starts.
+
+`python -m app.launch api` (or `worker`) starts the engine bridge and then the
+API (or worker), and stops them together; it is what the Docker image runs.
+The image builds from the repository root
+(`docker build -f backend/Dockerfile -t packforge-backend .`), and
+`docker compose --profile backend up -d --build` runs the API, a worker and
+Redis locally. Production (Railway), the switch from the TS API, rollback and
+the Vercel `API_URL`: [DEPLOY.md](DEPLOY.md).
 
 ## Test and lint
 
@@ -122,9 +131,12 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/jobs/` | the job queue on Redis with arq (`queue.py`: `Jobs.run`, `Jobs.status`, job events) and the `/ws` progress socket (`socket.py`); `respond` gives a route's result or 202 |
 | `app/worker.py` | the standalone job worker, `python -m app.worker` |
 | `app/sentry.py` | `init_sentry`: error reporting when `SENTRY_DSN` is set |
-| `app/__main__.py` | `python -m app`: uvicorn with the socket's limits (`SOCKET_OPTIONS`) |
+| `app/__main__.py` | `python -m app`: uvicorn with the socket's limits (`SOCKET_OPTIONS`) and `WEB_CONCURRENCY` processes |
+| `app/launch.py` | `python -m app.launch api\|worker`: the engine bridge and the API or worker, started and stopped together (the Docker image's command) |
 | `app/services/` | clients for outside services: Stripe and Razorpay (`payments.py`: checkout, webhook signatures, reading gateway events), S3 for export files (`storage.py`), prepress (`prepress.py`), and `registry.py`, the GSTIN/Udyam lookup for factory verification |
 | `app/engine/` | `EngineClient`: dielines, exports, preflight and AI, for now through the TS engine bridge |
+| `Dockerfile`, `Dockerfile.dockerignore` | the production image (API, worker, engine bridge); build context is the repository root |
+| `DEPLOY.md` | production on Railway, the switch from the TS API, rollback, `API_URL` on Vercel |
 | `tests/` | pytest suite |
 | `tests/fixtures/` | expected results recorded from the TS code |
 | `tools/` | scripts that record those fixtures (`node tools/dump_<package>_fixtures.mjs`; `dump_clerk_fixtures.mjs` records `@clerk/backend`), and `web_live_check.mjs`, a walk through the web app against a running API with no mocks (see its header) |

@@ -56,7 +56,7 @@ jobs:
       - run: pnpm api:test
 
   backend:
-    name: backend (FastAPI) tests + lint
+    name: backend (FastAPI) tests + lint, on Postgres and Redis
     runs-on: ubuntu-latest
     services:
       db:
@@ -65,13 +65,23 @@ jobs:
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U packforge" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      # Set here so the database tests run instead of being skipped.
+      # Set here so the database and queue tests run instead of being skipped.
       TEST_DATABASE_URL: postgresql://packforge:packforge@localhost:5432/packforge_test
+      TEST_REDIS_URL: redis://localhost:6379
     defaults:
       run: { working-directory: backend }
     steps:
       - uses: actions/checkout@v4
+      # Node 22.18+ runs the engine bridge and the fixture scripts (plain .ts,
+      # no pnpm install needed); without it those tests are skipped.
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       # setup-uv publishes only exact version tags (there is no "v10" tag).
       - uses: astral-sh/setup-uv@v10.4.2
         with: { enable-cache: true, cache-dependency-glob: backend/uv.lock }
@@ -79,6 +89,50 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run pytest
+
+  backend-image:
+    name: backend Docker image (API, worker, engine bridge)
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env: { POSTGRES_USER: packforge, POSTGRES_PASSWORD: packforge, POSTGRES_DB: packforge }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U packforge" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB: postgresql://packforge:packforge@127.0.0.1:5432/packforge
+    steps:
+      - uses: actions/checkout@v4
+      # The context is the repository root; backend/Dockerfile.dockerignore picks the files.
+      - run: docker build -f backend/Dockerfile -t packforge-backend:ci .
+      - name: migrations (the Railway pre-deploy command), twice
+        run: |
+          docker run --rm --network host -e DATABASE_URL=$DB packforge-backend:ci python -m app.db.migrate
+          docker run --rm --network host -e DATABASE_URL=$DB packforge-backend:ci python -m app.db.migrate
+      - name: the API answers through the engine bridge, then stops cleanly
+        run: |
+          docker run -d --name api --network host -e DATABASE_URL=$DB -e PORT=4000 packforge-backend:ci
+          for i in $(seq 60); do curl -fs 127.0.0.1:4000/health && break; sleep 1; done
+          curl -fsS 127.0.0.1:4000/health
+          curl -fsS 127.0.0.1:4000/templates | grep -q '"code":"STE"'
+          docker stop --time 30 api
+          docker logs api
+          test "$(docker inspect -f '{{.State.ExitCode}}' api)" = 0
+      - name: the worker starts and stops cleanly
+        run: |
+          docker run -d --name worker --network host -e DATABASE_URL=$DB -e REDIS_URL=redis://127.0.0.1:6379 \
+            packforge-backend:ci python -m app.launch worker
+          for i in $(seq 60); do docker logs worker 2>&1 | grep -q "PackForge worker consuming" && break; sleep 1; done
+          docker stop --time 30 worker
+          docker logs worker
+          docker logs worker 2>&1 | grep -q "PackForge worker consuming"
+          test "$(docker inspect -f '{{.State.ExitCode}}' worker)" = 0
 
   web-e2e:
     name: web end-to-end (Playwright)

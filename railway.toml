@@ -1,11 +1,36 @@
-# API service on Railway. The Dockerfile builds from the repository root, so the
-# Railway service root directory must stay at the repository root.
+# Railway: the PackForge API. Since prompt 12 this is the Python API in
+# backend/ (apps/api is no longer deployed; it stays in the repository until
+# the Python API has run in production for a week). backend/DEPLOY.md has the
+# cut-over and rollback steps.
+#
+# Only the existing service "packforge-api" reads this file. Railway has
+# deprecated config files like this one: new services cannot use them (the job
+# worker is set up in the dashboard instead), and Railway stops reading them on
+# 2027-01-01. Move these settings to Railway's Infrastructure as Code before
+# then (backend/DEPLOY.md, "Before 2027-01-01").
+#
+# The Dockerfile builds from the repository root (the engine bridge needs
+# services/ and packages/), so the service's root directory must stay at the
+# repository root.
 [build]
 builder = "DOCKERFILE"
-dockerfilePath = "apps/api/Dockerfile"
+dockerfilePath = "backend/Dockerfile"
 
 [deploy]
-preDeployCommand = "pnpm --filter @packforge/api db:migrate"
+# Railway runs this in a one-off container from the new image, after the build
+# and before the new deployment starts. If it fails, the deploy stops and the
+# running deployment keeps serving.
+#
+# app.db.migrate runs `alembic upgrade head`. The first time, it also records
+# that Prisma already built the production database ("stamping"); a bare
+# `alembic upgrade head` there would try to create every table again and fail.
+# It refuses rather than guesses when the database is in an unexpected state.
+preDeployCommand = ["python -m app.db.migrate"]
+# Also the image's default. Set here so a start command left in the dashboard
+# from the TS API cannot override it.
+startCommand = "python -m app.launch api"
+# The API starts after the engine bridge is ready (app/launch.py), and connects
+# to the database before it listens, as the TS API did.
 healthcheckPath = "/health"
 healthcheckTimeout = 60
 restartPolicyType = "ON_FAILURE"

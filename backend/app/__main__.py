@@ -1,4 +1,8 @@
-"""Start the API: `uv run python -m app`. Listens on PORT (default 4000)."""
+"""Start the API: `uv run python -m app`. Listens on PORT (default 4000).
+
+This starts only the API. It needs the engine bridge running beside it; in
+production `python -m app.launch api` starts both (see app/launch.py).
+"""
 
 from typing import Any
 
@@ -21,8 +25,17 @@ SOCKET_OPTIONS: dict[str, Any] = {
 
 def main() -> None:
     settings = get_settings()
-    # All network interfaces, like the TS API's app.listen(port).
-    uvicorn.run("app.main:create_app", factory=True, host="0.0.0.0", port=settings.port, **SOCKET_OPTIONS)
+    # All network interfaces, like the TS API's app.listen(port). With
+    # WEB_CONCURRENCY above 1, uvicorn starts that many processes on one port
+    # and restarts any that dies; each runs the app's start-up and shut-down.
+    uvicorn.run(
+        "app.main:create_app",
+        factory=True,
+        host="0.0.0.0",
+        port=settings.port,
+        workers=settings.web_concurrency,
+        **SOCKET_OPTIONS,
+    )
 
 
 if __name__ == "__main__":

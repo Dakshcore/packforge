@@ -1,0 +1,26 @@
+# Ignore rules for backend/Dockerfile, whose build context is the repository
+# root. Docker (BuildKit) uses this file instead of the root .dockerignore,
+# which leaves out services/ and so would drop the engine bridge.
+#
+# Everything is left out except what the image copies. Listing what to keep,
+# rather than what to drop, means a stray .env or node_modules folder anywhere
+# in the repository can never end up in the build.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/.python-version
+!backend/alembic.ini
+!backend/app
+!services/engine-bridge/server.mts
+!packages/shared/package.json
+!packages/shared/src
+!packages/dielines/package.json
+!packages/dielines/src
+!packages/preflight/package.json
+!packages/preflight/src
+!packages/cost/package.json
+!packages/cost/src
+!packages/ai/package.json
+!packages/ai/src
+**/__pycache__
+**/*.pyc

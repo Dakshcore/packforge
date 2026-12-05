@@ -2732,3 +2732,144 @@ set once Redis is installed.
 - The e2e test builds its schema with Alembic, not Prisma's SQL. The two are
   shown equal by test_db_schema.py, so this should not matter, but it is a
   change from what the TS file does.
+
+## Prompt 12: production deployment
+
+The runbook for Daksh is [DEPLOY.md](DEPLOY.md). This section records what was
+built, where it departs from the prompt, and why.
+
+| Prompt asked for | Where |
+|---|---|
+| Dockerfile with uvicorn workers | `Dockerfile` (+ `Dockerfile.dockerignore`); `WEB_CONCURRENCY` setting, passed to `uvicorn.run` in `app/__main__.py`; the image sets 2 |
+| a separate arq worker command | `python -m app.launch worker` (the existing `app/worker.py`, with the engine bridge beside it) |
+| Railway config running migrations before deploy | root `railway.toml`: `preDeployCommand = ["python -m app.db.migrate"]` |
+| a backend service in docker-compose.yml | profile `backend`: `backend-db`, `backend-migrate`, `backend`, `backend-worker` |
+| CI: pytest against Postgres and Redis | `ci.yml` job `backend`: Redis service, `TEST_REDIS_URL`, Node 22; new job `backend-image` |
+| deploy.yml deploys backend/ | `deploy-api` builds `backend/Dockerfile` (via railway.toml); new `deploy-worker`, skipped until set up |
+| document the API_URL change | DEPLOY.md, "API_URL on Vercel" |
+
+`apps/api` is untouched; its CI jobs (`api-e2e`, `api-image`) still run.
+
+### Where this departs from the prompt, and why
+
+1. **`python -m app.db.migrate`, not a bare `alembic upgrade head`.** The
+   production database was built by Prisma. A bare `alembic upgrade head` there
+   would run the first migration's `CREATE TABLE`s and fail on "relation
+   already exists". `app.db.migrate` stamps the database at Prisma's newest
+   migration once, then runs `alembic upgrade head` itself (prompt 2).
+2. **Railway has deprecated `railway.toml`.** Found while writing this: its
+   documentation (read 2026-12-05) says "New services cannot opt into Config as
+   Code" and "Existing Config as Code files stop being read on 2027-01-01 (hard
+   cutoff)", in favour of Infrastructure as Code (`.railway/railway.ts`). So:
+   - The Python API is deployed **into the existing service `packforge-api`**,
+     the only one that still reads `railway.toml`. A new service for it, which
+     the prompt's "API_URL change" suggests it expected, could not use the
+     file at all. Consequence: `API_URL` on Vercel does not change; DEPLOY.md
+     explains when it would.
+   - The worker, which needs a new service, is configured in the dashboard
+     (DEPLOY.md lists the settings). `deploy-worker` runs only once the
+     repository variable `RAILWAY_WORKER_SERVICE` names it, so the deploy does
+     not fail before the service exists.
+   - Moving to Infrastructure as Code before 2027-01-01 is left to Daksh: it
+     writes `.railway/`, outside the files this prompt may change, and needs
+     Railway access (`railway config migrate` generates the file from
+     `railway.toml`, then `cutover`).
+3. **The engine bridge runs inside each container.** It listens on 127.0.0.1
+   with no authentication (prompt 5), so it cannot be its own Railway service.
+   The image includes Node and the bridge's files, and the command is
+   `python -m app.launch api|worker`. `app/launch.py` starts the bridge, waits
+   for its "listening" line, starts the API or worker, and stops them in the
+   right order. Why not a shell script, tini or supervisord: the order matters
+   (the API must stop first, since the requests it finishes may call the
+   engine). Either process dying must take the container down. The bridge must
+   not see the API's secrets. All three are easy to get subtly wrong in shell,
+   and in Python they are tested (`tests/test_launch.py`).
+4. **The build context is the repository root**, because the bridge needs
+   `services/` and `packages/`. The root `.dockerignore` leaves out
+   `services/`, so `backend/Dockerfile.dockerignore` (which Docker's BuildKit
+   uses instead for this Dockerfile) lists the files to keep. `backend/.dockerignore`
+   is deleted: it applied only to a `backend/` context.
+5. **`WEB_CONCURRENCY` is new.** The TS API was one Node process. Before
+   allowing more, the app was checked for state that separate processes would
+   split. The only per-process state is the Clerk JWKS cache, which each
+   process can keep separately. Inline jobs keep no job table. Queued jobs'
+   events reach every process through Redis. Advisory locks are in Postgres.
+   uvicorn 0.55 restarts a worker process that dies.
+6. **Local compose uses its own database** (`packforge_backend`): the Python
+   migrations create tables in an empty database, and `prisma migrate deploy`
+   must never see such a database (prompt 2).
+
+### How TS idioms map here
+
+| TS | Python |
+|---|---|
+| `node apps/api/dist/main.js` (one process) | `python -m app.launch api` → bridge + `python -m app` (`WEB_CONCURRENCY` uvicorn processes) |
+| `node dist/worker.js` (`pnpm worker`) | `python -m app.launch worker` → bridge + `python -m app.worker` |
+| `prisma migrate deploy` (pre-deploy) | `python -m app.db.migrate` |
+| `node:22-alpine` image, built with pnpm | `python:3.12-slim-bookworm` + uv; Node's binary copied from `node:22-bookworm-slim` (Debian's own nodejs is too old for the bridge, and Alpine's binary would not run on Debian) |
+
+Also new in the image: it runs as an unprivileged user (uid 10001), and our
+code is compiled to bytecode at build time because that user cannot write it.
+
+### Checked here
+
+- **The image's file list**, without Docker (not installed here). The `/srv`
+  tree the Dockerfile builds was recreated by copying the same files, and
+  `python -m app.launch api` was run from it in production mode with
+  `WEB_CONCURRENCY=2`. Results: `/health` ok, `/templates` answered through the
+  bridge (so the five packages and their `package.json` files are enough, with
+  no `node_modules`), dev headers were refused, and SIGTERM stopped
+  everything in 0.55 s with exit code 0.
+- `tests/test_launch.py`:
+  - order and exit codes on SIGTERM, Ctrl-C, a dying bridge, a dying API, a
+    bridge that never gets ready;
+  - the bridge's environment holds no secrets;
+  - the worker's refusals happen before Node starts;
+  - a remote `ENGINE_BRIDGE_URL` is refused;
+  - the real API with two processes and the real bridge;
+  - the real worker (skipped here: no Redis).
+- The compose file's create-database command was run twice against Postgres
+  (it creates the database, then does nothing). The YAML merges were checked
+  with a YAML parser. `docker compose` itself was not run.
+
+### For Daksh
+
+- **Before 2027-01-01**, move `packforge-api` (and the worker) to Railway's
+  Infrastructure as Code (DEPLOY.md, last section). Otherwise the first deploy
+  after that date builds without the Dockerfile path and skips the migrations.
+- Merging deploys Python into `packforge-api`. The TS API stays one Railway
+  Rollback away for the week (DEPLOY.md). During that week, schema changes
+  still go through Prisma.
+- Connection budget: up to 15 connections per API process and per worker
+  (DEPLOY.md, "Settings"). Check Supabase's limit before merging.
+- The first CI run will be the first time three things run:
+  - the Redis tests;
+  - the image build;
+  - the bridge and fixture tests on Node 22 (only Node 26 has been used here).
+
+### Unsure
+
+- **The image has never been built** (no Docker here). The `backend-image`
+  CI job is the first real build. A mistake in the Dockerfile itself (not
+  in the file list, which was checked) shows up there.
+- **Whether Railway's builder honours `backend/Dockerfile.dockerignore`.**
+  Docker's BuildKit does. Railway's documentation does not name its builder or
+  mention ignore files. If Railway only reads the root `.dockerignore`, the
+  build fails on the `COPY services/engine-bridge/...` line (loudly, nothing
+  deployed).
+- **Whether a new Railway service reads the root `railway.toml` anyway.**
+  The documentation says new services cannot opt in. It also says that a
+  `railway.toml` at the repository root is read when a service has no
+  config-file path set. If the worker service reads it, it starts the API
+  instead. DEPLOY.md step 5 says how to spot that.
+- `RAILWAY_DOCKERFILE_PATH` as the way to set the worker's Dockerfile path is
+  from memory, not from the pages read. The Build settings field does the same.
+- Whether `railway up --ci` waits for the API's pre-deploy migration before
+  `deploy-worker` starts. If not, the worker may briefly run against the old
+  schema. That matters only on a deploy that adds a migration.
+- **Railway's default draining time** is not documented. 330 s is suggested for
+  the worker.
+- **Vercel and the socket.** Whether Vercel proxies the `/api/ws` WebSocket
+  upgrade is still unverified. That `rewrites()` is fixed at build time
+  (hence "redeploy after changing API_URL") is from how Next.js works, not
+  from Vercel's page.

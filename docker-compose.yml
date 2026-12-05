@@ -1,4 +1,24 @@
-# Local development database for apps/api. Matches DATABASE_URL in .env.example.
+# Local development services. db matches DATABASE_URL in .env.example.
+# The Python API (backend/) has its own profile, at the end of this file.
+
+# Shared by the backend services below: one image, built from backend/Dockerfile
+# with the repository root as context (the engine bridge needs services/ and packages/).
+x-backend: &backend
+  profiles: ["backend"]
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: packforge-backend:dev
+  environment: &backend-env
+    # Its own database on the db service (see backend-db below).
+    DATABASE_URL: postgresql://packforge:packforge@db:5432/packforge_backend
+    REDIS_URL: redis://redis:6379
+    # The image defaults to production; development allows dev-header logins,
+    # which is what the web app sends when it has no Clerk keys.
+    NODE_ENV: development
+    AUTH_MODE: dev-headers
+    AI_PROVIDER: mock
+
 services:
   db:
     image: postgres:16
@@ -10,6 +30,11 @@ services:
       - "5432:5432"
     volumes:
       - packforge-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "packforge"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
   # PDF/X-4 converter (services/prepress). Start with: docker compose --profile prepress up -d
   # and set PREPRESS_URL=http://localhost:8100. Drop licensed ECI profiles into services/prepress/icc.
   prepress:
@@ -36,6 +61,55 @@ services:
       initialBuckets: packforge-exports
     ports:
       - "9090:9090"
+
+  # --- the Python API (backend/) and its job worker ---
+  # Start with: docker compose --profile backend up -d --build
+  # Then point the web app at it: API_URL=http://localhost:4000 (stop the TS API
+  # first, or set BACKEND_PORT=4001 and use that port).
+  #
+  # It uses its own database, packforge_backend, not apps/api's packforge: the
+  # Python migrations can create the tables in an empty database, and a database
+  # created that way must never be given to `prisma migrate deploy`
+  # (backend/PORTING_NOTES.md, "How the migrations work").
+  backend-db:
+    profiles: ["backend"]
+    image: postgres:16
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGPASSWORD: packforge
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        psql -h db -U packforge -d packforge -tAc
+        "SELECT 1 FROM pg_database WHERE datname = 'packforge_backend'" | grep -q 1
+        || psql -h db -U packforge -d packforge -c "CREATE DATABASE packforge_backend"
+  backend-migrate:
+    <<: *backend
+    command: ["python", "-m", "app.db.migrate"]
+    depends_on:
+      backend-db: { condition: service_completed_successfully }
+  backend:
+    <<: *backend
+    # The image's command: the API (2 processes) with the engine bridge beside it.
+    environment:
+      <<: *backend-env
+      # Jobs run in backend-worker only.
+      QUEUE_WORKER: "off"
+    ports:
+      - "${BACKEND_PORT:-4000}:4000"
+    depends_on:
+      backend-migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+  backend-worker:
+    <<: *backend
+    command: ["python", "-m", "app.launch", "worker"]
+    depends_on:
+      backend-migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+    # On stop, the worker finishes the jobs it is running first.
+    stop_grace_period: 5m
+
 volumes:
   packforge-pg:
   packforge-redis:

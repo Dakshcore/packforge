@@ -16,6 +16,7 @@ Two deliberate differences from the TypeScript code (see PORTING_NOTES.md):
 
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -33,6 +34,10 @@ class Settings(BaseSettings):
     # request body accepted, in bytes. The default copies Express's built-in
     # 100 KB limit; see PORTING_NOTES.md before raising it.
     json_body_limit_bytes: int = 100 * 1024
+    # New in the Python API (prompt 12): how many API processes `python -m app`
+    # runs. WEB_CONCURRENCY is the name uvicorn's own command line and most
+    # hosts use. The TS API was one Node process; the Docker image sets 2.
+    web_concurrency: int = Field(default=1, ge=1)
 
     # --- authentication (prompt 6) ---
     auth_mode: str | None = None

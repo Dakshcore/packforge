@@ -15,6 +15,10 @@ app-wide middleware does. It does three things:
    - Bad JSON → 400 in shape A, before routing and before authentication.
    - The body must start with `{` or `[` (Express's "strict" mode).
      NaN and Infinity are refused, as JavaScript's JSON.parse refuses them.
+   - Integers are read as JavaScript reads them: as doubles. Past 15 digits
+     they are rounded (9007199254740993 becomes 9007199254740992), and one
+     too big for a double is Infinity. Python would keep them exact, and
+     refuse (with a 500) one of more than 4,300 digits.
    - Over the size limit → 413 `{"statusCode": 413, "message": "request entity too large"}`.
    - A charset other than utf-* → 415 `unsupported charset "LATIN1"`.
    The exact bytes received are kept in `request.state.raw_body` (None when
@@ -28,6 +32,7 @@ Known differences from Express are listed in PORTING_NOTES.md (prompt 1).
 
 import codecs
 import json
+import math
 from typing import Any
 from urllib.parse import quote
 
@@ -54,7 +59,7 @@ def parse_json_body(text: str) -> Any:
     if stripped[0] not in "{[":
         raise JsonBodyError(f"Unexpected token '{stripped[0]}', the body must be a JSON object or array")
     try:
-        return json.loads(text, parse_constant=_reject_constant)
+        return json.loads(text, parse_constant=_reject_constant, parse_int=_js_integer)
     except json.JSONDecodeError as exc:
         raise JsonBodyError(
             f"{exc.msg} in JSON at position {exc.pos} (line {exc.lineno} column {exc.colno})"
@@ -62,6 +67,16 @@ def parse_json_body(text: str) -> Any:
     except RecursionError:
         # Python's parser has a nesting limit that JavaScript's does not.
         raise JsonBodyError("JSON is nested too deeply") from None
+
+
+def _js_integer(digits: str) -> int | float:
+    """A JSON integer as JSON.parse reads it: the nearest double, kept as a Python int when finite."""
+    if digits == "-0":
+        return -0.0  # JavaScript has a negative zero; Python's ints do not
+    if len(digits) <= 15:  # up to 15 digits every integer is exact in a double
+        return int(digits)
+    nearest = float(digits)  # correctly rounded, like JavaScript; no digit limit; too big: inf
+    return int(nearest) if math.isfinite(nearest) else nearest
 
 
 def _reject_constant(name: str) -> Any:

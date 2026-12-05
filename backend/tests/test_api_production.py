@@ -147,7 +147,7 @@ async def test_export_gate_compliance_approval_preflight_and_pdfx4(
 ) -> None:
     h = who("u-e", "org-e")
     async with api_factory(engine_bridge_url=engine_bridge_url) as api:
-        d = await make_design(api, h, tables_url, engine_bridge_url)
+        d = await make_design(api, h)
 
         assert (await export(api, d, h, "PDF_X4")).status_code == 501
         locked = await export(api, d, h, "DXF")
@@ -196,7 +196,7 @@ async def test_export_gate_compliance_approval_preflight_and_pdfx4(
         assert pdf.status_code == 201
         assert base64.b64decode(pdf.json()["content"])[:5] == b"%PDF-"
         assert (await export(api, d, h, "CF2")).status_code == 201
-        assert await credits(tables_url, "org-e") == 10
+        assert await credits(api, h) == 10
         assert (await export(api, d, h, "PDF_X4")).status_code == 501
 
     # PDF/X-4 goes through the prepress service; failures there are surfaced and cost nothing.
@@ -216,11 +216,11 @@ async def test_export_gate_compliance_approval_preflight_and_pdfx4(
             assert "ICC profile missing" in down.json()["message"]
             stub.mode = "unmarked"
             assert (await export(api, d, h, "PDF_X4")).status_code == 502
-            assert await credits(tables_url, "org-e") == 5
+            assert await credits(api, h) == 5
 
     # A new version is locked again until it gets its own approval.
     async with api_factory(engine_bridge_url=engine_bridge_url) as api:
-        await add_version(tables_url, d, "u-e", "org-e", d.v2, {"L": 95, "W": 40, "H": 150})
+        await add_version(api, h, d, d.v2, {"L": 95, "W": 40, "H": 150})
         assert (await export(api, d, h, "DXF")).status_code == 409
 
 
@@ -233,7 +233,7 @@ async def gated(
 ) -> AsyncIterator[tuple[httpx.AsyncClient, MadeDesign]]:
     """A design whose head (v2) has an approved compliance and a passing preflight: exports are open."""
     h = who("u-o", "org-o")
-    d = await make_design(engine_api, h, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, h)
     rep = await engine_api.post(f"/designs/{d.design_id}/compliance", headers=h, json=COMPLIANCE)
     assert (await engine_api.post(f"/compliance/{rep.json()['id']}/approve", headers=h)).status_code == 200
     assert (await engine_api.post(f"/designs/{d.design_id}/preflight", headers=h)).status_code == 201
@@ -255,8 +255,8 @@ OWNER = who("u-o", "org-o")
 async def test_compliance_report_is_stored_as_returned_without_an_audit_event(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
-    before = len(await audit_events(tables_url, "org-o"))
+    d = await make_design(engine_api, OWNER)
+    before = len(await audit_events(engine_api, OWNER))
     res = await engine_api.post(f"/designs/{d.design_id}/compliance", headers=OWNER, json=COMPLIANCE)
     assert res.status_code == 201
     body = res.json()
@@ -268,14 +268,14 @@ async def test_compliance_report_is_stored_as_returned_without_an_audit_event(
     assert row.report == body["report"]
     assert (row.org_id, row.design_version_hash, row.ruleset_version) == ("org-o", d.v2, "in-1.0.0")
     assert row.approved_at is None and row.approved_by_user_id is None
-    assert len(await audit_events(tables_url, "org-o")) == before
+    assert len(await audit_events(engine_api, OWNER)) == before
 
 
 async def test_compliance_texts_get_their_panel_area(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
     """The letter-height rule depends on the area of the panel each text sits on (from the engine)."""
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     res = await engine_api.post(f"/designs/{d.design_id}/compliance", headers=OWNER, json=COMPLIANCE)
     # 2 mm text on the STE back panel (90 x 150 mm = 13,500 mm2) needs 2 mm letters: no LM_FONT finding.
     assert not [f for f in res.json()["report"]["findings"] if f["rule"].startswith("LM_FONT")]
@@ -312,7 +312,7 @@ async def test_compliance_bad_bodies_are_400_even_for_viewers(
 async def test_compliance_checks_role_then_design_then_version(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     url = f"/designs/{d.design_id}/compliance"
     viewer = await engine_api.post(url, headers=who("u-o-view", "org-o", "Viewer"), json=COMPLIANCE)
     assert viewer.json() == shape_a(403, "Viewers have read-only access")
@@ -329,7 +329,7 @@ async def test_a_bad_upc_a_value_is_422_and_nothing_is_stored(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
     """PORTING_NOTES.md 4c oddity 3: the rule pack throws instead of reporting a finding."""
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     upca = {
         **COMPLIANCE,
         "barcode": {"symbology": "UPCA", "value": "123", "heightMm": 12, "magnification": 1},
@@ -377,7 +377,7 @@ async def test_compliance_without_a_running_engine_is_a_500(api: httpx.AsyncClie
 async def test_compliance_reports_list_raw_rows_newest_first(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     url = f"/designs/{d.design_id}/compliance"
     first = (await engine_api.post(url, headers=OWNER, json={**COMPLIANCE, "designVersionHash": d.v1})).json()
     await asyncio.sleep(0.005)  # createdAt has millisecond precision
@@ -402,7 +402,7 @@ async def test_compliance_reports_list_raw_rows_newest_first(
 async def test_approval_records_who_and_when_and_audits(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     rep = (await engine_api.post(f"/designs/{d.design_id}/compliance", headers=OWNER, json=COMPLIANCE)).json()
     editor = who("u-o-ed", "org-o", "Editor")
     ok = await engine_api.post(f"/compliance/{rep['id']}/approve", headers=editor)
@@ -431,7 +431,7 @@ async def test_approval_records_who_and_when_and_audits(
 async def test_approval_errors(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     empty = await engine_api.post(
         f"/designs/{d.design_id}/compliance", headers=OWNER, json={**COMPLIANCE, "designVersionHash": d.v1}
     )
@@ -448,13 +448,13 @@ async def test_two_concurrent_approvals_approve_once(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
     """Both requests may pass the domain check; the guarded update lets only one write."""
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     rep = (await engine_api.post(f"/designs/{d.design_id}/compliance", headers=OWNER, json=COMPLIANCE)).json()
     results = await asyncio.gather(
         *(engine_api.post(f"/compliance/{rep['id']}/approve", headers=OWNER) for _ in range(5))
     )
     assert sorted(r.status_code for r in results) == [200, 409, 409, 409, 409]
-    events = [e for e in await audit_events(tables_url, "org-o") if e.action == "compliance.approve"]
+    events = [e for e in await audit_events(engine_api, OWNER) if e["action"] == "compliance.approve"]
     assert len(events) == 1
 
 
@@ -464,7 +464,7 @@ async def test_two_concurrent_approvals_approve_once(
 async def test_preflight_is_stored_and_listed_newest_first(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     url = f"/designs/{d.design_id}/preflight"
     first = await engine_api.post(url, headers=OWNER, json={"designVersionHash": d.v1})
     assert first.status_code == 201
@@ -486,14 +486,14 @@ async def test_preflight_is_stored_and_listed_newest_first(
         "createdAt",
     ]
     assert rows[0]["report"]["overallPass"] == rows[0]["overallPass"]
-    events = await audit_events(tables_url, "org-o")
-    assert not [e for e in events if "preflight" in e.action]
+    events = await audit_events(engine_api, OWNER)
+    assert not [e for e in events if "preflight" in e["action"]]
 
 
 async def test_preflight_errors(
     engine_api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     url = f"/designs/{d.design_id}/preflight"
     bad = await engine_api.post(url, headers=who("u-o-v", "org-o", "Viewer"), json={"designVersionHash": 7})
     assert bad.status_code == 400
@@ -592,7 +592,7 @@ async def test_errors_inside_the_export_are_shape_b(
     res = await export(api, d, OWNER, "DXF")
     assert res.status_code == 404
     assert res.json() == shape_b(404, "plan not found")  # "plan not found" is shape A everywhere else
-    assert await credits(tables_url, "org-o") == 30
+    assert await credits(api, OWNER) == 30
 
 
 async def test_export_gate_order(
@@ -613,7 +613,7 @@ async def test_export_gate_order(
         " No metadata-only PDF/X is ever produced.",
     )
     assert (await export_raw(engine_api, "nope", OWNER, "SVG")).json() == shape_a(404, "design not found")
-    d = await make_design(engine_api, OWNER, tables_url, engine_bridge_url)
+    d = await make_design(engine_api, OWNER)
     other = await export(engine_api, d, who("u-z", "org-z"), "SVG")
     assert other.json() == shape_a(404, "design not found")
     missing = await export(engine_api, d, OWNER, "SVG", designVersionHash="nope")
@@ -665,7 +665,7 @@ async def test_an_older_approved_version_can_still_be_exported(
     gated: tuple[httpx.AsyncClient, MadeDesign], tables_url: str
 ) -> None:
     api, d = gated
-    v3 = await add_version(tables_url, d, "u-o", "org-o", d.v2, {"L": 95, "W": 40, "H": 150})
+    v3 = await add_version(api, OWNER, d, d.v2, {"L": 95, "W": 40, "H": 150})
     assert (await export(api, d, OWNER, "DXF")).json()["message"].endswith(v3)  # the head is locked
     old = await export(api, d, OWNER, "DXF", designVersionHash=d.v2)
     assert old.status_code == 201
@@ -678,7 +678,7 @@ async def test_prepress_failures_cost_nothing_and_store_nothing(
     engine_bridge_url: str,
     tables_url: str,
 ) -> None:
-    _, d = gated
+    gated_api, d = gated
     with prepress_stub() as stub:
         async with api_factory(engine_bridge_url=engine_bridge_url, prepress_url=stub.url) as api:
             stub.mode = "unmarked"
@@ -695,4 +695,4 @@ async def test_prepress_failures_cost_nothing_and_store_nothing(
             assert "Content-Type: application/pdf" in stub.received["body"]
     async with db(tables_url) as session:
         assert (await session.execute(select(Export))).scalars().all() == []
-    assert await credits(tables_url, "org-o") == 30
+    assert await credits(gated_api, OWNER) == 30

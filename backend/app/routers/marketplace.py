@@ -88,7 +88,7 @@ from app.domain.marketplace.matching import MatchRequest
 from app.domain.shared import DomainError
 from app.domain.shared.js import js_clone, js_truthy
 from app.errors import BodyHttpError, HttpError, PlainHttpError, must, transition
-from app.schema import ApiModel
+from app.schema import ApiIn
 from app.services.registry import registry_lookup
 from app.zod import ZBool, ZInt, ZNumber, ZStr, zstr
 
@@ -108,19 +108,19 @@ PositiveInt = Annotated[ZInt, Field(gt=0)]
 # Optional fields: missing means None, an explicit null is refused (zod's .optional()).
 
 
-class LocationIn(ApiModel):
+class LocationIn(ApiIn):
     lat: Annotated[ZNumber, Field(ge=-90, le=90)]
     lng: Annotated[ZNumber, Field(ge=-180, le=180)]
     city: NonEmpty  # type: ignore[valid-type]
     state: NonEmpty  # type: ignore[valid-type]
 
 
-class SheetIn(ApiModel):
+class SheetIn(ApiIn):
     w: Positive
     h: Positive
 
 
-class OnboardIn(ApiModel):
+class OnboardIn(ApiIn):
     legal_name: NonEmpty  # type: ignore[valid-type]
     gstin: ZStr
     udyam_reg: ZStr
@@ -137,17 +137,17 @@ class OnboardIn(ApiModel):
     description: ZStr = None  # type: ignore[assignment]
 
 
-class VerifyIn(ApiModel):
+class VerifyIn(ApiIn):
     docs_checked: ZBool
 
 
-class NearIn(ApiModel):
+class NearIn(ApiIn):
     lat: ZNumber
     lng: ZNumber
     radius_km: Positive
 
 
-class MatchIn(ApiModel):
+class MatchIn(ApiIn):
     process: Process
     substrate: NonEmpty  # type: ignore[valid-type]
     sheet_w: Positive
@@ -159,7 +159,7 @@ class MatchIn(ApiModel):
     near: NearIn = None  # type: ignore[assignment]
 
 
-class RfqIn(ApiModel):
+class RfqIn(ApiIn):
     design_id: NonEmpty  # type: ignore[valid-type]
     design_version_hash: ZStr = None  # type: ignore[assignment]
     qty: PositiveInt
@@ -168,12 +168,12 @@ class RfqIn(ApiModel):
     questions: list[ZStr] = Field(default_factory=list)
 
 
-class InviteIn(ApiModel):
+class InviteIn(ApiIn):
     # The list itself may be empty; the domain then refuses it (409).
     factory_ids: list[NonEmpty]  # type: ignore[valid-type]
 
 
-class QuoteIn(ApiModel):
+class QuoteIn(ApiIn):
     factory_id: NonEmpty  # type: ignore[valid-type]
     unit_price_inr: ZNumber  # only the domain checks it (> 0)
     tooling_cost_inr: NonNegative
@@ -182,15 +182,15 @@ class QuoteIn(ApiModel):
     terms: ZStr = ""
 
 
-class SampleIn(ApiModel):
+class SampleIn(ApiIn):
     address: ZStr
 
 
-class ShipIn(ApiModel):
+class ShipIn(ApiIn):
     tracking_code: NonEmpty  # type: ignore[valid-type]
 
 
-class MilestoneIn(ApiModel):
+class MilestoneIn(ApiIn):
     milestone: MilestoneName
 
 

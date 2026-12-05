@@ -16,13 +16,12 @@ from typing import Any
 
 import httpx
 import pytest
-from pydantic import ValidationError
 
 from app import ledger
 from app.engine import AiProviderError, GeneratedDirections
 from app.errors import BodyHttpError, HttpError, PlainHttpError
 from app.main import create_app
-from app.routers.catalog import DirectionsIn, _run_inline
+from app.work import run_inline
 from tests.conftest import ApiFactory
 from tests.dbtools import fetch
 from tests.helpers import client_for, make_settings, who
@@ -477,7 +476,7 @@ async def test_errors_from_inline_work_come_back_in_shape_b(raised: Exception, b
         raise raised
 
     with pytest.raises(PlainHttpError) as caught:
-        await _run_inline(work())
+        await run_inline(work())
     assert caught.value.body == body
 
 
@@ -486,19 +485,12 @@ async def test_other_exceptions_from_inline_work_are_not_converted() -> None:
         raise KeyError("boom")
 
     with pytest.raises(KeyError):
-        await _run_inline(work())
+        await run_inline(work())
 
 
-# --- a groundwork gap: the issue path for a number field of the wrong type ---
+# --- the issue path for a number field of the wrong type (CONTRACT.md section 2) ---
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="app/zod.py: ZNumber/ZFinite are a StrictInt | StrictFloat union, and Pydantic reports a"
-    " union failure once per member, at 'params.L.int' and 'params.L.float'. CONTRACT.md section 2"
-    " wants one issue at 'params.L'. Reported to the owner (PORTING_NOTES.md, prompt 7); remove"
-    " this marker when app/zod.py is fixed.",
-)
 @pytest.mark.parametrize(
     ("route", "body", "path"),
     [
@@ -516,51 +508,26 @@ async def test_a_number_of_the_wrong_type_is_one_issue_at_its_path(
     assert issue_paths(response) == [path]
 
 
-async def test_a_number_of_the_wrong_type_is_refused_today(api: httpx.AsyncClient) -> None:
-    """What the gap above looks like now: still a 400 "validation failed", with two issues."""
-    response = await api.post(
-        "/cost/sustainability", headers=who("u-z", "org-z"), json={"substrate": "SBS", "colors": None}
-    )
-    assert response.status_code == 400
-    # colors is a ZInt (not a union), so it is one issue; a ZNumber field gives two.
-    assert issue_paths(response) == ["colors"]
-    swap = {"substrate": "SBS", "colors": 2, "unitPriceInr": None, "candidate": "KRAFT"}
+async def test_a_number_of_the_wrong_type_has_zods_message(api: httpx.AsyncClient) -> None:
+    swap = {"substrate": "SBS", "colors": 2, "unitPriceInr": True, "candidate": "KRAFT"}
     response = await api.post("/cost/material-swap", headers=who("u-z", "org-z"), json=swap)
-    assert issue_paths(response) == ["unitPriceInr.int", "unitPriceInr.float"]
+    assert response.json()["issues"] == [
+        {"path": "unitPriceInr", "message": "Expected number, received boolean"}
+    ]
 
 
-# --- a groundwork gap: snake_case field names are accepted too ---
+# --- snake_case field names are dropped like unknown keys (app/schema.py, ApiIn) ---
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="app/schema.py: ApiModel has validate_by_name=True, so a request may also use the Python"
-    " names ('unit_price_inr'). zod only knows 'unitPriceInr' and drops the other key, so the TS API"
-    " answers 400. Reported to the owner (PORTING_NOTES.md, prompt 7); remove this marker when fixed.",
-)
 async def test_snake_case_field_names_are_dropped_like_unknown_keys(api: httpx.AsyncClient) -> None:
     swap = {"substrate": "SBS", "colors": 2, "unit_price_inr": 10, "candidate": "KRAFT"}
     response = await api.post("/cost/material-swap", headers=who("u-z", "org-z"), json=swap)
     assert issue_paths(response) == ["unitPriceInr"]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="app/zod.py: ZInt keeps a JSON integer exact, however long. JavaScript reads a"
-    " 400-digit integer as Infinity, which z.number().int() refuses, so the TS API answers 400."
-    " Reported to the owner (PORTING_NOTES.md, prompt 7); remove this marker when fixed.",
-)
-def test_an_integer_too_big_for_a_double_is_refused() -> None:
-    with pytest.raises(ValidationError):
-        DirectionsIn.model_validate({**DIRECTIONS, "baseSeed": 10**400})
-
-
-def test_an_integer_too_big_for_a_double_is_accepted_today() -> None:
-    assert DirectionsIn.model_validate({**DIRECTIONS, "baseSeed": 10**400}).base_seed == 10**400
-
-
-async def test_snake_case_field_names_are_accepted_today(api: httpx.AsyncClient) -> None:
-    """What the gap above looks like now: the Python name works as well as the JSON name."""
-    swap = {"substrate": "SBS", "colors": 2, "unit_price_inr": 10, "candidate": "KRAFT"}
-    response = await api.post("/cost/material-swap", headers=who("u-z", "org-z"), json=swap)
-    assert response.status_code == 200
+async def test_an_integer_too_big_for_a_double_is_refused(api: httpx.AsyncClient) -> None:
+    """JSON.parse reads a 400-digit integer as Infinity, which z.number().int() refuses (middleware.py)."""
+    text = '{"productName": "Chai", "category": "food", "minimalism": 50, "baseSeed": 1' + "0" * 400 + "}"
+    headers = {**who("u-z", "org-z"), "content-type": "application/json"}
+    response = await api.post("/ai/directions", headers=headers, content=text)
+    assert issue_paths(response) == ["baseSeed"]

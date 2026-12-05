@@ -145,7 +145,7 @@ class Deal:
 
 async def make_deal(api: httpx.AsyncClient, tables_url: str, engine_bridge_url: str) -> Deal:
     fid = await onboard(api, FAC)
-    d = await make_design(api, BUYER, tables_url, engine_bridge_url)
+    d = await make_design(api, BUYER)
     rfq = await api.post(
         "/rfqs", headers=BUYER, json={"designId": d.design_id, "qty": 2000, "deadlineIso": DEADLINE}
     )
@@ -225,7 +225,7 @@ async def test_marketplace_verify_rfq_quote_sample_order_escrow(
         assert m.json()[0]["eligible"] is True
         assert isinstance(m.json()[0]["explanation"], str)
 
-        d = await make_design(api, buyer, tables_url, engine_bridge_url)
+        d = await make_design(api, buyer)
         rfq = await api.post(
             "/rfqs", headers=buyer, json={"designId": d.design_id, "qty": 2000, "deadlineIso": DEADLINE}
         )
@@ -289,11 +289,11 @@ async def test_marketplace_verify_rfq_quote_sample_order_escrow(
         assert len((await api.get(f"/orders/{oid}", headers=fac)).json()["milestonesCompleted"]) == 6
         assert (await api.get(f"/orders/{oid}", headers=other)).status_code == 404
 
-    funnel = await funnel_counts(tables_url, "org-b")
-    assert funnel == {"projects": 1, "designs": 1, "exports": 0, "rfqs": 1, "quotes": 1, "orders": 1}
-    log = [e.action for e in await audit_events(tables_url, "org-b")]
-    for action in ["quote.award", "order.escrow.fund", "order.escrow.release"]:
-        assert action in log, action
+        funnel = await funnel_counts(api, buyer)
+        assert funnel == {"projects": 1, "designs": 1, "exports": 0, "rfqs": 1, "quotes": 1, "orders": 1}
+        log = [e["action"] for e in await audit_events(api, buyer)]
+        for action in ["quote.award", "order.escrow.fund", "order.escrow.release"]:
+            assert action in log, action
 
 
 # --- POST /factories ---
@@ -309,7 +309,7 @@ async def test_onboarding_response_and_stored_row(api: httpx.AsyncClient, tables
     assert (body["rating"], body["onboardingSource"], body["status"]) == (0, "self", "pending")
     [row] = await rows(tables_url, Factory, Factory.id == body["id"])
     assert (row.org_id, row.description, row.registry_lookup, row.verified_at) == ("org-f", None, None, None)
-    assert await audit_events(tables_url, "org-f") == []  # sign-ups are not audited
+    assert await audit_events(api, FAC) == []  # sign-ups are not audited
 
 
 async def test_onboarding_defaults_and_description(api: httpx.AsyncClient) -> None:
@@ -442,19 +442,19 @@ async def test_verify_records_the_lookup_and_audits_under_the_admins_org(
     assert row.registry_lookup == body["registryLookup"]
     assert row.verified_by_admin_id == "admin1" and row.verified_at is not None
     # PORTING_NOTES.md prompt 0 note 4: the factory's org never sees this event.
-    assert await audit_events(tables_url, "org-f") == []
-    [event] = await audit_events(tables_url, "org-platform")
-    assert (event.action, event.actor_id, event.entity_type, event.entity_id) == (
+    assert await audit_events(stub_api, FAC) == []
+    [event] = await audit_events(stub_api, ADMIN)
+    assert (event["action"], event["actorId"], event["entityType"], event["entityId"]) == (
         "factory.verify",
         "admin1",
         "Factory",
         fid,
     )
-    assert event.data == {"registryLookup": body["registryLookup"]}
+    assert event["data"] == {"registryLookup": body["registryLookup"]}
     # adminVerify does not look at the current status: verifying again works (and is audited again).
     again = await stub_api.post(f"/admin/factories/{fid}/verify", headers=ADMIN, json={"docsChecked": True})
     assert again.status_code == 200
-    assert len(await audit_events(tables_url, "org-platform")) == 2
+    assert len(await audit_events(stub_api, ADMIN)) == 2
 
 
 async def test_verify_errors(stub_api: httpx.AsyncClient, tables_url: str) -> None:
@@ -525,7 +525,7 @@ async def test_match_validation(api: httpx.AsyncClient, changes: dict[str, Any])
 async def test_create_rfq_response_defaults_and_pinning(
     market: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(market, BUYER, tables_url, engine_bridge_url)
+    d = await make_design(market, BUYER)
     res = await market.post(
         "/rfqs", headers=BUYER, json={"designId": d.design_id, "qty": 2000, "deadlineIso": "x"}
     )
@@ -548,12 +548,12 @@ async def test_create_rfq_response_defaults_and_pinning(
     [row] = await rows(tables_url, Rfq, Rfq.id == pinned.json()["id"])
     assert (row.org_id, row.design_id) == ("org-b", d.design_id)
     # A newer head does not move an RFQ (Law #7).
-    await add_version(tables_url, d, "u-b", "org-b", d.v2, {"L": 95, "W": 40, "H": 150})
+    await add_version(market, BUYER, d, d.v2, {"L": 95, "W": 40, "H": 150})
     assert (await market.get(f"/rfqs/{body['id']}", headers=BUYER)).json()["designVersionHash"] == d.v2
 
 
 async def test_create_rfq_errors(market: httpx.AsyncClient, tables_url: str, engine_bridge_url: str) -> None:
-    d = await make_design(market, BUYER, tables_url, engine_bridge_url)
+    d = await make_design(market, BUYER)
     base = {"designId": d.design_id, "qty": 10, "deadlineIso": DEADLINE}
     for bad in (
         {**base, "qty": 0},
@@ -575,7 +575,7 @@ async def test_create_rfq_errors(market: httpx.AsyncClient, tables_url: str, eng
 async def test_rfq_list_is_the_callers_newest_first(
     market: httpx.AsyncClient, tables_url: str, engine_bridge_url: str
 ) -> None:
-    d = await make_design(market, BUYER, tables_url, engine_bridge_url)
+    d = await make_design(market, BUYER)
     made = []
     for qty in (1, 2):
         made.append(
@@ -619,7 +619,7 @@ async def test_rfq_visibility_and_quote_filtering(
 
 
 async def test_invite_errors(market: httpx.AsyncClient, tables_url: str, engine_bridge_url: str) -> None:
-    d = await make_design(market, BUYER, tables_url, engine_bridge_url)
+    d = await make_design(market, BUYER)
     fid = await onboard(market, FAC, 0)
     pending = await onboard(market, FAC, 1, verify=False)
     rid = (
@@ -663,7 +663,7 @@ async def test_quote_response_and_rfq_status(deal: Deal, market: httpx.AsyncClie
 
 
 async def test_quote_errors(market: httpx.AsyncClient, tables_url: str, engine_bridge_url: str) -> None:
-    d = await make_design(market, BUYER, tables_url, engine_bridge_url)
+    d = await make_design(market, BUYER)
     fid = await onboard(market, FAC, 0)
     uninvited = await onboard(market, FAC, 1)
     rid = (
@@ -743,9 +743,10 @@ async def test_award_creates_the_order_rejects_the_rest_and_audits(
         deal.factory_id,
         1250,
     )
-    [event] = [e for e in await audit_events(tables_url, "org-b") if e.action == "quote.award"]
-    assert (event.actor_id, event.entity_type, event.entity_id) == ("u-b-ed", "ProductionOrder", order["id"])
-    assert event.data == {
+    [event] = [e for e in await audit_events(market, BUYER) if e["action"] == "quote.award"]
+    who_what = (event["actorId"], event["entityType"], event["entityId"])
+    assert who_what == ("u-b-ed", "ProductionOrder", order["id"])
+    assert event["data"] == {
         "quoteId": deal.quote_id,
         "designVersionHash": deal.design.v2,
         "commissionInr": 1250,
@@ -776,7 +777,7 @@ async def test_award_with_an_infinite_price_stores_an_infinite_commission(
 ) -> None:
     """PORTING_NOTES.md 4b oddity 13: 1e400 passes the quote checks; the API writes Infinity as null."""
     fid = await onboard(market, FAC)
-    d = await make_design(market, BUYER, tables_url, engine_bridge_url)
+    d = await make_design(market, BUYER)
     rid = (
         await market.post(
             "/rfqs", headers=BUYER, json={"designId": d.design_id, "qty": 10, "deadlineIso": "x"}
@@ -874,7 +875,7 @@ async def test_sample_request_ship_and_deliver(
     )
     [row] = await rows(tables_url, SampleOrder)
     assert (row.status, row.tracking_code) == ("delivered", "TRK1")
-    assert await audit_events(tables_url, "org-f") == []  # sample steps are not audited
+    assert await audit_events(market, FAC) == []  # sample steps are not audited
 
 
 async def test_sample_errors(deal: Deal, market: httpx.AsyncClient) -> None:
@@ -996,14 +997,14 @@ async def test_escrow_and_milestones_record_audit_events(
         assert res.status_code == 200
     released = (await market.post(f"/orders/{oid}/escrow/release", headers=BUYER)).json()
     assert (released["escrowStatus"], released["milestonesCompleted"]) == ("released", MILESTONES)
-    buyer_events = [(e.action, e.data) for e in reversed(await audit_events(tables_url, "org-b"))]
+    buyer_events = [(e["action"], e["data"]) for e in reversed(await audit_events(market, BUYER))]
     assert buyer_events[-2:] == [
         ("order.escrow.fund", {"escrowStatus": "funded", "milestones": []}),
         ("order.escrow.release", {"escrowStatus": "released", "milestones": MILESTONES}),
     ]
     # Milestones are audited under the factory's org.
     factory_events = [
-        (e.action, e.entity_id, e.data) for e in reversed(await audit_events(tables_url, "org-f"))
+        (e["action"], e["entityId"], e["data"]) for e in reversed(await audit_events(market, FAC))
     ]
     assert factory_events == [
         ("order.milestone", oid, {"escrowStatus": "funded", "milestones": MILESTONES[: i + 1]})

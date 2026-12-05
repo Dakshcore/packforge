@@ -2,9 +2,10 @@
 
 ApiModel: Python code uses snake_case names (`template_code`); the JSON on the
 wire uses camelCase (`templateCode`), like the TS API. Unknown fields in a
-request are dropped silently, as zod does in the TS API.
+request are dropped silently, as zod does in the TS API. Request bodies use
+ApiIn, which reads only the camelCase names.
 
-    class DesignIn(ApiModel):
+    class DesignIn(ApiIn):
         template_code: str
         gsm: float
 
@@ -27,10 +28,22 @@ class ApiModel(BaseModel):
     model_config = ConfigDict(
         alias_generator=to_camel,
         validate_by_alias=True,
-        validate_by_name=True,
+        validate_by_name=True,  # so Python code can build models by field name: DesignIn(template_code=...)
         serialize_by_alias=True,
         extra="ignore",
     )
+
+
+class ApiIn(ApiModel):
+    """Base for request bodies: only the camelCase names are read.
+
+    ApiModel also accepts the Python names, which is handy in Python code but
+    wrong on the wire: zod only knows `unitPriceInr`, so a request sending
+    `unit_price_inr` is missing the field and gets 400. Every model a request
+    body can contain must use this base (tests/test_route_auth.py checks).
+    """
+
+    model_config = ConfigDict(validate_by_name=False)
 
 
 def iso_ms(value: datetime) -> str:

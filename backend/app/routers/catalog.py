@@ -31,9 +31,10 @@ from app.domain.cost import (
 )
 from app.domain.shared import DomainError
 from app.engine import EngineClient, get_engine_client
-from app.errors import ApiError, PlainHttpError, invalid
+from app.errors import invalid
 from app.routers.support import FiniteRecord, invalid_async
-from app.schema import ApiModel
+from app.schema import ApiIn
+from app.work import run_inline
 from app.work.directions import DirectionsJob, run_directions
 from app.zod import ZBool, ZInt, ZNumber, ZStr, zstr
 
@@ -46,7 +47,7 @@ Engine = Annotated[EngineClient, Depends(get_engine_client)]
 NonEmptyStr = zstr(min_len=1)
 
 
-class DielineIn(ApiModel):
+class DielineIn(ApiIn):
     """`dieline`: z.object({ templateCode: z.string().min(1), params })."""
 
     template_code: NonEmptyStr  # type: ignore[valid-type]
@@ -68,7 +69,7 @@ class CostEstimateIn(DielineIn):
     margin_pct: Annotated[ZNumber, Field(ge=0, le=100)] = None  # type: ignore[assignment]
 
 
-class SustainabilityIn(ApiModel):
+class SustainabilityIn(ApiIn):
     substrate: NonEmptyStr  # type: ignore[valid-type]
     colors: Annotated[ZInt, Field(ge=0, le=12)]
 
@@ -78,7 +79,7 @@ class MaterialSwapIn(SustainabilityIn):
     candidate: NonEmptyStr  # type: ignore[valid-type]
 
 
-class DirectionsIn(ApiModel):
+class DirectionsIn(ApiIn):
     """Fields in the zod schema's order: the engine receives them in this order."""
 
     product_name: zstr(min_len=1, max_len=120)  # type: ignore[valid-type]
@@ -215,19 +216,4 @@ async def directions(ctx: CurrentCtx, body: DirectionsIn, request: Request, engi
     async with sessions() as session:
         await ledger.can_pay(session, ctx.org_id, "generation")
     job: DirectionsJob = {"ctx": ctx, "request": body.model_dump(by_alias=True, exclude={"run_async"})}  # type: ignore[typeddict-item]
-    return await _run_inline(run_directions(sessions, engine, job))
-
-
-async def _run_inline(work: Any) -> Any:
-    """`Jobs.run` when no queue is configured: run the work now and return its result.
-
-    `Jobs.process` catches an HTTP error raised inside the work and `unwrap`
-    raises it again as `new HttpException(message, status)`, which is shape B
-    ({statusCode, message}) whatever shape it had. So errors from inside the
-    work always come back in shape B (CONTRACT.md section 6). Any other
-    exception is a crash: 500.
-    """
-    try:
-        return await work
-    except ApiError as exc:
-        raise PlainHttpError(exc.status, str(exc)) from exc
+    return await run_inline(run_directions(sessions, engine, job))

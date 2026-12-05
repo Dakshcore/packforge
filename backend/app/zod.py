@@ -30,30 +30,60 @@ To tell "missing" from "null" where the TS code does, use `model.model_fields_se
 String lengths count UTF-16 code units, as JavaScript's `.length` does: an
 emoji counts 2. Python's len() would count 1.
 
-Numbers: JSON's 1e400 arrives as Infinity in both languages. `z.number()`
-accepts it; `.finite()`, `.int()` and comparisons like `.positive()` do not.
+Numbers: JSON's 1e400 arrives as Infinity in both languages, and so does an
+integer too long for a double (app/middleware.py reads integers as JavaScript
+does). `z.number()` accepts Infinity; `.finite()` and `.int()` refuse it;
+comparisons treat it as the biggest number, so `.positive()` accepts it and
+`.max(100)` refuses it (checked against zod 3.25.76).
 """
 
 import math
 from typing import Annotated, Any
 
-from pydantic import AfterValidator, BeforeValidator, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import AfterValidator, BeforeValidator, PlainValidator, StrictBool, StrictInt, StrictStr
+from pydantic_core import PydanticCustomError
 
 from app.domain.shared.js import js_length
 
 ZStr = StrictStr
 ZBool = StrictBool
-# int or float, never bool (Python counts True as 1). Ints stay ints.
-ZNumber = Annotated[StrictInt | StrictFloat, Field()]
 
 
-def _finite(value: int | float) -> int | float:
-    if isinstance(value, float) and not math.isfinite(value):
-        raise ValueError("Number must be finite")
+def _received(value: Any) -> str:
+    """zod's name for the type it got, as in "Expected number, received string"."""
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list):
+        return "array"
+    if isinstance(value, dict):
+        return "object"
+    return type(value).__name__
+
+
+def _number(value: Any) -> int | float:
+    # One check instead of a `StrictInt | StrictFloat` union: Pydantic reports a
+    # failed union once per member ("L.int" and "L.float"), zod reports one
+    # issue at "L". Never a bool (Python counts True as 1); ints stay ints.
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise PydanticCustomError(
+            "invalid_type", "Expected number, received {received}", {"received": _received(value)}
+        )
     return value
 
 
-ZFinite = Annotated[StrictInt | StrictFloat, AfterValidator(_finite)]
+def _finite_number(value: Any) -> int | float:
+    number = _number(value)
+    if isinstance(number, float) and not math.isfinite(number):
+        raise PydanticCustomError("not_finite", "Number must be finite")
+    return number
+
+
+ZNumber = Annotated[int | float, PlainValidator(_number, json_schema_input_type=float)]
+ZFinite = Annotated[int | float, PlainValidator(_finite_number, json_schema_input_type=float)]
 
 
 def _whole_number(value: Any) -> Any:

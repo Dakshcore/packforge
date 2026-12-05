@@ -35,10 +35,11 @@ from app.domain.rules import ComplianceInput, approve_compliance, evaluate_compl
 from app.domain.shared import DomainError
 from app.domain.shared.js import js_clone
 from app.engine import EngineClient, get_engine_client
-from app.errors import ApiError, HttpError, PlainHttpError, invalid, must, transition
+from app.errors import HttpError, PlainHttpError, invalid, must, transition
 from app.ledger import can_pay
-from app.schema import ApiModel, iso_ms
+from app.schema import ApiIn, iso_ms
 from app.services.prepress import prepress_url
+from app.work import run_inline
 from app.work.exports import ExportJob, ExportKind, run_export
 from app.zod import ZBool, ZNumber, ZStr, zstr
 
@@ -52,14 +53,14 @@ Positive = Annotated[ZNumber, Field(gt=0)]
 # --- request bodies (the zod schemas at the top of production.controller.ts) ---
 
 
-class BarcodeIn(ApiModel):
+class BarcodeIn(ApiIn):
     symbology: ZStr
     value: ZStr
     height_mm: Positive
     magnification: Positive
 
 
-class EvaluateIn(ApiModel):
+class EvaluateIn(ApiIn):
     # "Optional" fields: missing means None; an explicit null is refused, as zod does.
     design_version_hash: ZStr = None  # type: ignore[assignment]
     jurisdiction: ZStr = "IN"
@@ -71,7 +72,7 @@ class EvaluateIn(ApiModel):
     barcode: BarcodeIn = None  # type: ignore[assignment]
 
 
-class VersionRefIn(ApiModel):
+class VersionRefIn(ApiIn):
     design_version_hash: ZStr = None  # type: ignore[assignment]
 
 
@@ -135,22 +136,6 @@ def _compliance_input(body: EvaluateIn, doc: dict[str, Any], areas: dict[str, fl
     if body.barcode is not None:
         data["barcode"] = body.barcode.model_dump(by_alias=True)
     return ComplianceInput.model_validate(data)
-
-
-async def run_inline(work: Awaitable[dict[str, Any]]) -> dict[str, Any]:
-    """Run paid work inside the request, as the TS job runner does without REDIS_URL.
-
-    `Jobs.run` (apps/api/src/jobs.ts) catches an HTTP error raised inside the
-    work, keeps only its status and message, and raises them again as shape B
-    ({statusCode, message}), whatever shape the error had. So "org not found"
-    from inside an export is 404 shape B here, although it is shape A
-    elsewhere (CONTRACT.md section 6). Other exceptions are crashes (500).
-    Prompt 10 replaces this with the arq queue when REDIS_URL is set.
-    """
-    try:
-        return await work
-    except ApiError as exc:
-        raise PlainHttpError(exc.status, str(exc)) from exc
 
 
 # --- routes ---

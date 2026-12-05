@@ -1593,7 +1593,8 @@ first, on the branch they start from:
   - `engine_api`, with one engine bridge shared by the whole run;
   - `who()` in `tests/helpers.py`;
   - `tests/test_route_auth.py`, which fails if any route other than the
-    `@Public()` ones lacks authentication.
+    `@Public()` ones lacks authentication. (As first written it checked
+    nothing: see "Merging prompts 7, 8 and 9".)
 
 ## Prompt 7: catalog, billing and design routes
 
@@ -1644,7 +1645,8 @@ are now routers:
   work runs inside the request and its result is the answer (200). As in
   `Jobs.process` and `unwrap`, an HTTP error raised inside the work is raised
   again in shape B, `{statusCode, message}`, whatever shape it had. Anything
-  else is a crash (500). Prompt 10 replaces this with the queue.
+  else is a crash (500). Prompt 10 replaces this with the queue. (Since the
+  merge: `run_inline` in `app/work/__init__.py`, shared with the exports.)
 - **`const { async, ...request } = b`**: `async` is a Python keyword, so the
   field is `run_async` with the alias `"async"`. The request sent to the
   engine is the body dumped without it, in zod's field order.
@@ -1740,11 +1742,11 @@ are now routers:
    people resolving at once get one 201 and the others 409.
    `test_concurrent_resolves_one_wins`.
 
-### Gaps in the shared groundwork (reported, not fixed)
+### Gaps in the shared groundwork (gaps 1 to 3 fixed in the merge)
 
-These are in files this prompt was asked not to change. Each has an
-`xfail(strict=True)` test, which will start failing once the gap is fixed, as
-a reminder to remove the marker.
+These were in files this prompt was asked not to change, so each got an
+`xfail(strict=True)` test. Gaps 1 to 3 were fixed when prompts 7, 8 and 9
+were merged (see that section); their tests now run as normal tests.
 
 1. **A number field of the wrong type gives two issues.** `ZNumber` and
    `ZFinite` in `app/zod.py` are `StrictInt | StrictFloat`, and Pydantic reports
@@ -1807,7 +1809,8 @@ hash was changed (`reorderFromSnapshot`'s 409).
 - **`GET /templates` asks the bridge on every request.** Fine on loopback;
   worth a cache if the engine moves further away.
 - **`_run_inline` lives in `catalog.py`** because only one route uses it so
-  far. Prompt 10 will presumably move it next to the job queue.
+  far. Prompt 10 will presumably move it next to the job queue. (Moved to
+  `app/work/__init__.py` in the merge.)
 
 ## Prompt 8: production and marketplace routes
 
@@ -1962,7 +1965,8 @@ Each one has a test that pins it.
   - The project, design, billing and audit routes belong to prompt 7, so these
     helpers write and read the same rows directly, with the same domain
     functions. Each such place is marked
-    `# AFTER-MERGE(prompt 7): use the real route`.
+    `# AFTER-MERGE(prompt 7): use the real route`. (Done in the merge: the
+    helpers now call the routes, as `makeDesign` does.)
 - `tests/test_api_production.py`: the e2e "export gate" test, with a small
   prepress server on 127.0.0.1 (a thread, free port), plus every route's error
   paths, response keys and stored rows. It also runs five concurrent approvals
@@ -1984,7 +1988,8 @@ Each one has a test that pins it.
   `validate_by_name=True`, so `{"design_id": "..."}` is read as `designId`.
   zod would drop the unknown key and answer 400. This affects every route.
   `app/schema.py` is shared, so it was not changed here. Before turning it off,
-  check that no code builds models by field name.
+  check that no code builds models by field name. (Fixed in the merge: request
+  bodies use `ApiIn`.)
 - **`EngineUnavailable` is a 500.** The TS API has no engine bridge to lose.
   A 503 might help the frontend, but it would be a new status.
 
@@ -2146,7 +2151,7 @@ Items 4 to 7 concern messages, outgoing headers, settings and time limits.
    Stripe and Razorpay send `application/json`. Test:
    `test_webhook_request_checks_in_order`.
 2. **A JSON number with more than 4,300 digits answers 500 (shared
-   middleware, not fixed here).** Python refuses to convert such a number to
+   middleware; fixed in the merge, so this is no longer a difference).** Python refuses to convert such a number to
    an int. `parse_json_body` in `app/middleware.py` catches only
    `JSONDecodeError` and `RecursionError`, so this ValueError gets through.
    The API answers 500 and reports it to Sentry before any route runs. TS
@@ -2159,7 +2164,9 @@ Items 4 to 7 concern messages, outgoing headers, settings and time limits.
      payments). Suggested fix: pass `parse_int` to `json.loads`, as
      `js_json_parse` here does, or turn the ValueError into a 400.
 
-   Test: `test_difference_a_number_over_4300_digits_is_a_500`.
+   Test: `test_difference_a_number_over_4300_digits_is_a_500`, now
+   `test_a_number_over_4300_digits_is_read_as_infinity`: the event is applied,
+   as in TS.
 3. **Deep nesting.** Python's parser stops at about 10,000 levels; the
    middleware then answers 400. TS has no such limit (prompt 1, difference
    6). A signed, deeply nested event would be refused.
@@ -2220,6 +2227,10 @@ Items 4 to 7 concern messages, outgoing headers, settings and time limits.
 
 ### AFTER-MERGE(prompt 7)
 
+(Done in the merge: the three ported e2e tests now read through these routes,
+as the TS test does. The added tests still read the database, because they
+check stored fields that no route returns.)
+
 `GET /billing`, `GET /billing/ledger`, `GET /audit` and `GET /projects` are
 prompt 7's. Until they are merged, `tests/test_api_payments.py` reads the
 same facts from the database:
@@ -2276,3 +2287,95 @@ same facts from the database:
 - **Whether Razorpay ever sends `subscription.charged` without a payment
   entity.** If it does, oddity 1 matters and should be fixed: store null for
   an empty ref.
+
+## Merging prompts 7, 8 and 9
+
+The three prompts ran in parallel, each in its own worktree on top of the
+groundwork commits, and were cherry-picked in order 7, 8, 9. The only
+conflicts were the expected ones: the `include_router` lines in `app/main.py`,
+the appended sections here, and the `app/services/` and `app/work/` rows in
+README.md.
+
+### The route test checked nothing until now
+
+`tests/test_route_auth.py` (groundwork) looked for `APIRoute` objects on
+`app.routes`. Since FastAPI 0.13x, `include_router` does not copy a router's
+routes there any more: it adds one wrapper per router, which works out the
+final paths and dependencies when asked. So the test found no routes and
+passed without checking anything, and each prompt's "test_route_auth passes"
+meant nothing. It now walks the routes with `fastapi.routing.iter_route_contexts`
+and fails if it sees fewer than the TS API has. It also compares the app with
+the TS source of `apps/api/src/*.controller.ts`:
+- the same routes, method and path, no more and no fewer (jobs.controller.ts,
+  prompt 10, excepted);
+- the same `@Public()` routes, and authentication on every other one;
+- the same success status: `@HttpCode(n)`, or NestJS's default of 201 for
+  POST and 200 otherwise. FastAPI's default is 200 for everything, so a
+  missing `status_code=201` would have been easy to miss.
+
+All 57 routes passed every check once the walk worked. Adding an unguarded
+route to a router was confirmed to fail the test.
+
+### Groundwork gaps fixed
+
+1. **One issue per bad number, at the field's path.** `ZNumber` and
+   `ZFinite` (`app/zod.py`) were a `StrictInt | StrictFloat` union, and
+   Pydantic reports a failed union once per member (`params.L.int`,
+   `params.L.float`). They are now one validator, so a string gives one issue
+   at `params.L` with zod's own message, "Expected number, received string".
+   Limits such as `Field(gt=0)` behave exactly as before, checked case by
+   case, Infinity included. Checked against zod 3.25.76: `.positive()`
+   accepts Infinity and `.max(100)` refuses it. The docstring in `zod.py`
+   had said comparisons refuse it; corrected.
+2. **Request bodies read only the camelCase names.** Request models now
+   derive from `ApiIn` (`app/schema.py`), which turns off
+   `validate_by_name`, so `unit_price_inr` is an unknown key and the request
+   gets 400, as with zod. `ApiModel` keeps `validate_by_name=True`, because
+   domain code builds models by field name (turning it off everywhere broke
+   three test modules at import). `tests/test_route_auth.py` checks that every
+   model reachable from a request body, nested ones included, is an `ApiIn`.
+   It also checks that any field name with a letter after a digit has an
+   explicit alias, because `to_camel("point3d")` is `"point3D"` (the trap
+   prompt 7 found). `AnchorIn.point3d` is the only such field in the app.
+3. **Integers are read as JavaScript reads them.** `parse_json_body`
+   (`app/middleware.py`) now passes `parse_int`: up to 15 digits an integer
+   is exact; past that it becomes the nearest double, kept as a Python int
+   (9007199254740993 becomes 9007199254740992), and one too big for a double
+   is Infinity. Node gives the same values. `-0` stays a negative zero. This
+   fixes both the 400-digit `baseSeed` gap (prompt 7) and the 500 on any JSON
+   body with more than 4,300 digits (prompt 9, difference 2), which an
+   anonymous client could trigger on every route. The webhook route's own
+   `js_json_parse` already handled big numbers and was left alone.
+
+### Other changes
+
+- **Tests use the real routes.** `tests/design_setup.py` (prompt 8):
+  `make_design` and `add_version` now go through `POST /projects`,
+  `POST /projects/:id/designs` and `POST /designs/:id/versions`, as
+  `makeDesign` does. `credits`, `audit_events` and `funnel_counts` read
+  `GET /billing`, `GET /audit` and `GET /analytics/funnel`. In
+  `tests/test_api_payments.py` (prompt 9), the three ported e2e tests read
+  through `GET /billing`, `GET /billing/ledger` and `GET /audit`, and check
+  that `GET /projects`'s 401 is not reported to Sentry, as the TS test does.
+  The tests prompt 9 added still read the database, because they check stored
+  fields no route returns (`subscriptionRef`, rejected webhook rows).
+- **One `run_inline`.** Prompts 7 and 8 each wrote the same helper
+  (`_run_inline` in `catalog.py`, `run_inline` in `production.py`). It now
+  lives in `app/work/__init__.py`.
+
+### Still open (questions for the owner)
+
+- **Repeated query parameters** (`?from=a&from=b` on `/diff`): TS answers 500,
+  because Express makes a list and Prisma refuses it; FastAPI uses the last
+  value. Kept as Python behaves (prompt 7, difference 1).
+- **The engine bridge being down is a 500.** TS has no bridge, so there is no
+  TS status to copy. A 503 would be a new status (prompts 7 and 8).
+- **Prisma's 5-second transaction limit is not copied.** TS answers 500 after
+  waiting 5 s for a busy billing lock; Python keeps waiting (prompt 9,
+  difference 7).
+- **The empty Razorpay payment ref** (prompt 9, TS bug kept): once any event
+  stores `""` as the payment ref, every later such event, for any org, is a
+  duplicate, so a paying org would not be upgraded. Whether Razorpay ever
+  sends `subscription.charged` without a payment entity decides how urgent
+  this is.
+

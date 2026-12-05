@@ -21,7 +21,7 @@ from app.db.session import get_session
 from app.domain.collab import COST_PER_ACTION, CREDIT_PACKS, PLANS, conversion_rates
 from app.errors import must
 from app.routers.support import transaction
-from app.schema import ApiModel, iso_ms
+from app.schema import ApiIn, iso_ms
 from app.zod import ZInt
 
 router = APIRouter()
@@ -29,7 +29,7 @@ router = APIRouter()
 Session = Annotated[AsyncSession, Depends(get_session)]
 
 
-class GrantIn(ApiModel):
+class GrantIn(ApiIn):
     """`grantReq`: an integer amount from 1 to 1,000,000 and a reason (default "purchase")."""
 
     amount: Annotated[ZInt, Field(gt=0, le=1_000_000)]

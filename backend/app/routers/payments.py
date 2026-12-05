@@ -45,7 +45,7 @@ from app.db.models import Org, WebhookEvent
 from app.domain.collab import BillingEffect, apply_payment, checkout_item
 from app.domain.shared.js import UNDEFINED, js_clone, js_truthy
 from app.errors import HttpError, JsonResponse, PlainHttpError, invalid
-from app.schema import ApiModel
+from app.schema import ApiIn
 from app.services.payments import (
     Gateways,
     JsonSyntaxError,
@@ -217,7 +217,7 @@ async def _apply(session: AsyncSession, provider: Provider, p: ParsedWebhook) ->
 # ----------------------------------------------------------------------- checkout ---
 
 
-class CheckoutIn(ApiModel):
+class CheckoutIn(ApiIn):
     """{provider, packCode?, planCode?}: z.enum, and z.string().min(1).optional() twice."""
 
     provider: Literal["stripe", "razorpay"]

@@ -8,9 +8,10 @@ what is recorded for each outcome, header quirks, and the TS bugs that are
 kept on purpose (each test named `test_bug_...` pins one; PORTING_NOTES.md,
 prompt 9, explains them).
 
-Prompt 7 owns GET /billing, GET /billing/ledger and GET /audit, which the TS
-test reads results from. Until that is merged these tests read the same facts
-from the database; each spot is marked `AFTER-MERGE(prompt 7)`.
+The three ported tests read results through GET /billing, GET /billing/ledger
+and GET /audit, as the TS test does. The added tests read the database
+directly, because they check stored fields no route returns (the subscription
+ref, rejected webhook rows, audit actors in other orgs).
 
 No test reaches Stripe or Razorpay: checkouts go through httpx.MockTransport,
 and `no_real_gateway_calls` fails any test that tries the real network. Every
@@ -163,22 +164,43 @@ def order_paid(
     }
 
 
-# --- reading results (prompt 7's routes are not here yet) ---
+# --- reading results through the routes (the ported TS tests) ---
+
+
+async def billing_of(api: httpx.AsyncClient, headers: dict[str, str]) -> dict[str, Any]:
+    """GET /billing. The first call for an org creates it, with the free plan's 30 credits."""
+    res = await api.get("/billing", headers=headers)
+    assert res.status_code == 200, res.text
+    return res.json()
+
+
+async def ledger_of(api: httpx.AsyncClient, headers: dict[str, str]) -> list[dict[str, Any]]:
+    res = await api.get("/billing/ledger", headers=headers)
+    assert res.status_code == 200, res.text
+    return res.json()
+
+
+async def audit_of(api: httpx.AsyncClient, headers: dict[str, str]) -> list[dict[str, Any]]:
+    res = await api.get("/audit", headers=headers)
+    assert res.status_code == 200, res.text
+    return res.json()
+
+
+# --- reading results from the database (the added tests) ---
 
 
 async def first_sight(db: async_sessionmaker[AsyncSession], user_id: str, org_id: str) -> None:
-    # AFTER-MERGE(prompt 7): use the real route (the TS test's first GET /billing creates the org this way)
+    """Create the org and user as a first request would (what GET /billing does in the ported tests)."""
     await ensure_user(db, Identity(user_id, org_id, "Owner", org_id), sync=False)
 
 
 async def credits(db: async_sessionmaker[AsyncSession], org_id: str) -> int:
-    # AFTER-MERGE(prompt 7): use the real route (GET /billing -> credits)
     async with db() as session:
         return await ledger.balance(session, org_id)
 
 
 async def billing(db: async_sessionmaker[AsyncSession], org_id: str) -> dict[str, Any]:
-    # AFTER-MERGE(prompt 7): use the real route (GET /billing -> planCode, subscriptionProvider, credits)
+    """The org's billing fields as stored, including `subscriptionRef`, which GET /billing leaves out."""
     async with db() as session:
         org = await session.get(Org, org_id)
         assert org is not None
@@ -191,14 +213,12 @@ async def billing(db: async_sessionmaker[AsyncSession], org_id: str) -> dict[str
 
 
 async def ledger_rows(db: async_sessionmaker[AsyncSession], org_id: str) -> list[LedgerEntry]:
-    # AFTER-MERGE(prompt 7): use the real route (GET /billing/ledger)
     async with db() as session:
         query = select(LedgerEntry).where(LedgerEntry.org_id == org_id).order_by(LedgerEntry.seq)
         return list((await session.execute(query)).scalars())
 
 
 async def audit_rows(db: async_sessionmaker[AsyncSession], org_id: str) -> list[AuditEvent]:
-    # AFTER-MERGE(prompt 7): use the real route (GET /audit)
     async with db() as session:
         query = select(AuditEvent).where(AuditEvent.org_id == org_id).order_by(AuditEvent.seq)
         return list((await session.execute(query)).scalars())
@@ -219,20 +239,17 @@ def bad_request(message: str) -> dict[str, Any]:
 async def test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_plan_updated(
     api_factory: ApiFactory, db: async_sessionmaker[AsyncSession], sentry: SentryLog
 ) -> None:
-    await first_sight(db, "u-pay", "org-pay")
-    assert await credits(db, "org-pay") == 30
-
+    h = who("u-pay", "org-pay")
     # Not configured: refused with 503 and reported to Sentry as a server-side problem.
     async with api_factory() as off_api:
+        assert (await billing_of(off_api, h))["credits"] == 30
         off = await raw_post(off_api, "/webhooks/stripe", {}, js_stringify(pack_event("evt_off")).encode())
         assert off.status_code == 503
         assert off.json() == {
             "statusCode": 503,
             "message": "stripe webhooks are not configured (STRIPE_WEBHOOK_SECRET)",
         }
-        # AFTER-MERGE(prompt 7): use the real route
-        # (the TS test checks that GET /projects's 401 is not reported; any 401 shows the same)
-        assert (await off_api.post("/billing/checkout", json={})).status_code == 401
+        assert (await off_api.get("/projects")).status_code == 401
     assert [str(error) for error in sentry.exceptions] == [
         "stripe webhooks are not configured (STRIPE_WEBHOOK_SECRET)"
     ], "the 503 reached Sentry; 4xx responses are not reported"
@@ -254,7 +271,7 @@ async def test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_
         stale = await raw_post(api, "/webhooks/stripe", stale_sig, stale_raw)
         assert stale.status_code == 400
         assert "tolerance" in stale.json()["message"]
-        assert await credits(db, "org-pay") == 30, "nothing applied from refused payloads"
+        assert (await billing_of(api, h))["credits"] == 30, "nothing applied from refused payloads"
 
         # Signed: applied once. The same event again is a duplicate and changes nothing.
         ok = await raw_post(api, "/webhooks/stripe", sig1, raw1)
@@ -274,8 +291,8 @@ async def test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_
         )
         assert [r.status_code for r in race] == [200, 200]
         assert sum(r.json().get("outcome") == "applied" for r in race) == 1, [r.json() for r in race]
-        assert await credits(db, "org-pay") == 230
-        purchases = [e.ref_id for e in await ledger_rows(db, "org-pay") if e.reason == "purchase"]
+        assert (await billing_of(api, h))["credits"] == 230
+        purchases = [e["refId"] for e in await ledger_of(api, h) if e["reason"] == "purchase"]
         assert purchases == ["pi_evt_1", "pi_evt_race"]
 
         # Signed but wrong: the amount does not match the pack price. Recorded, no credits.
@@ -299,7 +316,7 @@ async def test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_
             "received": True, "eventId": "evt_inv1", "outcome": "applied", "planCode": "PRO",
             "credited": 500, "credits": 730,
         }  # fmt: skip
-        bill = await billing(db, "org-pay")
+        bill = await billing_of(api, h)
         assert (bill["planCode"], bill["subscriptionProvider"], bill["credits"]) == ("PRO", "stripe", 730)
 
         # Deleting some other subscription does not downgrade; deleting the active one does.
@@ -315,7 +332,7 @@ async def test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_
             "received": True, "eventId": "evt_del_old", "outcome": "ignored",
             "reason": "subscription sub_old is not the org's active subscription",
         }  # fmt: skip
-        assert (await billing(db, "org-pay"))["planCode"] == "PRO"
+        assert (await billing_of(api, h))["planCode"] == "PRO"
         raw_del, sig_del = deleted("evt_del", "sub_1")
         gone = await raw_post(api, "/webhooks/stripe", sig_del, raw_del)
         assert gone.json() == {
@@ -324,13 +341,10 @@ async def test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_
             "outcome": "applied",
             "planCode": "FREE",
         }
-        bill = await billing(db, "org-pay")
-        assert (bill["planCode"], bill["subscriptionRef"], bill["subscriptionProvider"]) == (
-            "FREE",
-            None,
-            None,
-        )
+        bill = await billing_of(api, h)
+        assert (bill["planCode"], bill["subscriptionProvider"]) == ("FREE", None)
         assert bill["credits"] == 730, "credits already paid for are kept"
+        assert (await billing(db, "org-pay"))["subscriptionRef"] is None  # not returned by any route
 
         other_event = {"id": "evt_other", "type": "charge.refunded", "data": {"object": {}}}
         raw_other, sig_other = stripe_signed(other_event)
@@ -339,8 +353,8 @@ async def test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_
             "received": True, "eventId": "evt_other", "outcome": "ignored",
             "reason": "event type not handled",
         }  # fmt: skip
-        audit = await audit_rows(db, "org-pay")
-        assert any(a.action == "billing.plan_paid" and a.actor_id == "webhook:stripe" for a in audit)
+        audit = await audit_of(api, h)
+        assert any(a["action"] == "billing.plan_paid" and a["actorId"] == "webhook:stripe" for a in audit)
 
     assert sentry.messages == [
         ("stripe webhook evt_bad rejected: paid 100 paise for CREDITS_100, price is 49900", "error"),
@@ -349,12 +363,12 @@ async def test_stripe_webhooks_signature_checked_replays_idempotent_credits_and_
 
 
 async def test_razorpay_webhooks_signature_checked_replays_idempotent_even_under_a_new_event_id(
-    api_factory: ApiFactory, db: async_sessionmaker[AsyncSession]
+    api_factory: ApiFactory,
 ) -> None:
-    await first_sight(db, "u-rzp", "org-rzp")
-    assert await credits(db, "org-rzp") == 30
+    h = who("u-rzp", "org-rzp")
     raw, sig = razorpay_signed(order_paid(), "evt_r1")
     async with api_factory() as off_api:
+        assert (await billing_of(off_api, h))["credits"] == 30
         off = await raw_post(off_api, "/webhooks/razorpay", sig, raw)
         assert off.status_code == 503
         assert off.json() == {
@@ -392,7 +406,7 @@ async def test_razorpay_webhooks_signature_checked_replays_idempotent_even_under
         )
         assert replay.status_code == 200
         assert replay.json() == {"received": True, "duplicate": True, "eventId": "evt_r1_forged"}
-        assert await credits(db, "org-rzp") == 530
+        assert (await billing_of(api, h))["credits"] == 530
 
         charged = {
             "event": "subscription.charged",
@@ -405,7 +419,7 @@ async def test_razorpay_webhooks_signature_checked_replays_idempotent_even_under
         }
         raw_s, sig_s = razorpay_signed(charged, "evt_r2")
         assert (await raw_post(api, "/webhooks/razorpay", sig_s, raw_s)).json()["outcome"] == "applied"
-        bill = await billing(db, "org-rzp")
+        bill = await billing_of(api, h)
         assert (bill["planCode"], bill["subscriptionProvider"], bill["credits"]) == (
             "BUSINESS",
             "razorpay",
@@ -417,16 +431,15 @@ async def test_razorpay_webhooks_signature_checked_replays_idempotent_even_under
         }
         raw_c, sig_c = razorpay_signed(cancelled, "evt_r3")
         assert (await raw_post(api, "/webhooks/razorpay", sig_c, raw_c)).json()["outcome"] == "applied"
-        assert (await billing(db, "org-rzp"))["planCode"] == "FREE"
+        assert (await billing_of(api, h))["planCode"] == "FREE"
 
 
 async def test_checkout_owner_only_validated_501_without_gateway_keys(
-    api: httpx.AsyncClient, db: async_sessionmaker[AsyncSession]
+    api: httpx.AsyncClient,
 ) -> None:
     h = who("u-co", "org-co")
-    await first_sight(db, "u-co", "org-co")
-    # AFTER-MERGE(prompt 7): use the real route (GET /billing -> creditPacks)
-    assert [p["code"] for p in CREDIT_PACKS.values()] == ["CREDITS_100", "CREDITS_500"]
+    packs = (await billing_of(api, h))["creditPacks"]
+    assert [p["code"] for p in packs] == ["CREDITS_100", "CREDITS_500"]
     editor = await api.post(
         "/billing/checkout",
         headers=who("u-co-ed", "org-co", "Editor"),
@@ -899,24 +912,22 @@ async def test_signature_headers_are_read_as_node_reads_them(
         ] == "evt_a, evt_b"
 
 
-async def test_difference_a_number_over_4300_digits_is_a_500(
+async def test_a_number_over_4300_digits_is_read_as_infinity(
     api_factory: ApiFactory, db: async_sessionmaker[AsyncSession], sentry: SentryLog
 ) -> None:
-    """Not TS behaviour: Python will not read an integer of more than 4,300 digits, and the
-    shared JSON middleware (app/middleware.py) lets that error through, so the API answers 500
-    before the route runs. TS reads such a number as Infinity and applies the event. Only a
-    body signed by the gateway gets this far in TS, and gateways send no such numbers.
-    PORTING_NOTES.md, prompt 9, "Security-relevant differences"."""
+    """Python will not turn more than 4,300 digits into an int; JavaScript reads such a number as
+    Infinity. The shared JSON middleware (app/middleware.py) and js_json_parse both read it as
+    JavaScript does, so the signed event is applied, as in TS (it once answered 500 here)."""
     await first_sight(db, "u-pay", "org-pay")
     raw = js_stringify(pack_event("evt_big"))[:-1].encode() + b',"padding":' + b"1" * 5000 + b"}"
     t = now_sec()
     header = {"stripe-signature": f"t={t},v1={hmac_hex(STRIPE_SECRET, f'{t}.'.encode() + raw)}"}
     async with api_factory(stripe_webhook_secret=STRIPE_SECRET) as api:
         response = await raw_post(api, "/webhooks/stripe", header, raw)
-    assert response.status_code == 500
-    assert response.json() == {"statusCode": 500, "message": "Internal server error"}
-    assert await webhook_rows(db) == []
-    assert len(sentry.exceptions) == 1
+    assert response.status_code == 200, response.text
+    assert response.json()["outcome"] == "applied"
+    assert await credits(db, "org-pay") == 130
+    assert sentry.exceptions == []
 
 
 # ================================================================ TS bugs, pinned ===

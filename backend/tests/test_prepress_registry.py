@@ -14,7 +14,6 @@ import httpx
 import pytest
 
 from app.errors import BodyHttpError, HttpError, PlainHttpError
-from app.routers.production import run_inline
 from app.services.prepress import (
     PdfX4Result,
     _js_slice,
@@ -23,6 +22,7 @@ from app.services.prepress import (
     prepress_url,
 )
 from app.services.registry import NoRegistryLookup, StubRegistryLookup, registry_lookup
+from app.work import run_inline
 from tests.helpers import make_settings
 
 PDF = b"%PDF-1.7 proof"

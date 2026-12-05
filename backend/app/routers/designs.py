@@ -54,7 +54,7 @@ from app.domain.shared.js import js_clone, js_number_to_string
 from app.engine import DielineInstance, EngineClient, get_engine_client
 from app.errors import BodyHttpError, HttpError, PlainHttpError, invalid, must, transition
 from app.routers.support import FiniteRecord, invalid_async, transaction
-from app.schema import ApiModel, iso_ms
+from app.schema import ApiIn, iso_ms
 from app.zod import ZFinite, ZInt, ZNumber, ZStr, zstr
 
 router = APIRouter()
@@ -71,7 +71,7 @@ NonEmptyStr = zstr(min_len=1)
 PositiveNumber = Annotated[ZNumber, Field(gt=0)]  # z.number().positive(): Infinity passes, as in zod
 
 
-class GraphicIn(ApiModel):
+class GraphicIn(ApiIn):
     id: NonEmptyStr  # type: ignore[valid-type]
     kind: Literal["svg", "barcode"]
     svg: ZStr
@@ -79,7 +79,7 @@ class GraphicIn(ApiModel):
     digits: ZStr = None  # type: ignore[assignment]  # optional: left out of the document when not sent
 
 
-class TextIn(ApiModel):
+class TextIn(ApiIn):
     id: NonEmptyStr  # type: ignore[valid-type]
     role: TextRole
     text: ZStr
@@ -91,13 +91,13 @@ class TextIn(ApiModel):
     color: NonEmptyStr  # type: ignore[valid-type]
 
 
-class FinishIn(ApiModel):
+class FinishIn(ApiIn):
     id: NonEmptyStr  # type: ignore[valid-type]
     kind: Literal["foil", "emboss", "spot-uv"]
     path: ZStr
 
 
-class PanelIn(ApiModel):
+class PanelIn(ApiIn):
     panel_id: NonEmptyStr  # type: ignore[valid-type]
     graphics: list[GraphicIn] = Field(default_factory=list)
     texts: list[TextIn] = Field(default_factory=list)
@@ -112,39 +112,39 @@ class PanelIn(ApiModel):
         return self.model_dump(by_alias=True, exclude_none=True)
 
 
-class NewProjectIn(ApiModel):
+class NewProjectIn(ApiIn):
     name: zstr(min_len=1, max_len=120)  # type: ignore[valid-type]
     # z.unknown().optional(): any JSON value, null included. Whether it was
     # sent at all is read from model_fields_set, as TS checks `!== undefined`.
     brief: Any = None
 
 
-class NewDesignIn(ApiModel):
+class NewDesignIn(ApiIn):
     template_code: NonEmptyStr  # type: ignore[valid-type]
     params: FiniteRecord
     substrate: NonEmptyStr  # type: ignore[valid-type]
     gsm: PositiveNumber
 
 
-class MaterialsIn(ApiModel):
+class MaterialsIn(ApiIn):
     substrate: NonEmptyStr  # type: ignore[valid-type]
     gsm: PositiveNumber
 
 
-class NewVersionIn(ApiModel):
+class NewVersionIn(ApiIn):
     parent_version_hash: NonEmptyStr  # type: ignore[valid-type]
     panels: list[PanelIn]
     params: FiniteRecord = None  # type: ignore[assignment]
     materials: MaterialsIn = None  # type: ignore[assignment]
 
 
-class ReorderIn(ApiModel):
+class ReorderIn(ApiIn):
     pinned_version_hash: NonEmptyStr  # type: ignore[valid-type]
     qty: Annotated[ZInt, Field(gt=0)]
     note: ZStr = None  # type: ignore[assignment]  # accepted and never used, as in TS
 
 
-class AnchorIn(ApiModel):
+class AnchorIn(ApiIn):
     kind: Literal["panel2d", "point3d"]
     panel_id: ZStr = None  # type: ignore[assignment]
     x: ZNumber = None  # type: ignore[assignment]
@@ -155,13 +155,13 @@ class AnchorIn(ApiModel):
     point3d: Annotated[list[ZNumber], Field(min_length=3, max_length=3, alias="point3d")] = None  # type: ignore[assignment]
 
 
-class CommentIn(ApiModel):
+class CommentIn(ApiIn):
     design_version_hash: NonEmptyStr  # type: ignore[valid-type]
     body: ZStr
     anchor: AnchorIn
 
 
-class ApprovalIn(ApiModel):
+class ApprovalIn(ApiIn):
     design_version_hash: NonEmptyStr  # type: ignore[valid-type]
     decision: Literal["approved", "changes-requested"]
     note: ZStr = None  # type: ignore[assignment]

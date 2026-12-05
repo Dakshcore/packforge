@@ -84,12 +84,12 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/ledger.py` | the credit ledger in the database: `spend`, `grant`, `balance` |
 | `app/audit.py` | audit events |
 | `app/middleware.py` | Express-compatible request body parsing |
-| `app/schema.py` | `ApiModel` (camelCase JSON) and `Timestamp` (JS date format) |
+| `app/schema.py` | `ApiModel` (camelCase JSON), `ApiIn` (request bodies: camelCase names only) and `Timestamp` (JS date format) |
 | `app/zod.py` | request field types that accept and refuse what the TS API's zod schemas do |
 | `app/routers/` | one module per TS controller |
 | `app/routers/support.py` | helpers the routers share: `transaction()`, `invalid_async()`, `FiniteRecord` |
 | `app/design_store.py` | loading a design and its versions, `append_version`; used by the design, production and marketplace routes |
-| `app/work/` | the paid work that can run as a job: `directions.py` (AI directions), `exports.py` (build, record and charge an export), renders later; inline until the queue arrives |
+| `app/work/` | the paid work that can run as a job: `directions.py` (AI directions), `exports.py` (build, record and charge an export), renders later; `run_inline` runs it inside the request until the queue arrives |
 | `app/domain/` | business rules ported from `packages/*` (no database, no HTTP) |
 | `app/domain/shared/` | design documents, the version hash, barcode maths, brief schema; `js.py` copies JavaScript behaviour |
 | `app/domain/collab/` | plans, credit packs and the ledger, payments, comments, approvals, diff and reorder, analytics, marketplace commission |

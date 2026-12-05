@@ -1,6 +1,7 @@
 """Request bodies are read the way Express's JSON body parser reads them."""
 
 import json
+import math
 from collections.abc import AsyncIterator
 
 import httpx
@@ -193,3 +194,29 @@ async def test_absurdly_deep_nesting_is_400_not_a_crash() -> None:
         response = await post_raw(default_client, "/optional", "[" * 20_000 + "]" * 20_000)
     assert response.status_code == 400
     assert response.json()["message"] == "JSON is nested too deeply"
+
+
+# --- integers, read as JSON.parse reads them (doubles) ---
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        ("12", 12),
+        ("-7", -7),
+        ("999999999999999", 999999999999999),  # 15 digits: exact either way
+        # Past 2**53 JavaScript rounds; Node prints these values for JSON.parse of the same text.
+        ("9007199254740993", 9007199254740992),
+        ("123456789012345678901234567890", 123456789012345677877719597056),
+        ("1" + "0" * 400, math.inf),  # too big for a double
+        ("1" * 5000, math.inf),  # Python's int() would refuse more than 4,300 digits
+        ("-" + "9" * 400, -math.inf),
+    ],
+)
+def test_integers_are_read_as_javascript_reads_them(text: str, value: float) -> None:
+    assert parse_json_body(f'{{"n": {text}}}') == {"n": value}
+
+
+def test_negative_zero_stays_negative() -> None:
+    n = parse_json_body('{"n": -0}')["n"]
+    assert n == 0 and math.copysign(1, n) == -1

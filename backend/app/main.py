@@ -20,7 +20,7 @@ from app.db.session import create_sessionmaker
 from app.engine import HttpEngineClient
 from app.errors import JsonResponse, install_error_handlers
 from app.middleware import ExpressCompatMiddleware
-from app.routers import catalog
+from app.routers import billing, catalog, designs
 
 
 @asynccontextmanager
@@ -82,4 +82,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(ExpressCompatMiddleware, json_limit_bytes=settings.json_body_limit_bytes)
 
     app.include_router(catalog.router)
+    app.include_router(billing.router)
+    app.include_router(designs.router)
     return app

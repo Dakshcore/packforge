@@ -87,6 +87,9 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/schema.py` | `ApiModel` (camelCase JSON) and `Timestamp` (JS date format) |
 | `app/zod.py` | request field types that accept and refuse what the TS API's zod schemas do |
 | `app/routers/` | one module per TS controller |
+| `app/routers/support.py` | helpers the routers share: `transaction()`, `invalid_async()`, `FiniteRecord` |
+| `app/design_store.py` | loading a design and its versions, `append_version`; used by the design, production and marketplace routes |
+| `app/work/` | the paid work that can run as a job (AI directions, exports, renders); inline until the queue arrives |
 | `app/domain/` | business rules ported from `packages/*` (no database, no HTTP) |
 | `app/domain/shared/` | design documents, the version hash, barcode maths, brief schema; `js.py` copies JavaScript behaviour |
 | `app/domain/collab/` | plans, credit packs and the ledger, payments, comments, approvals, diff and reorder, analytics, marketplace commission |

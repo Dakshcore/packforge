@@ -1555,7 +1555,7 @@ re-runs the script and checks that Clerk still decides the same way.
   function: `authenticate(app.state.sessionmaker,
   node_headers(scope["headers"]), app.state.settings,
   app.state.token_verifier)`.
-- **`GET /billing/me` returns the `RequestCtx` as is.**
+- **`GET /me` returns the `RequestCtx` as is.** (Corrected in prompt 7: it said `GET /billing/me`; `billing.controller.ts` has `@Get("me")` with no prefix.)
 - **Paid work:** call `ledger.spend` in the same session and transaction as
   the work, so a failure refunds by rolling back.
 
@@ -1594,3 +1594,217 @@ first, on the branch they start from:
   - `who()` in `tests/helpers.py`;
   - `tests/test_route_auth.py`, which fails if any route other than the
     `@Public()` ones lacks authentication.
+
+## Prompt 7: catalog, billing and design routes
+
+`catalog.controller.ts`, `billing.controller.ts` and `designs.controller.ts`
+are now routers:
+
+- `app/routers/catalog.py`: routes 1-10 of CONTRACT.md 5.1. `/health` was
+  already there.
+- `app/routers/billing.py`: routes 11-16 (5.2).
+- `app/routers/designs.py`: routes 17-31 (5.3).
+- `app/work/directions.py`: `runDirections` from `work.ts`, the paid work
+  behind `POST /ai/directions`.
+- `app/design_store.py`: gains `check_materials` and `append_version`, the two
+  other helpers at the top of `designs.controller.ts`. `load_design` and
+  `load_doc` are unchanged.
+- `app/routers/support.py` (new): three small helpers the routers share,
+  described below.
+
+`POST /billing/checkout` and the webhooks are prompt 9 (`payments.controller.ts`).
+
+### How TypeScript ideas map to the Python code
+
+- **`this.db.$transaction(async tx => ...)`** becomes
+  `async with transaction(session):` (`routers/support.py`). The TS routes read
+  with `this.db`, where every query stands alone, and write inside
+  `$transaction`. A SQLAlchemy session starts a transaction by itself at its
+  first query and keeps it open, so by the time a route reaches its writes it
+  is already "in a transaction", and `session.begin()` would refuse.
+  `transaction()` commits the reads' transaction first (it changed nothing)
+  and then opens a new one for the writes, so they are saved together or not
+  at all, as in TS. The advisory lock in `POST /projects` is taken inside it
+  and held until it ends.
+- **`invalid(() => instantiate(...))`** becomes
+  `await invalid_async(engine.instantiate(...))`. The engine is behind the
+  bridge, so its calls are async, and `app.errors.invalid` refuses async
+  functions on purpose. `invalid_async` does the same job for an awaitable:
+  any failure is a 422 with its message. Two kinds of error pass through
+  untouched: `ApiError`, which already has a status, and `EngineUnavailable`,
+  because a bridge that cannot be reached is a server fault (500), not bad
+  input (prompt 5).
+- **`z.record(z.number().finite())`** becomes `FiniteRecord`. That is
+  `dict[str, ZFinite]` plus one step: zod checks every key and then leaves
+  `"__proto__"` out of the object it returns, so the engine never sees it
+  (measured with zod 3.25.76: `{"__proto__": 5, "L": 1}` parses to
+  `{"L": 1}`). `app/zod.py` has no record type, which is why this lives in
+  `support.py`; it could move there.
+- **`Jobs.run` without a queue** becomes `_run_inline` in `catalog.py`. The
+  work runs inside the request and its result is the answer (200). As in
+  `Jobs.process` and `unwrap`, an HTTP error raised inside the work is raised
+  again in shape B, `{statusCode, message}`, whatever shape it had. Anything
+  else is a crash (500). Prompt 10 replaces this with the queue.
+- **`const { async, ...request } = b`**: `async` is a Python keyword, so the
+  field is `run_async` with the alias `"async"`. The request sent to the
+  engine is the body dumped without it, in zod's field order.
+- **`@Query("from") from`**: `from` is a keyword too, so the parameter is
+  `from_hash` with `Query(alias="from")`.
+- **`b.brief !== undefined`** becomes `"brief" in body.model_fields_set`. A
+  model cannot otherwise tell a missing `brief` from `"brief": null`, and TS
+  checks (and refuses) a null brief.
+- **What Prisma returns after `create`.** Prisma returns the row as Postgres
+  stored it, and jsonb reorders object keys (shortest first, then by bytes).
+  A project's `brief` and a comment's `anchor` therefore come back in that
+  order: `{"x", "y", "kind", "panelId"}` for an anchor. The routes that return
+  a new row with a JSON column read it back (`session.refresh`) before
+  answering. Measured with Prisma 6.19.3.
+- **`include: { designs: ... }`** is a second query,
+  `WHERE "projectId" IN (...)`, with no ORDER BY, as Prisma sends it. The
+  designs come in whatever order Postgres returns them; in practice, the
+  order they were created.
+- **`updateMany` that must match exactly one row** (`appendVersion`, comment
+  resolve) becomes `update(...).where(...)` with
+  `synchronize_session=False`, then a check that `rowcount` is 1.
+  `Design.updatedAt` moves as Prisma's `@updatedAt` would, through the
+  column's `onupdate`.
+- **Design documents stay plain dicts.** The panels of a new version are the
+  request models dumped in zod's order: schema field order, defaults filled
+  in, `digits` only when it was sent. `exclude_none` is safe there because
+  none of those fields may be null.
+- **An alias generator trap.** `to_camel("point3d")` is `"point3D"`: Pydantic
+  capitalises a letter that follows a digit. The anchor's `point3d` field
+  therefore needs an explicit `alias="point3d"`, or the dumped anchor has the
+  wrong key and every 3D comment is refused. Any field name with a digit in it
+  needs the same care (prompts 8 and 9 too).
+
+### Oddities kept as-is (each pinned by a test)
+
+1. **Viewers may comment** (prompt 0, note 11): `POST /designs/:id/comments`
+   has no role check. `test_comments_viewers_may_comment_and_rows_are_raw`.
+2. **`GET /designs/:id/diff` without `from` or `to` is a 404** "design version
+   not found" (prompt 0, note 12). `test_diff_without_from_or_to_is_404`.
+3. **A credit grant is audited under the admin's org** (prompt 0, note 4).
+   `test_grant_is_audited_under_the_admins_org`.
+4. **A reorder's `parentVersionHash` is the pinned version's hash**, not the
+   old head's, though the new version is numbered head + 1.
+   `test_reorder_details`.
+5. **An empty approval note counts as none.** It is stored as null and left
+   out of the trail. `test_approvals_rows_trail_and_audit`.
+6. **Resolving a comment answers 201** (prompt 0, note 3).
+   `test_resolve_a_comment`.
+7. **`"async": true` is ignored without a queue**: 200 with the result.
+   `test_ai_directions_async_flag_is_ignored_without_a_queue`.
+8. **The approval 403 is shape B**; every other 403 is shape A (prompt 0,
+   note 1). `test_approval_refusals_in_order`.
+9. **The same dieline failure answers in two ways.** Creating a design with a
+   dieline that has error issues gives 422 shape C
+   `{"message": "dieline failed validation", "issues": [...]}`. Saving a version
+   with the same problem gives 422 shape A `"dieline invalid: <msg>; <msg>"`.
+   `test_create_design_refusals_in_order`, `test_save_version_refusals_in_order`.
+10. **`"params": {}` on a new version replaces the params.** In TS,
+    `if (b.params)` is true for an empty object, so the engine is asked with no
+    parameters and refuses (422).
+    `test_save_version_with_empty_params_replaces_them`.
+11. **A 2D comment pin needs `panelId` and `x`, but not `y`** (domain rule from
+    `packages/collab`). `test_comment_refusals_in_order`.
+12. **Credits spent between the pre-check and the spend.** `POST /ai/directions`
+    checks the balance, generates (which can take minutes with a remote
+    provider), then spends. If the org's credits ran out meanwhile, the
+    directions are generated and thrown away, and the caller gets 402 shape B.
+    Nothing is charged.
+    `test_ai_directions_credits_spent_meanwhile_give_a_402_after_generating`.
+13. **Reorder accepts a `note` and never uses it.**
+14. **A plan code that is not in `PLANS`**: `GET /billing` answers
+    `"plan": null`, and `POST /projects` answers 404 "plan not found".
+    `PLANS[org.planCode]` would also find JavaScript's inherited names
+    (`"constructor"`, prompt 4a, oddity 1), but plan codes are only ever
+    written from `PLANS` itself, so `PLANS.get()` is used.
+    `test_billing_summary_with_an_unknown_plan_code`,
+    `test_create_project_with_an_unknown_plan_is_404`.
+
+### Differences from the TS code
+
+1. **A repeated query parameter.** Express turns `?from=a&from=b` (or
+   `?from[]=a`) into a list. Prisma refuses a list as a version hash, so the TS
+   API answers 500. FastAPI uses the last value, so the diff works. Not copied:
+   crashing on purpose has no value, and the web app never sends this.
+   `test_diff_with_a_repeated_query_parameter_uses_the_last_value`.
+2. **The funnel's six counts run one after another**, not in parallel
+   (`Promise.all`). Same numbers.
+3. **`GET /templates` asks the engine bridge**, so it answers 500 when the
+   bridge is down (prompt 5). `test_templates_is_a_500_when_the_engine_is_down`.
+4. **A new comment is inserted in a transaction** (TS runs one plain insert),
+   and resolving a comment reads and updates in one transaction (TS: two
+   separate statements). The UPDATE still re-checks `status = 'open'`, so two
+   people resolving at once get one 201 and the others 409.
+   `test_concurrent_resolves_one_wins`.
+
+### Gaps in the shared groundwork (reported, not fixed)
+
+These are in files this prompt was asked not to change. Each has an
+`xfail(strict=True)` test, which will start failing once the gap is fixed, as
+a reminder to remove the marker.
+
+1. **A number field of the wrong type gives two issues.** `ZNumber` and
+   `ZFinite` in `app/zod.py` are `StrictInt | StrictFloat`, and Pydantic reports
+   a union failure once per member: `params.L` sent as a string gives the
+   paths `params.L.int` and `params.L.float`. CONTRACT.md section 2 wants one
+   issue at `params.L`. The status (400) and top-level message are right, and
+   the web app only shows the message.
+   `test_a_number_of_the_wrong_type_is_one_issue_at_its_path`.
+2. **Requests may use the Python field names.** `ApiModel` (`app/schema.py`)
+   has `validate_by_name=True`, so `{"unit_price_inr": 10}` is accepted as
+   `unitPriceInr`. zod drops the unknown key and answers 400.
+   `test_snake_case_field_names_are_dropped_like_unknown_keys`.
+3. **Integers too big for a double.** `ZInt` keeps a JSON integer exact.
+   JavaScript reads a 400-digit integer as Infinity, which `.int()` refuses
+   (400); Python accepts it. Smaller big integers are fine: the ledger's
+   `refId` uses `js_number_to_string`, which rounds as JavaScript does.
+   `test_an_integer_too_big_for_a_double_is_refused`.
+4. `invalid()` refuses async functions, and there is no record type in
+   `app/zod.py`; `invalid_async` and `FiniteRecord` in `routers/support.py`
+   fill those gaps and could move into the shared modules.
+
+### Corrections to other sections
+
+- "Prompt 6 / For later prompts" said `GET /billing/me` returns the request
+  context. The route is `GET /me` (`@Get("me")` in `billing.controller.ts`,
+  CONTRACT.md 5.2 route 11). Corrected there.
+
+### Tests added
+
+`tests/test_api_catalog.py`, `tests/test_api_billing.py` and
+`tests/test_api_designs.py`: 75 tests plus the 5 expected failures above, all
+over HTTP against a fresh Postgres schema. The ten e2e cases they port:
+
+| e2e case | test |
+|---|---|
+| health is public; everything else needs auth | `test_health_is_public_and_everything_else_needs_auth` |
+| dev-header auth is refused when not enabled and in production | `test_dev_headers_are_refused_when_not_enabled_and_in_production` |
+| catalog, dieline and cost endpoints wrap the packages | `test_catalog_dieline_and_cost_endpoints_wrap_the_packages` |
+| AI directions spend credits and stop at zero with 402 | `test_ai_directions_spend_credits_and_stop_at_zero_with_402` |
+| design versions are append-only and guarded against stale parents | `test_design_versions_are_append_only_and_guarded_against_stale_parents` |
+| review trail: comments, approvals, Viewer cannot approve | `test_review_trail_comments_approvals_viewer_cannot_approve` |
+| reorder forks a new head from a pinned version | `test_reorder_forks_a_new_head_from_a_pinned_version` |
+| FREE plan allows 3 projects, then 402 | `test_free_plan_allows_3_projects_then_402` |
+| only a platform admin can grant credits | `test_only_a_platform_admin_can_grant_credits` |
+| AUTH_MODE=clerk verifies session tokens and maps org and role | `test_clerk_mode_against_the_real_routes` |
+
+Where the TS test changes `process.env` mid-test, the Python test makes a
+second app with `api_factory(...)` on the same database. The other tests cover
+every route and error path in CONTRACT.md 5.1-5.3, in the order the checks
+run, plus concurrency: the plan limit under six parallel creates, parallel
+saves on one head, and parallel resolves. The AI provider failure (502) and
+the credits-spent-meanwhile case use an engine whose direction generator the
+test replaces. Two error paths can only be reached by breaking the data: a
+missing org row (the test drops `User_orgId_fkey`) and a stored version whose
+hash was changed (`reorderFromSnapshot`'s 409).
+
+### Unsure
+
+- **Repeated query parameters** (difference 1): copy the 500 or not?
+- **`GET /templates` asks the bridge on every request.** Fine on loopback;
+  worth a cache if the engine moves further away.
+- **`_run_inline` lives in `catalog.py`** because only one route uses it so
+  far. Prompt 10 will presumably move it next to the job queue.

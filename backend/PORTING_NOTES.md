@@ -1808,3 +1808,182 @@ hash was changed (`reorderFromSnapshot`'s 409).
   worth a cache if the engine moves further away.
 - **`_run_inline` lives in `catalog.py`** because only one route uses it so
   far. Prompt 10 will presumably move it next to the job queue.
+
+## Prompt 8: production and marketplace routes
+
+What was ported:
+
+| TS | Python |
+|---|---|
+| `production.controller.ts` (6 routes: compliance, its list and approval, preflight and its list, exports) | `app/routers/production.py` |
+| `marketplace.controller.ts` (17 routes: factories, verification, matching, RFQs, quotes, samples, orders, escrow) | `app/routers/marketplace.py` |
+| `runExport` and `EXPORT_KINDS` in `work.ts` | `app/work/exports.py` |
+| `prepress.ts` | `app/services/prepress.py` |
+| `registry.ts` | `app/services/registry.py` |
+
+`production.controller.ts` has no reorder or design-approval route; those are
+in `designs.controller.ts` (prompt 7).
+
+### How TypeScript ideas map to the Python code
+
+- **Transactions.** Routes use the request's session. `this.db.$transaction(...)`
+  becomes `async with session.begin():`. SQLAlchemy starts a transaction on the
+  first read, and `begin()` refuses to start a second one, so a route that
+  reads before its transaction (factory verification, compliance approval)
+  calls `await session.commit()` first. A single Prisma `create` outside a
+  transaction becomes `session.add(row)` then `await session.commit()`.
+- **Locks.** `lock(tx, "rfq:" + id)` becomes
+  `advisory_xact_lock(session, "rfq:" + id)`, with the same keys: `rfq:`
+  (invite, quote, award), `sample:` (ship, deliver), `order:` (escrow,
+  milestones). The lock lasts until the `begin()` block ends.
+- **Prisma calls.**
+  - `update({where: {id}, data})` becomes `_update(session, Model, id, {...})`:
+    an `UPDATE ... RETURNING` that returns the row as it now is. A missing row
+    is an error (500), as Prisma's "record not found" is.
+  - `findFirst` / `findUnique` on other columns become `_first(session, Model, *where)`.
+    `findUnique` on the id becomes `session.get(Model, id)`.
+  - `include: {rfq: true}` becomes a second `session.get`.
+    `include: {quotes: true}` becomes a second query with no `ORDER BY`, so
+    the database's order, as in Prisma.
+- **Jobs.** Without `REDIS_URL`, `Jobs.run("export", ...)` runs the work in
+  the request. Here that is `run_inline(run_export(...))`:
+  - An HTTP error raised inside keeps its status and message but becomes
+    shape B.
+  - Anything else is a 500.
+  - `async: true` changes nothing.
+
+  For prompt 10:
+  - `run_export` takes a session factory, not the request's session, and a
+    plain-data `ExportJob`, so an arq worker can call it unchanged.
+  - Progress reporting and storage are parameters.
+  - Replace `run_inline` with the queue when `REDIS_URL` is set.
+- **Storage.** `ExportStorage` in `app/work/exports.py` is what `run_export`
+  needs from S3: `enabled`, `put`, `url`. The default, `NO_STORAGE`, is
+  "S3 not configured": the file only goes back inline. Prompt 10's S3 client
+  implements the same three members, and the route passes it in.
+- **Engine calls.** The TS code runs the engine in its own process, inside
+  `invalid(...)`. Here the calls are async (`EngineClient`), and `invalid()`
+  only takes plain functions, so `engine_invalid(...)` in `production.py`
+  does the same job:
+  - `DomainError` (the engine refused the input) becomes 422.
+  - `EngineUnavailable` (the bridge could not be reached) has no TS
+    equivalent and stays a 500.
+- **Settings are read once, at startup.** `PREPRESS_URL`, `PREPRESS_PROFILE`,
+  `PREPRESS_TIMEOUT_MS` and `REGISTRY_LOOKUP` come from `app.state.settings`;
+  the TS code reads `process.env` on every call. Tests that change them build a
+  second app with `api_factory(...)` on the same database.
+- **The body field `async`** is a Python keyword, so the attribute is
+  `run_async`, with the JSON name `async`.
+- **`POST /match` declares `ctx: CurrentCtx`.** The TS method has no `@Ctx()`,
+  but the global guard still requires a signed-in user. Without the parameter
+  the FastAPI route would be public (and `tests/test_route_auth.py` fails).
+
+### Differences from the TS code
+
+None of these changes a successful response.
+
+1. **The export builds the dieline inside each exporter call.** TS calls
+   `instantiate()` first and passes the result on. The `EngineClient`
+   exporters take the template code and parameters and build it themselves.
+   A stored document whose template cannot be built is a 500 in both. Only
+   the progress stage at which it fails differs, which matters only for
+   queued jobs (prompt 10).
+2. **Prepress error wording.** Node's `fetch` says `fetch failed` for any
+   network failure and `The operation was aborted due to timeout` for a
+   timeout. httpx has its own messages, so the 502 text uses Node's words.
+   Not copied: for a `PREPRESS_URL` that is not a URL at all, Node says
+   `Failed to parse URL from ...`; Python says `fetch failed`.
+3. **The prepress timeout is one deadline for the whole exchange**:
+   connecting, uploading and reading the answer, as `AbortSignal.timeout` is.
+   Running out while reading the answer is a 500 in both: in TS that read is
+   outside the `try`.
+4. **The prepress client follows redirects and ignores `HTTP(S)_PROXY`**, as
+   Node's `fetch` does. An empty `PREPRESS_PROFILE` means `generic-fogra39`
+   (`||` in TS).
+5. **`watermarkRequired` is left out of the export response when the org's
+   `planCode` is the name of a built-in JavaScript object property**, such as
+   `constructor`. `PLANS["constructor"]` finds a function, so
+   `watermarkExports` is undefined and JSON drops it. Only hand-edited data
+   can do this.
+
+### Oddities kept as-is
+
+Each one has a test that pins it.
+
+1. **Errors inside an export come back as shape B**, for example 404
+   `{"statusCode": 404, "message": "plan not found"}` for an unknown plan
+   code (prompt 0, note 2). `test_errors_inside_the_export_are_shape_b`.
+2. **A factory can be verified again.** `adminVerify` does not look at the
+   current status. Each call overwrites `registryLookup`, `verifiedByAdminId`
+   and `verifiedAt` and writes another `factory.verify` event, under the
+   admin's org (prompt 0, note 4).
+   `test_verify_records_the_lookup_and_audits_under_the_admins_org`.
+3. **The invite's 422 message repeats ids.** It lists every requested id that
+   is not a verified factory, duplicates included:
+   `"not verified factories: x, <id>, x"`. `test_invite_errors`.
+4. **Any org can tell whether an RFQ id exists.** `POST /rfqs/:id/quotes`
+   looks the RFQ up without an org filter. A stranger gets 404
+   `"rfq not found"` for an unknown id, but 404 `"factory not found"` or 403
+   for an existing one. Ids are random, so this is minor. `test_quote_errors`.
+5. **Races on the unlocked unique checks are 500s** (prompt 0, note 7): two
+   factory sign-ups with one GSTIN, or two sample requests for one quote.
+   `test_two_sign_ups_with_one_gstin_at_once_give_a_500` and
+   `test_two_sample_requests_at_once_give_a_500` slow the check down to make
+   the race certain.
+6. **Milestones don't need funded escrow** (4b, oddity 11).
+   `test_milestones_do_not_need_funded_escrow`.
+7. **An infinite unit price** (`1e400` in the JSON) is accepted (4b, oddity
+   13). The quote's `unitPriceInr` and the order's `commissionInr` come back
+   as `null`, and Postgres stores Infinity. What Prisma does with Infinity is
+   still unchecked.
+   `test_award_with_an_infinite_price_stores_an_infinite_commission`.
+8. **`near.lat: 1e400` in a match** gives a `null` score and the reason
+   `"NaNkm from your location"` (4b, oddity 3).
+   `test_match_with_an_infinite_location_gives_a_null_score`.
+9. **The sample address is stored untrimmed** (4b, oddity 16).
+   `test_sample_request_ship_and_deliver`.
+10. **`jurisdiction` is only copied into the compliance report** (4c, oddity
+    13): `"XX"` is accepted and stored while the Indian rules run.
+    `test_compliance_texts_get_their_panel_area`.
+11. **Not audited:** factory sign-up, compliance evaluation, preflight, RFQ
+    creation, invitations, quotes and every sample step. Several tests
+    check that no audit event appears.
+12. **No `ORDER BY`** for the quotes in `GET /rfqs/:id` and for the factories
+    `POST /match` scores (equal scores keep that order). The order is
+    whatever Postgres returns, as in TS. Not pinned, because it is not stable.
+
+### Tests
+
+- `tests/design_setup.py`: helpers for both test files.
+  - `make_design` does what `makeDesign` in the TS e2e test does: a project,
+    a design, and versions 1 and 2. `add_version` adds a version.
+  - `credits`, `audit_events` and `funnel_counts` read what `GET /billing`,
+    `GET /audit` and `GET /analytics/funnel` return.
+  - The project, design, billing and audit routes belong to prompt 7, so these
+    helpers write and read the same rows directly, with the same domain
+    functions. Each such place is marked
+    `# AFTER-MERGE(prompt 7): use the real route`.
+- `tests/test_api_production.py`: the e2e "export gate" test, with a small
+  prepress server on 127.0.0.1 (a thread, free port), plus every route's error
+  paths, response keys and stored rows. It also runs five concurrent approvals
+  of one report: one wins, the others get 409.
+- `tests/test_api_marketplace.py`: the e2e marketplace test, plus:
+  - every route's error paths and response key order;
+  - org ownership: another org's design, RFQ, quote, sample and order;
+  - the locks under concurrent requests. Ten awards at once, on two quotes of
+    one RFQ, create one order; with the lock switched off, two awards both win,
+    which shows the test would catch a missing lock. Five ships, five funds
+    and five identical milestones each apply once.
+- `tests/test_prepress_registry.py`: the prepress client against
+  `httpx.MockTransport` (every error path, URL encoding, the timeout, the 2000
+  character cut, redirects), the registry lookup choice, and `run_inline`.
+
+### Unsure
+
+- **Request bodies also accept snake_case names.** `ApiModel` sets
+  `validate_by_name=True`, so `{"design_id": "..."}` is read as `designId`.
+  zod would drop the unknown key and answer 400. This affects every route.
+  `app/schema.py` is shared, so it was not changed here. Before turning it off,
+  check that no code builds models by field name.
+- **`EngineUnavailable` is a 500.** The TS API has no engine bridge to lose.
+  A 503 might help the frontend, but it would be a new status.

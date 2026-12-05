@@ -89,7 +89,7 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/routers/` | one module per TS controller |
 | `app/routers/support.py` | helpers the routers share: `transaction()`, `invalid_async()`, `FiniteRecord` |
 | `app/design_store.py` | loading a design and its versions, `append_version`; used by the design, production and marketplace routes |
-| `app/work/` | the paid work that can run as a job (AI directions, exports, renders); inline until the queue arrives |
+| `app/work/` | the paid work that can run as a job: `directions.py` (AI directions), `exports.py` (build, record and charge an export), renders later; inline until the queue arrives |
 | `app/domain/` | business rules ported from `packages/*` (no database, no HTTP) |
 | `app/domain/shared/` | design documents, the version hash, barcode maths, brief schema; `js.py` copies JavaScript behaviour |
 | `app/domain/collab/` | plans, credit packs and the ledger, payments, comments, approvals, diff and reorder, analytics, marketplace commission |
@@ -99,7 +99,7 @@ CLERK_NODE_MODULES=/tmp/clerk uv run pytest tests/test_clerk_fixtures.py
 | `app/db/` | connection pool, sessions, the 18 table models, ids, advisory locks |
 | `app/db/migrations/` | Alembic: one revision per Prisma migration, running Prisma's own SQL (`prisma_sql/`) |
 | `app/jobs/` | background jobs (prompt 10) |
-| `app/services/` | Stripe, Razorpay, S3, prepress clients |
+| `app/services/` | Stripe, Razorpay, S3, prepress clients; `registry.py`, the GSTIN/Udyam lookup for factory verification |
 | `app/engine/` | `EngineClient`: dielines, exports, preflight and AI, for now through the TS engine bridge |
 | `tests/` | pytest suite |
 | `tests/fixtures/` | expected results recorded from the TS code |

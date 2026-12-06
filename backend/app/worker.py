@@ -16,7 +16,7 @@ from sqlalchemy import text
 from app.config import Settings, get_settings
 from app.db.engine import create_engine
 from app.db.session import create_sessionmaker
-from app.engine import HttpEngineClient
+from app.engine import create_engine_client
 from app.jobs.queue import QUEUE, Jobs
 from app.sentry import init_sentry
 from app.services.storage import Storage
@@ -39,7 +39,7 @@ async def run(settings: Settings, stop: asyncio.Event) -> None:
     """Work until `stop` is set, then let the running jobs finish and disconnect."""
     init_sentry(settings, "worker")
     engine = create_engine(settings.database_url)
-    engine_client = HttpEngineClient.from_settings(settings)
+    engine_client = create_engine_client(settings)
     storage = Storage(settings)
     jobs = Jobs(settings, create_sessionmaker(engine), engine_client, storage)
     try:

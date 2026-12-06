@@ -13,6 +13,7 @@ from typing import Any
 
 import httpx
 import pytest
+from pydantic import ValidationError
 
 from app.config import get_settings
 from app.domain.shared import DomainError
@@ -22,6 +23,7 @@ from app.engine import (
     EngineClient,
     EngineUnavailable,
     HttpEngineClient,
+    PythonEngineClient,
     ai_env_from_settings,
     get_engine_client,
 )
@@ -69,15 +71,30 @@ def test_ai_env_holds_only_the_ai_settings_that_are_set() -> None:
 
 
 async def test_create_app_has_an_engine_client() -> None:
+    # Python dielines by default, with the bridge for preflight and AI.
     app = create_app(make_settings(engine_bridge_url="http://127.0.0.1:5999/", openai_api_key="k"))
     client = app.state.engine_client
-    assert isinstance(client, HttpEngineClient)
-    assert client.base_url == "http://127.0.0.1:5999"
-    assert client._ai_env == {"AI_PROVIDER": "mock", "OPENAI_API_KEY": "k"}
+    assert isinstance(client, PythonEngineClient)
+    assert client.bridge.base_url == "http://127.0.0.1:5999"
+    assert client.bridge._ai_env == {"AI_PROVIDER": "mock", "OPENAI_API_KEY": "k"}
     request = type("FakeRequest", (), {"app": app})()
     assert get_engine_client(request) is client  # type: ignore[arg-type]
     await client.aclose()
     await app.state.engine.dispose()
+
+
+async def test_dieline_engine_bridge_sends_everything_to_the_bridge() -> None:
+    app = create_app(make_settings(engine_bridge_url="http://127.0.0.1:5999/", dieline_engine="bridge"))
+    client = app.state.engine_client
+    assert isinstance(client, HttpEngineClient)
+    assert client.base_url == "http://127.0.0.1:5999"
+    await client.aclose()
+    await app.state.engine.dispose()
+
+
+def test_dieline_engine_refuses_other_values() -> None:
+    with pytest.raises(ValidationError):
+        make_settings(dieline_engine="cpp")
 
 
 # ---------------------------------------------------------------- protocol ---
@@ -118,6 +135,10 @@ def test_engine_client_protocol_is_the_agreed_interface() -> None:
 
 def test_http_engine_client_implements_every_protocol_method() -> None:
     assert isinstance(HttpEngineClient("http://x"), EngineClient)
+
+
+def test_python_engine_client_implements_every_protocol_method() -> None:
+    assert isinstance(PythonEngineClient(HttpEngineClient("http://x")), EngineClient)
     mine = protocol_methods(HttpEngineClient)
     assert set(mine) == set(PROTOCOL_METHODS)
     for name, fn in protocol_methods(EngineClient).items():

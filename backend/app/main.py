@@ -17,7 +17,7 @@ from app.auth import make_token_verifier
 from app.config import Settings, get_settings
 from app.db.engine import create_engine
 from app.db.session import create_sessionmaker
-from app.engine import HttpEngineClient
+from app.engine import create_engine_client
 from app.errors import JsonResponse, install_error_handlers
 from app.jobs import Jobs
 from app.jobs import socket as job_socket_routes
@@ -84,9 +84,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.engine = create_engine(settings.database_url)
     app.state.sessionmaker = create_sessionmaker(app.state.engine)
-    # The packaging engine (dielines, preflight, AI), reached through
-    # services/engine-bridge for now. Opens no connection until first used.
-    app.state.engine_client = HttpEngineClient.from_settings(settings)
+    # The packaging engine: dielines in Python (app/engine/dielines), preflight
+    # and AI through services/engine-bridge for now. Opens no connection until
+    # first used.
+    app.state.engine_client = create_engine_client(settings)
     # Checks Clerk session tokens (AUTH_MODE=clerk). Opens no connection until
     # it has to fetch Clerk's public keys.
     app.state.token_verifier = make_token_verifier(settings)

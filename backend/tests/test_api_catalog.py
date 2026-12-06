@@ -27,6 +27,7 @@ from tests.dbtools import fetch
 from tests.helpers import client_for, make_settings, who
 
 STE = {"templateCode": "STE", "params": {"L": 90, "W": 40, "H": 150}, "substrate": "SBS", "gsm": 350}
+STE_GRAPH_HASH = "f0f35ad5"
 DIRECTIONS = {"productName": "Chai", "category": "food", "minimalism": 50}
 INTERNAL = {"statusCode": 500, "message": "Internal server error"}
 
@@ -105,12 +106,29 @@ async def test_templates_lists_the_ten_templates_in_registry_order(engine_api: h
     assert {"L", "W", "H"} <= set(templates[0]["required"])
 
 
-async def test_templates_is_a_500_when_the_engine_is_down(api: httpx.AsyncClient) -> None:
-    # The TS API had the engine in-process; here it is the bridge, and a bridge
-    # that cannot be reached is a server fault (PORTING_NOTES.md, prompt 5).
-    response = await api.get("/templates")
+async def test_templates_is_a_500_when_the_bridge_engine_is_down(api_factory: ApiFactory) -> None:
+    # With DIELINE_ENGINE=bridge the dielines come from the TS engine through
+    # the bridge, and a bridge that cannot be reached is a server fault
+    # (PORTING_NOTES.md, prompt 5).
+    async with api_factory(dieline_engine="bridge") as api:
+        response = await api.get("/templates")
     assert response.status_code == 500
     assert response.json() == INTERNAL
+
+
+async def test_templates_and_previews_need_no_bridge(api: httpx.AsyncClient) -> None:
+    # By default the dielines are drawn in Python: `api`'s bridge address is
+    # unreachable, and the dieline routes work all the same.
+    assert (await api.get("/templates")).status_code == 200
+    h = who("u-nobridge", "org-nobridge")
+    body = {"templateCode": "STE", "params": STE["params"]}
+    response = await api.post("/dielines/instantiate", headers=h, json=body)
+    assert response.status_code == 200
+    # The TS engine's hash for this graph (tests/fixtures/engine_dielines.json, "STE golden").
+    assert response.json()["graphHash"] == STE_GRAPH_HASH
+    response = await api.post("/dielines/preview-svg", headers=h, json=body)
+    assert response.status_code == 200
+    assert response.json()["svg"].startswith('<?xml version="1.0" encoding="UTF-8"?>')
 
 
 async def test_substrates_and_plans_are_public(api: httpx.AsyncClient) -> None:

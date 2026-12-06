@@ -1,10 +1,13 @@
 """EngineClient: everything the API needs from the engine and the AI code.
 
-The API never imports engine code directly; it calls an EngineClient. Today the
-only implementation is HttpEngineClient (bridge.py), which asks the TypeScript
-engine running in services/engine-bridge. When packages/dielines, preflight and
-ai are rewritten in Python, a second implementation that calls the Python code
-directly replaces it, and the routes do not change.
+The API never imports engine code directly; it calls an EngineClient. There are
+two implementations:
+- PythonEngineClient (python_client.py), the default: the dieline methods run
+  the Python port in app/engine/dielines; preflight and AI still go to the
+  bridge, until they are ported too.
+- HttpEngineClient (bridge.py): everything through the TypeScript engine in
+  services/engine-bridge (DIELINE_ENGINE=bridge).
+Both give the same answers; the routes do not know which one they have.
 
 This covers every import apps/api/src makes from @packforge/dielines,
 @packforge/preflight and @packforge/ai (@packforge/layout is not used by the

@@ -15,6 +15,8 @@ messages, so the ported code uses the helpers here instead:
     s.length                       js_length(s)              len("😀") == 1, but JavaScript says 2
     s.trim()                       js_trim(s)                str.strip() removes a different set of characters
     Math.round(x)                  js_math_round(x)          round(2.5) == 2 in Python, Math.round(2.5) == 3
+    Math.floor(x), Math.ceil(x)    js_math_floor/_ceil(x)    math.floor returns an int, raises on Infinity
+    x.toFixed(2)                   js_to_fixed(x, 2)         f"{0.125:.2f}" is "0.12"; JavaScript says "0.13"
     Math.max(a, b)                 js_math_max(a, b)         max(0, nan) is 0 in Python; JavaScript gives NaN
     Math.min(a, b)                 js_math_min(a, b)         the same for min
     a / b                          js_div(a, b)              1 / 0 raises ZeroDivisionError in Python;
@@ -43,6 +45,7 @@ Helpers that only one package needs stay in that package's `_js.py`
 friends, and sorting with a comparator).
 """
 
+import decimal
 import json
 import math
 import re
@@ -135,6 +138,38 @@ def js_math_round(x: float) -> float:
     if result == 0 and math.copysign(1.0, x) < 0:
         return -0.0  # Math.round(-0.4) is -0, which prints as "0" anyway
     return float(result)
+
+
+def js_math_floor(x: float) -> float:
+    """Math.floor. Python's math.floor returns an int and raises on Infinity or NaN; this returns them."""
+    return float(math.floor(x)) if math.isfinite(x) else x
+
+
+def js_math_ceil(x: float) -> float:
+    """Math.ceil. Like js_math_floor: a float, and Infinity or NaN come back unchanged."""
+    return float(math.ceil(x)) if math.isfinite(x) else x
+
+
+def js_to_fixed(x: float, digits: int) -> str:
+    """Number.prototype.toFixed(digits), for 0 <= digits <= 100.
+
+    Two differences from Python's f"{x:.2f}":
+    - Ties round away from zero. toFixed works on the exact value of the float
+      and, between two equally close answers, takes the larger magnitude:
+      (0.125).toFixed(2) is "0.13", where Python gives "0.12" (half to even).
+      Most decimal fractions are not exact floats, so true ties are rare:
+      (1.005).toFixed(2) is "1.00" because 1.005 is stored as 1.00499999...
+    - From 1e21 up it falls back to String(x) ("1e+21"), and NaN and Infinity
+      print as words. A negative number that rounds to zero keeps its sign
+      ("-0.00"); -0 itself does not ("0.00").
+    """
+    if not math.isfinite(x) or abs(x) >= 1e21:
+        return js_number_to_string(x)
+    exact = decimal.Decimal(abs(x))  # the float's exact binary value, all digits
+    # Below 1e21 with up to 100 decimals: at most 122 digits, beyond Decimal's default 28.
+    context = decimal.Context(prec=130, rounding=decimal.ROUND_HALF_UP)
+    rounded = exact.quantize(decimal.Decimal(1).scaleb(-digits), context=context)
+    return ("-" if x < 0 else "") + f"{rounded:f}"
 
 
 def js_double(value: int | float) -> float:

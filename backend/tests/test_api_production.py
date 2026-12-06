@@ -272,8 +272,20 @@ async def test_a_bad_upc_a_value_is_422_and_nothing_is_stored(
     assert listed.json() == []
 
 
-async def test_compliance_without_a_running_engine_is_a_500(api: httpx.AsyncClient, tables_url: str) -> None:
-    """The engine bridge being down is not the caller's fault: 500, never 422."""
+@pytest.mark.parametrize("dieline_engine", ["python", "bridge"])
+async def test_compliance_without_a_running_bridge(
+    api_factory: ApiFactory, tables_url: str, dieline_engine: str
+) -> None:
+    """With DIELINE_ENGINE=bridge, the bridge being down is not the caller's
+    fault: 500, never 422. With the Python dielines (the default) compliance
+    needs no bridge at all."""
+    async with api_factory(dieline_engine=dieline_engine) as api:
+        await _compliance_without_a_running_bridge(api, tables_url, dieline_engine)
+
+
+async def _compliance_without_a_running_bridge(
+    api: httpx.AsyncClient, tables_url: str, dieline_engine: str
+) -> None:
     h = who("u-down", "org-down")
     assert (await api.get("/rfqs", headers=h)).status_code == 200
     async with sessions_for(tables_url) as sessions, sessions() as session, session.begin():
@@ -298,8 +310,11 @@ async def test_compliance_without_a_running_engine_is_a_500(api: httpx.AsyncClie
             DesignVersion(design_id=design.id, version=1, version_hash="h1", doc=doc, created_by_id="u-down")
         )
     res = await api.post(f"/designs/{design.id}/compliance", headers=h, json=COMPLIANCE)
-    assert res.status_code == 500
-    assert res.json() == shape_b(500, "Internal server error")
+    if dieline_engine == "bridge":
+        assert res.status_code == 500
+        assert res.json() == shape_b(500, "Internal server error")
+    else:
+        assert res.status_code == 201
 
 
 # --- GET /designs/:id/compliance ---

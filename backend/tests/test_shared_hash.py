@@ -17,9 +17,12 @@ from app.domain.shared.js import (
     js_clone,
     js_keys,
     js_length,
+    js_math_ceil,
+    js_math_floor,
     js_math_round,
     js_number_to_string,
     js_stringify,
+    js_to_fixed,
     js_truthy,
 )
 from tests.helpers import load_fixture
@@ -121,6 +124,51 @@ def test_js_length_counts_utf16_units() -> None:
 def test_math_round_rounds_halves_up(x: float, expected: float) -> None:
     assert js_math_round(x) == expected
     assert math.copysign(1, js_math_round(-0.4)) == -1  # -0, like JavaScript
+
+
+# (x, x.toFixed(2)) as Node 26 prints them. Ties round away from zero on the
+# float's exact value: 0.125 is exact, so it rounds up; 1.005 is stored as
+# 1.00499999..., so it rounds down. From 1e21 up toFixed prints String(x).
+TO_FIXED_2 = [
+    (0.125, "0.13"), (1.005, "1.00"), (2.675, "2.67"), (-0.001, "-0.00"), (-1.125, "-1.13"),
+    (1e21, "1e+21"), (1.5e21, "1.5e+21"), (123.456, "123.46"), (0.0, "0.00"), (-0.0, "0.00"),
+    (math.nan, "NaN"), (math.inf, "Infinity"), (-math.inf, "-Infinity"), (276.0, "276.00"),
+    (0.5, "0.50"), (2.5, "2.50"), (-2.5, "-2.50"), (1e-7, "0.00"), (999.995, "1000.00"),
+    (1.255, "1.25"), (8.345, "8.35"), (0.045, "0.04"), (1e20, "100000000000000000000.00"),
+    (99999999999999.995, "100000000000000.00"), (-0.005, "-0.01"), (0.005, "0.01"), (5e-324, "0.00"),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize(("x", "expected"), TO_FIXED_2, ids=repr)
+def test_to_fixed_matches_node(x: float, expected: str) -> None:
+    assert js_to_fixed(x, 2) == expected
+
+
+def test_to_fixed_other_digit_counts() -> None:
+    assert js_to_fixed(1.5, 0) == "2"
+    assert js_to_fixed(2.5, 0) == "3"  # Python's f"{2.5:.0f}" is "2"
+    assert len(js_to_fixed(1e20, 100)) == 21 + 1 + 100
+
+
+@pytest.mark.parametrize(
+    ("x", "ceil", "floor"),
+    [
+        (0.1, 1.0, 0.0),
+        (-0.1, -0.0, -1.0),
+        (1.0000001, 2.0, 1.0),
+        (842.3, 843.0, 842.0),
+        (1e300, 1e300, 1e300),
+    ],
+)
+def test_math_ceil_and_floor_return_floats(x: float, ceil: float, floor: float) -> None:
+    assert (js_math_ceil(x), js_math_floor(x)) == (ceil, floor)
+    assert type(js_math_ceil(x)) is float and type(js_math_floor(x)) is float
+
+
+def test_math_ceil_and_floor_pass_infinity_and_nan_through() -> None:
+    # math.floor raises OverflowError / ValueError for these.
+    assert js_math_floor(math.inf) == math.inf and js_math_ceil(-math.inf) == -math.inf
+    assert math.isnan(js_math_floor(math.nan)) and math.isnan(js_math_ceil(math.nan))
 
 
 def test_truthiness_follows_javascript() -> None:

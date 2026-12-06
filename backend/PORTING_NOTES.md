@@ -94,7 +94,9 @@ Format: what the TypeScript API does, why it matters, and what to do in Python.
 - **FSSAI** (`india-food.ts:23-25`): missing nutrition panel and missing allergen
   declaration are `WARN`, so they don't block approval.
 - **STE dieline** (engine, later): four tuck lids instead of two, and no tuck
-  tongues on any tuck template.
+  tongues on any tuck template. Since the engine port, the geometry lives in
+  both `packages/dielines` and `app/engine/dielines`: fix both together
+  ("The dieline engine in Python", "Changing a template").
 
 ## Things CONTRACT.md could not confirm from the code alone
 
@@ -3028,3 +3030,145 @@ response or status code changed.
 **Still open:** the Docker build (the first CI run), `Dockerfile.dockerignore`
 on Railway (the first Railway build), WebSockets through Vercel (a preview
 deployment), and which `DATABASE_URL` production uses (ask Daksh).
+
+## The dieline engine in Python (after prompt 12)
+
+On 2026-12-06 the engine language was settled as **Python** and
+`packages/dielines` was ported to `app/engine/dielines`. The API now draws
+every dieline in-process; preflight and AI still go through the bridge.
+
+**Why Python, not C++.** Measured in the TS engine, one dieline takes
+microseconds (instantiate 4 µs, the fold solver 30 µs). Next to a database
+query or a network hop, C++ would gain nothing anyone could notice. The browser
+keeps its TS copy of the engine in any case (it draws the 3D fold every frame),
+so C++ would mean three languages instead of two. And the owner reads Python.
+If a real hot spot appears later (nesting many dielines on a sheet, say), that
+one function can become a C++ extension without moving anything else.
+
+### What was ported
+
+| TS file | Python | |
+|---|---|---|
+| `core.ts` | `dielines/core.py` | round2, pt, rect, bounds, polygon area, validateGraph |
+| `templates.ts` | `dielines/templates.py` | STE, MAILER, RSC |
+| `templates2.ts` | `dielines/templates2.py` | RTE, AUTO_BOTTOM, TRAY, TWO_PIECE, SLEEVE, POUCH, LABEL |
+| `exporters.ts`, `cf2.ts` | `dielines/exporters.py` | SVG, DXF, proof PDF, CF2 |
+| `index.ts` | `dielines/__init__.py` | REGISTRY, instantiate, graphHash |
+| `packages/cost` `printedAreaMm2` | `dielines/__init__.py` | it only reads the graph |
+
+**Skipped:** `fold.ts` (the 3D fold solver). Only the browser uses it.
+
+**Wiring.** `PythonEngineClient` (`app/engine/python_client.py`) implements
+the same `EngineClient` interface: dieline methods in Python, the rest passed
+to `HttpEngineClient`. `create_engine_client(settings)` picks it unless
+`DIELINE_ENGINE=bridge`, which sends everything to the bridge as before. That
+setting exists only to switch back if the port is ever found to disagree with
+the TS engine in production; delete it once the port has run there for a while.
+The bridge still starts with the API (preflight and AI need it).
+
+### How exact is "the same"
+
+Every value the API returns, every export byte and every hash is identical to
+the TS engine's:
+
+- **The 36 bridge fixture cases** (`tests/fixtures/engine_dielines.json`),
+  replayed through `PythonEngineClient` with full values, including the SVG,
+  DXF, CF2 and PDF bytes.
+- **3000 generated cases** (`tests/fixtures/dieline_corpus.json`, written by
+  `tools/dump_dieline_corpus.mjs` from the TS engine with a seeded random
+  generator). They are compared by SHA-256 digest of each output. 40 % are
+  ordinary box sizes. The rest aim at the places a port goes wrong: values on
+  a rounding tie (ddd.dd5), tiny and huge values (overflow to Infinity,
+  numbers printed as 1e+21), optional params that are 0, negative or null, and
+  every refused input. All 3000 match.
+- **The corpus catches real mistakes.** Injected one at a time, these were
+  caught: Python's `round()` in f2 (17 cases differ), Python's `f"{x:.2f}"`
+  for toFixed (228), `len()` for the PDF lengths (523), `round()` in round2
+  (501). Replacing `Math.min` with Python's `min()` in STE changes nothing: no
+  input that reaches it can be NaN or -0.
+- **The TS engine tests** (golden, cf2, templates2) are ported in
+  `tests/test_dielines.py`.
+- `tests/test_dielines.py::test_corpus_is_up_to_date` re-runs the generator
+  with Node and fails while the committed corpus is stale.
+
+### How the TS arithmetic is reproduced
+
+Python floats are the same 64-bit doubles as JavaScript numbers, so `+ - * /`
+give identical bits when done in the same order. The port therefore keeps
+every expression in the TS order (`g + W + L + W + L` stays left to right),
+and covers the places where the languages differ:
+
+- **`Math.floor` / `Math.ceil`**: Python's return ints and raise on Infinity.
+  New `js_math_floor` / `js_math_ceil` in `app/domain/shared/js.py`.
+- **`toFixed(2)`** (CF2's sheet size): rounds ties away from zero on the
+  float's exact value, and prints `1e+21` from 1e21 up. New `js_to_fixed`,
+  tested against values printed by Node.
+- **Three rounding styles**, kept apart as in TS: `round2` (floor(v·100 + 0.5)/100)
+  for geometry, `f2` (Math.round then String) for export coordinates, and
+  `toFixed(2)` for CF2's sheet size.
+- **Params** go through `js_double`, so a Python int becomes the double
+  JavaScript would hold (2**60 rounds; a 400-digit int is Infinity and refused).
+- **`p.x ?? default`**: only a missing key or null falls back; 0 and negative
+  numbers are used as given (`Params` in `core.py`).
+
+### Oddities kept as-is (each pinned by a test)
+
+- **Exporters, bounds and areas use the graph as it is in memory**, with
+  Infinity and NaN. The graph the API returns has passed through JSON, so the
+  same spots hold `null`. At L = 1e306 the declared `sheet.maxX` is still
+  finite (2e306), but rounding a point computes x·100, which overflows: the
+  cut outline's bounds are Infinity.
+- **Sheet bounds are never NaN** (a NaN coordinate never wins a comparison),
+  but areas can be (Infinity − Infinity).
+- **CF2's `SI` record uses the declared `sheet`**, with `toFixed(2)`; SVG
+  and PDF use the cut outline's bounds, with `f2`. They can differ.
+- **`wrapLabel: provide wrapWidth or diameter`** can be reached despite
+  instantiate's own LABEL check: a negative or 0 wrapWidth next to a positive
+  diameter (the given wrapWidth wins, and 0 is not null), or a wrapWidth that
+  rounds to 0.
+- **Every inherited name** (`constructor`, `toString`, `__proto__` and the 9
+  others in `OBJECT_PROTOTYPE_KEYS`) as a template code fails with
+  `def.required is not iterable`, like the 3 in the fixtures.
+- **STE draws four tuck flaps** (top and bottom, on front and back), so they
+  overlap when folded ("Known domain bugs to carry over unchanged", near the
+  top).
+
+### Differences from the TS engine
+
+- **An optional param that is not a number** (a string, `true`, a list) raises
+  `TypeError`. TS would coerce it (`"16" + 40` is the string `"1640"`).
+  Unreachable: routes accept only finite numbers as params (`FiniteRecord`),
+  and stored designs were checked the same way.
+- **`EngineUnavailable` no longer happens for dieline calls.** With the bridge
+  down, templates, previews, exports, cost and compliance now work. Tests that
+  checked the 500 for a down bridge now set `dieline_engine="bridge"`.
+- **Speed.** `instantiate` takes about 1 ms, nearly all of it writing the graph
+  as JSON text for the response and the hash. The geometry itself is about
+  60 µs; an SVG about 150 µs and a PDF about 250 µs. This runs on the API's
+  event loop. It is not a problem at this size, but keep it in mind before
+  adding heavy geometry (nesting): run that in a worker thread or process.
+
+### Changing a template
+
+The browser runs the TS copy, the API the Python one, and they must agree:
+the browser shows the dieline the API exports and hashes. To change one:
+
+1. Change `packages/dielines/src/*.ts` and `backend/app/engine/dielines/*.py`
+   in the same pull request, keeping the arithmetic in the same order.
+2. When the geometry changes, consider bumping the template's
+   `templateVersion` (e.g. `ste-1` to `ste-2`): it is the only field of a
+   graph that names the template's revision. (Only the SVG title prints it.)
+3. Regenerate both fixture files with Node 22.18+:
+   `node backend/tools/dump_engine_fixtures.mjs` and
+   `node backend/tools/dump_dieline_corpus.mjs`.
+4. `uv run pytest tests/test_dielines.py`: every case must still match.
+
+### Unsure
+
+- **The STE fix and artwork in exports** are what this port was meant to
+  unlock. Neither is done yet: both change what users get, so they need the
+  owners' agreement first, and the STE fix has to land in both copies at once.
+- **Is the corpus enough?** 3000 random cases plus the 36 fixtures found no
+  difference, and the injected bugs above were caught. A hand-made input could
+  still hit a path none of them did. The bridge can be compared directly with
+  `DIELINE_ENGINE=bridge` if a report ever looks suspicious.

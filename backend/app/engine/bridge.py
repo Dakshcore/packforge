@@ -13,7 +13,8 @@ AI settings: the bridge does not read AI_PROVIDER, REPLICATE_* or OPENAI_* from
 its own environment. This client sends them with every AI call, taken from the
 API's Settings, so the API's startup check and the bridge always agree.
 
-Temporary: delete this file once the engine is ported to Python.
+Temporary. The dielines no longer need it (python_client.py runs them in
+Python); preflight and AI still do. Delete it once those are ported too.
 """
 
 import base64

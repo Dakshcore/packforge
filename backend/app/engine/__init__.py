@@ -1,4 +1,8 @@
-"""The EngineClient interface and the temporary bridge to the TypeScript engine (prompt 5).
+"""The EngineClient interface, the Python dieline engine and the bridge to the TypeScript engine.
+
+create_engine_client(settings) gives the app's client: PythonEngineClient
+(dielines in Python, preflight and AI through the bridge), or HttpEngineClient
+(everything through the bridge) with DIELINE_ENGINE=bridge.
 
 Routes get the app's client with the `get_engine_client` dependency:
 
@@ -13,6 +17,7 @@ from fastapi import Request
 from app.engine.bridge import HttpEngineClient, ai_env_from_settings
 from app.engine.errors import AiProviderError, AiProviderMisconfigured, EngineUnavailable
 from app.engine.protocol import EngineClient
+from app.engine.python_client import PythonEngineClient, create_engine_client
 from app.engine.types import (
     ArtworkRequest,
     Bounds,
@@ -55,9 +60,11 @@ __all__ = [
     "Panel",
     "PanelGraph",
     "PreflightReport",
+    "PythonEngineClient",
     "TemplateInfo",
     "ValidationIssue",
     "Vec2",
     "ai_env_from_settings",
+    "create_engine_client",
     "get_engine_client",
 ]

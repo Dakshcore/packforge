@@ -14,7 +14,7 @@ WEB_ONLY = {"SENTRY_AUTH_TOKEN", "SENTRY_ORG", "SENTRY_PROJECT"}
 # Variables the TS API reads that .env.example does not list (CONTRACT.md section 9).
 NOT_IN_ENV_EXAMPLE = {"NODE_ENV", "PREPRESS_TIMEOUT_MS"}
 # Variables only the Python API reads.
-PYTHON_ONLY = {"JSON_BODY_LIMIT_BYTES", "ENGINE_BRIDGE_URL", "WEB_CONCURRENCY"}
+PYTHON_ONLY = {"JSON_BODY_LIMIT_BYTES", "ENGINE_BRIDGE_URL", "DIELINE_ENGINE", "WEB_CONCURRENCY"}
 
 
 def test_every_api_variable_in_env_example_is_a_setting() -> None:

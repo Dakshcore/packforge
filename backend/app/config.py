@@ -15,6 +15,7 @@ Two deliberate differences from the TypeScript code (see PORTING_NOTES.md):
 """
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -68,6 +69,12 @@ class Settings(BaseSettings):
     # listens. The bridge runs the TypeScript engine until it is ported, and
     # binds to 127.0.0.1 only, so it must run on the same machine/container.
     engine_bridge_url: str = "http://127.0.0.1:4100"
+    # New in the Python API: which engine draws the dielines (templates,
+    # previews, exports, cost areas). "python" is the port in
+    # app/engine/dielines; "bridge" asks the TypeScript engine as before, and
+    # is only there to switch back if the port is ever found to disagree.
+    # Preflight and AI use the bridge either way (not ported yet).
+    dieline_engine: Literal["python", "bridge"] = "python"
 
     # --- payments (prompt 9) ---
     stripe_secret_key: str | None = None

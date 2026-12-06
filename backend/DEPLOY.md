@@ -208,6 +208,7 @@ The Python API reads the TS API's variable names (CONTRACT.md section 9), so
 |---|---|
 | `WEB_CONCURRENCY` | new: API processes. The image sets 2; the setting's own default is 1. |
 | `ENGINE_BRIDGE_URL` | new: where the API calls the bridge. Default `http://127.0.0.1:4100`. Must stay on 127.0.0.1: the launcher starts the bridge on that port and refuses another host. |
+| `DIELINE_ENGINE` | new: `python` (default) draws dielines with the Python port in `app/engine/dielines`; `bridge` sends them to the TypeScript engine as before. Only for switching back if the port is ever found to disagree with the TS engine; preflight and AI use the bridge either way. |
 | `JSON_BODY_LIMIT_BYTES` | new: default 100 KB, as Express. |
 | `NODE_ENV` | the image sets `production`, as the TS image did. |
 | `connection_limit`, `pool_timeout` in `DATABASE_URL` | read as Prisma reads them, but **per process**: see below. `socket_timeout` is ignored. |

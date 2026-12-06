@@ -2380,7 +2380,7 @@ route to a router was confirmed to fail the test.
   this is.
 - **The job queue tests need Redis** (prompt 10): `tests/test_jobs_redis.py`
   and the two queue tests in `tests/test_e2e.py` have not run, because this
-  machine has no Redis.
+  machine has no Redis. (Since run: see "Testing with Redis" at the end.)
 
 
 ---
@@ -2554,7 +2554,7 @@ Signature Version 4, as the AWS SDK does.
   with the work done by a separate worker process"; the worker is
   `app.worker.run`) were here at first and moved to `tests/test_e2e.py` in
   prompt 11. **They all need Redis and were skipped here: this machine has no
-  Redis.** They have not run yet.
+  Redis.** They have not run yet. (Since run: see "Testing with Redis" at the end.)
 - `tests/test_storage.py` (S3 against `tests/s3stub.py`) and `tests/test_sentry.py`.
 - `tests/server.py` runs the app under uvicorn inside the test's event loop.
   The in-process httpx client can neither open WebSockets nor run the
@@ -2564,7 +2564,7 @@ Signature Version 4, as the AWS SDK does.
 
 - **The queue has not run against Redis.** All of `app/jobs/queue.py` that
   talks to Redis is unverified until `tests/test_jobs_redis.py` and the queue
-  tests in `tests/test_e2e.py` run.
+  tests in `tests/test_e2e.py` run. (Since run: see "Testing with Redis" at the end.)
 - Whether pub/sub (difference 2) is good enough, or the events should move to
   a Redis stream as BullMQ uses.
 - Whether a 1-hour job limit (difference 3) suits the slowest real exports
@@ -2580,7 +2580,7 @@ Signature Version 4, as the AWS SDK does.
 matches searching the file for the text `test(`, which also finds two regex
 calls (`/^(STRIPE_|…)/.test(k)` and `/JSON/.test(m.message)`). All 19 are in
 `tests/test_e2e.py`, in the same order, with the same steps and assertions.
-17 pass here; the 2 queue tests skip because this machine has no Redis.
+17 pass here; the 2 queue tests skip because this machine has no Redis. (Since run: see "Testing with Redis" at the end.)
 
 It runs the way the TS file does, unlike the per-area ports from earlier
 prompts:
@@ -2703,7 +2703,7 @@ new dev user and org, so it can be repeated on the same database.
 Not covered yet: the queued path. Without Redis every job runs inline, so the
 web app's 202 + socket progress + polling code has run against FastAPI only
 up to "the socket answers `ready`". Run the live check again with REDIS_URL
-set once Redis is installed.
+set once Redis is installed. (Since run: see "Testing with Redis" at the end.)
 
 ### For Daksh (frontend; nothing here blocks the switch)
 
@@ -2728,7 +2728,7 @@ set once Redis is installed.
 ### Unsure
 
 - The two queue tests in `tests/test_e2e.py` have not run (no Redis), like
-  the rest of the Redis-backed code from prompt 10.
+  the rest of the Redis-backed code from prompt 10. (Since run: see "Testing with Redis" at the end.)
 - The e2e test builds its schema with Alembic, not Prisma's SQL. The two are
   shown equal by test_db_schema.py, so this should not matter, but it is a
   change from what the TS file does.
@@ -2827,7 +2827,8 @@ code is compiled to bytecode at build time because that user cannot write it.
   - the worker's refusals happen before Node starts;
   - a remote `ENGINE_BRIDGE_URL` is refused;
   - the real API with two processes and the real bridge;
-  - the real worker (skipped here: no Redis).
+  - the real worker (skipped here: no Redis; since run, see "Testing with
+    Redis" at the end).
 - The compose file's create-database command was run twice against Postgres
   (it creates the database, then does nothing). The YAML merges were checked
   with a YAML parser. `docker compose` itself was not run.
@@ -2843,7 +2844,8 @@ code is compiled to bytecode at build time because that user cannot write it.
 - Connection budget: up to 15 connections per API process and per worker
   (DEPLOY.md, "Settings"). Check Supabase's limit before merging.
 - The first CI run will be the first time three things run:
-  - the Redis tests;
+  - the Redis tests (since run here against Valkey, see "Testing with Redis";
+    CI's `redis:7-alpine` is still their first run on Redis itself);
   - the image build;
   - the bridge and fixture tests on Node 22 (only Node 26 has been used here).
 
@@ -2873,3 +2875,65 @@ code is compiled to bytecode at build time because that user cannot write it.
   upgrade is still unverified. That `rewrites()` is fixed at build time
   (hence "redeploy after changing API_URL") is from how Next.js works, not
   from Vercel's page.
+
+## Testing with Redis (after prompt 12)
+
+Run on 2026-12-06, once Redis was installed on this machine. It is Valkey
+9.1.3, the open-source fork of Redis that Arch Linux ships; it speaks the same
+protocol and reports itself as Redis 7.2.4. CI uses `redis:7-alpine`. Postgres
+18, Node 26. No code changed: this only ran what had been skipped.
+
+**The suite: 7037 passed, 1 skipped.** The skip is the Supabase pooler test,
+which needs the production URL. The six Redis tests that had always been
+skipped pass:
+
+- `tests/test_jobs_redis.py` (prompt 10): a crash in a job is a 500 and the
+  failed job is kept 7 days; a completed job is kept 24 hours, and a stack
+  with another `QUEUE_PREFIX` cannot see it; an HTTP error inside a job keeps
+  its status.
+- `tests/test_e2e.py`, the two TS queue tests:
+  `test_job_queue_and_s3_storage_for_exports_and_renders` and
+  `test_job_progress_over_websocket_with_the_work_done_by_a_separate_worker`.
+- `tests/test_launch.py::test_the_real_worker_with_the_bridge`.
+
+**The live check with the queue on.** `tools/web_live_check.mjs` again (prompt
+11), with the API set up as production will be after DEPLOY.md's worker steps:
+
+- the API through `python -m app.launch api`, two processes, `REDIS_URL` set
+  and `QUEUE_WORKER=off`;
+- a separate `python -m app.launch worker` with its own bridge. It used port
+  4101 here (`ENGINE_BRIDGE_URL`), because on one machine both bridges would
+  want 4100; in production they are in separate containers;
+- the web app (`next dev`) with `API_URL` pointing at the API.
+
+**14 of 14 steps passed: 81 API calls, none with a 4xx or 5xx, no browser
+errors.** The SVG export, the AI directions and the artwork now answered 202
+(queued) instead of running inline. The web app followed each job to the end
+over `/api/ws` (4 sockets accepted, no `GET /jobs/:id` polling). Credits went
+30 → 25 → 15 → 13, the same as inline.
+
+That the separate worker did the work, not the API: with the worker stopped, an
+export queued through the API stayed `waiting` (checked for 7 s), so API
+processes with `QUEUE_WORKER=off` take no jobs. Restarted, the worker picked
+that job up and finished it (13 → 8 credits). It had stopped cleanly on
+SIGTERM: exit code 0, its bridge gone, port 4101 free. The job events went from
+the worker process to whichever API process held the browser's socket, which
+is the pub/sub path from prompt 10 (difference 2).
+
+Seen along the way, nothing changed:
+
+- Every key the jobs leave in Redis expires (24 hours after a job completes),
+  including arq's own `arq:result:<id>`, which keeps arq's fixed `arq:` prefix
+  whatever `QUEUE_PREFIX` says (prompt 10).
+- A completed job's `progress` stays at `{"stage":"saving","percent":90}`.
+  The TS API does the same: its last progress update is that one
+  (`apps/api/src/work.ts`), and BullMQ keeps the last value.
+- The worker prints one line at startup and nothing per job, as the TS worker
+  does (`apps/api/src/worker.ts`). Railway's logs will not show jobs running.
+- arq prints a `DeprecationWarning` from inside its own code
+  (`arq/worker.py` calls the Redis client's `close()`, deprecated in favour of
+  `aclose()`). Not ours, and harmless.
+
+Still not run: real Redis (CI's `redis:7-alpine` is the first), a real S3
+bucket (only `tests/s3stub.py`), and everything about Docker and Railway
+(prompt 12, "Unsure").

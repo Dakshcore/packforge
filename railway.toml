@@ -34,3 +34,10 @@ startCommand = "python -m app.launch api"
 healthcheckPath = "/health"
 healthcheckTimeout = 60
 restartPolicyType = "ON_FAILURE"
+# On every deploy Railway sends the old deployment SIGTERM once the new one is
+# live, then SIGKILL after this many seconds. Railway's default is 0: an
+# immediate kill, which is what the TS API always got. On SIGTERM the API stops
+# taking requests and finishes the ones it has, including any queued jobs it is
+# running (an AI call may take up to 300 s), then exits on its own, so a long
+# value only matters when there is work to finish. Keep this above 300.
+drainingSeconds = 330

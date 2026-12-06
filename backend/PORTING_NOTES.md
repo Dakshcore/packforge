@@ -194,7 +194,8 @@ connect:
 - `sslmode` → `ssl`;
 - `connect_timeout`;
 - `pgbouncer=true` → asyncpg's and SQLAlchemy's prepared-statement caches turned off;
-- Prisma pool options are dropped.
+- Prisma pool options are dropped. (Since changed: `connection_limit` and
+  `pool_timeout` now size the pool; see "Deploy fixes after prompt 12" at the end.)
 
 None of this has been tried against Supabase's pooler. SQLAlchemy's docs say
 transaction-mode pgbouncer may also need unique prepared-statement names
@@ -2841,7 +2842,7 @@ code is compiled to bytecode at build time because that user cannot write it.
 - Merging deploys Python into `packforge-api`. The TS API stays one Railway
   Rollback away for the week (DEPLOY.md). During that week, schema changes
   still go through Prisma.
-- Connection budget: up to 15 connections per API process and per worker
+- Connection budget (see "Deploy fixes after prompt 12" at the end for the limits and the new `connection_limit`): up to 15 connections per API process and per worker
   (DEPLOY.md, "Settings"). Check Supabase's limit before merging.
 - The first CI run will be the first time three things run:
   - the Redis tests (since run here against Valkey, see "Testing with Redis";
@@ -2858,21 +2859,25 @@ code is compiled to bytecode at build time because that user cannot write it.
   Docker's BuildKit does. Railway's documentation does not name its builder or
   mention ignore files. If Railway only reads the root `.dockerignore`, the
   build fails on the `COPY services/engine-bridge/...` line (loudly, nothing
-  deployed).
+  deployed). (Partly answered: Railway builds with BuildKit; see "Deploy fixes after prompt 12" at the end.)
 - **Whether a new Railway service reads the root `railway.toml` anyway.**
   The documentation says new services cannot opt in. It also says that a
   `railway.toml` at the repository root is read when a service has no
   config-file path set. If the worker service reads it, it starts the API
-  instead. DEPLOY.md step 5 says how to spot that.
+  instead. DEPLOY.md step 5 says how to spot that. (Answered: assume it does;
+  the worker now comes after the move off `railway.toml`; see "Deploy fixes after prompt 12" at the end.)
 - `RAILWAY_DOCKERFILE_PATH` as the way to set the worker's Dockerfile path is
   from memory, not from the pages read. The Build settings field does the same.
+  (Answered: it is in Railway's variables reference; see "Deploy fixes after prompt 12" at the end.)
 - Whether `railway up --ci` waits for the API's pre-deploy migration before
   `deploy-worker` starts. If not, the worker may briefly run against the old
-  schema. That matters only on a deploy that adds a migration.
+  schema. That matters only on a deploy that adds a migration. (Answered: it
+  waits, and fails the job if the deploy fails; see "Deploy fixes after prompt 12" at the end.)
 - **Railway's default draining time** is not documented. 330 s is suggested for
-  the worker.
+  the worker. (Answered: the default is 0; `railway.toml` now sets 330 s for the
+  API too; see "Deploy fixes after prompt 12" at the end.)
 - **Vercel and the socket.** Whether Vercel proxies the `/api/ws` WebSocket
-  upgrade is still unverified. That `rewrites()` is fixed at build time
+  upgrade is still unverified (still unanswered; see "Deploy fixes after prompt 12" at the end). That `rewrites()` is fixed at build time
   (hence "redeploy after changing API_URL") is from how Next.js works, not
   from Vercel's page.
 
@@ -2937,3 +2942,89 @@ Seen along the way, nothing changed:
 Still not run: real Redis (CI's `redis:7-alpine` is the first), a real S3
 bucket (only `tests/s3stub.py`), and everything about Docker and Railway
 (prompt 12, "Unsure").
+
+## Deploy fixes after prompt 12
+
+On 2026-12-06 the unknowns in prompt 12's "Unsure" list were checked against
+Railway's, Supabase's, Vercel's and GitHub's current documentation. This
+section records what was found and the small changes that followed. The
+changes touch only deployment settings and the connection pool. No route,
+response or status code changed.
+
+**What the documentation says** (each page read 2026-12-06):
+
+- **Draining.** Railway's default is **0 s**, for both draining and overlap.
+  Once a new deployment is live, the old one gets SIGTERM and then SIGKILL
+  after the draining time. The TS API's `railway.toml` set neither, so it was
+  always killed at once
+  (https://docs.railway.com/variables/reference,
+  https://docs.railway.com/deployments/deployment-teardown).
+  `drainingSeconds` and `overlapSeconds` are numbers in Railway's JSON schema
+  (https://railway.com/railway.schema.json).
+- **`railway up --ci`** waits for the deployment's final status (build,
+  pre-deploy command and health check). It exits 1 if that fails
+  (https://docs.railway.com/cli/up). So `deploy-worker` can only start after
+  the API's migration has succeeded.
+- **A new service with no config-file path** still reads a `railway.toml` at
+  the repository root until the file is gone or the 2027-01-01 cutoff,
+  according to the Config as Code page. The same page says new services cannot
+  opt in. Assume the worker would read it.
+- **`RAILWAY_DOCKERFILE_PATH`** is a documented service variable (default
+  `Dockerfile`).
+- **BuildKit.** Railway builds Dockerfiles with BuildKit, which reads
+  `<Dockerfile>.dockerignore`. Railway itself documents nothing about ignore
+  files, so `backend/Dockerfile.dockerignore` probably works but is still
+  unproven. The first Railway build settles it, failing loudly if not.
+- **Supabase** recommends the direct connection for long-running containers.
+  Without IPv6, it recommends the shared pooler in session mode (5432), not
+  transaction mode (6543). Direct-connection limits are Nano and Micro 60,
+  Small 90, Medium 120, Large 160; the pooler's client limits are 200 and 400
+  (https://supabase.com/docs/guides/troubleshooting/using-sqlalchemy-with-supabase-FUqebT,
+  https://supabase.com/docs/guides/platform/compute-and-disk). Our
+  transaction-mode setup already matches what SQLAlchemy's documentation and
+  that guide ask for (`app/db/engine.py`).
+- **Vercel** documents nothing about WebSocket upgrades through a rewrite to
+  an outside address. Its WebSocket support is for Vercel Functions, and an
+  unanswered Vercel discussion (#5560) reports a `wss://` rewrite being
+  ignored. Still unproven either way. The web app falls back to polling.
+
+**What changed:**
+
+1. **`railway.toml`: `drainingSeconds = 330`.** The API stops taking requests
+   on SIGTERM and finishes what it has, including any jobs it runs, then exits
+   by itself. An idle API stops at once. 330 s covers the 300 s AI-call limit
+   in `app/engine`. The file validates against Railway's schema.
+2. **`connection_limit` and `pool_timeout` in `DATABASE_URL` now size the
+   pool** (`pool_options` in `app/db/engine.py`, tests in
+   `tests/test_db_url.py`). Until now both were dropped, so the Python API
+   ignored a cap that production's URL may already carry for Prisma.
+   - **Per process.** Like Prisma, the cap applies to each process. Unlike the
+     TS API, the Python API has `WEB_CONCURRENCY` processes plus a worker, so
+     the same URL allows more connections in total. DEPLOY.md gives the
+     arithmetic.
+   - **A hard cap.** `connection_limit=N` means at most N, with no overflow.
+   - **`pool_timeout=0` means wait forever, as in Prisma.** SQLAlchemy reads 0
+     as "fail at once", so 0 becomes `None`. A wait that runs out raises
+     SQLAlchemy's `TimeoutError`, which the API answers with a 500, as Prisma's
+     P2024 was.
+   - **Bad values stop the app at startup.** A value that is not a whole
+     number, or a `connection_limit` of 0, raises an error instead of being
+     guessed at; SQLAlchemy would read a pool size of 0 as "no limit". Whether
+     Prisma refuses exactly the same values was not checked.
+   - **Explicit pool options still win, and NullPool ignores the URL.** The
+     migrations pass `poolclass=NullPool`, which has no pool to size.
+   - **Without either option nothing changes:** SQLAlchemy's 5 + 10 and 30 s.
+     Prisma's defaults (2 × CPUs + 1, 10 s) are still not copied.
+3. **DEPLOY.md:**
+   - **Draining:** how old deployments stop.
+   - **Database choice:** Supabase's advice on which connection to use.
+   - **Connection budget:** the arithmetic and the real limits.
+   - **The job worker:** created only after the move off `railway.toml`.
+     Until then, the API processes run jobs, as the TS API did.
+   - **Order:** the switch first, then the move.
+   - **Rollback:** the step now accounts for squash merges.
+   - **The socket:** "expect it not to work".
+
+**Still open:** the Docker build (the first CI run), `Dockerfile.dockerignore`
+on Railway (the first Railway build), WebSockets through Vercel (a preview
+deployment), and which `DATABASE_URL` production uses (ask Daksh).

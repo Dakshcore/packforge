@@ -4,12 +4,10 @@ How the Python API (`backend/`) replaces the TS API (`apps/api`) in production,
 how to roll back, and what has to happen on Railway before **2027-01-01**.
 Written for Daksh, who owns the Railway and Vercel dashboards.
 
-**Status: not switched yet.** Merging the backend (`backend/`, its CI jobs,
-the compose profile, the engine bridge) changes nothing in production: the
-root `railway.toml` and `.github/workflows/deploy.yml` still build and deploy
-the TS API from `apps/api/Dockerfile`. The switch is its own pull request,
-branch `feat/switch-api-to-python`, which changes only those two files. The
-rest of this guide describes production after the switch.
+**Status: switched.** The switch pull request (branch
+`feat/switch-api-to-python`) changed the root `railway.toml` and
+`.github/workflows/deploy.yml` to build and deploy the Python API. To go back
+to the TS API, see "Rolling back to the TS API".
 
 ## What runs where (after the switch)
 

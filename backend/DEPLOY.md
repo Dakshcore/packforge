@@ -4,7 +4,14 @@ How the Python API (`backend/`) replaces the TS API (`apps/api`) in production,
 how to roll back, and what has to happen on Railway before **2027-01-01**.
 Written for Daksh, who owns the Railway and Vercel dashboards.
 
-## What runs where
+**Status: not switched yet.** Merging the backend (`backend/`, its CI jobs,
+the compose profile, the engine bridge) changes nothing in production: the
+root `railway.toml` and `.github/workflows/deploy.yml` still build and deploy
+the TS API from `apps/api/Dockerfile`. The switch is its own pull request,
+branch `feat/switch-api-to-python`, which changes only those two files. The
+rest of this guide describes production after the switch.
+
+## What runs where (after the switch)
 
 | Where | What | Configured by |
 |---|---|---|
@@ -13,8 +20,9 @@ Written for Daksh, who owns the Railway and Vercel dashboards.
 | Vercel | the web app, unchanged | `API_URL` (see "API_URL on Vercel") |
 | Postgres, Redis | unchanged; the Python API reads the same variables | |
 
-`apps/api` is no longer deployed but stays in the repository until the Python
-API has run in production for a week, so a rollback is one click.
+After the switch, `apps/api` is no longer deployed, but it stays in the
+repository until the Python API has run in production for a week, so a
+rollback is one click.
 
 ### The image
 
@@ -43,10 +51,11 @@ engine, then the bridge. If either one dies, the other is stopped and the
 container exits, so Railway restarts the whole thing. Its log lines start with
 `[launch]`, the bridge's with `[engine-bridge]`.
 
-## The switch (merging prompt 12 to main)
+## The switch (its own pull request)
 
-Nothing changes in production until this is merged to `main`. Then
-`deploy.yml` runs:
+Production keeps the TS API until the switch pull request (branch
+`feat/switch-api-to-python`; it changes only `railway.toml` and `deploy.yml`)
+is merged to `main`. Then `deploy.yml` runs:
 
 1. **CI** (the gate), now including the backend tests on Postgres **and Redis**,
    and the `backend-image` job, which builds the image and runs the
@@ -72,7 +81,7 @@ Nothing changes in production until this is merged to `main`. Then
 **How old deployments stop.** On every deploy, once the new deployment is
 live, Railway sends the old one SIGTERM, then SIGKILL after `drainingSeconds`.
 Railway's default is 0, an immediate kill, which is what the TS API always
-got. `railway.toml` now sets 330 s: on SIGTERM the API stops taking requests,
+got. The switched `railway.toml` sets 330 s: on SIGTERM the API stops taking requests,
 finishes the ones it has and any jobs it is running (an AI call may take up to
 300 s), then exits by itself, so an idle API still stops at once.
 
@@ -87,6 +96,10 @@ Their users see the job disappear and have to retry.
 
 ### Before merging
 
+- The backend pull request is merged, and so is the `ci.yml` fix that lets a
+  push to `main` deploy at all (branch `fix/ci-deploy-and-prepress`). Before
+  that fix, the push-triggered CI run and `deploy.yml`'s gate shared one
+  concurrency group, and the gate was cancelled, so nothing was deployed.
 - Find out which kind of `DATABASE_URL` production uses. For "long-running
   containers" Supabase recommends the **direct connection**
   (`db.<ref>.supabase.co:5432`). It is IPv6 only, so on Railway the service
@@ -109,7 +122,7 @@ Their users see the job disappear and have to retry.
 The web app reaches the API through the `/api/:path*` rewrite to `API_URL`
 (`apps/web/next.config.mjs`): `/api/projects` goes to `<API_URL>/projects`.
 
-- **With this PR, `API_URL` does not change.** The Python API takes over the
+- **With the switch, `API_URL` does not change.** The Python API takes over the
   existing `packforge-api` service, so it keeps the same Railway URL.
 - **If the API moves to another service or domain** (a new Railway service, a
   custom domain): set `API_URL` in Vercel → Project → Settings → Environment
@@ -137,12 +150,11 @@ The web app reaches the API through the `/api/:path*` rewrite to `API_URL`
    The database is fine for it: the Python side only added the
    `alembic_version` table, which Prisma ignores, and `_prisma_migrations` is
    untouched.
-2. Stop the next push to `main` from deploying Python again. Pull requests
-   are squash-merged, so the whole branch is one commit on `main`. Do not
-   revert all of it, which would also delete `backend/`. Bring back only the
-   two TS deploy files from just before it, through a pull request:
-   `git checkout <that commit>^ -- railway.toml .github/workflows/deploy.yml`.
-   Merging that redeploys the TS API from `main`.
+2. Stop the next push to `main` from deploying Python again: revert the
+   switch's commit on `main`, through a pull request. Pull requests are
+   squash-merged, so the switch is one commit that changes only
+   `railway.toml` and `deploy.yml`; reverting it leaves `backend/` in place.
+   Merging the revert redeploys the TS API from `main`.
 
 To keep the rollback possible all week:
 

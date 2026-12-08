@@ -4,7 +4,11 @@ on:
   pull_request: {}
   workflow_call: {}
 concurrency:
-  group: ci-${{ github.ref }}
+  # github.workflow keeps the two runs a push to main starts apart: this one
+  # ("ci") and deploy.yml's gate, which calls this file and so sees the caller's
+  # name ("Deploy"). With the ref alone they shared one group, and
+  # cancel-in-progress cancelled the gate, which skipped the deploy jobs.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   unit:

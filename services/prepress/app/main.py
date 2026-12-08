@@ -28,8 +28,20 @@ class Profile:
 
 
 def _gs_default_cmyk() -> str:
-    hits = sorted(Path("/usr/share/ghostscript").glob("*/iccprofiles/default_cmyk.icc"))
-    return str(hits[-1]) if hits else "/missing/default_cmyk.icc"
+    """Ghostscript's bundled CMYK profile. Linux distributions keep it in different places:
+    share/ghostscript/<version>/iccprofiles (Ghostscript's own layout; on Debian and Ubuntu a
+    link to share/color/icc/ghostscript), share/ghostscript/iccprofiles (Arch), or only
+    share/color/icc/ghostscript. Looked for under /usr and under the prefix gs is installed in."""
+    gs = shutil.which("gs")
+    prefixes = [Path("/usr")] + ([Path(gs).resolve().parent.parent] if gs else [])
+    for prefix in dict.fromkeys(prefixes):
+        share = prefix / "share"
+        newest_first = sorted(share.glob("ghostscript/*/iccprofiles/default_cmyk.icc"), reverse=True)
+        for candidate in [*newest_first, share / "ghostscript/iccprofiles/default_cmyk.icc",
+                          share / "color/icc/ghostscript/default_cmyk.icc"]:
+            if candidate.is_file():
+                return str(candidate)
+    return "/missing/default_cmyk.icc"
 
 
 PROFILES: dict[str, Profile] = {

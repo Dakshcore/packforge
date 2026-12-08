@@ -25,27 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy the Python API (backend/) to Railway
+      - name: Deploy API to Railway
         # The Railway CLI is published as @railway/cli; "up" uploads the repo
-        # and builds it with the root railway.toml: backend/Dockerfile, then
-        # migrations (python -m app.db.migrate) before the new deployment starts.
-        # apps/api is no longer deployed; see backend/DEPLOY.md to roll back.
+        # and builds it with the root railway.toml (apps/api/Dockerfile).
         run: npx -y @railway/cli@latest up --ci --service packforge-api
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-  deploy-worker:
-    # After the API, whose pre-deploy step migrates the database.
-    needs: deploy-api
-    # Skipped until the worker service exists on Railway and the repository
-    # variable RAILWAY_WORKER_SERVICE names it (backend/DEPLOY.md, "The job worker").
-    if: vars.RAILWAY_WORKER_SERVICE != ''
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Deploy the job worker to Railway
-        # Same image as the API; the service's start command (set in the
-        # dashboard) is `python -m app.launch worker`.
-        run: npx -y @railway/cli@latest up --ci --service "$SERVICE"
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          SERVICE: ${{ vars.RAILWAY_WORKER_SERVICE }}

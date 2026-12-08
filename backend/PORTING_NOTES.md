@@ -2753,6 +2753,12 @@ built, where it departs from the prompt, and why.
 
 `apps/api` is untouched; its CI jobs (`api-e2e`, `api-image`) still run.
 
+> **Later (2026-12-09):** the `railway.toml` and `deploy.yml` changes in this
+> table were moved out of the backend pull request into their own, branch
+> `feat/switch-api-to-python`. Merging the backend now leaves production on
+> the TS API; the switch is merged separately, once the checks in DEPLOY.md
+> ("Before merging") are done.
+
 ### Where this departs from the prompt, and why
 
 1. **`python -m app.db.migrate`, not a bare `alembic upgrade head`.** The
